@@ -72,3 +72,32 @@ test('card content detection ignores empty editing rows', () => {
   assert.equal(hasCardContent(editCard(createState(), {field: 'goals', action: 'add', text: '  '})), false);
   assert.equal(hasCardContent(editCard(createState(), {field: 'open_questions', action: 'add', text: '预算多少？'})), true);
 });
+
+test('reverting an AI item by hand still marks it manual', () => {
+  let state = applyModelRun(createState(), modelRun());
+  state = editCard(state, {field: 'goals', action: 'set', index: 0, text: '低于55分贝'});
+  state = editCard(state, {field: 'goals', action: 'set', index: 0, text: '低于60分贝'});
+  assert.equal(state.edited_by_user, true);
+  assert.equal(state.current_draft.goals[0].origin, 'manual');
+  assert.equal(state.current_draft.goals[0].source_quote, null);
+});
+
+test('deleting an AI item and adding a manual item preserves model draft', () => {
+  let state = applyModelRun(createState(), modelRun());
+  state = editCard(state, {field: 'goals', action: 'remove', index: 0});
+  state = editCard(state, {field: 'contexts', action: 'add', text: '室内'});
+  assert.equal(state.edited_by_user, true);
+  assert.equal(state.model_run.model_draft.goals.length, 1);
+  assert.deepEqual(state.current_draft.contexts[0], {text: '室内', source_quote: null, origin: 'manual'});
+});
+
+test('new successful AI run replaces draft and resets editing flag', () => {
+  let state = applyModelRun(createState(), modelRun());
+  state = editCard(state, {field: 'problem', action: 'set', text: '人工修改'});
+  const nextRun = modelRun(); nextRun.source_text = '新的输入'; nextRun.model_draft.problem = '新问题';
+  const replaced = applyModelRun(state, nextRun);
+  assert.equal(replaced.edited_by_user, false);
+  assert.equal(replaced.model_run.source_text, '新的输入');
+  assert.equal(replaced.current_draft.problem, '新问题');
+  assert.equal(state.current_draft.problem, '人工修改');
+});

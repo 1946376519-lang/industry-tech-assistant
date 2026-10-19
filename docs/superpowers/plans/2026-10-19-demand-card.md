@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.12、FastAPI、Uvicorn、Pydantic 2、httpx、python-dotenv；原生 HTML/CSS/JavaScript；pytest、Node 内置测试、Playwright（仅开发验证）。
 
-**Spec:** [已批准设计](../specs/2026-10-19-demand-card-design.md)。执行前阅读设计与本计划。本文是待使用者复核的计划，尚未实现产品代码。
+**Spec:** [已批准设计](../specs/2026-10-19-demand-card-design.md)。使用者已于 2026-10-19 批准本计划，选择由主代理连续开发、完成后独立审查。执行前阅读设计与本计划。
 
 ## Global Constraints
 

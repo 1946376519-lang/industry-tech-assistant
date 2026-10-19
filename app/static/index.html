@@ -30,7 +30,7 @@
         <div class="section-head"><div><p class="eyebrow">确认后的需求将用于后续检索</p><h2 id="card-heading">技术需求卡</h2></div><span id="card-mode" class="badge">手动填写</span></div>
         <p class="help">先填写你已知的信息。没有提供的内容可以留空。</p>
         <fieldset id="card-fields"><legend class="sr-only">可编辑的需求卡</legend>
-          <div class="problem-field"><label for="problem">技术问题 <span class="required">必填</span></label><textarea id="problem" rows="3" placeholder="希望解决的具体技术问题是什么？"></textarea></div>
+          <div class="problem-field"><label for="problem">技术问题 <span class="required" aria-hidden="true">必填</span></label><textarea id="problem" aria-label="技术问题" aria-required="true" rows="3" placeholder="希望解决的具体技术问题是什么？"></textarea></div>
           <div id="list-fields"></div>
         </fieldset>
         <div class="card-footer"><p id="edit-status" class="help">未提供的信息不会自动补成事实。</p><button id="download" class="primary" type="button">下载 JSON</button></div>
