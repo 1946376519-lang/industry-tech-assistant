@@ -1,0 +1,39 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Frontend dependencies and generated output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Local data and run artifacts
+data/private/
+data/raw/
+outputs/
+tmp/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
