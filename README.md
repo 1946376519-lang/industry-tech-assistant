@@ -18,6 +18,8 @@
 
 首个需求卡功能已实现：手动填写、DeepSeek 辅助整理、人工修改及 JSON 下载。已完成离线流程测试和一次真实模型调用；科研检索与技术简报属于后续开发。
 
+BGE 重排模型已完成本机独立 GPU 运行验证，使用两组共六段合成材料检查环境及基本排序；这不代表真实论文检索效果已经验证。下一模块的[论文检索与 BGE 重排接入设计](docs/superpowers/specs/2026-10-20-paper-search-bge-design.md)已细化，待复核，网页尚未接入。
+
 - [x] 建立私有 GitHub 仓库，并关联本地工作目录。
 - [x] 整理项目目标与框架讨论稿。
 - [x] 完成第一个功能的设计与实现：将技术需求整理为需求卡。
@@ -50,6 +52,7 @@
 - [首个功能设计：手动填写与 AI 辅助共用需求卡](docs/superpowers/specs/2026-10-19-demand-card-design.md)
 - [需求卡实施计划](docs/superpowers/plans/2026-10-19-demand-card.md)
 - [需求卡验证记录](docs/verification/demand-card.md)
+- [论文检索与 BGE 重排接入设计（待复核）](docs/superpowers/specs/2026-10-20-paper-search-bge-design.md)
 
 ## 开发方式
 
