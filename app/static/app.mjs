@@ -1,0 +1,99 @@
+import {createState, setInputText, editCard, buildExport} from './card-state.mjs';
+
+const $ = id => document.getElementById(id);
+let state = createState();
+const groups = [
+  ['goals', '目标', '希望改善的指标或结果'], ['contexts', '应用场景', '对象、环境和用途'],
+  ['existing_conditions', '已有条件', '已有方法、数据或设备'], ['constraints', '限制条件', '成本、资源、时延等要求'],
+  ['open_questions', '待确认事项', '需要进一步确认的信息']
+];
+const example = '我们是一家生产通风设备的企业。设备在室内运行时噪声较高，希望在不更换主机的情况下，将运行噪声降至60分贝以下。已有噪声测试数据，新增材料成本不超过每台200元。';
+
+function status(id, text, type = '') {
+  $(id).textContent = text;
+  $(id).className = `status ${type}`;
+}
+
+function refreshCardStatus() {
+  $('card-mode').textContent = state.model_run ? 'AI 整理' : '手动填写';
+  $('edit-status').textContent = state.edited_by_user ? '人工填写 / 修改 · 请核对后保存' : '未提供的信息不会自动补成事实。';
+}
+
+function renderLists() {
+  $('list-fields').replaceChildren();
+  for (const [field, label, placeholder] of groups) {
+    const section = document.createElement('section');
+    section.className = 'list-group';
+    section.dataset.field = field;
+    const heading = document.createElement('div');
+    heading.className = 'list-heading';
+    const title = document.createElement('h3'); title.textContent = label;
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'text-button'; add.textContent = '+ 添加'; add.setAttribute('aria-label', `添加${label}`);
+    add.addEventListener('click', () => {
+      state = editCard(state, {field, action: 'add'}); renderLists(); refreshCardStatus();
+      $(`entry-${field}-${state.current_draft[field].length - 1}`).focus();
+    });
+    heading.append(title, add); section.append(heading);
+    if (!state.current_draft[field].length) {
+      const empty = document.createElement('p'); empty.className = 'empty-note'; empty.textContent = '未提供'; section.append(empty);
+    }
+    state.current_draft[field].forEach((item, index) => {
+      const row = document.createElement('div'); row.className = 'entry';
+      const editing = document.createElement('div'); editing.className = 'entry-edit';
+      const input = document.createElement('textarea'); input.rows = 1;
+      input.id = `entry-${field}-${index}`;
+      input.setAttribute('aria-label', `${label} ${index + 1}`);
+      input.placeholder = placeholder; input.value = typeof item === 'string' ? item : item.text;
+      const meta = document.createElement('div'); meta.className = 'entry-meta';
+      const renderMeta = () => {
+        meta.replaceChildren();
+        const current = state.current_draft[field][index];
+        meta.append(document.createTextNode(typeof current !== 'string' && current.origin === 'model' ? 'AI 整理 · 请核对原文' : '人工填写 / 修改'));
+        if (typeof current !== 'string' && current.source_quote) {
+          const quote = document.createElement('span'); quote.className = 'quote'; quote.textContent = `原文：${current.source_quote}`; meta.append(quote);
+        }
+      };
+      input.addEventListener('input', () => {
+        state = editCard(state, {field, action: 'set', index, text: input.value}); renderMeta(); refreshCardStatus();
+      });
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove'; remove.textContent = '删除'; remove.setAttribute('aria-label', `删除${label} ${index + 1}`);
+      remove.addEventListener('click', () => { state = editCard(state, {field, action: 'remove', index}); renderLists(); refreshCardStatus(); });
+      editing.append(input, remove); row.append(editing, meta); section.append(row); renderMeta();
+    });
+    $('list-fields').append(section);
+  }
+}
+
+$('problem').addEventListener('input', () => {
+  state = editCard(state, {field: 'problem', action: 'set', text: $('problem').value}); refreshCardStatus();
+});
+function updateInput() {
+  state = setInputText(state, $('input-text').value);
+  $('char-count').textContent = `${Array.from(state.input_text).length.toLocaleString()} / 6,000 字符`;
+}
+$('input-text').addEventListener('input', updateInput);
+$('example').addEventListener('click', () => { $('input-text').value = example; updateInput(); });
+$('download').addEventListener('click', () => {
+  try {
+    const now = new Date();
+    const data = buildExport(state, now.toISOString());
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json;charset=utf-8'}));
+    const link = document.createElement('a'); link.href = url;
+    const stamp = now.toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+    link.download = `demand-card-${stamp}.json`; document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status('download-status', '需求卡已下载，请保留文件以便后续使用。', 'success');
+  } catch (error) { status('download-status', error.message, 'error'); }
+});
+
+renderLists();
+fetch('/api/config-status').then(response => {
+  if (!response.ok) throw new Error();
+  return response.json();
+}).then(config => {
+  $('config-badge').textContent = config.configured ? '模型已配置' : '未配置模型';
+  $('config-note').textContent = config.configured ? `模型 ${config.model} 已配置，AI 整理将在下一开发步骤接入。` : '手动填写和下载可直接使用。如需 AI 整理，请在本地 .env 配置 DeepSeek 密钥后重启服务。';
+}).catch(() => {
+  $('config-badge').textContent = '配置检查失败'; $('config-note').textContent = '无法读取模型配置，手动填写和下载仍然可用。';
+});
