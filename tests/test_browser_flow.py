@@ -87,6 +87,17 @@ def test_untrusted_text_is_not_executed(page, app_server):
         assert len(calls) == 1
 
 
+def test_ai_questions_do_not_claim_manual_authorship(page, app_server):
+    with app_server() as (url, calls):
+        page.goto(url)
+        page.get_by_label("原始需求描述", exact=True).fill(SOURCE)
+        page.get_by_role("button", name="AI 整理需求", exact=True).click()
+        expect(page.get_by_label("技术问题", exact=True)).to_have_value("降低设备噪声")
+        meta = page.locator('[data-field="open_questions"] .entry-meta')
+        expect(meta).to_have_text("待确认建议 · 请核对")
+        assert "人工填写" not in meta.inner_text()
+
+
 @pytest.mark.parametrize("text", ["   ", "甲" * 6001], ids=["blank", "too_long"])
 def test_invalid_input_never_starts_generation(page, app_server, text):
     with app_server() as (url, calls):

@@ -100,7 +100,9 @@ function renderLists() {
       const renderMeta = () => {
         meta.replaceChildren();
         const current = state.current_draft[field][index];
-        meta.append(document.createTextNode(typeof current !== 'string' && current.origin === 'model' ? 'AI 整理 · 请核对原文' : '人工填写 / 修改'));
+        const originLabel = typeof current === 'string' ? '待确认建议 · 请核对'
+          : current.origin === 'model' ? 'AI 整理 · 请核对原文' : '人工填写 / 修改';
+        meta.append(document.createTextNode(originLabel));
         if (typeof current !== 'string' && current.source_quote) {
           const quote = document.createElement('span'); quote.className = 'quote'; quote.textContent = `原文：${current.source_quote}`; meta.append(quote);
         }

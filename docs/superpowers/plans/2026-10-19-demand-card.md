@@ -1,6 +1,6 @@
 # 企业技术需求卡 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** 完成一张支持手动填写、可选 DeepSeek 整理、人工核对及 JSON 下载的本地需求卡。
 
@@ -74,7 +74,7 @@
 - Produces: ES 模块 `createState() -> CardState`、`setInputText(state, text) -> CardState`、`hasCardContent(state) -> boolean`、`editCard(state, change) -> CardState`、`applyModelRun(state, run) -> CardState`、`buildExport(state, nowISO) -> ExportDocument`。所有操作返回新状态，不修改旧快照。
 - `change = {field, action: "set" | "add" | "remove", index?, text?}`；`field` 为上述六个卡片字段。`problem` 只允许 `set`；数组支持按下标增删改。人工新增/改写的证据条目改为 `manual` 并清空引用。`applyModelRun` 复制原稿填入当前稿，来源为 `model`，重置修改标记；此后卡片编辑将标记设为 `true`。仅改变描述不修改该标记。
 
-- [ ] **Step 1: 写手动路径的失败测试。** `test_manual_app.py` 断言无密钥也返回页面、样式与脚本，健康检查正常，配置响应仅有 `configured/model` 且 `configured is False`。`test_card_state.mjs` 断言手动填写、增删与导出后 `mode === "manual"`、`model_run === null`；空技术问题抛出中文错误；AI 原稿应用后人工改写不改变原稿；`setInputText` 不改变原稿输入快照或卡片。
+- [x] **Step 1: 写手动路径的失败测试。** `test_manual_app.py` 断言无密钥也返回页面、样式与脚本，健康检查正常，配置响应仅有 `configured/model` 且 `configured is False`。`test_card_state.mjs` 断言手动填写、增删与导出后 `mode === "manual"`、`model_run === null`；空技术问题抛出中文错误；AI 原稿应用后人工改写不改变原稿；`setInputText` 不改变原稿输入快照或卡片。
 - 手动导出的关键测试 `manual card exports without an AI run`：
   ```javascript
   const state = editCard(createState(), {field: "problem", action: "set", text: "降低设备噪声"});
@@ -84,10 +84,10 @@
   assert.equal(result.current_draft.problem, "降低设备噪声");
   assert.equal(result.edited_by_user, true);
   ```
-- [ ] **Step 2: 准备测试环境并确认功能失败。** 创建 `.venv`：`& 'C:/Users/19463/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -m venv .venv`。先建立 requirements：运行依赖为 FastAPI、Uvicorn、Pydantic 2、httpx、python-dotenv；开发依赖引用运行依赖并增加 pytest 与 Playwright。`python -m pip install -r requirements-dev.txt` 成功后，运行 `python -m pytest tests/test_manual_app.py -q` 与 `node --test tests/test_card_state.mjs`，应因应用/状态模块尚不存在而失败，不能把缺少依赖当作预期失败。
-- [ ] **Step 3: 实现上述接口与手动页面。** 依赖在任务执行时安装并记录实际版本；生产依赖不包含测试工具。页面含可选描述框、六类字段、增删按钮、来源提示和“下载 JSON”，使用标签与键盘可操作的按钮；输入时同步状态，不每次敲字重建整个表单。示例按钮只填描述；下载用 Blob 并释放 URL。无密钥时禁用 AI 按钮，说明在本地 `.env` 配置。`.env.example` 仅含 `DEEPSEEK_API_KEY=your_api_key_here`、`DEEPSEEK_MODEL=deepseek-flash`、`DEEPSEEK_BASE_URL=https://api.deepseek.com`；占位密钥视为未配置。
-- [ ] **Step 4: 验证与说明。** 重跑两组测试应全部通过；`README.md` 写出 Windows 建虚拟环境、安装、复制配置示例及 `python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000` 的步骤。说明此时可完成手动需求卡。
-- [ ] **Step 5: 提交。** `git add app tests requirements.txt requirements-dev.txt pytest.ini .env.example README.md`；`git commit -m "feat: add editable manual demand cards and JSON export"`。
+- [x] **Step 2: 准备测试环境并确认功能失败。** 创建 `.venv`：`& 'C:/Users/19463/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -m venv .venv`。先建立 requirements：运行依赖为 FastAPI、Uvicorn、Pydantic 2、httpx、python-dotenv；开发依赖引用运行依赖并增加 pytest 与 Playwright。`python -m pip install -r requirements-dev.txt` 成功后，运行 `python -m pytest tests/test_manual_app.py -q` 与 `node --test tests/test_card_state.mjs`，应因应用/状态模块尚不存在而失败，不能把缺少依赖当作预期失败。
+- [x] **Step 3: 实现上述接口与手动页面。** 依赖在任务执行时安装并记录实际版本；生产依赖不包含测试工具。页面含可选描述框、六类字段、增删按钮、来源提示和“下载 JSON”，使用标签与键盘可操作的按钮；输入时同步状态，不每次敲字重建整个表单。示例按钮只填描述；下载用 Blob 并释放 URL。无密钥时禁用 AI 按钮，说明在本地 `.env` 配置。`.env.example` 仅含 `DEEPSEEK_API_KEY=your_api_key_here`、`DEEPSEEK_MODEL=deepseek-flash`、`DEEPSEEK_BASE_URL=https://api.deepseek.com`；占位密钥视为未配置。
+- [x] **Step 4: 验证与说明。** 重跑两组测试应全部通过；`README.md` 写出 Windows 建虚拟环境、安装、复制配置示例及 `python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000` 的步骤。说明此时可完成手动需求卡。
+- [x] **Step 5: 提交。** `git add app tests requirements.txt requirements-dev.txt pytest.ini .env.example README.md`；`git commit -m "feat: add editable manual demand cards and JSON export"`。
 
 ### Task 2: DeepSeek 整理接口与提取稿校验
 
@@ -99,12 +99,12 @@
 - Produces: `async generate_card(text: str, settings: Settings, transport: httpx.AsyncBaseTransport | None = None) -> ModelRun`；可预期错误使用 `GenerationError(code: str, message: str, status_code: int)`，不携带原始响应。
 - Produces: `POST /api/demand-cards` 请求 `{"text":"…"}`，成功直接返回 `ModelRun`。错误固定 `{"error":{"code":"…","message":"中文提示"}}`；输入无效为 422，未配置为 503，上游认证为 502、余额不足为 502、限流为 429、超时为 504、网络失败/无效返回为 502。代码分别为 `invalid_input`、`not_configured`、`provider_auth`、`insufficient_balance`、`rate_limited`、`timeout`、`network_error`、`invalid_response`。
 
-- [ ] **Step 1: 写模型与 API 失败测试。** 用 `httpx.MockTransport` 返回模拟响应并计数：合法结果与元信息正确；所有证据片段为输入中非空连续文字；错误 JSON、缺字段、错误类型、额外字段、空/截断输出与伪造引用被拒绝。参数化覆盖上游 401/402/429/500、网络失败、超时；每次最多请求一次，错误内容不含测试密钥或上游原始错误文本。
-- [ ] **Step 2: 写边界测试。** `test_api.py` 对空白、非字符串、缺少 text、6,001 字符断言 422 且上游计数为 0；6,000 字符合法输入可成功。无密钥为 503 且无外部请求。检查默认请求地址及全局约束中的全部模型参数。
+- [x] **Step 1: 写模型与 API 失败测试。** 用 `httpx.MockTransport` 返回模拟响应并计数：合法结果与元信息正确；所有证据片段为输入中非空连续文字；错误 JSON、缺字段、错误类型、额外字段、空/截断输出与伪造引用被拒绝。参数化覆盖上游 401/402/429/500、网络失败、超时；每次最多请求一次，错误内容不含测试密钥或上游原始错误文本。
+- [x] **Step 2: 写边界测试。** `test_api.py` 对空白、非字符串、缺少 text、6,001 字符断言 422 且上游计数为 0；6,000 字符合法输入可成功。无密钥为 503 且无外部请求。检查默认请求地址及全局约束中的全部模型参数。
 - `test_invalid_input_never_calls_provider` 的核心断言为 `assert response.status_code == 422`、`assert response.json()["error"]["code"] == "invalid_input"`、`assert len(provider_calls) == 0`；`test_provider_errors_are_sanitized` 断言 `assert "test-only-key" not in response.text`、`assert "RAW_PROVIDER_ERROR" not in response.text`、`assert len(provider_calls) == 1`。计数列表由本测试的 MockTransport 处理器填写。
-- [ ] **Step 3: 运行并确认失败。** `python -m pytest tests/test_deepseek.py tests/test_api.py -q`，应因缺少模型模块/生成路由失败。
-- [ ] **Step 4: 实现接口、提示与错误边界。** 一次 `httpx.AsyncClient` POST，禁用重试；只有 `finish_reason == "stop"` 的非空内容才解析。先验证结构再校验每个原文片段。提示明确 JSON 字段与示例、保留数字单位比较条件、不补造信息；缺失、歧义、冲突进入待确认事项。`source_text/model/generated_at` 在服务器填写，不取模型返回值。自定义输入错误处理不回显请求正文。
-- [ ] **Step 5: 验证并提交。** `python -m pytest tests/test_manual_app.py tests/test_deepseek.py tests/test_api.py -q` 全部通过；`git add app tests`；`git commit -m "feat: add validated DeepSeek demand extraction"`。
+- [x] **Step 3: 运行并确认失败。** `python -m pytest tests/test_deepseek.py tests/test_api.py -q`，应因缺少模型模块/生成路由失败。
+- [x] **Step 4: 实现接口、提示与错误边界。** 一次 `httpx.AsyncClient` POST，禁用重试；只有 `finish_reason == "stop"` 的非空内容才解析。先验证结构再校验每个原文片段。提示明确 JSON 字段与示例、保留数字单位比较条件、不补造信息；缺失、歧义、冲突进入待确认事项。`source_text/model/generated_at` 在服务器填写，不取模型返回值。自定义输入错误处理不回显请求正文。
+- [x] **Step 5: 验证并提交。** `python -m pytest tests/test_manual_app.py tests/test_deepseek.py tests/test_api.py -q` 全部通过；`git add app tests`；`git commit -m "feat: add validated DeepSeek demand extraction"`。
 
 ### Task 3: 同页 AI 整理与完整流程验收
 
@@ -114,14 +114,14 @@
 - Consumes: 任务 1 的全部状态函数与配置响应、任务 2 的生成接口及固定错误结构。
 - Produces: 同一页面完成“手动/AI 填入 → 核对修改 → 下载”的完整流程；测试夹具通过 `create_app(Settings(api_key="test-only-key"), transport=MockTransport(...))` 启动临时本地服务，不修改生产代码提供假模型开关。
 
-- [ ] **Step 1: 写浏览器失败测试。** 用 Playwright 下载事件读取实际 JSON 文件：无密钥手填可导出；有卡片时取消整理不发请求；确认后只发一次，请求中编辑/生成按钮禁用，既有有效卡片仍可下载；成功填入同一表单，修改条目后原稿不变且标记正确；失败后保留原卡并可下载。断言修改描述不改变模型输入快照。浏览器夹具使用临时空闲端口并在测试结束关闭服务。
-- [ ] **Step 2: 补充不可靠输入验证。** 浏览器断言用户与模型返回的 `<script>`/事件属性字符串按文字显示、无执行；无效输入不发生成请求；用模拟无效返回验证当前卡不被清空。状态测试覆盖人工新增、删除、改回原文、仅修改描述和多次成功整理的修改标记及来源。
+- [x] **Step 1: 写浏览器失败测试。** 用 Playwright 下载事件读取实际 JSON 文件：无密钥手填可导出；有卡片时取消整理不发请求；确认后只发一次，请求中编辑/生成按钮禁用，既有有效卡片仍可下载；成功填入同一表单，修改条目后原稿不变且标记正确；失败后保留原卡并可下载。断言修改描述不改变模型输入快照。浏览器夹具使用临时空闲端口并在测试结束关闭服务。
+- [x] **Step 2: 补充不可靠输入验证。** 浏览器断言用户与模型返回的 `<script>`/事件属性字符串按文字显示、无执行；无效输入不发生成请求；用模拟无效返回验证当前卡不被清空。状态测试覆盖人工新增、删除、改回原文、仅修改描述和多次成功整理的修改标记及来源。
 - `test_manual_download_without_key` 通过 `page.expect_download()` 获取文件后断言 `assert exported["mode"] == "manual"`、`assert exported["model_run"] is None`。`test_failed_generation_preserves_card` 在模型错误提示后断言 `assert page.get_by_label("技术问题", exact=True).input_value() == "原有技术问题"`，随后下载也应保留该字段。`test_untrusted_text_is_not_executed` 对包含 `window.__executed = true` 的输入与引用断言 `assert page.evaluate("window.__executed === true") is False`。
-- [ ] **Step 3: 运行并确认失败。** `python -m pytest tests/test_browser_flow.py -m browser -q`，应因尚未绑定 AI 整理交互而失败；若缺浏览器运行时，先安装测试所需 Chromium 再运行，不将环境缺失记为功能失败。
-- [ ] **Step 4: 实现交互与引用核对。** 非空卡先展示确认/取消；确认后锁定编辑，成功才调用 `applyModelRun`，失败仅更新状态提示，finally 恢复控件。页面通过 `.value`/`textContent` 展示文字和引用；展示本次采用原稿的输入快照；不使用模型文本构造 `innerHTML`。下载前调用 `buildExport`，无效时显示中文错误。原稿、未提供、待确认与人工修改有明确文字标记。
-- [ ] **Step 5: 完整验证与人工核对。** `python -m pytest -m "not browser" -q`、`node --test tests/test_card_state.mjs`、`python -m pytest -m browser -q` 均通过。打开本地页面人工检查中文排版、窄屏及键盘操作，截图放忽略的 `outputs/`；`git diff --check` 通过。未出现新问题不重复扩大测试范围。
-- [ ] **Step 6: 写使用说明与验证记录。** README 给出从空机器到本地访问的顺序、DeepSeek 本地配置位置、两条操作路径与常见错误；说明密钥不发到聊天中。验证记录列出实际测试命令/结果、示例的非真实案例属性；真实模型验证单独标为“未执行：等待本地配置”，不能用离线结果代替。提供一个保留数字/单位/比较条件的示例，另有缺失信息、模糊及冲突输入的人工核对表。
-- [ ] **Step 7: 提交并进行最终独立代码审查。** `git add app tests README.md docs/verification/demand-card.md`；`git commit -m "feat: complete manual and AI demand card workflow"`。按所选执行方式完成审查，修复实际问题并重跑受影响验证；不在这一任务中扩展检索功能。
+- [x] **Step 3: 运行并确认失败。** `python -m pytest tests/test_browser_flow.py -m browser -q`，应因尚未绑定 AI 整理交互而失败；若缺浏览器运行时，先安装测试所需 Chromium 再运行，不将环境缺失记为功能失败。
+- [x] **Step 4: 实现交互与引用核对。** 非空卡先展示确认/取消；确认后锁定编辑，成功才调用 `applyModelRun`，失败仅更新状态提示，finally 恢复控件。页面通过 `.value`/`textContent` 展示文字和引用；展示本次采用原稿的输入快照；不使用模型文本构造 `innerHTML`。下载前调用 `buildExport`，无效时显示中文错误。原稿、未提供、待确认与人工修改有明确文字标记。
+- [x] **Step 5: 完整验证与人工核对。** `python -m pytest -m "not browser" -q`、`node --test tests/test_card_state.mjs`、`python -m pytest -m browser -q` 均通过。打开本地页面人工检查中文排版、窄屏及键盘操作，截图放忽略的 `outputs/`；`git diff --check` 通过。未出现新问题不重复扩大测试范围。
+- [x] **Step 6: 写使用说明与验证记录。** README 给出从空机器到本地访问的顺序、DeepSeek 本地配置位置、两条操作路径与常见错误；说明密钥不发到聊天中。验证记录列出实际测试命令/结果、示例的非真实案例属性；真实模型验证单独标为“未执行：等待本地配置”，不能用离线结果代替。提供一个保留数字/单位/比较条件的示例，另有缺失信息、模糊及冲突输入的人工核对表。
+- [x] **Step 7: 提交并进行最终独立代码审查。** `git add app tests README.md docs/verification/demand-card.md`；`git commit -m "feat: complete manual and AI demand card workflow"`。按所选执行方式完成审查，修复实际问题并重跑受影响验证；不在这一任务中扩展检索功能。
 
 ## 真实模型与交付边界
 
