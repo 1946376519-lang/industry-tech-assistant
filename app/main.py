@@ -3,10 +3,13 @@ from pathlib import Path
 
 import httpx
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings, load_settings
+from app.deepseek import GenerationError, generate_card
+from app.models import DemandInput, ModelRun
 
 STATIC = Path(__file__).resolve().parent / "static"
 mimetypes.add_type("text/javascript", ".mjs")
@@ -31,5 +34,19 @@ def create_app(
     @app.get("/api/config-status")
     def config_status():
         return {"configured": settings.configured, "model": settings.model}
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request, error):
+        return JSONResponse(status_code=422, content={"error": {
+            "code": "invalid_input", "message": "请输入非空需求描述，最多 6,000 字符。"}})
+
+    @app.exception_handler(GenerationError)
+    async def generation_error(request, error: GenerationError):
+        return JSONResponse(status_code=error.status_code, content={"error": {
+            "code": error.code, "message": error.message}})
+
+    @app.post("/api/demand-cards", response_model=ModelRun)
+    async def demand_cards(body: DemandInput):
+        return await generate_card(body.text, settings, transport)
 
     return app
