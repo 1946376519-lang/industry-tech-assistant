@@ -48,6 +48,7 @@
 
 - [项目框架讨论稿 PDF](docs/project-framework-v0.1.pdf)
 - [首个功能设计：手动填写与 AI 辅助共用需求卡](docs/superpowers/specs/2026-10-19-demand-card-design.md)
+- [需求卡实施计划](docs/superpowers/plans/2026-10-19-demand-card.md)
 
 ## 开发方式
 
