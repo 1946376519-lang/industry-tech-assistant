@@ -1,0 +1,163 @@
+{
+  "recorded_date": "2026-10-20",
+  "timezone": "Asia/Shanghai",
+  "data_class": "公开开发需求与公开真实中国专利；不是企业案例或效果评价",
+  "need": "下压力 汽车",
+  "ranking_query": "请检索与汽车下压力相关的专利，重点关注通过空气动力学设计产生下压力的技术方案，并按与汽车应用场景的相关性排序。",
+  "queries": [
+    {
+      "query": "下压力",
+      "field": "title",
+      "fetched_pages": 1
+    }
+  ],
+  "received_candidates": 10,
+  "selected_publication_number": "CN105835964A",
+  "title": "控制具有活动的升力和下压力产生气动系统的车辆的方法",
+  "source": {
+    "status": "available",
+    "claims": 10,
+    "description": 67,
+    "text_characters": 13177,
+    "sha256": "78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595",
+    "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+    "query": "下压力",
+    "field": "title",
+    "page": 1,
+    "position": 9
+  },
+  "generated": {
+    "model_alias": "deepseek-flash",
+    "generated_at": "2026-10-20T15:12:26.023258Z",
+    "usage": {
+      "prompt_tokens": 9666,
+      "completion_tokens": 2066,
+      "total_tokens": 11732
+    },
+    "technical_points": 5,
+    "conditions": 4,
+    "limitations": 3,
+    "open_questions": 5,
+    "references_checked": 17,
+    "relevance_model_judgment": "direct"
+  },
+  "manual_review": {
+    "complete": false,
+    "observed_issue": "局限第3项把本系统未获取附图/PDF/法律状态当作专利局限；p0067存在且引文匹配，但不能支持该解释。已在独立人工备注中标记该项不作技术证据。",
+    "action": "保留原模型稿；已收紧提示词区分系统获取范围与专利局限，未再次付费调用验证改善。"
+  },
+  "business_requests": {
+    "bge": 2,
+    "cnipa": 8,
+    "deepseek": 1
+  },
+  "requests": [
+    {
+      "time": "2026-10-20T15:10:59.608322+00:00",
+      "provider": "bge",
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:11:09.390748+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:11:09.745338+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:11:14.197675+00:00",
+      "provider": "bge",
+      "method": "POST",
+      "path": "/rerank",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:11:40.636694+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:11:40.858539+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:11:43.792004+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doDetailSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:12:10.575801+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:12:10.699065+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:12:13.572964+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doDetailSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T15:12:17.138002+00:00",
+      "provider": "deepseek",
+      "method": "POST",
+      "path": "/chat/completions",
+      "status": 200,
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 9666,
+        "completion_tokens": 2066,
+        "total_tokens": 11732
+      }
+    }
+  ],
+  "model_inference_requests": {
+    "deepseek": 1,
+    "bge": 1,
+    "openalex": 0
+  },
+  "exports": {
+    "evidence": {
+      "schema": "patent-evidence-card/1.0",
+      "bytes": 59591,
+      "sha256": "ec82f6b465be1b72f786e73cd6dbb07e2c46db4763f4c81cb6a686976a5bbf71"
+    },
+    "matching": {
+      "schema": "cnipa-patent-matching/1.1",
+      "bytes": 189223,
+      "sha256": "49099e6ef19bf0f8e08f356d19827501ef414bcad97688bb0178a71d1244700c"
+    }
+  },
+  "boundaries": [
+    "仅1件正文与1次模型生成",
+    "逐字引用定位通过不代表语义正确",
+    "未完成全项专家核对或工业适用性验证",
+    "无附图/PDF/法律状态",
+    "提示词修订后的生成质量未实测"
+  ]
+}

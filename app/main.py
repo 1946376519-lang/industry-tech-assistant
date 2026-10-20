@@ -16,6 +16,8 @@ from app.paper_models import PaperSearchInput, SearchNeed, RetrievalError
 from app.patent_models import PatentFulltextInput, PatentSearchInput
 from app.patent_intelligence_models import PatentPlanInput, PatentRerankInput
 from app.patent_intelligence import generate_patent_plan, rerank_patents
+from app.patent_evidence import generate_patent_evidence
+from app.patent_evidence_models import PatentEvidenceInput
 from app.retrieval import retrieval_status, search_papers
 from app.search_plans import generate_search_plan
 
@@ -55,6 +57,7 @@ def create_app(
             '/api/patents/fulltext': '请提供有效的原检索词、字段、页码、候选位置与中国专利公开号。',
             '/api/patents/plan': '请提供1至2000字符的技术需求，不含额外字段。',
             '/api/patents/rerank': '匹配需求须为1至600字符，每批1至30件专利，公开号唯一；标题最多2000字符、摘要最多30000字符。',
+            '/api/patents/evidence': '请提供有效的专利来源位置、正文校验值和1至600字符的匹配需求，不含额外字段。',
         }
         return JSONResponse(status_code=422, content={"error": {
             "code": "invalid_input", "message": messages.get(request.url.path, "请输入非空需求描述，最多 6,000 字符。")}})
@@ -106,5 +109,9 @@ def create_app(
     @app.post('/api/patents/rerank')
     async def patents_rerank(body: PatentRerankInput):
         return await rerank_patents(body, settings, reranker_transport)
+
+    @app.post('/api/patents/evidence')
+    async def patents_evidence(body: PatentEvidenceInput):
+        return await generate_patent_evidence(body, settings, transport, cnipa_transport)
 
     return app

@@ -76,7 +76,7 @@ test('fulltext uses first original route and rejects changed publication while r
 });
 test('export captures snapshots origins score batches failures and no internal controller state',()=>{
  let state=searched();state=smart.beginSmartRound(state,true);state=smart.finishSmartRound(state,'用户停止');
- const data=smart.buildSmartExport(state,'2026-10-20T13:00:00Z');assert.equal(data.schema_version,'cnipa-patent-matching/1.0');
+ const data=smart.buildSmartExport(state,'2026-10-20T13:00:00Z');assert.equal(data.schema_version,'cnipa-patent-matching/1.1');
  assert.equal(data.records[0].origins.length,2);assert.match(JSON.stringify(data),/用户停止/);assert.doesNotMatch(JSON.stringify(data),/search_state/);
  data.records[0].title='修改';assert.equal(state.record.records[0].title,'汽车气动');
 });

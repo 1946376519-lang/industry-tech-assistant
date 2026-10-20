@@ -112,7 +112,7 @@ def test_plan_review_multiroute_dedup_score_fulltext_origin_and_export(page, app
         page.locator('#patent-smart-list .patent-smart-card').first.get_by_role('button', name='读取中文全文', exact=True).click()
         expect(page.locator('#patent-smart-results')).to_contain_text('说明书未返回')
         data = export_record(page)
-        assert data['schema_version'] == 'cnipa-patent-matching/1.0'
+        assert data['schema_version'] == 'cnipa-patent-matching/1.1'
         assert len(data['records']) == 2
         matched = next(row for row in data['records'] if row['publication_number'] == 'CN100000000A')
         assert len(matched['origins']) == 2

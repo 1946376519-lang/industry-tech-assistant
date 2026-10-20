@@ -1,3 +1,4 @@
+import {evidenceCardsForExport} from './patent-evidence-state.mjs';
 import {defaultRankingQuery} from './retrieval-state.mjs';
 import {PATENT_SOURCE, PATENT_PROVIDER, createPatentState, beginPatentSearch, beginPatentNextPage,
  acceptPatentPage, validatePatentInputs, beginPatentFulltext, acceptPatentFulltext} from './patent-state.mjs';
@@ -6,7 +7,7 @@ const key = value => JSON.stringify(value);
 const strList = value => Array.isArray(value) && value.every(item => typeof item === 'string');
 export function createSmartState(draft) {
  const known=defaultRankingQuery(draft);
- return {need:known,ranking_query:known,need_manual:false,ranking_manual:false,queries:[],plan:null,demand:copy(draft),record:null,pending:null,fulltext_pending:null,fulltext_errors:{},errors:[]};
+ return {need:known,ranking_query:known,need_manual:false,ranking_manual:false,queries:[],plan:null,demand:copy(draft),record:null,pending:null,fulltext_pending:null,fulltext_errors:{},evidence_pending:null,evidence_errors:{},errors:[]};
 }
 export function editSmartInput(state,field,value) {
  if(!['need','ranking_query','queries'].includes(field))throw Error('未知多路检索输入。');
@@ -37,7 +38,7 @@ function freshRecord(state) {
  const queries=checkedQueries(state.queries);
  if(typeof state.ranking_query!=='string'||!state.ranking_query.trim()||Array.from(state.ranking_query.trim()).length>600)throw Error('专利匹配需求须为 1–600 字符，内容不会自动截断。');
  if(typeof state.need!=='string'||Array.from(state.need).length>2000)throw Error('需求描述不能超过 2,000 字符。');
- return {provider:PATENT_PROVIDER,source_url:PATENT_SOURCE,need_snapshot:state.need,ranking_query:state.ranking_query.trim(),query_snapshot:queries,demand_snapshot:copy(state.demand),plan_snapshot:copy(state.plan),routes:queries.map(q=>({...q,search_state:null,error:null,errors:[]})),records:[],score_batches:[],fulltexts_loaded:{},errors:[],partial_reasons:[]};
+ return {provider:PATENT_PROVIDER,source_url:PATENT_SOURCE,need_snapshot:state.need,ranking_query:state.ranking_query.trim(),query_snapshot:queries,demand_snapshot:copy(state.demand),plan_snapshot:copy(state.plan),routes:queries.map(q=>({...q,search_state:null,error:null,errors:[]})),records:[],score_batches:[],fulltexts_loaded:{},evidence_cards:{},errors:[],partial_reasons:[]};
 }
 function routeNext(route) {
  const record=route.search_state?.record;
@@ -52,7 +53,7 @@ export function beginSmartRound(state,continuation=false) {
  const limits=smartLimits(record);if(limits.pages>=500||limits.raw>=5000)throw Error('已达到累计 500 页 / 5,000 条原始位置资源上限。');
  const queue=record.routes.map((r,i)=>routeNext(r)?i:null).filter(i=>i!==null);
  if(!queue.length)throw Error('各路来源均未报告下一页。');
- return {...state,pending:{record,committed:continuation,queue,cursor:0},fulltext_pending:null};
+ return {...state,pending:{record,committed:continuation,queue,cursor:0},fulltext_pending:null,evidence_pending:null};
 }
 export function nextSmartRoute(state) {
  const pending=state.pending;if(!pending||pending.cursor>=pending.queue.length)return null;
@@ -78,7 +79,7 @@ export function acceptSmartPage(state,response) {
   if(existing){existing.origins.push(origin);if(!existing.abstract&&abstract){existing.abstract=abstract;existing.unscored_reason=existing.score===null?'not_ranked':null;}}
   else record.records.push({...item,origins:[origin],raw_score:null,score:null,display_group:'unscored',rerank_rank:null,unscored_reason:item.abstract?'not_ranked':'missing_abstract',tokens_before:null,tokens_after:null,truncated:false,passage_used:null,input_ids:null});
  }
- return {...state,record,pending:{...pending,record,committed:true,cursor:pending.cursor+1},fulltext_errors:pending.committed?state.fulltext_errors:{}};
+ return {...state,record,pending:{...pending,record,committed:true,cursor:pending.cursor+1},fulltext_errors:pending.committed?state.fulltext_errors:{},evidence_errors:pending.committed?state.evidence_errors:{}};
 }
 export function failSmartRoute(state,message) {
  if(!state.pending)return state;
@@ -161,7 +162,7 @@ export function buildSmartExport(state,nowISO) {
  const record=state.record;if(!record)throw Error('尚未取得可下载的多路专利记录。');
  const routes=record.routes.map(route=>({query:route.query,field:route.field,error:route.error,errors:route.errors,
   received_pages:route.search_state?.record?.received_pages||[],count_metadata:route.search_state?.record?Object.fromEntries(['reported_total_initial','reported_total_latest','reported_pages_initial','reported_pages_latest','count_changed','upstream_count','invalid_count','duplicate_count','has_next'].map(field=>[field,route.search_state.record[field]])):null}));
- return copy({schema_version:'cnipa-patent-matching/1.0',exported_at:nowISO,provider:PATENT_PROVIDER,source_url:PATENT_SOURCE,
-  need_snapshot:record.need_snapshot,ranking_query:record.ranking_query,query_snapshot:record.query_snapshot,demand_snapshot:record.demand_snapshot,plan_snapshot:record.plan_snapshot,routes,records:record.records,score_batches:record.score_batches,fulltexts_loaded:record.fulltexts_loaded,errors:[...record.errors,...state.errors],fulltext_errors:state.fulltext_errors,partial_reasons:record.partial_reasons,
+ return copy({schema_version:'cnipa-patent-matching/1.1',exported_at:nowISO,provider:PATENT_PROVIDER,source_url:PATENT_SOURCE,
+  need_snapshot:record.need_snapshot,ranking_query:record.ranking_query,query_snapshot:record.query_snapshot,demand_snapshot:record.demand_snapshot,plan_snapshot:record.plan_snapshot,routes,records:record.records,score_batches:record.score_batches,fulltexts_loaded:record.fulltexts_loaded,evidence_cards:evidenceCardsForExport(record),errors:[...record.errors,...state.errors],fulltext_errors:state.fulltext_errors,partial_reasons:record.partial_reasons,
   coverage_note:'各路报告命中可能重叠，不能相加为唯一专利总量；已收到候选不代表全部相关专利。',resource_limits:{page_limit:500,raw_position_limit:5000,...smartLimits(record)}});
 }

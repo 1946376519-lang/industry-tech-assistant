@@ -1,12 +1,15 @@
 import {createSmartState,editSmartInput,syncSmartDemand,applySmartPlan,beginSmartRound,nextSmartRoute,acceptSmartPage,failSmartRoute,finishSmartRound,
  acceptSmartScores,failSmartScores,smartGroups,smartLimits,isSmartStale,beginSmartFulltext,smartFulltextPayload,acceptSmartFulltext,failSmartFulltext,buildSmartExport} from './patent-smart-state.mjs';
 import {PATENT_SOURCE} from './patent-state.mjs';
+import {beginEvidence,evidencePayload,acceptEvidence,failEvidence,setEvidenceNotes,adoptEvidence,keepEvidence,buildEvidenceExport} from './patent-evidence-state.mjs';
+import {createEvidencePanel} from './patent-evidence.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const fieldName=field=>field==='abstract'?'摘要':'名称';
 const statusName=status=>({available:'中文全文可用',partial:'中文全文部分可用',unavailable:'中文全文不可用'}[status]||'中文全文尚未读取');
 export function initPatentSmart({getDraft,isBusy,setBusy}) {
- let state=createSmartState(getDraft()),locked=false,action=null,controller=null,stopped=false;
+ let state=createSmartState(getDraft()),locked=false,action=null,controller=null,stopped=false,evidenceRunID=0;
+ const evidenceConfirmed=new Set();
  const shown={recommended:10,supplementary:10,unscored:10};
  function message(text,kind=''){$('patent-smart-status').textContent=text;$('patent-smart-status').className=`status ${kind}`;}
  function setLocked(value) {
@@ -17,6 +20,8 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   $('patent-smart-rerank').disabled=value||!record?.records.some(r=>r.score===null&&r.abstract);
   $('patent-smart-download').disabled=!record;
   for(const button of $('patent-smart-results').querySelectorAll('button[data-fulltext]'))button.disabled=value;
+  for(const button of $('patent-smart-results').querySelectorAll('button[data-evidence-action]'))button.disabled=value||button.dataset.evidenceBlocked==='true';
+  for(const textarea of $('patent-smart-results').querySelectorAll('.patent-evidence-notes'))textarea.disabled=value;
  }
  function renderIdentity(){$('patent-smart-stale').hidden=!isSmartStale(state);}
  function inputsFromState(){
@@ -54,7 +59,14 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   const scoreInfo=node('details');scoreInfo.append(node('summary','查看评分依据'),node('p',`实际匹配需求：${state.record.ranking_query}\n原始分：${row.raw_score??'未评分'}\n展示转换：tanh(raw_score / 2)\n评分状态：${row.unscored_reason||'已评分'}\n截断：${row.truncated?'是':'否'}`,'patent-text'));if(row.passage_used)scoreInfo.append(node('p',row.passage_used,'patent-text'));article.append(scoreInfo);
   const actions=node('div',undefined,'patent-card-actions');const load=node('button','读取中文全文','secondary');load.type='button';load.dataset.fulltext=row.publication_number;load.addEventListener('click',()=>loadFulltext(row.publication_number));actions.append(load,node('span',statusName(row.fulltext_status),'help'));article.append(actions);
   if(state.fulltext_errors[row.publication_number])article.append(node('p',`读取失败：${state.fulltext_errors[row.publication_number]}。此前取得的正文仍保留。`,'status error'));
-  const fulltext=state.record.fulltexts_loaded[row.publication_number];if(fulltext){const text=node('div',undefined,'patent-fulltext');text.append(node('p',`${statusName(fulltext.status)} · ${fulltext.retrieved_at}`,'patent-meta'));for(const warning of fulltext.warnings)text.append(node('p',warning,'patent-warning'));if(fulltext.missing_sections.length)text.append(node('p',`未取得：${fulltext.missing_sections.map(s=>({claims:'权利要求',description:'说明书'}[s]||s)).join('、')}`,'patent-warning'));text.append(section('权利要求',fulltext.claims),section('说明书',fulltext.description));article.append(text);}return article;
+  const fulltext=state.record.fulltexts_loaded[row.publication_number];if(fulltext){const text=node('div',undefined,'patent-fulltext');text.append(node('p',`${statusName(fulltext.status)} · ${fulltext.retrieved_at}`,'patent-meta'));for(const warning of fulltext.warnings)text.append(node('p',warning,'patent-warning'));if(fulltext.missing_sections.length)text.append(node('p',`未取得：${fulltext.missing_sections.map(s=>({claims:'权利要求',description:'说明书'}[s]||s)).join('、')}`,'patent-warning'));text.append(section('权利要求',fulltext.claims),section('说明书',fulltext.description));article.append(text);}
+  const id=row.publication_number,entry=state.record.evidence_cards?.[id];
+  article.append(createEvidencePanel({id,fulltext,entry,error:state.evidence_errors?.[id],confirmed:evidenceConfirmed.has(id),locked,
+   onGenerate:()=>generateEvidence(id),onConfirm:()=>{if(locked||isBusy())return;evidenceConfirmed.add(id);render();},onCancelConfirm:()=>{evidenceConfirmed.delete(id);render();},
+   onNotes:notes=>{try{state=setEvidenceNotes(state,id,notes);}catch(error){message(error.message,'error');}},
+   onAdopt:()=>{if(locked||isBusy())return;state=adoptEvidence(state,id);render();message('已采用新证据卡。旧版保存在历史记录，人工备注保留，请重新核对。','success');},
+   onKeep:()=>{if(locked||isBusy())return;state=keepEvidence(state,id);render();message('已保留现有证据卡和人工备注。');},
+   onDownload:()=>{try{const now=new Date();downloadJSON(buildEvidenceExport(state,id,now.toISOString()),`patent-evidence-${id}-${now.toISOString().replace(/[:.]/g,'-')}.json`);}catch(error){message(error.message,'error');}}}));return article;
  }
  function render() {
   renderIdentity();const record=state.record;$('patent-smart-results').hidden=!record;if(!record){setLocked(locked);return;}
@@ -83,6 +95,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   if(locked||isBusy())return;updateDemand(getDraft());
   try{state=beginSmartRound(state,continuation);}catch(error){message(error.message,'error');return;}
   if(!continuation)for(const group of Object.keys(shown))shown[group]=10;
+  if(!continuation)evidenceConfirmed.clear();
   start('search');
   try {
    while(!stopped){const route=nextSmartRoute(state);if(!route)break;message(`正在获取${fieldName(route.field)}“${route.query}”第 ${route.page} 页……`);
@@ -106,6 +119,14 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   try{state=acceptSmartFulltext(state,await request('/api/patents/fulltext',payload,65000));message(state.fulltext_errors[id]?`读取失败：${state.fulltext_errors[id]}`:`${id}：正文读取完成，请查看缺失部分与原始段落。`,state.fulltext_errors[id]?'error':'success');}
   catch(error){state=failSmartFulltext(state,error.message);message(`读取失败：${error.message}，候选与此前取得的正文已保留。`,'error');}finally{render();end();}
  }
+ async function generateEvidence(id){
+  if(locked||isBusy())return;
+  const requestID=++evidenceRunID;evidenceConfirmed.delete(id);start('evidence');message(`正在核对 ${id} 正文并调用一次 DeepSeek 生成证据卡……`);
+  try{state=await beginEvidence(state,id,requestID);const payload=evidencePayload(state);render();const response=await request('/api/patents/evidence',payload,120000);state=await acceptEvidence(state,requestID,response);message(state.record?.evidence_cards?.[id]?.pending_run?'新证据卡草稿已生成，请比较后选择采用或保留现有版本。':'证据卡已生成。引用文字与位置已核对，内容及适用性待人工核对。','success');}
+  catch(error){state=failEvidence(state,requestID,error.message);if(!state.evidence_errors?.[id])state={...state,evidence_errors:{...state.evidence_errors,[id]:error.message}};message(`证据卡生成失败：${error.message}。已有证据卡和人工备注保留。`,'error');}
+  finally{render();end();}
+ }
+ function downloadJSON(data,filename){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));const link=node('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  for(const [id,field]of [['patent-smart-need','need'],['patent-smart-ranking','ranking_query']])$(id).addEventListener('input',()=>{state=editSmartInput(state,field,$(id).value);renderIdentity();});
  for(let i=1;i<=4;i++)for(const id of [`patent-smart-query-${i}`,`patent-smart-field-${i}`])$(id).addEventListener(id.includes('field')?'change':'input',()=>{state=editSmartInput(state,'queries',Array.from({length:4},(_,j)=>({query:$(`patent-smart-query-${j+1}`).value,field:$(`patent-smart-field-${j+1}`).value})).filter(q=>q.query.trim()));renderIdentity();});
  $('patent-smart-plan').addEventListener('click',generatePlan);$('patent-smart-search').addEventListener('click',()=>search());$('patent-smart-more').addEventListener('click',()=>search(true));
