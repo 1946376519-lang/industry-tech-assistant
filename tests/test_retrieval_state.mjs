@@ -85,7 +85,7 @@ test('complete export retains hidden low scores and full abstracts independently
   const changed = draft(); changed.problem = '新问题';
   state = retrieval.syncDemand(state, changed);
   const exported = retrieval.buildRetrievalExport(state, '2026-10-20T02:00:00Z');
-  assert.equal(exported.schema_version, 'paper-search/2.0');
+  assert.equal(exported.schema_version, 'paper-search/3.0');
   assert.equal(exported.demand_snapshot.problem, '降低风机噪声');
   assert.equal(exported.papers[0].id, 'low');
   assert.equal(exported.papers[0].abstract, '完整摘要');

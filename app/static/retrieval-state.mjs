@@ -90,6 +90,6 @@ export function papersForGroup(papers, group, order = 'original') {
 
 export function buildRetrievalExport(state, nowISO) {
   if (!state.record) throw new Error('请先完成一次论文检索。');
-  return {...copy(state.record), schema_version: 'paper-search/2.0', exported_at: nowISO,
+  return {...copy(state.record), schema_version: 'paper-search/3.0', exported_at: nowISO,
     display_rule_note: '分区阈值由用户指定，未经真实文献校准。展示分表示本次主题相关性排序，不是工业匹配概率或技术成功概率。'};
 }

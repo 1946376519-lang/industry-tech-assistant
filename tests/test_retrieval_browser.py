@@ -98,7 +98,7 @@ def test_groups_order_full_export_and_untrusted_text(page, app_server):
         page.locator("#recommended-list .score-details > summary").first.click()
         expect(page.locator("#recommended-list .paper-card").first).to_contain_text("原始模型分")
         exported = download_search(page)
-        assert exported["schema_version"] == "paper-search/2.0"
+        assert exported["schema_version"] == "paper-search/3.0"
         assert len(exported["papers"]) == 15
         assert exported["papers"][13]["title"] == "低分隐藏论文"
         assert exported["papers"][0]["abstract"] == "完整原始摘要 1"
@@ -201,7 +201,7 @@ def test_timeout_releases_controls_and_late_response_cannot_replace_next_result(
         fill_search(page)
         page.get_by_role("button", name="检索并排序", exact=True).click()
         expect(page.get_by_label("检索词", exact=True)).to_be_disabled()
-        page.clock.fast_forward(81000)
+        page.clock.fast_forward(611000)
         expect(page.locator("#retrieval-status")).to_contain_text("超时")
         expect(page.get_by_label("检索词", exact=True)).to_be_enabled()
         page.get_by_role("button", name="检索并排序", exact=True).click()

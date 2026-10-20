@@ -30,7 +30,7 @@
 
 | 来源 | 记录与采用方式 | 当前边界与许可记录 |
 | --- | --- | --- |
-| [OpenAlex](https://docs.openalex.org/) | 10月19日公开查询连通性探测，5条返回中4条有摘要；本轮已作为 WF03 候选数据源接入，一次真实请求30候选/26可用摘要，详见[检索验证](../verification/paper-search.md) | 数据服务不是模型；已在检索记录保存请求、字段、来源ID与时间；后续分发时按具体数据和文本核对使用条件，不能从一次探测推断覆盖率 |
+| [OpenAlex](https://help.openalex.org/data/works/) | WF03学术文献数据源；初版30条，后续采用[普通分页](https://help.openalex.org/api/paging/)100条/页，完成905条链路验收，详见[检索验证](../verification/paper-search.md)。适配器及流式记录由本项目编写，没有复制数据库代码 | 数据服务不是模型，也未作为专利数据库接入；普通分页在当前5000条上限内可免密钥，游标后续页需免费密钥。限流/额度按[官方规则](https://help.openalex.org/api/authentication/)处理，无自动重试。获取当前查询的命中不等于找全相关研究；文本分发权利另核对 |
 | [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) | 同次公开接口探测5条无摘要；用作字段可用性比较 | 未作为当前产品检索源接入；第三方摘要与文本的权利不由 API 连通性自动证明 |
 | [Semantic Scholar](https://www.semanticscholar.org/product/api) | 同次探测返回 HTTP 429 | 未接入；不能以受限返回解释为数据质量不足 |
 | [ScholarQA](https://github.com/allenai/ai2-scholarqa-lib)、[PaperQA](https://github.com/Future-House/paper-qa)、[Docling](https://github.com/docling-project/docling) | 仅工程候选调研，无整包采用 | 不列为已集成模块；未来采用前分别固定版本、核验代码和依赖许可并记录改动 |

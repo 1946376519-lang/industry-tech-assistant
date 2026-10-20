@@ -1,5 +1,6 @@
 import {createRetrievalState, syncDemand, knownDemand, editInput, applySearchPlan, validateInputs,
   beginSearch, acceptSearch, failSearch, cancelSearch, isRecordStale, papersForGroup, buildRetrievalExport} from './retrieval-state.mjs';
+import {createStreamState, applyStreamEvent, interruptedRecord, readSearchResponse, stopText} from './retrieval-stream.mjs';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text, className) => {
@@ -15,6 +16,7 @@ const REASON_LABELS = {...ABSTRACT_LABELS, available: '摘要可用，但本次�
   query_too_long: '匹配需求超过模型 token 上限，请缩短后再检索', timeout: '本地重排超时',
   out_of_memory: '本地模型显存不足', inference_failed: '本地模型评分失败',
   invalid_response: '本地重排结果未通过完整性检查', invalid_input: '本地重排输入未通过校验'};
+Object.assign(REASON_LABELS,{not_run:'尚未进入评分',user_stopped:'用户已停止',connection_lost:'连接中断',time_limit:'达到本次运行时限'});
 const reasonText = value => REASON_LABELS[value] || '本次未完成重排，详情见完整检索记录';
 
 function sourceLinks(paper) {
@@ -80,7 +82,10 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
   let locked = false;
   let action = null;
   let operationId = 0;
-  let expanded = false;
+  let recommendedLimit = 10;
+  let supplementaryLimit = 50;
+  let unscoredLimit = 50;
+  let activeSearch = null;
   let shownRecord = null;
 
   function message(id, text, kind = '') {
@@ -95,6 +100,8 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     $('search-papers').setAttribute('aria-busy', String(action === 'search'));
     $('generate-search-plan').setAttribute('aria-busy', String(action === 'plan'));
     $('download-retrieval').disabled = !state.record;
+    $('stop-search').hidden = action !== 'search';
+    $('stop-search').disabled = action !== 'search';
   }
 
   function renderInputs() {
@@ -144,7 +151,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     $('download-retrieval').disabled = !record;
     if (!record) return;
     if (shownRecord !== record) {
-      expanded = false; shownRecord = record;
+      recommendedLimit = 10; supplementaryLimit = 50; unscoredLimit = 50; shownRecord = record;
       $('recommended-order').value = 'bge'; $('supplementary-order').value = 'bge';
       $('supplementary-section').open = false;
       $('rerank-runtime-details').open = false;
@@ -157,8 +164,13 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
       : '本次没有有效候选。可以修改检索词后再次检索；这次空记录仍可下载。';
     const rerank = record.rerank;
     const meta = rerank.metadata;
+    const c = record.coverage;
+    $('coverage-summary').textContent = c
+      ? `${c.status === 'complete' ? '获取已完成' : '获取部分完成'}：数据库报告 ${record.reported_total ?? c.reported_total_latest ?? '未知'} 条；已获取 ${c.fetched_count} 条，去重后有效 ${c.valid_count} 篇，已评分 ${c.scored_count} 篇，未评分 ${c.unscored_count} 篇；未获取（估计）${c.remaining_reported ?? '未知'} 条。${stopText(c.stop_reason)}。${c.count_changed ? '检索期间报告数量发生变化，无法确认取全。' : ''}${c.operation_stop_reason ? `操作停止原因：${stopText(c.operation_stop_reason)}。` : ''}“获取完成”仅指本次查询命中范围。`
+      : '这份记录没有分页覆盖信息，无法据此确认是否取全了查询命中。';
     $('rerank-summary').textContent = rerank.status === 'succeeded'
       ? '本次 BGE 重排成功。'
+      : rerank.status === 'partial' ? `本次 BGE 部分重排完成：${rerank.error?.message || '已校验评分保留，其余候选未评分。'}`
       : rerank.status === 'not_applicable' ? `本次无须重排：${reasonText(rerank.reason)}。`
         : `已检索、未重排：${rerank.error?.message || reasonText(rerank.error?.code || rerank.reason)}。候选按数据库原序保留。`;
     $('rerank-runtime-details').hidden = !meta;
@@ -171,10 +183,12 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     $('unscored-section').hidden = count('unscored') === 0;
     $('unscored-heading').textContent = `信息不足的候选（${count('unscored')}）`;
     $('expand-recommended').hidden = count('recommended') <= 10;
-    $('expand-recommended').textContent = expanded ? '收起其余推荐' : `展开其余推荐（${count('recommended') - 10} 篇）`;
-    renderGroup('recommended', 'recommended-order', 'recommended-list', expanded ? null : 10);
-    renderGroup('supplementary', 'supplementary-order', 'supplementary-list');
-    renderGroup('unscored', null, 'unscored-list');
+    $('expand-recommended').textContent = recommendedLimit >= count('recommended') ? '收起其余推荐' : `展开其余推荐（尚有 ${count('recommended') - recommendedLimit} 篇，每次最多 50 篇）`;
+    $('more-supplementary').hidden = supplementaryLimit >= count('supplementary');
+    $('more-unscored').hidden = unscoredLimit >= count('unscored');
+    renderGroup('recommended', 'recommended-order', 'recommended-list', recommendedLimit);
+    renderGroup('supplementary', 'supplementary-order', 'supplementary-list', supplementaryLimit);
+    renderGroup('unscored', null, 'unscored-list', unscoredLimit);
     renderResultIdentity();
   }
 
@@ -190,15 +204,13 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     setBusy(true);
     const timeout = setTimeout(() => {
       if (operationId !== id) return;
+      if (type === 'search') { controller.abort('time_limit'); return; }
       controller.abort();
       operationId += 1; action = null;
-      if (type === 'search') {
-        state = cancelSearch(state, '检索请求超时（80 秒），上次记录已保留。');
-        message('retrieval-status', state.error, 'error');
-      } else message('plan-status', '检索词建议请求超时，原有输入和结果已保留。', 'error');
+      message('plan-status', '检索词建议请求超时，原有输入和结果已保留。', 'error');
       setBusy(false);
     }, timeoutMs);
-    return {id, signal: controller.signal, finish: () => {
+    return {id, signal: controller.signal, abort: reason => controller.abort(reason), finish: () => {
       clearTimeout(timeout);
       if (id === operationId) { action = null; setBusy(false); }
     }};
@@ -230,16 +242,29 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     state = beginSearch(state);
     const requestId = state.request_id;
     const payload = {query: state.pending.query, ranking_query: state.pending.ranking_query};
-    const operation = startOperation('search', 80000);
-    message('retrieval-status', '正在检索 OpenAlex 并尝试本地 BGE 排序，通常需要几秒到一分钟……');
+    const operation = startOperation('search', 610000);
+    activeSearch = operation;
+    let checkpoint = createStreamState();
+    $('retrieval-progress').hidden = false;
+    $('retrieval-progress').textContent = '正在请求第一页，尚未取得候选。';
+    message('retrieval-status', '正在逐页获取 OpenAlex 命中记录，随后分批进行本地 BGE 评分……');
     try {
-      const result = await requestJSON('/api/papers/search', payload, operation.signal);
+      const response = await fetch('/api/papers/search', {method:'POST',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},body:JSON.stringify(payload),signal:operation.signal});
+      const result = await readSearchResponse(response, event => {
+        if (operation.id !== operationId) throw new Error('检索请求已过期。');
+        checkpoint = applyStreamEvent(checkpoint,event);
+        const c = checkpoint.record?.coverage;
+        if (c) $('retrieval-progress').textContent = `${c.stage === 'scoring' ? '正在本地评分' : '正在获取候选'} · 已取 ${c.pages_fetched || 0} 页 / ${c.fetched_count || 0} 条，数据库报告 ${c.reported_total_latest ?? '待返回'} 条；已评分 ${c.scored_count || 0} 篇。`;
+      });
       if (operation.id !== operationId) return;
       state = acceptSearch(state, requestId, result);
       renderResults();
       if (result.rerank.status === 'succeeded') {
         $('bge-status').textContent = 'BGE 本次重排成功';
         $('bge-note').textContent = '本次重排成功，实际模型与运行信息已保存在结果详情和检索记录中。';
+      } else if (result.rerank.status === 'partial') {
+        $('bge-status').textContent = 'BGE 部分评分已保留';
+        $('bge-note').textContent = result.rerank.error?.message || '已校验的评分保留，其余候选未评分。';
       } else if (result.rerank.status === 'unavailable' || result.rerank.status === 'failed') {
         $('bge-status').textContent = 'BGE 本次未完成重排';
         $('bge-note').textContent = `本次候选已保留：${result.rerank.error?.message || reasonText(result.rerank.error?.code || result.rerank.reason)}。`;
@@ -247,13 +272,22 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
         $('bge-status').textContent = 'BGE 本次未运行';
         $('bge-note').textContent = `本次无须重排：${reasonText(result.rerank.reason)}。`;
       }
-      message('retrieval-status', '本次检索记录已更新。请结合原文核查工况、成本和适用条件。', 'success');
+      const partial = result.coverage?.status === 'partial' || !['succeeded','not_applicable'].includes(result.rerank.status);
+      message('retrieval-status', partial ? '本次保留部分完成记录，请核对下方覆盖统计和停止原因。' : '本次检索记录已更新。请结合原文核查工况、成本和适用条件。', partial ? '' : 'success');
       message('retrieval-download-status', '');
     } catch (failure) {
       if (operation.id !== operationId) return;
-      state = failSearch(state, requestId, failure.message);
-      message('retrieval-status', `检索失败：${failure.message} 上次记录已保留。`, 'error');
-    } finally { operation.finish(); }
+      const reason = operation.signal.aborted ? operation.signal.reason === 'user_stopped' ? 'user_stopped' : 'time_limit' : 'connection_lost';
+      const partial = interruptedRecord(checkpoint,reason);
+      if (partial) {
+        state = acceptSearch(state,requestId,partial); renderResults();
+        $('bge-status').textContent = '本次操作已停止';
+        message('retrieval-status', `${stopText(reason)}，已获取的 ${partial.papers.length} 篇候选和已校验评分保留，可下载检查点。`, 'error');
+      } else {
+        state = failSearch(state, requestId, failure.message);
+        message('retrieval-status', `检索失败：${operation.signal.aborted ? `${stopText(reason)}（请求超时或已停止）` : failure.message}。尚未取得新页面，上次记录已保留。`, 'error');
+      }
+    } finally { if (operation.id === operationId) {activeSearch=null;$('retrieval-progress').hidden=true;} operation.finish(); }
   }
 
   $('search-query').addEventListener('input', () => { state = editInput(state, 'query', $('search-query').value); renderInputs(); });
@@ -262,7 +296,10 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
   $('search-papers').addEventListener('click', search);
   $('recommended-order').addEventListener('change', renderResults);
   $('supplementary-order').addEventListener('change', renderResults);
-  $('expand-recommended').addEventListener('click', () => { expanded = !expanded; renderResults(); });
+  $('expand-recommended').addEventListener('click', () => { recommendedLimit = recommendedLimit >= papersForGroup(state.record.papers,'recommended').length ? 10 : recommendedLimit+50; renderResults(); });
+  $('more-supplementary').addEventListener('click',()=>{supplementaryLimit+=50;renderResults();});
+  $('more-unscored').addEventListener('click',()=>{unscoredLimit+=50;renderResults();});
+  $('stop-search').addEventListener('click',()=>{activeSearch?.abort('user_stopped');});
   $('download-retrieval').addEventListener('click', () => {
     try {
       const now = new Date();

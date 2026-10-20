@@ -1,10 +1,11 @@
+import json
 import mimetypes
 from pathlib import Path
 
 import httpx
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings, load_settings
@@ -71,7 +72,14 @@ def create_app(
         return await generate_search_plan(body, settings, transport)
 
     @app.post('/api/papers/search')
-    async def papers_search(body: PaperSearchInput):
+    async def papers_search(body: PaperSearchInput, request: Request):
+        if 'application/x-ndjson' in request.headers.get('accept', ''):
+            from app.paper_workflow import search_events
+            async def lines():
+                async for event in search_events(body, settings, openalex_transport, reranker_transport):
+                    yield json.dumps(event, ensure_ascii=False, allow_nan=False) + '\n'
+            return StreamingResponse(lines(), media_type='application/x-ndjson',
+                                     headers={'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no'})
         return await search_papers(body, settings, openalex_transport, reranker_transport)
 
     return app

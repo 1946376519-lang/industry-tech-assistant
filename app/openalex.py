@@ -1,4 +1,4 @@
-"""Single-page OpenAlex adapter. Only explicit search words leave the app.
+"""Bounded OpenAlex page adapter. Only explicit search words leave the app.
 
 API reference: https://help.openalex.org/api/searching/ and works attributes.
 This is application adapter code, not an OpenAlex-hosted ranking model.
@@ -13,6 +13,7 @@ import httpx
 from app.paper_models import RetrievalError
 
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+PAGE_SIZE = 100
 FIELDS = 'id,title,publication_year,authorships,primary_location,doi,abstract_inverted_index'
 
 
@@ -52,15 +53,17 @@ def normalized_doi(value):
     return 'https://doi.org/' + quote(value.lower(), safe="/():;._-!$&'*,=+@~")
 
 
-def normalize_works(payload):
-    if not isinstance(payload, dict) or not isinstance(payload.get('results'), list) or len(payload['results']) > 30:
+def normalize_works(payload, *, offset=0, seen_ids=None, seen_dois=None):
+    if not isinstance(payload, dict) or not isinstance(payload.get('results'), list) or len(payload['results']) > PAGE_SIZE:
         raise RetrievalError('openalex_invalid_response', '文献库返回格式异常，原有记录已保留。')
     count = payload.get('meta', {}).get('count') if isinstance(payload.get('meta'), dict) else None
     if type(count) is not int or count < 0:
         raise RetrievalError('openalex_invalid_response', '文献库返回格式异常，原有记录已保留。')
-    papers, ids, dois = [], set(), set()
+    papers = []
+    ids = seen_ids if seen_ids is not None else set()
+    dois = seen_dois if seen_dois is not None else set()
     invalid = duplicate = 0
-    for rank, item in enumerate(payload['results'], 1):
+    for rank, item in enumerate(payload['results'], offset + 1):
         if not isinstance(item, dict):
             invalid += 1
             continue
@@ -108,19 +111,25 @@ async def read_limited(response, limit):
     return bytes(data)
 
 
-async def fetch_works(query: str, transport=None):
+async def fetch_work_page(query: str, page=1, transport=None, byte_limit=None):
     try:
         async with asyncio.timeout(25):
             async with httpx.AsyncClient(timeout=25, transport=transport, follow_redirects=False) as client:
                 async with client.stream('GET', 'https://api.openalex.org/works', params={
-                    'search': query, 'per_page': 30, 'select': FIELDS,
+                    'search': query, 'per_page': PAGE_SIZE, 'page': page, 'select': FIELDS,
                 }) as response:
                     if response.status_code == 429:
                         raise RetrievalError('openalex_rate_limited', '文献库限流或额度暂不可用，请稍后主动重试。', 429)
                     if response.status_code != 200:
                         raise RetrievalError('openalex_unavailable', '暂时无法取得文献候选，原有记录已保留。')
-                    raw = await read_limited(response, MAX_RESPONSE_BYTES)
-        return normalize_works(json.loads(raw))
+                    raw = await read_limited(response, min(MAX_RESPONSE_BYTES, byte_limit) if byte_limit is not None else MAX_RESPONSE_BYTES)
+        payload = json.loads(raw)
+        # Shape validation happens before shared deduplication state is touched.
+        if (not isinstance(payload, dict) or not isinstance(payload.get('results'), list)
+                or len(payload['results']) > PAGE_SIZE or not isinstance(payload.get('meta'), dict)
+                or type(payload['meta'].get('count')) is not int or payload['meta']['count'] < 0):
+            raise ValueError()
+        return payload, len(raw)
     except (httpx.TimeoutException, TimeoutError):
         raise RetrievalError('openalex_timeout', '文献检索超时，原有记录已保留。', 504) from None
     except httpx.RequestError:

@@ -72,7 +72,7 @@ def test_api_retrieves_reranks_and_preserves_sources():
     assert data['rerank']['status'] == 'succeeded'
     assert len(calls['openalex']) == len(calls['reranker']) == 1 and calls['deepseek'] == []
     query = calls['openalex'][0].url.params
-    assert query['search'] == 'fan noise' and query['per_page'] == '30'
+    assert query['search'] == 'fan noise' and query['per_page'] == '100' and query['page'] == '1'
     assert '保留' not in str(calls['openalex'][0].url)
     paper = data['papers'][0]
     assert paper['abstract'] == 'Fan noise reduction'

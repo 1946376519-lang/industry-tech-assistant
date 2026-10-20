@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from app.openalex import fetch_works, read_limited
+from app.openalex import read_limited
 from app.paper_models import RetrievalError
 
 MODEL = 'BAAI/bge-reranker-v2-m3'
@@ -23,6 +23,7 @@ MESSAGES = {'not_ready': '本地 BGE 尚未就绪，候选已保留。', 'busy':
             'query_too_long': '匹配需求超过192 tokens，请缩短后主动重试。候选已保留。',
             'out_of_memory': '本地模型显存不足，候选已保留。', 'timeout': '本地重排超时，候选已保留。',
             'invalid_response': '本地重排结果未通过完整性检查，候选已保留且未评分。'}
+MESSAGES.update(inference_failed='本地模型评分失败，已校验的评分与候选保留。', invalid_input='本地重排输入未通过校验。')
 
 
 def display_score(raw):
@@ -145,8 +146,12 @@ async def rerank_papers(papers, ranking_query, settings, transport=None):
 
 
 async def search_papers(body, settings, openalex_transport=None, reranker_transport=None):
-    result = await fetch_works(body.query, openalex_transport)
-    result['rerank'] = await rerank_papers(result['papers'], body.ranking_query, settings, reranker_transport)
-    return result | dict(provider='OpenAlex', retrieved_at=datetime.now(timezone.utc).isoformat(),
-                         query=body.query, ranking_query=body.ranking_query,
-                         score_transform=TRANSFORM, thresholds=copy.deepcopy(THRESHOLDS))
+    # Import at the boundary so the workflow can reuse the independently tested
+    # local batch adapter without a module initialization cycle.
+    from app.paper_workflow import search_events
+    async for event in search_events(body, settings, openalex_transport, reranker_transport):
+        if event['type'] == 'error':
+            error = event['error']
+            raise RetrievalError(error['code'], error['message'], error['status_code'])
+        if event['type'] == 'complete':
+            return event['record']

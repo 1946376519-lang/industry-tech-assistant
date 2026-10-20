@@ -39,7 +39,7 @@
     </div>
     <section class="panel retrieval-panel" aria-labelledby="retrieval-heading">
       <div class="section-head"><div><p class="eyebrow">02 · 从需求寻找阅读材料</p><h2 id="retrieval-heading">科研论文检索</h2></div><span id="bge-status" class="badge">检查 BGE 中</span></div>
-      <p class="help">先核对需求卡，再确认下方两种输入。OpenAlex 使用检索词获取本批最多 30 篇候选；本地 BGE 使用匹配需求比较主题相关性。</p>
+      <p class="help">先核对需求卡，再确认下方两种输入。OpenAlex 按当前查询逐页获取命中记录，本地 BGE 分批比较主题相关性。单次运行上限为 5,000 条、64 MiB 上游数据或 10 分钟；达到上限会保留部分结果并说明原因。分页与本地评分不会调用 DeepSeek。</p>
       <fieldset id="retrieval-fields"><legend class="sr-only">论文检索输入</legend>
         <div class="retrieval-input-grid">
           <div>
@@ -63,11 +63,14 @@
         </div>
         <div class="search-action"><button id="search-papers" class="primary" type="button">检索并排序</button><p id="bge-note" class="help">正在检查本地 BGE。状态检查不会检索论文或调用 DeepSeek。</p></div>
       </fieldset>
+      <button id="stop-search" class="secondary" type="button" hidden>停止并保留已获取结果</button>
       <p id="retrieval-status" class="status" role="status" aria-live="polite"></p>
+      <p id="retrieval-progress" class="coverage-note" role="status" aria-live="polite" hidden></p>
       <div id="retrieval-results" class="retrieval-results" hidden>
         <div class="section-head result-header"><h3 id="result-heading">本次检索结果</h3><button id="download-retrieval" class="secondary" type="button" disabled>下载检索记录</button></div>
         <p id="result-basis" class="help result-basis"></p>
         <p id="retrieval-summary" class="help"></p>
+        <p id="coverage-summary" class="coverage-note"></p>
         <p id="rerank-summary" class="status"></p>
         <details id="rerank-runtime-details" hidden><summary>查看本次模型与运行信息</summary><pre id="rerank-runtime-metadata"></pre></details>
         <details id="retrieval-snapshot"><summary>查看本次记录的输入与需求快照</summary><h4>检索时间与实际检索词</h4><pre id="result-query-snapshot"></pre><h4>实际匹配需求</h4><pre id="result-ranking-query"></pre><h4>点击检索时的需求卡</h4><pre id="result-demand-snapshot"></pre></details>
@@ -76,8 +79,8 @@
           <div class="group-heading"><div><h3 id="recommended-heading">优先阅读 · 推荐区</h3><p class="help">展示分 [0, 1]。默认展示本批推荐中的前 10 篇，可展开其余推荐。</p></div><label class="order-control">推荐区顺序<select id="recommended-order" aria-label="推荐区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label></div>
           <div id="recommended-list" class="paper-list"></div><button id="expand-recommended" class="secondary expand-button" type="button" hidden>展开其余推荐</button>
         </section>
-        <details id="supplementary-section" class="paper-group supplementary-group"><summary id="supplementary-count">补充候选（0）</summary><p class="help">仅包含展示分 [−0.5, 0) 的候选。切换顺序会比较同一组论文；此分区只表示本次阅读顺序。</p><label class="order-control">补充区顺序<select id="supplementary-order" aria-label="补充区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label><div id="supplementary-list" class="paper-list"></div></details>
-        <section id="unscored-section" class="paper-group" aria-labelledby="unscored-heading" hidden><h3 id="unscored-heading">信息不足的候选</h3><p class="help">缺少可用摘要或本次未完成重排，按数据库原序保存；未评分不代表不相关。</p><div id="unscored-list" class="paper-list"></div></section>
+        <details id="supplementary-section" class="paper-group supplementary-group"><summary id="supplementary-count">补充候选（0）</summary><p class="help">仅包含展示分 [−0.5, 0) 的候选。切换顺序会比较同一组论文；此分区只表示本次阅读顺序。</p><label class="order-control">补充区顺序<select id="supplementary-order" aria-label="补充区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label><div id="supplementary-list" class="paper-list"></div><button id="more-supplementary" class="secondary expand-button" type="button" hidden>显示更多补充候选</button></details>
+        <section id="unscored-section" class="paper-group" aria-labelledby="unscored-heading" hidden><h3 id="unscored-heading">信息不足的候选</h3><p class="help">缺少可用摘要或本次未完成重排，按数据库原序保存；未评分不代表不相关。</p><div id="unscored-list" class="paper-list"></div><button id="more-unscored" class="secondary expand-button" type="button" hidden>显示更多未评分候选</button></section>
       </div>
       <p id="retrieval-download-status" class="status" role="status" aria-live="polite"></p>
     </section>
