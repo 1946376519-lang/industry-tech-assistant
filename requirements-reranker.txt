@@ -1,0 +1,8 @@
+# Install these HTTP dependencies only in the isolated reranker environment.
+fastapi>=0.116,<1
+uvicorn>=0.35,<1
+pydantic>=2.11,<3
+# The verified model runtime is installed separately, never through this file:
+# Python 3.12; torch==2.10.0+cu128 (official CUDA 12.8 wheel index);
+# transformers==4.57.6. Reuse the verified environment for this installation.
+# Do not install this file into the application .venv or implicitly replace Torch.

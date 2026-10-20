@@ -1,8 +1,8 @@
 # 企业需求 → 真实论文检索 → BGE 重排：接入设计
 
-日期：2026-10-20。状态：已依据使用者确认的聊天方案及指定展示分区规则细化，等待书面复核；尚未进入本模块的产品开发。以下转换、分组和页面行为仍为设计，尚未在正式产品实现。
+日期：2026-10-20。状态：本轮“开始后续工作”后按此既定范围实现；实际完成情况及检查见[验证记录](../../verification/paper-search.md)。本文件保留设计要求，不能以要求本身代替验收证据。
 
-本文件是后续实施的设计依据，替代 [2026-10-19 的 OpenAlex 候选检索草案](2026-10-19-paper-search-design.md)。现有需求卡和 DeepSeek 接入已完成；BGE 已完成独立运行验证，网页检索和重排尚待开发。
+本文件替代 [2026-10-19 的 OpenAlex 候选检索草案](2026-10-19-paper-search-design.md)。需求卡和 DeepSeek 已实现；本轮增加真实候选检索与常驻 BGE，效果评价仍待开展。
 
 ## 1. 目的、用户与本轮交付
 
@@ -16,7 +16,7 @@
 
 - 现有技术栈：FastAPI 后端、原生 HTML/CSS/JavaScript 网页、可选 DeepSeek API；需求卡支持人工修改、保留模型原稿和 JSON 下载。
 - 2026-10-19 匿名公开查询 `fan noise reduction ventilation`、每库 5 条：OpenAlex HTTP 200、4 条有摘要；Crossref HTTP 200、没有返回摘要；Semantic Scholar HTTP 429。它只验证当时连通性和样例字段，不代表覆盖率或检索质量。
-- 2026-10-20 独立验证：`BAAI/bge-reranker-v2-m3` 在 RTX 5060 Laptop GPU 上以 CUDA、FP16 运行。两组共六对合成材料的排序符合事前预设；输入长 51～65 tokens、batch=3，七次预热后六对评分中位 19.547ms，本进程 PyTorch 峰值已分配显存 1097.04MiB。该数据不能推算 30 篇真实摘要的页面响应速度，也不是检索效果评价。
+- 2026-10-20 独立验证：`BAAI/bge-reranker-v2-m3` 在 RTX 5060 Laptop GPU 上以 CUDA、FP16 运行。两组共六对合成材料的排序符合事前预设；输入长 51～65 tokens、batch=3，两次不计时预热后七次计时的六对评分中位 19.547ms，本进程 PyTorch 峰值已分配显存 1097.04MiB。该数据不能推算 30 篇真实摘要的页面响应速度，也不是检索效果评价。
 
 采用已确认的路线：OpenAlex 提供候选，独立本地 BGE 服务重排，现有 DeepSeek 只在用户主动点击时辅助生成检索词。不增加新生成模型、不微调模型、不整包引入 ScholarQA。多数据库方案留待确认单源不足后评估，避免首版增加鉴权、去重和多源排序工作。
 
@@ -214,4 +214,4 @@ flowchart TD
 - [OpenAlex 论文属性](https://help.openalex.org/data/works/attributes/)：元数据及摘要倒排字段。
 - [BGE 官方模型卡](https://huggingface.co/BAAI/bge-reranker-v2-m3)：许可、配对评分及 Transformers 推理示例。
 - [固定版本模型文件](https://huggingface.co/BAAI/bge-reranker-v2-m3/tree/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e)：来源和固定权重版本。
-- 本机 `outputs/bge-probe/model-manifest.json`、`cases.json`、`results.json`、`report.html`、`installed-packages.txt`：独立探针的校验、合成输入、实测和范围说明；属于忽略的本地运行产物，不随 Git 仓库分发。
+- 本机 `outputs/bge-probe/model-manifest.json`、`cases.json`、`results.json`、`report.html`、`installed-packages.txt`：独立探针的本地原件；原目录保持忽略。筛选后的非敏感输入、结果、报告与模型清单已原字节归档在 `docs/engineering/evidence/bge-probe-2026-10-20/`，环境快照、权重和安装包不归档。

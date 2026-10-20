@@ -10,6 +10,9 @@ from fastapi.staticfiles import StaticFiles
 from app.config import Settings, load_settings
 from app.deepseek import GenerationError, generate_card
 from app.models import DemandInput, ModelRun
+from app.paper_models import PaperSearchInput, SearchNeed, RetrievalError
+from app.retrieval import retrieval_status, search_papers
+from app.search_plans import generate_search_plan
 
 STATIC = Path(__file__).resolve().parent / "static"
 mimetypes.add_type("text/javascript", ".mjs")
@@ -18,6 +21,8 @@ mimetypes.add_type("text/javascript", ".mjs")
 def create_app(
     settings: Settings | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
+    openalex_transport: httpx.AsyncBaseTransport | None = None,
+    reranker_transport: httpx.AsyncBaseTransport | None = None,
 ) -> FastAPI:
     settings = settings if settings is not None else load_settings()
     app = FastAPI(title="企业技术需求助手", docs_url=None, redoc_url=None)
@@ -37,8 +42,12 @@ def create_app(
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, error):
+        messages = {
+            '/api/papers/search': '检索词须为1至200字符，匹配需求须为1至600字符，且不含额外字段。',
+            '/api/search-plans': '技术问题须为1至2000字符；其余每类最多20条、每条1至500字符，合计不超过10000字符。',
+        }
         return JSONResponse(status_code=422, content={"error": {
-            "code": "invalid_input", "message": "请输入非空需求描述，最多 6,000 字符。"}})
+            "code": "invalid_input", "message": messages.get(request.url.path, "请输入非空需求描述，最多 6,000 字符。")}})
 
     @app.exception_handler(GenerationError)
     async def generation_error(request, error: GenerationError):
@@ -48,5 +57,21 @@ def create_app(
     @app.post("/api/demand-cards", response_model=ModelRun)
     async def demand_cards(body: DemandInput):
         return await generate_card(body.text, settings, transport)
+
+    @app.exception_handler(RetrievalError)
+    async def retrieval_error(request, error: RetrievalError):
+        return JSONResponse(status_code=error.status_code, content={'error': {'code': error.code, 'message': error.message}})
+
+    @app.get('/api/retrieval-status')
+    async def status_retrieval():
+        return await retrieval_status(settings, reranker_transport)
+
+    @app.post('/api/search-plans')
+    async def search_plan(body: SearchNeed):
+        return await generate_search_plan(body, settings, transport)
+
+    @app.post('/api/papers/search')
+    async def papers_search(body: PaperSearchInput):
+        return await search_papers(body, settings, openalex_transport, reranker_transport)
 
     return app

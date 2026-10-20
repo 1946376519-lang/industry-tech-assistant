@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-10-20T02:58:45.881246+00:00",
+  "data_kind": "public development example",
+  "workflow": "WF02",
+  "request_count": 1,
+  "automatic_search_calls": 0,
+  "http_status": 200,
+  "result": {
+    "query": "fan noise reduction retrofit without reducing air flow rate",
+    "explanation_zh": "该检索式围绕两个已明确的核心要素：降低风机噪声（噪声控制）和维持现有风量（不降低风量），并以 retrofit 体现不更换原有风机的改造场景，未加入预算等无关信息。",
+    "terms": [
+      {
+        "zh": "风机噪声",
+        "en": "fan noise"
+      },
+      {
+        "zh": "降噪",
+        "en": "noise reduction"
+      },
+      {
+        "zh": "风量",
+        "en": "air flow rate"
+      },
+      {
+        "zh": "改造",
+        "en": "retrofit"
+      },
+      {
+        "zh": "通风设备",
+        "en": "ventilation equipment"
+      },
+      {
+        "zh": "噪声控制",
+        "en": "noise control"
+      }
+    ],
+    "model": "deepseek-flash",
+    "generated_at": "2026-10-20T02:58:45.870378+00:00"
+  }
+}

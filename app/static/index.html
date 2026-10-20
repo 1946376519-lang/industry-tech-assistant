@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>企业技术需求助手 · 需求卡</title>
+  <title>企业技术需求助手 · 需求与论文检索</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script type="module" src="/static/app.mjs"></script>
 </head>
@@ -11,7 +11,7 @@
   <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">研</span>企业技术需求助手</a><span class="version">本地工作台 · v0.1</span></header>
   <main>
     <div class="intro"><p class="eyebrow">从产业需求出发</p><h1>先把技术问题，说清楚。</h1><p>整理目标、场景与约束，为后续寻找科研成果建立明确的需求。</p></div>
-    <nav class="steps" aria-label="项目流程"><span class="active"><b>01</b> 明确需求</span><span><b>02</b> 科研资源匹配 <small>后续</small></span><span><b>03</b> 技术简报 <small>后续</small></span></nav>
+    <nav class="steps" aria-label="项目流程"><a class="active" href="#card-heading"><b>01</b> 明确需求</a><a class="active" href="#retrieval-heading"><b>02</b> 科研论文检索</a><span><b>03</b> 技术简报 <small>后续</small></span></nav>
     <div class="workspace">
       <section class="panel input-panel" aria-labelledby="input-heading">
         <div class="section-head"><div><p class="eyebrow">可选辅助</p><h2 id="input-heading">描述你的技术需求</h2></div><span id="config-badge" class="badge">检查配置中</span></div>
@@ -37,7 +37,51 @@
         <p id="download-status" class="status" role="status" aria-live="polite"></p>
       </section>
     </div>
-    <footer>当前内容仅保留在本页面，刷新或关闭前请下载保存。<span>首版已聚焦需求整理；科研检索与简报为后续功能。</span></footer>
+    <section class="panel retrieval-panel" aria-labelledby="retrieval-heading">
+      <div class="section-head"><div><p class="eyebrow">02 · 从需求寻找阅读材料</p><h2 id="retrieval-heading">科研论文检索</h2></div><span id="bge-status" class="badge">检查 BGE 中</span></div>
+      <p class="help">先核对需求卡，再确认下方两种输入。OpenAlex 使用检索词获取本批最多 30 篇候选；本地 BGE 使用匹配需求比较主题相关性。</p>
+      <fieldset id="retrieval-fields"><legend class="sr-only">论文检索输入</legend>
+        <div class="retrieval-input-grid">
+          <div>
+            <label for="search-query">检索词</label>
+            <textarea id="search-query" aria-label="检索词" rows="4" aria-describedby="query-help query-count" placeholder="例如：fan noise reduction ventilation"></textarea>
+            <div class="input-meta"><span id="query-help">用于 OpenAlex，可填写中文或英文</span><span id="query-count">0 / 200 字符</span></div>
+            <button id="generate-search-plan" class="secondary" type="button" disabled>生成检索词</button>
+            <p id="search-plan-config" class="help">可直接手动填写检索词。</p>
+            <p id="plan-status" class="status" role="status" aria-live="polite"></p>
+            <p id="plan-review" class="review-note" hidden>需求卡已变化，请重新核对检索词建议；当前检索词已保留。</p>
+            <details id="search-plan-details" hidden open><summary>查看原始检索词建议</summary><p id="plan-explanation"></p><ul id="plan-terms"></ul><p id="plan-metadata" class="help"></p></details>
+          </div>
+          <div>
+            <label for="ranking-query">本次匹配需求</label>
+            <textarea id="ranking-query" aria-label="本次匹配需求" rows="6" aria-describedby="ranking-help ranking-count" placeholder="填写技术对象、目标、场景与关键约束"></textarea>
+            <div class="input-meta"><span id="ranking-help">BGE 将用这段文字比较论文</span><span id="ranking-count">0 / 600 字符</span></div>
+            <p class="help">默认依次组合需求卡中的技术问题、目标、场景、已有条件与限制，不采用待确认事项。人工修改后会保留文字。模型另有 192 token 上限，可能提示进一步缩短。</p>
+            <p id="ranking-limit" class="review-note" hidden>匹配需求超过 600 字符，请手动缩短后再检索；完整内容已保留。</p>
+            <p id="ranking-review" class="review-note" hidden>需求卡已变化，请重新核对人工填写的匹配需求；内容未被覆盖。</p>
+          </div>
+        </div>
+        <div class="search-action"><button id="search-papers" class="primary" type="button">检索并排序</button><p id="bge-note" class="help">正在检查本地 BGE。状态检查不会检索论文或调用 DeepSeek。</p></div>
+      </fieldset>
+      <p id="retrieval-status" class="status" role="status" aria-live="polite"></p>
+      <div id="retrieval-results" class="retrieval-results" hidden>
+        <div class="section-head result-header"><h3 id="result-heading">本次检索结果</h3><button id="download-retrieval" class="secondary" type="button" disabled>下载检索记录</button></div>
+        <p id="result-basis" class="help result-basis"></p>
+        <p id="retrieval-summary" class="help"></p>
+        <p id="rerank-summary" class="status"></p>
+        <details id="rerank-runtime-details" hidden><summary>查看本次模型与运行信息</summary><pre id="rerank-runtime-metadata"></pre></details>
+        <details id="retrieval-snapshot"><summary>查看本次记录的输入与需求快照</summary><h4>检索时间与实际检索词</h4><pre id="result-query-snapshot"></pre><h4>实际匹配需求</h4><pre id="result-ranking-query"></pre><h4>点击检索时的需求卡</h4><pre id="result-demand-snapshot"></pre></details>
+        <p class="score-note">展示分范围为 −1 到 1，用于本批候选的阅读优先级。分区阈值由用户指定，未经真实文献校准；分数不是工业匹配概率或技术成功概率。数据库报告的命中数不代表找到了全部相关成果。</p>
+        <section id="recommended-section" class="paper-group" aria-labelledby="recommended-heading">
+          <div class="group-heading"><div><h3 id="recommended-heading">优先阅读 · 推荐区</h3><p class="help">展示分 [0, 1]。默认展示本批推荐中的前 10 篇，可展开其余推荐。</p></div><label class="order-control">推荐区顺序<select id="recommended-order" aria-label="推荐区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label></div>
+          <div id="recommended-list" class="paper-list"></div><button id="expand-recommended" class="secondary expand-button" type="button" hidden>展开其余推荐</button>
+        </section>
+        <details id="supplementary-section" class="paper-group supplementary-group"><summary id="supplementary-count">补充候选（0）</summary><p class="help">仅包含展示分 [−0.5, 0) 的候选。切换顺序会比较同一组论文；此分区只表示本次阅读顺序。</p><label class="order-control">补充区顺序<select id="supplementary-order" aria-label="补充区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label><div id="supplementary-list" class="paper-list"></div></details>
+        <section id="unscored-section" class="paper-group" aria-labelledby="unscored-heading" hidden><h3 id="unscored-heading">信息不足的候选</h3><p class="help">缺少可用摘要或本次未完成重排，按数据库原序保存；未评分不代表不相关。</p><div id="unscored-list" class="paper-list"></div></section>
+      </div>
+      <p id="retrieval-download-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer>当前内容仅保留在本页面，刷新或关闭前请下载保存。<span>论文为候选阅读材料；工况、成本和适用性仍需依据原文核查。技术简报为后续功能。</span></footer>
   </main>
 </body>
 </html>

@@ -1,9 +1,11 @@
 import {createState, setInputText, editCard, buildExport, hasCardContent, applyModelRun} from './card-state.mjs';
+import {initRetrieval} from './retrieval.mjs';
 
 const $ = id => document.getElementById(id);
 let state = createState();
 let configured = false;
 let busy = false;
+let retrieval = null;
 const groups = [
   ['goals', '目标', '希望改善的指标或结果'], ['contexts', '应用场景', '对象、环境和用途'],
   ['existing_conditions', '已有条件', '已有方法、数据或设备'], ['constraints', '限制条件', '成本、资源、时延等要求'],
@@ -19,6 +21,7 @@ function status(id, text, type = '') {
 function refreshCardStatus() {
   $('card-mode').textContent = state.model_run ? 'AI 整理' : '手动填写';
   $('edit-status').textContent = state.edited_by_user ? '人工填写 / 修改 · 请核对后保存' : '未提供的信息不会自动补成事实。';
+  retrieval?.updateDemand(state.current_draft);
 }
 
 function setBusy(value) {
@@ -27,6 +30,7 @@ function setBusy(value) {
   for (const id of ['input-text', 'example', 'confirm-generate', 'cancel-generate']) $(id).disabled = busy;
   $('generate').disabled = busy || !configured;
   $('generate').setAttribute('aria-busy', String(busy));
+  retrieval?.setLocked(busy);
 }
 
 async function generate(confirmed = false) {
@@ -144,14 +148,16 @@ $('download').addEventListener('click', () => {
 });
 
 renderLists();
+retrieval = initRetrieval({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
 fetch('/api/config-status').then(response => {
   if (!response.ok) throw new Error();
   return response.json();
 }).then(config => {
   configured = config.configured === true;
+  retrieval.setConfigured(configured);
   $('config-badge').textContent = config.configured ? '模型已配置' : '未配置模型';
   $('config-note').textContent = config.configured ? `模型 ${config.model} 已配置。每次整理会调用一次模型，请核对后再使用结果。` : '手动填写和下载可直接使用。如需 AI 整理，请在本地 .env 配置 DeepSeek 密钥后重启服务。';
-  setBusy(false);
+  setBusy(busy);
 }).catch(() => {
   $('config-badge').textContent = '配置检查失败'; $('config-note').textContent = '无法读取模型配置，手动填写和下载仍然可用。';
 });

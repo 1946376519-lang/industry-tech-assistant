@@ -10,6 +10,7 @@ class Settings:
     api_key: str | None = field(default=None, repr=False)
     model: str = "deepseek-flash"
     base_url: str = "https://api.deepseek.com"
+    reranker_base_url: str = "http://127.0.0.1:8765"
 
     @property
     def configured(self) -> bool:
@@ -22,4 +23,5 @@ def load_settings() -> Settings:
         api_key=os.getenv("DEEPSEEK_API_KEY"),
         model=os.getenv("DEEPSEEK_MODEL") or "deepseek-flash",
         base_url=os.getenv("DEEPSEEK_BASE_URL") or "https://api.deepseek.com",
+        reranker_base_url=os.getenv("RERANKER_BASE_URL") or "http://127.0.0.1:8765",
     )

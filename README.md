@@ -16,15 +16,16 @@
 
 ## 当前进度
 
-首个需求卡功能已实现：手动填写、DeepSeek 辅助整理、人工修改及 JSON 下载。已完成离线流程测试和一次真实模型调用；科研检索与技术简报属于后续开发。
+需求卡与论文候选检索已实现：手动或 DeepSeek 辅助建卡，人工核对后检索 OpenAlex，由本机 BGE 重排，查看分区并下载完整记录。科学证据提取与技术简报属于后续开发。
 
-BGE 重排模型已完成本机独立 GPU 运行验证，使用两组共六段合成材料检查环境及基本排序；这不代表真实论文检索效果已经验证。下一模块的[论文检索与 BGE 重排接入设计](docs/superpowers/specs/2026-10-20-paper-search-bge-design.md)已细化，待复核，网页尚未接入。
+BGE 重排使用官方 `BAAI/bge-reranker-v2-m3` 开源权重，以 PyTorch/Transformers 按官方配对示例实现本地服务，未整包引入 FlagEmbedding、未微调。已完成一次真实 OpenAlex→BGE→网页→下载验收：30条候选、26条摘要；该例正分推荐为0，不代表匹配质量已验证。详见[检索验证记录](docs/verification/paper-search.md)和[第三方采用来源](docs/engineering/third-party-sources.md)。
 
 - [x] 建立私有 GitHub 仓库，并关联本地工作目录。
 - [x] 整理项目目标与框架讨论稿。
 - [x] 完成第一个功能的设计与实现：将技术需求整理为需求卡。
 - [x] 接入模型 API，完成一次中文需求整理与结构化输出验证。
-- [ ] 接入论文检索和证据提取，保存来源与定位信息。
+- [x] 接入 OpenAlex 候选检索、本地 BGE 重排、分区与完整记录导出。
+- [ ] 提取科学证据，保存片段与定位信息，评价相关性和适用性。
 - [ ] 增加专利材料、引用扩展与适用性判断。
 - [ ] 生成带证据的技术简报，开展案例评价与反馈迭代。
 
@@ -50,12 +51,14 @@ BGE 重排模型已完成本机独立 GPU 运行验证，使用两组共六段�
 
 - [当前技术交接说明 2026-10-20](docs/engineering/technical-handoff-2026-10-20.md)：已实现功能、模型与论文采用关系、流程、验证边界及可供项目书采用的文字。
 - [持续开发日志](docs/engineering/development-log.md)：按批准范围记录后续改动、验证与证据；历史条目标注追溯补录。
+- [第三方来源与实际采用方式](docs/engineering/third-party-sources.md)：明确开源权重、官方示例适配、库调用与论文思想。
+- [论文检索验证记录](docs/verification/paper-search.md)
 - [BGE 实验归档](docs/engineering/evidence/bge-probe-2026-10-20/report.html)：保留脱敏的合成材料实验与分数预览，不代表真实企业效果。
 - [项目框架讨论稿 PDF](docs/project-framework-v0.1.pdf)
 - [首个功能设计：手动填写与 AI 辅助共用需求卡](docs/superpowers/specs/2026-10-19-demand-card-design.md)
 - [需求卡实施计划](docs/superpowers/plans/2026-10-19-demand-card.md)
 - [需求卡验证记录](docs/verification/demand-card.md)
-- [论文检索与 BGE 重排接入设计（待复核）](docs/superpowers/specs/2026-10-20-paper-search-bge-design.md)
+- [论文检索与 BGE 重排接入设计](docs/superpowers/specs/2026-10-20-paper-search-bge-design.md)
 
 ## 开发方式
 
@@ -119,6 +122,8 @@ node --test tests/test_card_state.mjs
 
 ## 开源基础候选
 
+当前实际使用的是 [BGE 官方开源重排权重](https://huggingface.co/BAAI/bge-reranker-v2-m3)，并参考其 [FlagEmbedding 官方项目](https://github.com/FlagOpen/FlagEmbedding)与模型卡的 Transformers 配对推理示例。项目自身仓库当前仍为私有。
+
 以下项目用于评估复用与方法参考，尚未完成集成：
 
 - [Ai2 Scholar QA](https://github.com/allenai/ai2-scholarqa-lib)：优先验证问题检索、证据提取与带引用报告流程。
@@ -127,3 +132,23 @@ node --test tests/test_card_state.mjs
 - [Sci2Pol](https://github.com/WeiminWu2000/Sci2Pol)：简报组织与评价方法参考。
 
 复用第三方代码时保留相应许可和来源说明。
+
+## 论文检索与本地 BGE
+
+在需求卡下方填写“检索词”和“本次匹配需求”。检索词用于 OpenAlex；匹配需求留在本机 BGE 比较。可以手动填写，也可以主动点“生成检索词”调用一次已配置的 DeepSeek；生成后不会自动检索。
+
+点击“检索并排序”后，推荐区显示分数[0,1]，补充区默认折叠、仅收纳[-0.5,0)；低于-0.5的候选保留在完整下载中。缺摘要或重排失败的候选单列未评分。没有推荐时显示真实空状态。原始分、实际采用片段和截断情况可在详情回查，分数不是解决问题的概率。
+
+现有需求卡下载继续使用1.0格式；“下载检索记录”使用paper-search/2.0，包含全部候选、需求快照、检索词、来源、分数和模型信息。刷新前请下载，需要核对旧记录时查看其输入快照。
+
+本机模型服务与应用分别运行。此开发机器已具备独立模型环境和固定版本权重，可在另一个 PowerShell 终端显式启动：
+
+```powershell
+$env:BGE_MODEL_PATH = (Resolve-Path './outputs/bge-probe/model').Path
+& ./outputs/bge-probe/.venv/Scripts/python.exe -m pip install -r requirements-reranker.txt
+& ./outputs/bge-probe/.venv/Scripts/python.exe -m bge_service.main
+```
+
+服务只监听127.0.0.1:8765，单worker并常驻加载；另按上方命令启动应用127.0.0.1:8000。模型未启动或加载失败时仍可检索并下载未评分候选。停止各自终端使用Ctrl+C。
+
+新机器需另建模型环境并安装已验证的Python3.12、Torch2.10.0+cu128与Transformers4.57.6，再配置官方固定版本本地权重；仓库不含模型大文件，运行时不自动下载。`requirements-reranker.txt`只增加HTTP依赖，不替换Torch。模型路径仅由本地启动配置提供；可用`RERANKER_BASE_URL`指定本机服务地址，禁止外部地址或环境代理转发本地比较。
