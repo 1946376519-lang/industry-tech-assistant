@@ -48,6 +48,9 @@ BGE 重排模型已完成本机独立 GPU 运行验证，使用两组共六段�
 
 ## 资料
 
+- [当前技术交接说明 2026-10-20](docs/engineering/technical-handoff-2026-10-20.md)：已实现功能、模型与论文采用关系、流程、验证边界及可供项目书采用的文字。
+- [持续开发日志](docs/engineering/development-log.md)：按批准范围记录后续改动、验证与证据；历史条目标注追溯补录。
+- [BGE 实验归档](docs/engineering/evidence/bge-probe-2026-10-20/report.html)：保留脱敏的合成材料实验与分数预览，不代表真实企业效果。
 - [项目框架讨论稿 PDF](docs/project-framework-v0.1.pdf)
 - [首个功能设计：手动填写与 AI 辅助共用需求卡](docs/superpowers/specs/2026-10-19-demand-card-design.md)
 - [需求卡实施计划](docs/superpowers/plans/2026-10-19-demand-card.md)

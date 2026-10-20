@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-10-19T17:19:44.506825+00:00",
+  "scope": "Standalone synthetic smoke test, not real-paper retrieval or industrial effectiveness evaluation",
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "weight_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "0.36.2"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "torch_cuda_build": "12.8",
+    "compiled_arches": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "total_memory_mib": 8150.56,
+    "model_device": "cuda:0",
+    "model_dtype": "torch.float16"
+  },
+  "settings": {
+    "max_length_tokens": 512,
+    "batch_size": 3,
+    "pairs": 6,
+    "warm_runs": 7,
+    "local_files_only": true,
+    "trust_remote_code": false,
+    "inference_mode": true
+  },
+  "timing": {
+    "model_and_tokenizer_load_seconds": 1.602,
+    "first_six_pairs_ms": 251.074,
+    "warm_six_pairs_ms": [
+      19.77,
+      18.095,
+      18.709,
+      19.547,
+      19.622,
+      21.025,
+      19.525
+    ],
+    "warm_median_six_pairs_ms": 19.547,
+    "includes": "tokenization + CPU/GPU transfers + forward pass + returning scores; CUDA synchronized; excludes model load/download"
+  },
+  "memory": {
+    "load_baseline_allocated_mib": 1083.03,
+    "load_baseline_reserved_mib": 1090.0,
+    "warm_baseline_allocated_mib": 1092.16,
+    "warm_baseline_reserved_mib": 1114.0,
+    "warm_peak_allocated_mib": 1097.04,
+    "warm_peak_reserved_mib": 1114.0,
+    "scope": "This process's PyTorch CUDA allocator; not total nvidia-smi GPU usage"
+  },
+  "max_score_change_from_first_run": 0.0,
+  "groups": [
+    {
+      "id": "ventilation",
+      "query": "在不更换现有风机的条件下，降低通风设备噪声，同时维持现有风量。",
+      "expected_order": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "actual_order": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "matches_predeclared_order": true,
+      "ranked": [
+        {
+          "id": "A1",
+          "label": "英文：保留风机的管道消声改造",
+          "synthetic": true,
+          "source": null,
+          "text": "A retrofit acoustic liner is inserted into an existing ventilation duct. The design compares noise reduction and airflow loss while retaining the original fan.",
+          "group_id": "ventilation",
+          "query": "在不更换现有风机的条件下，降低通风设备噪声，同时维持现有风量。",
+          "tokens_before_truncation": 64,
+          "tokens_after_truncation": 64,
+          "truncated": false,
+          "raw_logit": 0.93408203125,
+          "sigmoid_ranking_score_not_probability": 0.7179027068032418
+        },
+        {
+          "id": "A2",
+          "label": "中文：风机叶片与气动噪声机理",
+          "synthetic": true,
+          "source": null,
+          "text": "研究轴流风机叶片附近的非定常流动与气动噪声，分析叶片几何变化对噪声产生机制的影响。",
+          "group_id": "ventilation",
+          "query": "在不更换现有风机的条件下，降低通风设备噪声，同时维持现有风量。",
+          "tokens_before_truncation": 59,
+          "tokens_after_truncation": 59,
+          "truncated": false,
+          "raw_logit": -5.55859375,
+          "sigmoid_ranking_score_not_probability": 0.0038393947800118167
+        },
+        {
+          "id": "A3",
+          "label": "中文：道路交通噪声对居民的影响",
+          "synthetic": true,
+          "source": null,
+          "text": "调查道路交通噪声对附近居民睡眠和主观烦恼程度的影响，并讨论道路隔声屏障。",
+          "group_id": "ventilation",
+          "query": "在不更换现有风机的条件下，降低通风设备噪声，同时维持现有风量。",
+          "tokens_before_truncation": 52,
+          "tokens_after_truncation": 52,
+          "truncated": false,
+          "raw_logit": -9.8203125,
+          "sigmoid_ranking_score_not_probability": 5.433364904897485e-05
+        }
+      ]
+    },
+    {
+      "id": "visual_inspection",
+      "query": "用生产线相机检测金属零件表面的划痕和凹坑，并在边缘设备上实时运行。",
+      "expected_order": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "actual_order": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "matches_predeclared_order": true,
+      "ranked": [
+        {
+          "id": "B1",
+          "label": "中文：边缘设备上的金属表面视觉检测",
+          "synthetic": true,
+          "source": null,
+          "text": "使用生产线相机采集金属零件表面图像，以轻量视觉模型识别划痕和凹坑，设计目标是在边缘设备上完成在线检测。",
+          "group_id": "visual_inspection",
+          "query": "用生产线相机检测金属零件表面的划痕和凹坑，并在边缘设备上实时运行。",
+          "tokens_before_truncation": 61,
+          "tokens_after_truncation": 61,
+          "truncated": false,
+          "raw_logit": 6.58203125,
+          "sigmoid_ranking_score_not_probability": 0.9986168825762602
+        },
+        {
+          "id": "B2",
+          "label": "英文：实验室电镜与离线分析",
+          "synthetic": true,
+          "source": null,
+          "text": "Surface scratches and pits on metal specimens are characterized using a scanning electron microscope in a laboratory. Images are analyzed offline on a workstation.",
+          "group_id": "visual_inspection",
+          "query": "用生产线相机检测金属零件表面的划痕和凹坑，并在边缘设备上实时运行。",
+          "tokens_before_truncation": 65,
+          "tokens_after_truncation": 65,
+          "truncated": false,
+          "raw_logit": -1.0927734375,
+          "sigmoid_ranking_score_not_probability": 0.2510963818818426
+        },
+        {
+          "id": "B3",
+          "label": "中文：软件程序缺陷检测",
+          "synthetic": true,
+          "source": null,
+          "text": "使用静态分析检测软件程序缺陷，定位源代码中的空指针访问和资源泄漏。",
+          "group_id": "visual_inspection",
+          "query": "用生产线相机检测金属零件表面的划痕和凹坑，并在边缘设备上实时运行。",
+          "tokens_before_truncation": 51,
+          "tokens_after_truncation": 51,
+          "truncated": false,
+          "raw_logit": -9.5234375,
+          "sigmoid_ranking_score_not_probability": 7.311254328107719e-05
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "All six materials are synthetic, not scientific papers.",
+    "Expected relative rankings were declared before inference; no score thresholds were tuned.",
+    "Scores are ranking signals, not success probabilities or evidence of engineering feasibility.",
+    "No OpenAlex or DeepSeek calls; no production app integration.",
+    "Timings apply to these short inputs and batch settings only."
+  ],
+  "probe_total_seconds": 3.952
+}

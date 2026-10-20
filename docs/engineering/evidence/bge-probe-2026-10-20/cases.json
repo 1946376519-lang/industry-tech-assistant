@@ -1,0 +1,26 @@
+{
+  "dataset_type": "synthetic_smoke_test_not_real_papers",
+  "created_before_inference": true,
+  "groups": [
+    {
+      "id": "ventilation",
+      "query": "在不更换现有风机的条件下，降低通风设备噪声，同时维持现有风量。",
+      "expected_order": ["A1", "A2", "A3"],
+      "candidates": [
+        {"id": "A1", "label": "英文：保留风机的管道消声改造", "synthetic": true, "source": null, "text": "A retrofit acoustic liner is inserted into an existing ventilation duct. The design compares noise reduction and airflow loss while retaining the original fan."},
+        {"id": "A2", "label": "中文：风机叶片与气动噪声机理", "synthetic": true, "source": null, "text": "研究轴流风机叶片附近的非定常流动与气动噪声，分析叶片几何变化对噪声产生机制的影响。"},
+        {"id": "A3", "label": "中文：道路交通噪声对居民的影响", "synthetic": true, "source": null, "text": "调查道路交通噪声对附近居民睡眠和主观烦恼程度的影响，并讨论道路隔声屏障。"}
+      ]
+    },
+    {
+      "id": "visual_inspection",
+      "query": "用生产线相机检测金属零件表面的划痕和凹坑，并在边缘设备上实时运行。",
+      "expected_order": ["B1", "B2", "B3"],
+      "candidates": [
+        {"id": "B1", "label": "中文：边缘设备上的金属表面视觉检测", "synthetic": true, "source": null, "text": "使用生产线相机采集金属零件表面图像，以轻量视觉模型识别划痕和凹坑，设计目标是在边缘设备上完成在线检测。"},
+        {"id": "B2", "label": "英文：实验室电镜与离线分析", "synthetic": true, "source": null, "text": "Surface scratches and pits on metal specimens are characterized using a scanning electron microscope in a laboratory. Images are analyzed offline on a workstation."},
+        {"id": "B3", "label": "中文：软件程序缺陷检测", "synthetic": true, "source": null, "text": "使用静态分析检测软件程序缺陷，定位源代码中的空指针访问和资源泄漏。"}
+      ]
+    }
+  ]
+}

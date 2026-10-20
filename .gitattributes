@@ -1,0 +1,2 @@
+# Preserve archived experiment evidence byte for byte across platforms.
+docs/engineering/evidence/** -text whitespace=cr-at-eol
