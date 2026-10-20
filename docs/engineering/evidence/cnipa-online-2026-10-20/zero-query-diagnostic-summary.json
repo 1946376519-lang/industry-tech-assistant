@@ -1,0 +1,110 @@
+{
+  "recorded_at": "2026-10-20T11:36:41.284676+00:00",
+  "results": [
+    {
+      "query": "下压力 汽车",
+      "field": "title",
+      "page": 1,
+      "reported_total": 0,
+      "reported_pages": 0,
+      "upstream_count": 0,
+      "invalid_count": 0,
+      "duplicate_count": 0,
+      "titles": [],
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/chinaip/index.html",
+          "status": 200,
+          "bytes": 22594,
+          "sha256": "99d083803bf000bef69cfbb561af6ba5bbdf1f7afa32c8399e51b9f55ef3823f",
+          "source_count_marker": null
+        },
+        {
+          "method": "POST",
+          "path": "/search!doOverviewSearch4Index.action",
+          "status": 200,
+          "bytes": 44777,
+          "sha256": "8f172c0d4c373d95bd7476b5edd5ac82bdd6c3e565fee846dc09fc5e96496c84",
+          "source_count_marker": 0
+        }
+      ]
+    },
+    {
+      "query": "下压力",
+      "field": "title",
+      "page": 1,
+      "reported_total": 628,
+      "reported_pages": 63,
+      "upstream_count": 10,
+      "invalid_count": 0,
+      "duplicate_count": 0,
+      "titles": [
+        {
+          "publication_number": "CN102278150A",
+          "title": "滑压运行机组AGC方式下压力定值优化控制方法"
+        },
+        {
+          "publication_number": "CN117428986A",
+          "title": "一种自动调节下压力的海绵连续发泡压顶装置"
+        },
+        {
+          "publication_number": "CN122041002A",
+          "title": "穿越活动断裂带的地下压力管道"
+        },
+        {
+          "publication_number": "CN122055237A",
+          "title": "具柔性部分的水平预清洁2级下压力机构"
+        },
+        {
+          "publication_number": "CN115217465A",
+          "title": "一种利用电磁波无线传输的井下压力计"
+        },
+        {
+          "publication_number": "CN121849250A",
+          "title": "具有设置有偏转器的下压力翼部的道路车辆"
+        },
+        {
+          "publication_number": "CN105089640A",
+          "title": "井下压力温度连续监测系统及井下压力温度连续监测方法"
+        },
+        {
+          "publication_number": "CN116733793A",
+          "title": "一种机组在检修工况下压力油罐压力在线整定方法"
+        },
+        {
+          "publication_number": "CN104215386A",
+          "title": "一种限位式膜片导向的水下压力传感器"
+        },
+        {
+          "publication_number": "CN105835964A",
+          "title": "控制具有活动的升力和下压力产生气动系统的车辆的方法"
+        }
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/chinaip/index.html",
+          "status": 200,
+          "bytes": 22594,
+          "sha256": "99d083803bf000bef69cfbb561af6ba5bbdf1f7afa32c8399e51b9f55ef3823f",
+          "source_count_marker": null
+        },
+        {
+          "method": "POST",
+          "path": "/search!doOverviewSearch4Index.action",
+          "status": 200,
+          "bytes": 82217,
+          "sha256": "6957240eed4b324a3865f755fab6372cac38c06c9fc0cd15371e91a2fef08306",
+          "source_count_marker": 628
+        }
+      ]
+    }
+  ],
+  "deepseek_calls": 0,
+  "bge_inferences": 0,
+  "openalex_calls": 0,
+  "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+  "scope": "Read-only diagnostic; no user page mutation or production code change",
+  "interpretation_limit": "The client submits the full keyword string unchanged; server whitespace tokenization/Boolean semantics are unverified. Broad count is not a count of automotive-relevant patents."
+}
