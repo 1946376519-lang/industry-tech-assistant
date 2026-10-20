@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-20T11:06:55.921401+00:00",
+  "status": "single-patent online search, detail and embedded text extraction verified; not product integration",
+  "official_entry": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+  "query": "名称=电机散热",
+  "database_reported_hits": 2123,
+  "retrieved_result_page_records": 10,
+  "publication_number": "CN122890784A",
+  "title": "一种新能源车及其轮毂电机散热结构",
+  "extraction_method": "parse JavaScript return string literals using ast.literal_eval only, never execute JavaScript; wrap fragments and parse with ElementTree",
+  "claims": {
+    "count": 10,
+    "first_id": "cl0001",
+    "last_id": "cl0010",
+    "sequential_numbers": true,
+    "plain_characters": 2115,
+    "source_xml_sha256": "4662ebf979954341c709b97838af04dd861940674716bf8fb614a83de8fa2127"
+  },
+  "description": {
+    "paragraph_elements": 53,
+    "numbered_paragraphs": 48,
+    "first_number": "0001",
+    "last_number": "0048",
+    "first_id": "p0001",
+    "last_id": "p0053",
+    "sequential_numbers": true,
+    "headings": [
+      "技术领域",
+      "背景技术",
+      "发明内容",
+      "附图说明",
+      "具体实施方式"
+    ],
+    "plain_characters": 7401,
+    "source_xml_sha256": "4f4048bb81c3e0892315ea6c6b4488ebed5145b631641e1592f367b66305f0ba"
+  },
+  "raw_detail_sha256": "37c39d723280dd459468e99ef387e59b1c0532d91bf03d470aa21f8e4d96a3a1",
+  "scope_limits": [
+    "only current first page and one detail; no pagination/coverage measurement",
+    "no PDF or drawing comparison",
+    "no long-term stability or public API authorization conclusion",
+    "fresh anonymous sessions only; no login/captcha solving/model call"
+  ],
+  "explicit_http_probe_requests": 21,
+  "explicit_search_form_posts": 3,
+  "explicit_detail_form_posts": 1,
+  "business_call_boundary": "Browser query action timed out; whether it emitted another query is not independently known. Browser asset requests and official documentation reads are not included in these explicit HTTP counts.",
+  "model_calls": {
+    "deepseek": 0,
+    "bge_inference": 0,
+    "openalex_business_search": 0
+  },
+  "user_manual_observation": "User reported PSS Disclaimer blank in ordinary browser screenshot, then confirmed industry platform returned patents and allowed detail opening.",
+  "independent_review": "Offline reviewer independently parsed both XML strings and confirmed agreement with rendered-content divs, sequential claims/paragraphs and no obvious response truncation; no extra network/model call."
+}

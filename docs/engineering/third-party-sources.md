@@ -35,6 +35,36 @@
 | [Semantic Scholar](https://www.semanticscholar.org/product/api) | 同次探测返回 HTTP 429 | 未接入；不能以受限返回解释为数据质量不足 |
 | [ScholarQA](https://github.com/allenai/ai2-scholarqa-lib)、[PaperQA](https://github.com/Future-House/paper-qa)、[Docling](https://github.com/docling-project/docling) | 仅工程候选调研，无整包采用 | 不列为已集成模块；未来采用前分别固定版本、核验代码和依赖许可并记录改动 |
 
+### 2026-10-20 专利数据源候选（仅调研，均未接入）
+
+| 来源 | 官方确认与候选用途 | 未采用边界 |
+| --- | --- | --- |
+| [EPO OPS](https://www.epo.org/en/searching-for-patents/data/web-services/ops)；[当前官网链接的v1.3.20指南，第61页](https://link.epo.org/web/searching-for-patents/data/en-ops-v3.2-documentation-version-1.3.20.pdf#page=61) | REST/XML、OAuth；免费4GB/周；可作为全球专利标题/摘要在线候选源 | 未注册、未测试业务接口、未引入示例代码。一次范围最多100条、单查询最多2000条；当前全文服务受理局名单未列CN，不能承诺中国说明书/权利要求覆盖 |
+| [CNIPA知识产权数据使用手册及开放目录，第33–35页](https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=ac2074de2761499d85c09041a6513d87.pdf&showname=知识产权数据使用手册及开放目录.pdf) | 官方描述自然人或企事业单位注册后免费批量下载；中国开放目录含著录、全文文本/图像和法律状态等，适合评估中文专题库 | 本轮没有下载专利数据；不能将批量下载描述为已验证的免费公众检索API；历史范围、更新及时性与样本字段需后续实测 |
+| [智慧芽OpenAPI](https://www.zhihuiya.com/api) | 正式商业API及Excel/JSON数据包，按年/调用次数或导出字段与数量收费 | 未取得报价、账号或API许可；学校网页订阅不推定包含接口、缓存和对外展示授权 |
+| [Lens Patent and Scholar API](https://support.lens.org/knowledge-base/lens-patent-and-scholar-api/) | 官方页更新2026-05-21；人工审批，试用获批起14天，持续服务另有付费方案 | 未申请；不能承诺立即开通、永久免费或以网页账号替代API授权 |
+| [Google Patents Public Datasets](https://cloud.google.com/blog/topics/public-datasets/google-patents-public-datasets-connecting-public-paid-and-private-patent-data)；[BigQuery公开数据访问说明](https://docs.cloud.google.com/bigquery/public-data)；[Google示例仓库](https://github.com/google/patents-public-data) | BigQuery/SQL方式访问公开专利数据，适合后续批量分析；需云项目并核对查询额度与费用 | 未查询表或核验当前数据更新时间，不称为普通Google Patents网页检索API；示例仓库2026-04-18已归档，未复用代码 |
+
+本次只是选型证据，未改变现有OpenAlex论文检索能力；无专利业务API、DeepSeek或BGE推理调用。具体边界见开发日志D014。
+
+### 2026-10-20 中国专利全文相关GitHub项目核查（源码只读，均未采用）
+
+| 项目与固定commit | 许可及最近提交日期 | 核实的用途与限制 |
+| --- | --- | --- |
+| [CNIPA-AI/patent-data-parser](https://github.com/CNIPA-AI/patent-data-parser/tree/011928fed6c862c7d35309ebd0dd9dd2775841d5) | MIT；2026-04-08 | 本地XML解析参考，不提供下载器；指定说明书节点映射，toFlatJSON没有description，不能照示例导出后称全文已入库。测试脚本是内嵌样例运行，无真实多来源兼容性结论；不能因名称推定国知局官方出品 |
+| [chenxiaomon/cnipa-patent-collector](https://github.com/chenxiaomon/cnipa-patent-collector/tree/5fdf4e0e7f379fbb54a17adb0cb7d9c714f9e4cb) | 未发现LICENSE；2026-09-19 | 著录、代理、发文列表及费用采集，无说明书/权利要求链路；依赖人工登录、桌面与代理。仓库CI通过不证明当前线上链路可用，未在本机运行 |
+| [hhhhhhhyq/cnipa-patent-crawler](https://github.com/hhhhhhhyq/cnipa-patent-crawler/tree/f87c8dccb939f20ccd74799bbd87187ff0f5312e) | 未发现LICENSE；2026-06-17 | getResults列表记录及摘要，没有说明书/权利要求；复用登录浏览器和页面结构，无独立测试/CI证据。公开可读不等于已有代码复用许可 |
+| [deeparchi-ai/patent-mcp-server](https://github.com/deeparchi-ai/patent-mcp-server/tree/72498bef1417c6b846d8c6e41f4ee5ed0f019524) | MIT；2026-09-30 | Google Patents/BigQuery路线，非CNIPA直接接口；[源码](https://github.com/deeparchi-ai/patent-mcp-server/blob/72498bef1417c6b846d8c6e41f4ee5ed0f019524/src/web/google_patents.py#L548)权利要求获取优先Firecrawl外部API、部分路径有静态回退，默认页面语言/en；README免费描述不能替代依赖/可达性/中文说明书实测 |
+| [qingyu0/patent-writer](https://github.com/qingyu0/patent-writer/tree/306f663be4656a43b42e34e3ccbe7d729cd03534) | MIT；2026-07-31 | 全文脚本依赖cnipa_epub_crawler、cnipa_epub_parse；固定commit完整文件树没有这两个模块，也没有提供所引用的相邻patent-disclosure-skill目录，不能视为可独立运行的完整下载器 |
+
+当前优先级以开发日志D015为准：先验证CNIPA本人账户下的真实文本数据包、历史/增量范围及解析，之后再决定复用代码或自编适配。现有系统仍未接入中国专利全文。
+
+### 2026-10-20 官方在线专利流程单例实测（产品仍未接入）
+
+使用者明确优先在线检索，D017实测取代D015中的先取数据包建议。[公共服务平台](https://ggfw.cnipa.gov.cn/homeindex)链接的[重点产业专利平台](https://chinaip.cnipa.gov.cn/chinaip/index.html)已通过自编httpx探针完成正常匿名查询、首件详情和正文结构解析。当前页面/公开脚本仅作为请求字段与呈现结构参考，未执行或引入其代码；没有引入上述GitHub项目。
+
+当前单例CN122890784A包含10项权利要求、48个编号说明书段落；仅验证第一页与一件全文，不代表全部命中、不同文献类型或持续稳定性。PSS与cpquery当前400/空白、epub重置，不能泛化为全部CNIPA服务不可用。实际采用关系仍是“可行性探针已验，生产适配未实施”；无正式公开API授权、分页、全库覆盖或质量评测结论。[脱敏证据](evidence/cnipa-online-2026-10-20/feasibility-summary.json)及开发日志D017记录原始失败、后续成功和调用边界。
+
 ## 四、逐步补录规则
 
 每次新增第三方调用或采用关系，先在[开发日志](development-log.md)记录：**工作流编号 → 调用顺序 → 自编／官方示例适配／第三方库／API → 版本与来源 → 输入类别与数量 → 实际输出与检查 → 未验证边界**。本表同步登记可长期引用的来源与许可状态。
