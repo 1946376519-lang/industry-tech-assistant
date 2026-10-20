@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>企业技术需求助手 · 需求与论文检索</title>
+  <title>企业技术需求助手 · 需求、论文与专利检索</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script type="module" src="/static/app.mjs"></script>
 </head>
@@ -11,7 +11,7 @@
   <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">研</span>企业技术需求助手</a><span class="version">本地工作台 · v0.1</span></header>
   <main>
     <div class="intro"><p class="eyebrow">从产业需求出发</p><h1>先把技术问题，说清楚。</h1><p>整理目标、场景与约束，为后续寻找科研成果建立明确的需求。</p></div>
-    <nav class="steps" aria-label="项目流程"><a class="active" href="#card-heading"><b>01</b> 明确需求</a><a class="active" href="#retrieval-heading"><b>02</b> 科研论文检索</a><span><b>03</b> 技术简报 <small>后续</small></span></nav>
+    <nav class="steps" aria-label="项目流程"><a class="active" href="#card-heading"><b>01</b> 明确需求</a><a class="active" href="#retrieval-heading"><b>02</b> 论文与专利检索</a><span><b>03</b> 技术简报 <small>后续</small></span></nav>
     <div class="workspace">
       <section class="panel input-panel" aria-labelledby="input-heading">
         <div class="section-head"><div><p class="eyebrow">可选辅助</p><h2 id="input-heading">描述你的技术需求</h2></div><span id="config-badge" class="badge">检查配置中</span></div>
@@ -84,7 +84,31 @@
       </div>
       <p id="retrieval-download-status" class="status" role="status" aria-live="polite"></p>
     </section>
-    <footer>当前内容仅保留在本页面，刷新或关闭前请下载保存。<span>论文为候选阅读材料；工况、成本和适用性仍需依据原文核查。技术简报为后续功能。</span></footer>
+    <section class="panel patent-panel" aria-labelledby="patent-heading">
+      <div class="section-head"><div><p class="eyebrow">02 · 从需求寻找阅读材料</p><h2 id="patent-heading">中国专利检索</h2></div><a class="patent-jump" href="#retrieval-heading">查看论文检索</a></div>
+      <p class="help">从国家知识产权局重点产业专利信息服务平台，按名称或摘要检索普通关键字。每次只获取 1 页、每页最多 10 条；最多主动获取 500 页、5,000 条记录。需要时再读取单条专利的中文权利要求和说明书。</p>
+      <fieldset id="patent-fields"><legend class="sr-only">专利检索输入</legend>
+        <div class="patent-input-grid">
+          <div><label for="patent-field">检索字段</label><select id="patent-field" aria-label="专利检索字段"><option value="title">名称</option><option value="abstract">摘要</option></select></div>
+          <div><label for="patent-query">专利检索词</label><textarea id="patent-query" aria-label="专利检索词" rows="2" aria-describedby="patent-query-help patent-query-count" placeholder="例如：风机 降噪"></textarea><div class="input-meta"><span id="patent-query-help">1–100 字符普通关键字，不支持检索表达式；内容不会自动截断。</span><span id="patent-query-count">0 / 100 字符</span></div></div>
+        </div>
+        <div class="search-action"><button id="search-patents" class="primary" type="button">检索专利</button><p class="help">只向官方来源发送所选字段和当前专利检索词。需求卡只保存在本页的检索快照中。专利候选按来源原序展示。</p></div>
+      </fieldset>
+      <p id="patent-status" class="status" role="status" aria-live="polite"></p>
+      <p id="patent-stale" class="review-note" hidden>专利检索词、字段或需求卡已变化。下方仍是此前记录；继续获取和读取全文沿用记录中的原始查询，请核对快照。</p>
+      <div id="patent-results" class="patent-results" hidden>
+        <div class="section-head result-header"><h3 id="patent-result-heading">本次专利检索记录</h3><button id="download-patents" class="secondary" type="button" disabled>下载专利检索记录</button></div>
+        <p id="patent-basis" class="help result-basis"></p>
+        <p id="patent-summary" class="help"></p>
+        <p id="patent-coverage" class="coverage-note"></p>
+        <ul id="patent-warnings" class="patent-warnings" hidden></ul>
+        <details id="patent-snapshot"><summary>查看专利检索的查询与需求快照</summary><h4>实际检索字段、检索词与时间</h4><pre id="patent-query-snapshot"></pre><h4>点击检索时的需求卡</h4><pre id="patent-demand-snapshot"></pre></details>
+        <div class="patent-pagination"><button id="patent-prev" class="secondary" type="button" disabled>查看已获取的上一页</button><p id="patent-page-status" class="help" aria-live="polite"></p><button id="patent-next" class="secondary" type="button" disabled>继续获取下一页</button></div>
+        <div id="patent-list" class="patent-list"></div>
+      </div>
+      <p id="patent-download-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer>当前内容仅保留在本页面，刷新或关闭前请下载保存。<span>论文与专利为候选阅读材料；工况、成本和适用性仍需依据原文核查。技术简报为后续功能。</span></footer>
   </main>
 </body>
 </html>

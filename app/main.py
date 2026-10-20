@@ -9,9 +9,11 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings, load_settings
+from app.cnipa import fetch_patent_fulltext, search_patents
 from app.deepseek import GenerationError, generate_card
 from app.models import DemandInput, ModelRun
 from app.paper_models import PaperSearchInput, SearchNeed, RetrievalError
+from app.patent_models import PatentFulltextInput, PatentSearchInput
 from app.retrieval import retrieval_status, search_papers
 from app.search_plans import generate_search_plan
 
@@ -24,6 +26,7 @@ def create_app(
     transport: httpx.AsyncBaseTransport | None = None,
     openalex_transport: httpx.AsyncBaseTransport | None = None,
     reranker_transport: httpx.AsyncBaseTransport | None = None,
+    cnipa_transport: httpx.AsyncBaseTransport | None = None,
 ) -> FastAPI:
     settings = settings if settings is not None else load_settings()
     app = FastAPI(title="企业技术需求助手", docs_url=None, redoc_url=None)
@@ -46,6 +49,8 @@ def create_app(
         messages = {
             '/api/papers/search': '检索词须为1至200字符，匹配需求须为1至600字符，且不含额外字段。',
             '/api/search-plans': '技术问题须为1至2000字符；其余每类最多20条、每条1至500字符，合计不超过10000字符。',
+            '/api/patents/search': '专利检索词须为1至100字符的普通关键词，字段限名称或摘要，页码为1至500；请勿输入检索表达式或额外字段。',
+            '/api/patents/fulltext': '请提供有效的原检索词、字段、页码、候选位置与中国专利公开号。',
         }
         return JSONResponse(status_code=422, content={"error": {
             "code": "invalid_input", "message": messages.get(request.url.path, "请输入非空需求描述，最多 6,000 字符。")}})
@@ -81,5 +86,13 @@ def create_app(
             return StreamingResponse(lines(), media_type='application/x-ndjson',
                                      headers={'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no'})
         return await search_papers(body, settings, openalex_transport, reranker_transport)
+
+    @app.post('/api/patents/search')
+    async def patents_search(body: PatentSearchInput):
+        return await search_patents(body, cnipa_transport)
+
+    @app.post('/api/patents/fulltext')
+    async def patents_fulltext(body: PatentFulltextInput):
+        return await fetch_patent_fulltext(body, cnipa_transport)
 
     return app
