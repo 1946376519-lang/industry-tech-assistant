@@ -1,0 +1,455 @@
+{
+  "recorded_date": "2026-10-20",
+  "timezone": "Asia/Shanghai",
+  "public_need": "下压力 汽车",
+  "plan": {
+    "technical_concepts": [
+      "下压力"
+    ],
+    "application_contexts": [
+      "汽车"
+    ],
+    "expansion_terms": [
+      "气动下压力",
+      "空气动力学套件",
+      "尾翼",
+      "扩散器",
+      "底盘气流",
+      "负升力"
+    ],
+    "ranking_query": "请检索与汽车下压力相关的专利，重点关注通过空气动力学设计产生下压力的技术方案，并按与汽车应用场景的相关性排序。",
+    "explanation_zh": "以上仅基于“下压力”和“汽车”两个输入给出的检索思路建议，并非实际检索结果，也不代表已找到相关专利或解决方案。技术概念与应用场景已作区分：下压力用于检索，汽车留作相关性排序。expansion_terms 中的气动下压力、空气动力学套件、尾翼等仅为需要人工核对的扩展假设，未经证实。建议使用时人工确认关键词同义表达与分类号范围，并结合名称与摘要字段交叉验证，检索结果需进一步筛选。",
+    "model": "deepseek-flash",
+    "generated_at": "2026-10-20T11:52:18.897438+00:00",
+    "queries": [
+      {
+        "query": "下压力",
+        "field": "title",
+        "rationale": "直接使用用户给出的核心技术概念，优先在专利名称中定位与下压力相关的方案，范围较宽，适合作为第一轮检索。"
+      },
+      {
+        "query": "下压力",
+        "field": "abstract",
+        "rationale": "在摘要字段检索下压力，可覆盖名称未直接提下压力但摘要中记载该技术效果的专利，弥补名称检索的遗漏。"
+      },
+      {
+        "query": "空气动力学",
+        "field": "abstract",
+        "rationale": "下压力通常源于整车空气动力学设计，用更上位的同义概念扩展检索范围，可发现以下压力为目标的空气动力学方案。"
+      },
+      {
+        "query": "尾翼",
+        "field": "title",
+        "rationale": "尾翼是产生下压力的典型部件之一，作为候选同义词从部件角度检索，便于后续结合汽车场景做相关性排序。"
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "round": 1,
+      "unique_candidates": 39,
+      "origin_count": 40,
+      "groups": {
+        "below_threshold": 37,
+        "supplementary": 2
+      },
+      "scored_count": 39,
+      "truncated_count": 0,
+      "score_batches": 2,
+      "model_duration_ms": 467.1121999854222,
+      "routes": [
+        {
+          "query": "下压力",
+          "field": "title",
+          "received_pages": 1,
+          "reported_total_initial": 628,
+          "reported_total_latest": 628,
+          "reported_pages_initial": 63,
+          "reported_pages_latest": 63,
+          "count_changed": false,
+          "upstream_count": 10,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        },
+        {
+          "query": "下压力",
+          "field": "abstract",
+          "received_pages": 1,
+          "reported_total_initial": 15322,
+          "reported_total_latest": 15322,
+          "reported_pages_initial": 1533,
+          "reported_pages_latest": 1533,
+          "count_changed": false,
+          "upstream_count": 10,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        },
+        {
+          "query": "空气动力学",
+          "field": "abstract",
+          "received_pages": 1,
+          "reported_total_initial": 6222,
+          "reported_total_latest": 6222,
+          "reported_pages_initial": 623,
+          "reported_pages_latest": 623,
+          "count_changed": false,
+          "upstream_count": 10,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        },
+        {
+          "query": "尾翼",
+          "field": "title",
+          "received_pages": 1,
+          "reported_total_initial": 4398,
+          "reported_total_latest": 4398,
+          "reported_pages_initial": 440,
+          "reported_pages_latest": 440,
+          "count_changed": false,
+          "upstream_count": 10,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        }
+      ],
+      "resource_limits": {
+        "page_limit": 500,
+        "raw_position_limit": 5000,
+        "pages": 4,
+        "raw": 40
+      },
+      "download_sha256": "e0a1fff11cc2201659b86949995e3c1bc322e1285d0d3b4b4be320a7b78b66cf"
+    },
+    {
+      "round": 2,
+      "unique_candidates": 79,
+      "origin_count": 80,
+      "groups": {
+        "below_threshold": 74,
+        "supplementary": 5
+      },
+      "scored_count": 79,
+      "truncated_count": 0,
+      "score_batches": 4,
+      "model_duration_ms": 890.1581999380141,
+      "routes": [
+        {
+          "query": "下压力",
+          "field": "title",
+          "received_pages": 2,
+          "reported_total_initial": 628,
+          "reported_total_latest": 628,
+          "reported_pages_initial": 63,
+          "reported_pages_latest": 63,
+          "count_changed": false,
+          "upstream_count": 20,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        },
+        {
+          "query": "下压力",
+          "field": "abstract",
+          "received_pages": 2,
+          "reported_total_initial": 15322,
+          "reported_total_latest": 15322,
+          "reported_pages_initial": 1533,
+          "reported_pages_latest": 1533,
+          "count_changed": false,
+          "upstream_count": 20,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        },
+        {
+          "query": "空气动力学",
+          "field": "abstract",
+          "received_pages": 2,
+          "reported_total_initial": 6222,
+          "reported_total_latest": 6222,
+          "reported_pages_initial": 623,
+          "reported_pages_latest": 623,
+          "count_changed": false,
+          "upstream_count": 20,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        },
+        {
+          "query": "尾翼",
+          "field": "title",
+          "received_pages": 2,
+          "reported_total_initial": 4398,
+          "reported_total_latest": 4398,
+          "reported_pages_initial": 440,
+          "reported_pages_latest": 440,
+          "count_changed": false,
+          "upstream_count": 20,
+          "invalid_count": 0,
+          "duplicate_count": 0,
+          "has_next": true
+        }
+      ],
+      "resource_limits": {
+        "page_limit": 500,
+        "raw_position_limit": 5000,
+        "pages": 8,
+        "raw": 80
+      },
+      "download_sha256": "ca9fe0ec2f82a3f69073472fa686c14575ca41769596378507143bc09d8f66eb"
+    }
+  ],
+  "fulltext": {
+    "publication_number": "CN105835964A",
+    "query": "下压力",
+    "field": "title",
+    "page": 1,
+    "position": 9,
+    "retrieved_at": "2026-10-20T11:56:04.547647+00:00",
+    "status": "available",
+    "missing_sections": []
+  },
+  "fulltext_counts": {
+    "claims": 10,
+    "description": 67,
+    "numbered_description": 67
+  },
+  "score_model": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "device": "cuda:0",
+    "max_length": 512,
+    "query_max_tokens": 192,
+    "batch_size": 3,
+    "dtype": "float16",
+    "duration_ms": 372.49450001399964
+  },
+  "calls": {
+    "deepseek": 1,
+    "cnipa_http": 23,
+    "cnipa_get": 9,
+    "cnipa_post": 14,
+    "bge_inference_requests": 4,
+    "bge_health_checks": 1,
+    "openalex": 0
+  },
+  "request_evidence": [
+    {
+      "time": "2026-10-20T11:52:07.924547+00:00",
+      "provider": "bge",
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:52:16.127416+00:00",
+      "provider": "deepseek",
+      "method": "POST",
+      "path": "/chat/completions",
+      "status": 200,
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 379,
+        "completion_tokens": 367,
+        "total_tokens": 746
+      }
+    },
+    {
+      "time": "2026-10-20T11:52:54.037856+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:52:54.153130+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:52:57.116597+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:52:57.128589+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:53:03.001360+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:53:03.025308+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:53:08.447181+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:53:08.467675+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:53:11.784590+00:00",
+      "provider": "bge",
+      "method": "POST",
+      "path": "/rerank",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:53:12.179140+00:00",
+      "provider": "bge",
+      "method": "POST",
+      "path": "/rerank",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:54:55.940057+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:54:56.058582+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:54:58.944415+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:02.036620+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:02.066887+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:05.042990+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:07.964769+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:07.987939+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:10.822679+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:13.691129+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:13.718981+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:16.736858+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:19.565424+00:00",
+      "provider": "bge",
+      "method": "POST",
+      "path": "/rerank",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:19.918204+00:00",
+      "provider": "bge",
+      "method": "POST",
+      "path": "/rerank",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:56.895318+00:00",
+      "provider": "cnipa",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:55:57.087677+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:56:00.804386+00:00",
+      "provider": "cnipa",
+      "method": "POST",
+      "path": "/search!doDetailSearch.action",
+      "status": 200
+    }
+  ],
+  "limits": [
+    "Only two pages of each generated route and one selected fulltext tested live.",
+    "No relevance gold standard, patent threshold calibration, corpus completeness or industrial effect evaluation.",
+    "Both rounds have zero recommended; supplementary only. No score adjustment to manufacture recommendations."
+  ]
+}

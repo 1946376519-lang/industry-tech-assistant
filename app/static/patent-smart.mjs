@@ -1,0 +1,117 @@
+import {createSmartState,editSmartInput,syncSmartDemand,applySmartPlan,beginSmartRound,nextSmartRoute,acceptSmartPage,failSmartRoute,finishSmartRound,
+ acceptSmartScores,failSmartScores,smartGroups,smartLimits,isSmartStale,beginSmartFulltext,smartFulltextPayload,acceptSmartFulltext,failSmartFulltext,buildSmartExport} from './patent-smart-state.mjs';
+import {PATENT_SOURCE} from './patent-state.mjs';
+const $=id=>document.getElementById(id);
+const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
+const fieldName=field=>field==='abstract'?'摘要':'名称';
+const statusName=status=>({available:'中文全文可用',partial:'中文全文部分可用',unavailable:'中文全文不可用'}[status]||'中文全文尚未读取');
+export function initPatentSmart({getDraft,isBusy,setBusy}) {
+ let state=createSmartState(getDraft()),locked=false,action=null,controller=null,stopped=false;
+ const shown={recommended:10,supplementary:10,unscored:10};
+ function message(text,kind=''){$('patent-smart-status').textContent=text;$('patent-smart-status').className=`status ${kind}`;}
+ function setLocked(value) {
+  locked=value;$('patent-smart-fields').disabled=value;
+  $('patent-smart-stop').hidden=!['search','ranking'].includes(action);$('patent-smart-stop').disabled=!action||stopped;
+  const record=state.record,limits=record?smartLimits(record):{pages:0,raw:0};
+  $('patent-smart-more').disabled=value||!record||limits.pages>=500||limits.raw>=5000||!record.routes.some(r=>!r.search_state?.record||r.search_state.record.has_next);
+  $('patent-smart-rerank').disabled=value||!record?.records.some(r=>r.score===null&&r.abstract);
+  $('patent-smart-download').disabled=!record;
+  for(const button of $('patent-smart-results').querySelectorAll('button[data-fulltext]'))button.disabled=value;
+ }
+ function renderIdentity(){$('patent-smart-stale').hidden=!isSmartStale(state);}
+ function inputsFromState(){
+  $('patent-smart-need').value=state.need;$('patent-smart-ranking').value=state.ranking_query;
+  for(let i=0;i<4;i++){$(`patent-smart-query-${i+1}`).value=state.queries[i]?.query||'';$(`patent-smart-field-${i+1}`).value=state.queries[i]?.field||'title';}
+ }
+ function updateDemand(draft){state=syncSmartDemand(state,draft);$('patent-smart-need').value=state.need;$('patent-smart-ranking').value=state.ranking_query;renderIdentity();}
+ async function request(url,payload,timeout) {
+  if(stopped)throw Error('用户停止');
+  controller=new AbortController();const active=controller;
+  const timer=setTimeout(()=>active.abort(),timeout);
+  try {
+   const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:active.signal});
+   let body;try{body=await response.json();}catch{throw Error('本地服务返回了无法读取的数据。');}
+   if(!response.ok)throw Error(body.error?.message||'请求失败，请稍后主动重试。');return body;
+  }catch(error){if(stopped)throw Error('用户停止');if(active.signal.aborted)throw Error('请求超时，请稍后主动重试');throw error;}
+  finally{clearTimeout(timer);if(controller===active)controller=null;}
+ }
+ function start(kind){action=kind;stopped=false;setBusy(true);setLocked(true);}
+ function end(){controller=null;action=null;stopped=false;setBusy(false);setLocked(false);}
+ function section(label,parts){
+  const details=node('details',undefined,'patent-text-section');details.append(node('summary',`${label}（${parts.length} 段）`));
+  if(!parts.length)details.append(node('p',`本次未取得${label}。`,'patent-warning'));
+  for(const part of parts){const p=node('div',undefined,'patent-paragraph');p.dataset.sectionId=part.id;p.append(node('p',`段落编号：${part.number??'未提供'} · 原始标识：${part.id}`,'patent-paragraph-meta'),node('p',part.text,'patent-text'));details.append(p);}return details;
+ }
+ function card(row) {
+  const article=node('article',undefined,'patent-smart-card patent-card');article.dataset.publication=row.publication_number;
+  const heading=node('div',undefined,'patent-card-heading');heading.append(node('h4',row.title,'patent-title'),node('span',row.score===null?'未评分':`展示分 ${row.score.toFixed(4)}`,'patent-text-status'));article.append(heading);
+  article.append(node('p',`公开号：${row.publication_number} · 申请人：${row.applicants.join('、')||'未提供'}`,'patent-meta'));
+  const origins=node('details');origins.append(node('summary',`查看匹配来源（${row.origins.length} 处）`));
+  for(const origin of row.origins)origins.append(node('p',`${fieldName(origin.field)}：${origin.query} · 第 ${origin.page} 页 · 原始位置 ${origin.position+1} · 来源原序 ${origin.source_rank} · ${origin.retrieved_at}`,'patent-meta'));
+  origins.append(node('p',`IPC：${row.ipc.join('、')||'未提供'} · 公开日：${row.publication_date||'未提供'}`,'patent-meta'));
+  const link=node('a','打开官方检索入口');link.href=PATENT_SOURCE;link.target='_blank';link.rel='noopener noreferrer';origins.append(link);article.append(origins);
+  const abstract=node('details');abstract.append(node('summary','查看摘要'),node('p',row.abstract||'未取得可用摘要。','patent-text'));article.append(abstract);
+  const scoreInfo=node('details');scoreInfo.append(node('summary','查看评分依据'),node('p',`实际匹配需求：${state.record.ranking_query}\n原始分：${row.raw_score??'未评分'}\n展示转换：tanh(raw_score / 2)\n评分状态：${row.unscored_reason||'已评分'}\n截断：${row.truncated?'是':'否'}`,'patent-text'));if(row.passage_used)scoreInfo.append(node('p',row.passage_used,'patent-text'));article.append(scoreInfo);
+  const actions=node('div',undefined,'patent-card-actions');const load=node('button','读取中文全文','secondary');load.type='button';load.dataset.fulltext=row.publication_number;load.addEventListener('click',()=>loadFulltext(row.publication_number));actions.append(load,node('span',statusName(row.fulltext_status),'help'));article.append(actions);
+  if(state.fulltext_errors[row.publication_number])article.append(node('p',`读取失败：${state.fulltext_errors[row.publication_number]}。此前取得的正文仍保留。`,'status error'));
+  const fulltext=state.record.fulltexts_loaded[row.publication_number];if(fulltext){const text=node('div',undefined,'patent-fulltext');text.append(node('p',`${statusName(fulltext.status)} · ${fulltext.retrieved_at}`,'patent-meta'));for(const warning of fulltext.warnings)text.append(node('p',warning,'patent-warning'));if(fulltext.missing_sections.length)text.append(node('p',`未取得：${fulltext.missing_sections.map(s=>({claims:'权利要求',description:'说明书'}[s]||s)).join('、')}`,'patent-warning'));text.append(section('权利要求',fulltext.claims),section('说明书',fulltext.description));article.append(text);}return article;
+ }
+ function render() {
+  renderIdentity();const record=state.record;$('patent-smart-results').hidden=!record;if(!record){setLocked(locked);return;}
+  const groups=smartGroups(state),limits=smartLimits(record);
+  $('patent-smart-summary').textContent=`已接收去重候选 ${record.records.length} 条：推荐 ${groups.recommended.length} 条、补充 ${groups.supplementary.length} 条、未评分 ${groups.unscored.length} 条；低于展示阈值 ${groups.below_threshold.length} 条仅保存在下载中。分页响应 ${limits.pages} 次、累计上游 ${limits.raw} 条。`;
+  const coverage=[node('p','各路报告命中可能重叠，不相加为唯一专利总量；仅审阅已主动获取的页面，不能证明覆盖全部相关专利。')];
+  for(const route of record.routes){const received=route.search_state?.record;const zero=received?.reported_total_latest===0&&received.upstream_count===0;coverage.push(node('p',`${fieldName(route.field)}：${route.query} · ${zero?'已完成查询，来源报告 0 条，未取得专利记录':`已取得 ${received?.received_pages.length||0} 页、${received?.records.length||0} 条；来源首次／最新报告 ${received?.reported_total_initial??'未知'}／${received?.reported_total_latest??'未知'} 条`}${received?.count_changed?'（数量已变化）':''}${route.error?` · 获取失败：${route.error}`:''}`));}
+  for(const reason of record.partial_reasons)coverage.push(node('p',reason));
+  for(const error of record.errors)coverage.push(node('p',error));$('patent-smart-coverage').replaceChildren(...coverage);
+  $('patent-smart-snapshot').textContent=JSON.stringify({need:record.need_snapshot,ranking_query:record.ranking_query,queries:record.query_snapshot,demand:record.demand_snapshot,plan:record.plan_snapshot},null,2);
+  $('patent-smart-models').textContent=JSON.stringify(record.score_batches,null,2);
+  for(const [group,id,button]of [['recommended','patent-smart-list','patent-smart-expand'],['supplementary','patent-smart-supplementary-list','patent-smart-supplementary-more'],['unscored','patent-smart-unscored-list','patent-smart-unscored-more']]){
+   $(id).replaceChildren(...groups[group].slice(0,shown[group]).map(card));$(button).hidden=groups[group].length<=shown[group];
+  }
+  if(!groups.recommended.length)$('patent-smart-list').append(node('p','本批已接收候选中暂无推荐区专利。可查看补充、未评分记录，或审核查询后继续检索。','empty-result'));
+  $('patent-smart-supplementary-count').textContent=`补充候选（${groups.supplementary.length}）`;$('patent-smart-unscored').hidden=!groups.unscored.length;setLocked(locked);
+ }
+ async function rankUnscored() {
+  const ids=(state.record?.records||[]).filter(r=>r.score===null&&r.abstract).map(r=>r.publication_number);
+  for(let i=0;i<ids.length&&!stopped;i+=30){const batch=ids.slice(i,i+30);const records=batch.map(id=>{const row=state.record.records.find(r=>r.publication_number===id);return {publication_number:id,title:row.title,abstract:row.abstract};});message(`正在用本地 BGE 比较 ${i+1}–${Math.min(i+30,ids.length)} 条候选……`);
+   try{const response=await request('/api/patents/rerank',{ranking_query:state.record.ranking_query,records},55000);if(stopped)break;state=acceptSmartScores(state,batch,response);render();}
+   catch(error){state=failSmartScores(state,error.message);render();if(stopped)break;}
+  }
+ }
+ async function search(continuation=false) {
+  if(locked||isBusy())return;updateDemand(getDraft());
+  try{state=beginSmartRound(state,continuation);}catch(error){message(error.message,'error');return;}
+  if(!continuation)for(const group of Object.keys(shown))shown[group]=10;
+  start('search');
+  try {
+   while(!stopped){const route=nextSmartRoute(state);if(!route)break;message(`正在获取${fieldName(route.field)}“${route.query}”第 ${route.page} 页……`);
+    try{const response=await request('/api/patents/search',{query:route.query,field:route.field,page:route.page},65000);if(stopped)break;state=acceptSmartPage(state,response);render();}
+    catch(error){if(stopped)break;state=failSmartRoute(state,error.message);render();}
+   }
+   const committed=state.pending?.committed;state=finishSmartRound(state,stopped?'用户停止多路检索，已接收候选和此前评分保留。':null);render();
+   if(!stopped&&committed)await rankUnscored();
+   if(stopped){if(committed)state=failSmartScores(state,'用户停止多路检索，未完成的评分保留为未评分。');message('已停止，保留此前接收的候选和评分。');}
+   else message(committed?'本轮多路检索与排序处理完成；请核对各路覆盖范围和评分状态。':'本轮未取得有效来源响应；此前记录与快照已保留。',committed?'success':'error');render();
+  }finally{end();}
+ }
+ async function generatePlan(){
+  if(locked||isBusy())return;updateDemand(getDraft());const text=state.need.trim();if(!text||Array.from(text).length>2000){message('请填写 1–2,000 字符技术需求，内容不会自动截断。','error');return;}
+  start('plan');message('正在调用一次 DeepSeek 生成方案，请稍候……');
+  try{state=applySmartPlan(state,await request('/api/patents/plan',{text},65000));inputsFromState();const plan=state.plan;$('patent-smart-plan-details').hidden=false;$('patent-smart-plan-concepts').textContent=`技术概念：${plan.technical_concepts.join('、')||'未提供'}`;$('patent-smart-plan-contexts').textContent=`应用场景：${plan.application_contexts.join('、')||'未提供'}`;$('patent-smart-plan-expansions').textContent=`扩展建议（须人工核对）：${plan.expansion_terms.join('、')||'未提供'}`;$('patent-smart-plan-explanation').textContent=plan.explanation_zh;$('patent-smart-plan-metadata').textContent=`模型：${plan.model} · ${plan.generated_at}`;message('方案已生成。请审核并修改查询，再主动点击“多路检索并排序”。','success');renderIdentity();}
+  catch(error){message(`生成失败：${error.message}。原有输入与记录保留，可手动填写。`,'error');}finally{end();}
+ }
+ async function loadFulltext(id){
+  if(locked||isBusy())return;try{state=beginSmartFulltext(state,id);}catch(error){message(error.message,'error');return;}const payload=smartFulltextPayload(state);start('fulltext');message(`正在读取 ${id} 的中文全文……`);
+  try{state=acceptSmartFulltext(state,await request('/api/patents/fulltext',payload,65000));message(state.fulltext_errors[id]?`读取失败：${state.fulltext_errors[id]}`:`${id}：正文读取完成，请查看缺失部分与原始段落。`,state.fulltext_errors[id]?'error':'success');}
+  catch(error){state=failSmartFulltext(state,error.message);message(`读取失败：${error.message}，候选与此前取得的正文已保留。`,'error');}finally{render();end();}
+ }
+ for(const [id,field]of [['patent-smart-need','need'],['patent-smart-ranking','ranking_query']])$(id).addEventListener('input',()=>{state=editSmartInput(state,field,$(id).value);renderIdentity();});
+ for(let i=1;i<=4;i++)for(const id of [`patent-smart-query-${i}`,`patent-smart-field-${i}`])$(id).addEventListener(id.includes('field')?'change':'input',()=>{state=editSmartInput(state,'queries',Array.from({length:4},(_,j)=>({query:$(`patent-smart-query-${j+1}`).value,field:$(`patent-smart-field-${j+1}`).value})).filter(q=>q.query.trim()));renderIdentity();});
+ $('patent-smart-plan').addEventListener('click',generatePlan);$('patent-smart-search').addEventListener('click',()=>search());$('patent-smart-more').addEventListener('click',()=>search(true));
+ $('patent-smart-stop').addEventListener('click',()=>{stopped=true;controller?.abort();$('patent-smart-stop').disabled=true;message('正在停止，保留已接收的数据……');});
+ $('patent-smart-rerank').addEventListener('click',async()=>{if(locked||isBusy()||!state.record)return;start('ranking');try{await rankUnscored();if(stopped)state=failSmartScores(state,'用户停止评分，候选和此前评分保留。');message(stopped?'已停止评分，候选保留。':'本轮评分处理完成。');render();}finally{end();}});
+ for(const [id,group]of [['patent-smart-expand','recommended'],['patent-smart-supplementary-more','supplementary'],['patent-smart-unscored-more','unscored']])$(id).addEventListener('click',()=>{shown[group]+=20;render();});
+ $('patent-smart-download').addEventListener('click',()=>{try{const now=new Date(),data=buildSmartExport(state,now.toISOString());const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));const link=node('a');link.href=url;link.download=`cnipa-patent-matching-${now.toISOString().replace(/[:.]/g,'-')}.json`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){message(error.message,'error');}});
+ inputsFromState();render();return {updateDemand,setLocked};
+}

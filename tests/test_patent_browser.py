@@ -143,3 +143,23 @@ def test_patent_text_is_safe_and_invalid_query_is_rejected_before_request(page, 
         expect(page.locator('#patent-results')).to_contain_text('<img src=x onerror=')
         assert page.evaluate('window.__patentXss === true') is False
         assert page.locator('a[href^="javascript:"]').count() == 0
+
+
+def test_zero_source_results_are_not_described_as_one_page_of_patents(page, app_server):
+    with app_server(key=False) as (url, _):
+        page.route('**/api/retrieval-status', lambda route: route.fulfill(json={'status': 'unavailable'}))
+
+        def empty(route):
+            body = route.request.post_data_json
+            data = result(body, [])
+            data.update(reported_total=0, reported_pages=0, upstream_count=0, has_next=False)
+            route.fulfill(json=data)
+
+        page.route('**/api/patents/search', empty)
+        page.goto(url)
+        page.locator('#patent-query').fill('下压力 汽车')
+        page.locator('#search-patents').click()
+        expect(page.locator('#patent-summary')).to_contain_text('0')
+        assert '已获取 1 页' not in page.locator('#patent-summary').inner_text()
+        assert '尚未审阅全部命中' not in page.locator('#patent-coverage').inner_text()
+        assert '不重复' not in page.locator('#patent-list').inner_text()

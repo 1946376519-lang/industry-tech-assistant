@@ -1,6 +1,7 @@
 import {createState, setInputText, editCard, buildExport, hasCardContent, applyModelRun} from './card-state.mjs';
 import {initRetrieval} from './retrieval.mjs';
 import {initPatents} from './patents.mjs';
+import {initPatentSmart} from './patent-smart.mjs';
 
 const $ = id => document.getElementById(id);
 let state = createState();
@@ -8,6 +9,7 @@ let configured = false;
 let busy = false;
 let retrieval = null;
 let patents = null;
+let patentSmart = null;
 const groups = [
   ['goals', '目标', '希望改善的指标或结果'], ['contexts', '应用场景', '对象、环境和用途'],
   ['existing_conditions', '已有条件', '已有方法、数据或设备'], ['constraints', '限制条件', '成本、资源、时延等要求'],
@@ -25,6 +27,7 @@ function refreshCardStatus() {
   $('edit-status').textContent = state.edited_by_user ? '人工填写 / 修改 · 请核对后保存' : '未提供的信息不会自动补成事实。';
   retrieval?.updateDemand(state.current_draft);
   patents?.updateDemand(state.current_draft);
+  patentSmart?.updateDemand(state.current_draft);
 }
 
 function setBusy(value) {
@@ -35,6 +38,7 @@ function setBusy(value) {
   $('generate').setAttribute('aria-busy', String(busy));
   retrieval?.setLocked(busy);
   patents?.setLocked(busy);
+  patentSmart?.setLocked(busy);
 }
 
 async function generate(confirmed = false) {
@@ -154,6 +158,7 @@ $('download').addEventListener('click', () => {
 renderLists();
 retrieval = initRetrieval({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
 patents = initPatents({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
+patentSmart = initPatentSmart({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
 fetch('/api/config-status').then(response => {
   if (!response.ok) throw new Error();
   return response.json();

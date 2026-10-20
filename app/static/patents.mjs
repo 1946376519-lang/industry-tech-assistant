@@ -112,14 +112,15 @@ export function initPatents({getDraft, isBusy, setBusy}) {
     renderIdentity();
     if (!record) { setLocked(locked); return; }
     const page = record.received_pages.find(received => received.page === record.current_page);
-    $('patent-summary').textContent = `已获取 ${record.received_pages.length} 页，已接收去重记录 ${record.records.length} 条；来源最新报告命中 ${record.reported_total_latest ?? '未知'} 条、${record.reported_pages_latest ?? '未知'} 页。当前查看第 ${record.current_page} 页。`;
-    $('patent-coverage').textContent = `仅展示已主动获取的页面，尚未审阅全部命中。累计收到上游 ${record.upstream_count} 条，无效 ${record.invalid_count} 条、重复 ${record.duplicate_count} 条。来源命中数量会变化，已接收数量不能证明取全或覆盖全部相关专利。${record.count_changed ? ` 首次报告 ${record.reported_total_initial ?? '未知'} 条，最新报告 ${record.reported_total_latest ?? '未知'} 条，数量已变化，不能确认取全。` : ''}${record.received_pages.length >= 500 || record.records.length >= 5000 ? ' 已达到 500 页 / 5,000 条资源上限。' : ''}`;
-    $('patent-page-status').textContent = `第 ${record.current_page} 页 · 已获取第 1–${record.received_pages.at(-1).page} 页 · 本页获取时间：${page.retrieved_at}`;
+    const zero = record.reported_total_latest === 0 && record.upstream_count === 0;
+    $('patent-summary').textContent = zero ? '来源报告 0 条，未取得专利记录。已收到空结果响应，请核对字段与检索词。' : `已获取 ${record.received_pages.length} 页，已接收去重记录 ${record.records.length} 条；来源最新报告命中 ${record.reported_total_latest ?? '未知'} 条、${record.reported_pages_latest ?? '未知'} 页。当前查看第 ${record.current_page} 页。`;
+    $('patent-coverage').textContent = zero ? '本次查询在当前来源中没有命中，不代表不存在相关专利。可以拆分技术概念与应用场景，审核多路查询后再检索。' : `仅展示已主动获取的页面，尚未审阅全部命中。累计收到上游 ${record.upstream_count} 条，无效 ${record.invalid_count} 条、重复 ${record.duplicate_count} 条。来源命中数量会变化，已接收数量不能证明取全或覆盖全部相关专利。${record.count_changed ? ` 首次报告 ${record.reported_total_initial ?? '未知'} 条，最新报告 ${record.reported_total_latest ?? '未知'} 条，数量已变化，不能确认取全。` : ''}${record.received_pages.length >= 500 || record.records.length >= 5000 ? ' 已达到 500 页 / 5,000 条资源上限。' : ''}`;
+    $('patent-page-status').textContent = zero ? `空结果响应时间：${page.retrieved_at}` : `第 ${record.current_page} 页 · 已获取第 1–${record.received_pages.at(-1).page} 页 · 本页获取时间：${page.retrieved_at}`;
     $('patent-warnings').replaceChildren(...record.warnings.map(warning => node('li', warning)));
     $('patent-warnings').hidden = !record.warnings.length;
     const shown = record.records.filter(record => record.page === state.record.current_page);
     $('patent-list').replaceChildren(...shown.map(patentCard));
-    if (!shown.length) $('patent-list').append(node('p', '本页没有有效且不重复的专利记录。可以核对检索词或查看官方来源。', 'empty-result'));
+    if (!shown.length) $('patent-list').append(node('p', zero ? '本次查询未命中。可以核对检索词或查看官方来源。' : '本页没有有效且不重复的专利记录。可以核对检索词或查看官方来源。', 'empty-result'));
     setLocked(locked);
   }
 

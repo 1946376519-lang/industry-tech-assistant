@@ -86,7 +86,39 @@
     </section>
     <section class="panel patent-panel" aria-labelledby="patent-heading">
       <div class="section-head"><div><p class="eyebrow">02 · 从需求寻找阅读材料</p><h2 id="patent-heading">中国专利检索</h2></div><a class="patent-jump" href="#retrieval-heading">查看论文检索</a></div>
-      <p class="help">从国家知识产权局重点产业专利信息服务平台，按名称或摘要检索普通关键字。每次只获取 1 页、每页最多 10 条；最多主动获取 500 页、5,000 条记录。需要时再读取单条专利的中文权利要求和说明书。</p>
+      <p class="help">从国家知识产权局重点产业专利信息服务平台，按名称或摘要检索普通关键字。多路匹配每轮获取各路 1 页；单组检索每次获取 1 页，每页最多 10 条。累计最多主动获取 500 页、5,000 条记录。需要时再读取单条专利的中文权利要求和说明书。</p>
+      <section class="patent-smart-panel" aria-labelledby="patent-smart-heading">
+        <h3 id="patent-smart-heading">从技术需求寻找相关专利</h3>
+        <p class="help">先拆分技术概念与应用场景，再审核多组查询。每轮主动获取各路一页，合并去重后用本地 BGE 排序；生成方案为可选的单次 DeepSeek 调用。</p>
+        <fieldset id="patent-smart-fields"><legend class="sr-only">多路专利匹配输入</legend>
+          <label for="patent-smart-need">专利技术需求</label><textarea id="patent-smart-need" rows="3" aria-label="专利技术需求" placeholder="例如：希望改善汽车高速行驶时的下压力"></textarea>
+          <div class="search-action"><button id="patent-smart-plan" class="secondary" type="button">生成专利检索方案</button><p class="help">也可直接填写下方查询和匹配需求。方案生成后，请核对词义、扩展词和检索字段。</p></div>
+          <details id="patent-smart-plan-details" hidden open><summary>查看概念、场景与扩展建议</summary><p id="patent-smart-plan-concepts" class="help"></p><p id="patent-smart-plan-contexts" class="help"></p><p id="patent-smart-plan-expansions" class="help"></p><p id="patent-smart-plan-explanation" class="help"></p><p id="patent-smart-plan-metadata" class="help"></p></details>
+          <div class="patent-smart-queries">
+            <div class="patent-smart-query"><label>专利查询词 1<input id="patent-smart-query-1" aria-label="专利查询词 1" type="text"></label><label>专利查询字段 1<select id="patent-smart-field-1" aria-label="专利查询字段 1"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+            <div class="patent-smart-query"><label>专利查询词 2<input id="patent-smart-query-2" aria-label="专利查询词 2" type="text"></label><label>专利查询字段 2<select id="patent-smart-field-2" aria-label="专利查询字段 2"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+            <div class="patent-smart-query"><label>专利查询词 3<input id="patent-smart-query-3" aria-label="专利查询词 3" type="text"></label><label>专利查询字段 3<select id="patent-smart-field-3" aria-label="专利查询字段 3"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+            <div class="patent-smart-query"><label>专利查询词 4<input id="patent-smart-query-4" aria-label="专利查询词 4" type="text"></label><label>专利查询字段 4<select id="patent-smart-field-4" aria-label="专利查询字段 4"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+          </div>
+          <p class="help">最多 4 路不同的名称／摘要普通关键字查询，每路 1–100 字符；留空的行不参与检索。概念用于扩大召回，应用场景可在下方匹配需求中保留。</p>
+          <label for="patent-smart-ranking">专利匹配需求</label><textarea id="patent-smart-ranking" aria-label="专利匹配需求" rows="4" placeholder="技术对象、目标、应用场景与关键约束"></textarea><p class="help">1–600 字符，本地模型另有 192 token 上限。默认只组合需求卡已知信息；人工输入不会自动截断。</p>
+          <div class="search-action"><button id="patent-smart-search" class="primary" type="button">多路检索并排序</button></div>
+        </fieldset>
+        <button id="patent-smart-stop" class="secondary" type="button" hidden>停止多路检索</button>
+        <p id="patent-smart-status" class="status" role="status" aria-live="polite"></p>
+        <p id="patent-smart-stale" class="review-note" hidden>输入或需求卡已变化。下方保留此前快照；继续获取和读取全文沿用原始查询与匹配需求。</p>
+        <div id="patent-smart-results" class="patent-results" hidden>
+          <div class="section-head result-header"><h3>多路专利匹配记录</h3><button id="patent-smart-download" class="secondary" type="button" disabled>下载多路专利记录</button></div>
+          <p id="patent-smart-summary" class="help"></p><div id="patent-smart-coverage" class="coverage-note"></div>
+          <details><summary>查看输入快照与模型批次</summary><pre id="patent-smart-snapshot"></pre><pre id="patent-smart-models"></pre></details>
+          <p class="score-note">展示分 −1 到 1，仅表示本次主题相关性和阅读优先级；分区阈值未经真实专利校准，不能解释为技术成功概率、可实施结论或专利法律判断。</p>
+          <section class="paper-group"><h3>优先阅读 · 推荐区</h3><p class="help">展示分 [0, 1]，默认显示前 10 条，可继续展开。</p><div id="patent-smart-list" class="patent-list"></div><button id="patent-smart-expand" class="secondary" type="button" hidden>展开更多推荐</button></section>
+          <details id="patent-smart-supplementary" class="paper-group"><summary id="patent-smart-supplementary-count">补充候选（0）</summary><p class="help">展示分 [−0.5, 0)，用于补充阅读。</p><div id="patent-smart-supplementary-list" class="patent-list"></div><button id="patent-smart-supplementary-more" class="secondary" type="button" hidden>显示更多补充候选</button></details>
+          <section id="patent-smart-unscored" class="paper-group" hidden><h3>未评分候选</h3><p class="help">缺少摘要或评分未完成，未评分不代表不相关。</p><div id="patent-smart-unscored-list" class="patent-list"></div><button id="patent-smart-unscored-more" class="secondary" type="button" hidden>显示更多未评分候选</button></section>
+          <div class="search-action"><button id="patent-smart-more" class="secondary" type="button" disabled>继续获取各路下一页</button><button id="patent-smart-rerank" class="secondary" type="button" disabled>重试未完成评分</button></div>
+        </div>
+      </section>
+      <h3 class="patent-basic-heading">单组关键字检索</h3>
       <fieldset id="patent-fields"><legend class="sr-only">专利检索输入</legend>
         <div class="patent-input-grid">
           <div><label for="patent-field">检索字段</label><select id="patent-field" aria-label="专利检索字段"><option value="title">名称</option><option value="abstract">摘要</option></select></div>
