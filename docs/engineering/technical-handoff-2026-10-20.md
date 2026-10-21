@@ -64,4 +64,4 @@ BGE分数是阅读优先信号，不是技术成功概率；用户指定阈值�
 
 项目书可写：**项目已构建企业技术需求驱动的论文、专利候选获取与开源BGE重排原型，并实现可追溯的单件专利证据卡，支持原文定位、人工核对和版本导出；后续研究跨材料证据综合与产业技术简报。**不将通用模型、分数转换或逐字匹配单独包装为原创算法。
 
-[持续开发日志](development-log.md) · [原文编号与分批复核](../verification/evidence-units.md) · [质量评测](../verification/evidence-evaluation.md) · [专利证据卡验证](../verification/patent-evidence.md) · [多路专利验证](../verification/patent-matching.md) · [论文检索验证](../verification/paper-search.md)
+[团队版程序日志与方法说明](team-development-log-2026-10-21.md) · [持续开发日志](development-log.md) · [原文编号与分批复核](../verification/evidence-units.md) · [质量评测](../verification/evidence-evaluation.md) · [专利证据卡验证](../verification/patent-evidence.md) · [多路专利验证](../verification/patent-matching.md) · [论文检索验证](../verification/paper-search.md)
