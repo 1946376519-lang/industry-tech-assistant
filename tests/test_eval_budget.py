@@ -68,6 +68,14 @@ def test_reservation_is_durable_before_exact_fixed_request_and_valid_usage_settl
     assert "offline-only-secret" not in durable and "公开示例" not in durable
 
 
+def test_provider_model_identity_is_retained_separately_from_requested_model(clients):
+    response=envelope();response['model']='provider-returned-flash-version'
+    client=clients(lambda request:httpx.Response(200,json=response))
+    result=run(client)
+    assert result.get('provider_response_model')=='provider-returned-flash-version'
+    assert client.snapshot()['records'][0]['model']=='deepseek-flash'
+
+
 def test_twenty_attempt_limit_includes_http_failures_and_no_retry(clients):
     seen = []
 

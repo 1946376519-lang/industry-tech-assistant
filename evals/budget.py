@@ -330,7 +330,7 @@ class BudgetedFlashClient:
         if len(body) > 80000:
             raise BudgetError("serialized request body exceeds 80000 UTF-8 bytes")
         record = self._reserve(body, task_id, stage, profile)
-        error, usage, parsed = None, None, None
+        error, usage, parsed, response_model = None, None, None, None
         try:
             headers = {"Content-Type": "application/json"}
             if self._keys[provider]:
@@ -360,6 +360,9 @@ class BudgetedFlashClient:
                 except (ValueError, UnicodeError):
                     error = "invalid_response"
                 else:
+                    identity = envelope.get('model')
+                    if isinstance(identity, str) and re.fullmatch(r'[A-Za-z0-9_./:-]{1,200}', identity):
+                        response_model = identity
                     raw_usage = envelope.get("usage")
                     usage = _usage(raw_usage)
                     if usage is None:
@@ -418,4 +421,5 @@ class BudgetedFlashClient:
             record["error"] = error
             self._write_ledger()
         return {"request_id": record["request_id"], "ok": error is None, "payload": parsed,
-                "error": error, "usage": usage, "cost_cny": record["charge_microcny"] / 1_000_000}
+                "error": error, "usage": usage, "cost_cny": record["charge_microcny"] / 1_000_000,
+                "provider_response_model": response_model}

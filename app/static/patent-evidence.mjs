@@ -2,23 +2,37 @@ import {checkedEvidenceSource,evidenceManifest} from './patent-evidence-state.mj
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const names={claims:'权利要求',description:'说明书'};
 function action(text,callback,locked){const el=node('button',text,'secondary');el.type='button';el.dataset.evidenceAction='true';el.dataset.evidenceBlocked='false';el.disabled=locked;el.addEventListener('click',callback);return el;}
-function citation(ref,source) {
- const box=node('details',undefined,'patent-evidence-citation');box.append(node('summary',`查看原文：${names[ref.section]} ${ref.paragraph_id}`));
+function citation(ref,source,units) {
+ const unit=units?.find(item=>item.unit_id===ref.unit_id);
+ const box=node('details',undefined,'patent-evidence-citation');box.append(node('summary',`查看原文：${names[ref.section]} ${ref.paragraph_id}${unit?` · 原文片段 ${unit.unit_id}`:''}`));
  const part=source[ref.section].find(p=>p.id===ref.paragraph_id);
  box.append(node('p',`公开号：${source.publication_number} · ${names[ref.section]} · 段落标识：${part.id} · 编号：${part.number??'未提供'}`,'patent-paragraph-meta'));
- const text=node('p',undefined,'patent-text patent-evidence-source');const index=part.text.indexOf(ref.quote);
- text.append(document.createTextNode(part.text.slice(0,index)),node('mark',ref.quote),document.createTextNode(part.text.slice(index+ref.quote.length)));box.append(text);return box;
+ const text=node('p',undefined,'patent-text patent-evidence-source'),characters=Array.from(part.text),index=unit?unit.start:part.text.indexOf(ref.quote);
+ const before=unit?characters.slice(0,index).join(''):part.text.slice(0,index),after=unit?characters.slice(unit.end).join(''):part.text.slice(index+ref.quote.length);
+ text.append(document.createTextNode(before),node('mark',ref.quote),document.createTextNode(after));box.append(text);return box;
 }
-function findings(label,items,source){const section=node('section',undefined,'patent-evidence-findings');section.append(node('h6',label));if(!items.length)section.append(node('p','原文中未提取到明确内容，仍需人工检查。','help'));for(const item of items){const finding=node('div',undefined,'patent-evidence-finding');finding.append(node('p',item.text,'patent-text'));for(const ref of item.citations)finding.append(citation(ref,source));section.append(finding);}return section;}
+function findings(label,items,source,units,emptyText='原文中未提取到明确内容，仍需人工检查。'){const section=node('section',undefined,'patent-evidence-findings');section.append(node('h6',label));if(!items.length)section.append(node('p',emptyText,'help'));for(const item of items){const finding=node('div',undefined,'patent-evidence-finding');finding.append(node('p',item.text,'patent-text'));for(const ref of item.citations)finding.append(citation(ref,source,units));section.append(finding);}return section;}
+function acquisitionScope(scope){
+ const section=node('section',undefined,'patent-evidence-findings');section.append(node('h6','本次未获取或未核验的信息'));
+ section.append(node('p',scope.missing_sections.length?`未获取正文：${scope.missing_sections.map(name=>names[name]).join('、')}。`:'本次已取得权利要求与说明书正文。','help'));
+ section.append(node('p',`未核验材料或事项：${scope.unverified_materials.join('、')}。`,'help'));
+ for(const warning of scope.warnings)section.append(node('p',warning,'patent-warning'));
+ section.append(node('p','上述信息反映本次资料获取与核验范围，不能据此认定专利存在缺陷。','help'));return section;
+}
 function draftView(run,className){
  const view=node('div',undefined,className),source=run.source_snapshot,draft=run.model_draft;
  view.append(node('p',`模型：${run.model} · ${run.generated_at}`,'patent-meta'),node('p','引用文字与位置已核对，内容及适用性待人工核对','patent-evidence-check'));
- if(source.status==='partial'||source.missing_sections.length)view.append(node('p',`基于部分正文；未取得：${source.missing_sections.map(s=>names[s]||s).join('、')||'请核对来源提醒'}。`,'patent-warning'));
- for(const warning of source.warnings)view.append(node('p',warning,'patent-warning'));
- view.append(node('p',run.scope_note,'help'),node('p','只核对已取得的权利要求与说明书文字；尚未与官方 PDF、附图或法律状态逐项核验。','help'));
+ if(!run.acquisition_scope){
+  if(source.status==='partial'||source.missing_sections.length)view.append(node('p',`基于部分正文；未取得：${source.missing_sections.map(s=>names[s]||s).join('、')||'请核对来源提醒'}。`,'patent-warning'));
+  for(const warning of source.warnings)view.append(node('p',warning,'patent-warning'));
+  view.append(node('p','只核对已取得的权利要求与说明书文字；尚未与官方 PDF、附图或法律状态逐项核验。','help'));
+ }
+ view.append(node('p',run.scope_note,'help'));
  const basis=node('details',undefined,'patent-evidence-basis');basis.append(node('summary','查看证据卡的原始需求与来源版本'),node('p',`原始需求：${run.need_snapshot||'未填写'}\n实际匹配需求：${run.ranking_query}\n公开号：${run.publication_number}\n正文版本 SHA-256：${source.source_hash}`,'patent-text'));view.append(basis);
- for(const [label,field]of [['技术思路','technical_points'],['原文所列条件','conditions'],['原文明示局限','limitations']])view.append(findings(label,draft[field],source));
- const rel=node('section',undefined,'patent-evidence-findings');rel.append(node('h6','与需求关联'),node('p',`模型初步判断：${{direct:'直接关联',indirect:'间接关联',unclear:'暂不明确'}[draft.relevance.level]}。${draft.relevance.text}`,'patent-text'));for(const ref of draft.relevance.citations)rel.append(citation(ref,source));view.append(rel);
+ for(const [label,field]of [['技术思路','technical_points'],['原文所列条件','conditions'],['原文明示局限','limitations']])view.append(findings(label,draft[field],source,run.source_units));
+ if(draft.inferences)view.append(findings('AI初步推测（待验证）',draft.inferences,source,run.source_units,'未生成初步推测，请结合原文与工况人工核对。'));
+ if(run.acquisition_scope)view.append(acquisitionScope(run.acquisition_scope));
+ const rel=node('section',undefined,'patent-evidence-findings');rel.append(node('h6','与需求关联'),node('p',`模型初步判断：${{direct:'直接关联',indirect:'间接关联',unclear:'暂不明确'}[draft.relevance.level]}。${draft.relevance.text}`,'patent-text'));for(const ref of draft.relevance.citations)rel.append(citation(ref,source,run.source_units));view.append(rel);
  const questions=node('section',undefined,'patent-evidence-findings');questions.append(node('h6','待验证问题'));if(draft.open_questions.length){const list=node('ul');for(const item of draft.open_questions)list.append(node('li',item));questions.append(list);}else questions.append(node('p','未生成待验证问题，请人工补充。','help'));view.append(questions);return view;
 }
 export function createEvidencePanel({id,fulltext,entry,error,confirmed,locked,onGenerate,onConfirm,onCancelConfirm,onNotes,onAdopt,onKeep,onDownload}){

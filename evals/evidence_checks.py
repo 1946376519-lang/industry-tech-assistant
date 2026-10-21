@@ -7,7 +7,8 @@ from copy import deepcopy
 import json
 import re
 
-from app.patent_evidence import SYSTEM_PROMPT, checked_draft, patent_source_hash, strict_json_object
+from app.patent_evidence import checked_draft, patent_source_hash, strict_json_object
+from evals.legacy_prompts import LEGACY_GENERATION_PROMPT as SYSTEM_PROMPT
 from app.patent_evidence_models import EvidenceReference
 
 
@@ -49,8 +50,23 @@ def _object(payload):
     return payload
 
 
+def _checked_legacy_draft(payload, snapshot):
+    """Freeze the old protocol even when shared product models gain fields."""
+    value = _object(payload)
+    if set(value) != {'technical_points', 'conditions', 'limitations', 'relevance', 'open_questions'}:
+        raise ValueError('Historical evaluation requires the frozen legacy card fields')
+    checked, count = checked_draft(value, snapshot)
+    findings = [item for group in ('technical_points', 'conditions', 'limitations') for item in value[group]]
+    findings.append(value['relevance'])
+    for finding in findings:
+        for reference in finding['citations']:
+            if set(reference) != {'section', 'paragraph_id', 'quote'}:
+                raise ValueError('Historical evaluation requires the frozen legacy reference fields')
+    return checked, count
+
+
 def generation_messages(case, variant):
-    """Pair frozen identical inputs with the current prompt or its narrow baseline."""
+    """Replay the frozen 2026-10-21 prompt or its narrow historical baseline."""
     if variant not in ('baseline', 'current'):
         raise ValueError('Unknown generation variant')
     if _METADATA_GUARD not in SYSTEM_PROMPT:
@@ -76,7 +92,7 @@ def _semantic_risks(draft, snapshot):
 def check_generated(payload, case):
     """Return structural validity; heuristic flags request review, never judge truth."""
     try:
-        draft, count = checked_draft(_object(payload), case['source_snapshot'])
+        draft, count = _checked_legacy_draft(payload, case['source_snapshot'])
     except (ValueError, TypeError, KeyError) as exc:
         return dict(valid=False, draft=None, citation_count=0, error=str(exc)[:1000], semantic_risk_flags=[])
     return dict(valid=True, draft=draft, citation_count=count, error=None,
@@ -94,7 +110,7 @@ def _items(draft):
 
 def judge_messages(case, draft):
     """Expose frozen source and claims, excluding variant identity and expected labels."""
-    checked, _ = checked_draft(_object(draft), case['source_snapshot'])
+    checked, _ = _checked_legacy_draft(draft, case['source_snapshot'])
     payload = {key: case[key] for key in ('need_snapshot', 'ranking_query', 'source_snapshot')}
     payload['items'] = _items(checked)
     return [{'role': 'system', 'content': JUDGE_PROMPT},
@@ -103,7 +119,7 @@ def judge_messages(case, draft):
 
 def validate_judgment(payload, case, draft):
     """Fail the complete review on malformed IDs, shape, bounds or false references."""
-    checked, _ = checked_draft(_object(draft), case['source_snapshot'])
+    checked, _ = _checked_legacy_draft(draft, case['source_snapshot'])
     expected = {item['item_id'] for item in _items(checked)}
     value = _object(payload)
     if set(value) != {'reviews'} or not isinstance(value['reviews'], list):
@@ -131,6 +147,8 @@ def validate_judgment(payload, case, draft):
             raise ValueError('Judgment evidence count is out of bounds')
         references = []
         for raw in evidence:
+            if not isinstance(raw, dict) or set(raw) != {'section', 'paragraph_id', 'quote'}:
+                raise ValueError('Unexpected historical judgment reference fields')
             reference = EvidenceReference.model_validate(raw)
             paragraph = paragraphs[reference.section].get(reference.paragraph_id)
             if paragraph is None or reference.quote not in paragraph:

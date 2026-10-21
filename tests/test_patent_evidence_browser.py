@@ -11,7 +11,7 @@ from test_patent_smart_browser import install as install_smart, make_plan
 pytestmark=pytest.mark.browser
 
 
-def install(page, responses):
+def install(page, responses, unit_selection=False):
     calls=install_smart(page)
     calls['evidence']=[]
     source={}
@@ -24,6 +24,8 @@ def install(page, responses):
             'retrieved_at':'2026-10-20T12:01:00Z','title':'汽车下压力设计',
             'status':'partial','claims':[{'id':'cl0001','number':'0001','text':'合成权利要求明确记载控制结构。'}],
             'description':[],'missing_sections':['description'],'warnings':['说明书未返回']})
+        if unit_selection:
+            source['claims'][0]['text']='😀首句； \n重复。重复。'
         route.fulfill(json=source)
 
     def evidence(route):
@@ -50,6 +52,19 @@ def install(page, responses):
             'citation_check':{'status':'matched','citation_count':1},
             'usage':{'prompt_tokens':11,'completion_tokens':12,'total_tokens':23},
             'scope_note':'引用文字与位置已核对，内容及适用性待人工核对。'}
+        if unit_selection:
+            first={'unit_id':'u000001','section':'claims','paragraph_id':'cl0001','quote':'😀首句；'}
+            repeated={'unit_id':'u000003','section':'claims','paragraph_id':'cl0001','quote':'重复。'}
+            payload.update(schema_version='patent-evidence-card/1.1',citation_method='source-unit-selection/1.0',
+                source_units=[{'unit_id':'u000001','section':'claims','paragraph_id':'cl0001','start':0,'end':4,'text':'😀首句；'},
+                    {'unit_id':'u000002','section':'claims','paragraph_id':'cl0001','start':6,'end':9,'text':'重复。'},
+                    {'unit_id':'u000003','section':'claims','paragraph_id':'cl0001','start':9,'end':12,'text':'重复。'}],
+                acquisition_scope={'missing_sections':['description'],'unverified_materials':['附图','PDF','法律状态','工程试验'],'warnings':['说明书未返回']},
+                provider_response_model='deepseek-provider-response')
+            draft['technical_points'][0]['citations']=[first]
+            draft['limitations']=[{'text':'原文明确限定的示例条件。','citations':[first]}]
+            draft['inferences']=[{'text':'目标工况可能需要补充标定。','citations':[repeated]}]
+            payload['citation_check']['citation_count']=3
         route.fulfill(json=payload)
 
     page.route('**/api/patents/fulltext',fulltext)
@@ -132,4 +147,41 @@ def test_valid_new_draft_waits_for_adoption_and_retains_old_run_history(page,app
         adopted=download(card,page)
         assert adopted['run']['model_draft']['technical_points'][0]['text']=='第二版模型技术思路'
         assert len(adopted['history'])==1
+        assert adopted['history'][0]['run']==old['run']
+
+
+def test_unit_card_separates_source_limits_inferences_and_scope_and_highlights_selected_repeat(page,app_server):
+    with app_server(key=False) as (url,_):
+        install(page,['valid','new'],unit_selection=True)
+        page.goto(url)
+        card=prepare(page)
+        card.get_by_role('button',name='生成专利证据卡',exact=True).click()
+        current=card.locator('.patent-evidence-current')
+        limits=current.locator('section').filter(has=page.get_by_role('heading',name='原文明示局限',exact=True))
+        inference=current.locator('section').filter(has=page.get_by_role('heading',name='AI初步推测（待验证）',exact=True))
+        scope=current.locator('section').filter(has=page.get_by_role('heading',name='本次未获取或未核验的信息',exact=True))
+        expect(limits).to_contain_text('原文明确限定的示例条件。')
+        expect(limits).not_to_contain_text('说明书未返回')
+        expect(inference).to_contain_text('目标工况可能需要补充标定。')
+        expect(inference).not_to_contain_text('说明书未返回')
+        expect(scope).to_contain_text('说明书')
+        expect(scope).to_contain_text('附图、PDF、法律状态、工程试验')
+        expect(scope).to_contain_text('说明书未返回')
+        expect(current.get_by_role('heading',name='待验证问题',exact=True)).to_be_visible()
+        citation=inference.locator('.patent-evidence-citation')
+        expect(citation.locator('summary')).to_contain_text('u000003')
+        citation.locator('summary').click()
+        expect(citation.locator('mark')).to_have_text('重复。')
+        assert citation.locator('.patent-evidence-source').evaluate('(el)=>el.firstChild.textContent')=='😀首句； \n重复。'
+        assert citation.locator('.patent-evidence-source').evaluate('(el)=>el.lastChild.textContent')==''
+        card.get_by_label('证据卡人工备注',exact=True).fill('区分推测与原文后仍保留这条备注')
+        old=download(card,page)
+        assert old['schema_version']=='patent-evidence-card/1.1'
+        assert old['run']['model_draft']['inferences'][0]['citations'][0]['unit_id']=='u000003'
+        assert old['run']['acquisition_scope']['missing_sections']==['description']
+        card.get_by_role('button',name='生成专利证据卡',exact=True).click()
+        card.get_by_role('button',name='确认重新生成证据卡',exact=True).click()
+        card.get_by_role('button',name='采用新证据卡',exact=True).click()
+        adopted=download(card,page)
+        assert adopted['review_notes']==old['review_notes']
         assert adopted['history'][0]['run']==old['run']

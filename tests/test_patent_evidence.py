@@ -61,8 +61,15 @@ def draft():
                 open_questions=['是否适用于现有电机的尺寸与工况？'])
 
 
+def selection():
+    return dict(technical_points=[dict(text='采用散热片和风道结构。', unit_ids=['u000001'])],
+                conditions=[], limitations=[], inferences=[],
+                relevance=dict(level='indirect', text='涉及散热构件，尚需核对具体设备。', unit_ids=['u000002']),
+                open_questions=['是否适用于现有电机的尺寸与工况？'])
+
+
 def model_response(payload=None, **changes):
-    result = dict(choices=[dict(finish_reason='stop', message=dict(content=json.dumps(payload or draft(), ensure_ascii=False)))],
+    result = dict(choices=[dict(finish_reason='stop', message=dict(content=json.dumps(payload or selection(), ensure_ascii=False)))],
                   usage=dict(prompt_tokens=100, completion_tokens=80, total_tokens=180, provider_secret='PRIVATE'))
     result.update(changes)
     return result
@@ -95,11 +102,21 @@ def test_success_verifies_fresh_source_then_one_model_call_and_whitelists_output
     assert request['model'] == 'deepseek-flash'
     user = json.loads(request['messages'][1]['content'])
     assert user['ranking_query'] == '降低电机运行温度，减少过载'
-    assert user['source_snapshot']['claims'][0]['text'] == source()['claims'][0]['text']
+    assert user['source_snapshot'] == dict(publication_number='CN119000001A', title='合成电机散热结构',
+                                          status='available', source_hash=independent_hash(source()))
+    assert user['source_units'][0] == dict(unit_id='u000001', section='claims', paragraph_id='cl0001',
+                                         start=0, end=16, text='1.一种合成结构，包含散热片。\n')
     assert 'expected_source_hash' not in user
-    assert result['schema_version'] == 'patent-evidence-card/1.0'
+    assert result['schema_version'] == 'patent-evidence-card/1.1'
+    assert result['citation_method'] == 'source-unit-selection/1.0'
     assert result['publication_number'] == 'CN119000001A'
-    assert result['model_draft'] == draft()
+    assert result['model_draft']['technical_points'][0]['citations'] == [dict(unit_id='u000001',
+        section='claims', paragraph_id='cl0001', quote='1.一种合成结构，包含散热片。\n')]
+    assert result['model_draft']['inferences'] == []
+    assert result['source_units'] == user['source_units']
+    assert result['acquisition_scope'] == dict(missing_sections=[],
+        unverified_materials=['附图', 'PDF', '法律状态', '工程试验'], warnings=source()['warnings'])
+    assert result['model'] == 'deepseek-flash' and result['provider_response_model'] is None
     assert result['citation_check'] == {'status': 'matched', 'citation_count': 2}
     assert result['source_snapshot']['source_hash'] == independent_hash(source())
     assert result['usage'] == {'prompt_tokens': 100, 'completion_tokens': 80, 'total_tokens': 180}
@@ -119,25 +136,32 @@ def test_hash_ignores_observation_time_warning_and_unknown_metadata_but_preserve
 
 @pytest.mark.parametrize('bad_ref', [ref(paragraph_id='absent'), ref(section='description'),
     ref(quote='包含 散热片'), ref(quote='包含散热片!'), ref(quote=''), ref(quote='其具有合成风道。包含散热片。')])
-def test_bad_reference_rejects_whole_card(monkeypatch, bad_ref):
+def test_legacy_bad_reference_rejects_whole_card(bad_ref):
     value = draft()
     value['technical_points'][0]['citations'] = [bad_ref]
-    with pytest.raises(RetrievalError) as error:
-        run(monkeypatch, payload=value)
-    assert (error.value.code, error.value.status_code) == ('invalid_evidence_response', 502)
+    with pytest.raises(ValueError):
+        modules()[0].checked_draft(value, source())
 
 
 @pytest.mark.parametrize('mutate', [
     lambda d: d.update(extra='unsupported'),
     lambda d: d.update(technical_points=[]),
     lambda d: d['technical_points'][0].update(text='x' * 501),
-    lambda d: d['technical_points'][0].update(citations=[]),
-    lambda d: d['relevance'].update(citations=[]),
+    lambda d: d['technical_points'][0].update(unit_ids=[]),
+    lambda d: d['relevance'].update(unit_ids=[]),
     lambda d: d.update(open_questions=['x' * 301]),
-    lambda d: d['technical_points'][0]['citations'][0].update(extra='unsupported'),
+    lambda d: d['technical_points'][0].update(quote='model-written quote'),
+    lambda d: d['technical_points'][0].update(unit_ids=['u999999']),
+    lambda d: d['technical_points'][0].update(unit_ids=['cl0001']),
+    lambda d: d['technical_points'][0].update(unit_ids=['u000001', 'u000001']),
+    lambda d: d['technical_points'][0].update(unit_ids=['u000001', 'u000002', 'u000003', 'u000004']),
+    lambda d: d.update(inferences=[dict(text='推断', unit_ids=[])]),
+    lambda d: d.update(inferences=[dict(text='推断', unit_ids=['u000001'])] * 6),
+    lambda d: d.pop('inferences'),
+    lambda d: d.update(acquisition_scope={'warnings': []}),
 ])
 def test_model_contract_limits_and_extra_fields_are_rejected(monkeypatch, mutate):
-    value = draft()
+    value = selection()
     mutate(value)
     with pytest.raises(RetrievalError) as error:
         run(monkeypatch, payload=value)
@@ -227,8 +251,8 @@ def test_partial_source_and_same_id_across_sections_are_supported(monkeypatch):
 
 
 def test_unclear_relevance_without_reference_does_not_claim_evidence(monkeypatch):
-    value = draft()
-    value['relevance'] = dict(level='unclear', text='不足以判断需求关联。', citations=[])
+    value = selection()
+    value['relevance'] = dict(level='unclear', text='不足以判断需求关联。', unit_ids=[])
     result, _ = run(monkeypatch, payload=value)
     assert result['citation_check']['citation_count'] == 1
 
@@ -267,3 +291,84 @@ def test_real_adapter_to_model_flow_preserves_exact_synthetic_paragraphs():
                         '/search!doDetailSearch.action', 'model']
     assert result['source_snapshot']['claims'][0]['text'] == '1.一种合成结构，包含散热片。\n其具有合成风道。'
     assert result['citation_check'] == {'status': 'matched', 'citation_count': 2}
+
+
+def test_selected_draft_copies_whole_units_and_keeps_inference_separate_from_explicit_limits():
+    module, _ = modules()
+    value = selection()
+    value['conditions'] = [dict(text='明确适用条件', unit_ids=['u000002'])]
+    value['limitations'] = [dict(text='原文明示局限', unit_ids=['u000004'])]
+    value['inferences'] = [dict(text='可能适用于改造，尚待验证', unit_ids=['u000001', 'u000002'])]
+    checked, count = module.selected_draft(value, source())
+    assert count == 6
+    assert checked['inferences'] == [dict(text='可能适用于改造，尚待验证', citations=[
+        dict(unit_id='u000001', section='claims', paragraph_id='cl0001', quote='1.一种合成结构，包含散热片。\n'),
+        dict(unit_id='u000002', section='claims', paragraph_id='cl0001', quote='其具有合成风道。')])]
+    assert checked['limitations'] == [dict(text='原文明示局限', citations=[
+        dict(unit_id='u000004', section='description', paragraph_id='p0002', quote='本合成示例涉及散热。')])]
+    assert checked['open_questions'] == value['open_questions']
+
+
+def test_new_generation_rejects_legacy_model_quotes_instead_of_falling_back(monkeypatch):
+    with pytest.raises(RetrievalError) as error:
+        run(monkeypatch, payload=draft())
+    assert error.value.code == 'invalid_evidence_response'
+
+
+def test_legacy_checked_draft_preserves_old_shape_and_has_no_null_unit_id():
+    checked, count = modules()[0].checked_draft(draft(), source())
+    expected = draft()
+    assert checked == expected and count == 2
+    assert 'unit_id' not in checked['technical_points'][0]['citations'][0]
+
+
+def test_legacy_draft_model_defaults_inferences_without_requiring_old_cards_to_supply_it():
+    assert modules()[1].PatentEvidenceDraft.model_validate(draft()).inferences == []
+
+
+@pytest.mark.parametrize('reference', [
+    ref(unit_id='u999999'), ref(unit_id='u000002'),
+    ref(unit_id='u000001'),
+])
+def test_checked_draft_rejects_unit_id_when_quote_is_not_that_canonical_unit(reference):
+    value = draft()
+    value['technical_points'][0]['citations'] = [reference]
+    with pytest.raises(ValueError):
+        modules()[0].checked_draft(value, source())
+
+
+def test_checked_draft_accepts_canonical_reference_with_unit_id():
+    value = draft()
+    value['technical_points'][0]['citations'] = [ref(unit_id='u000001', quote='1.一种合成结构，包含散热片。\n')]
+    checked, count = modules()[0].checked_draft(value, source())
+    assert checked['technical_points'][0]['citations'] == value['technical_points'][0]['citations']
+    assert count == 2
+
+
+def test_generation_payload_excludes_duplicate_raw_source_and_paragraph_numbers():
+    module, _ = modules()
+    payload = module.generation_payload(body(), source())
+    assert set(payload) == {'ranking_query', 'need_snapshot', 'source_snapshot', 'source_units'}
+    assert set(payload['source_snapshot']) == {'publication_number', 'title', 'status'}
+    assert len(payload['source_units']) == 5
+    assert all(set(unit) == {'unit_id', 'section', 'paragraph_id', 'start', 'end', 'text'}
+               for unit in payload['source_units'])
+    assert all('number' not in key for unit in payload['source_units'] for key in unit)
+
+
+def test_provider_response_revision_is_separate_from_requested_model(monkeypatch):
+    result, _ = run(monkeypatch, response=httpx.Response(200, json=model_response(model='deepseek-flash-revision')))
+    assert result['model'] == 'deepseek-flash'
+    assert result['provider_response_model'] == 'deepseek-flash-revision'
+
+
+def test_partial_source_scope_is_server_owned_without_becoming_model_limitation(monkeypatch):
+    value = source()
+    value.update(status='partial', description=[], missing_sections=['description'], warnings=['正文缺失，未获取附图。'])
+    selected = selection()
+    selected['inferences'] = [dict(text='可能需要改造验证', unit_ids=['u000001'])]
+    result, _ = run(monkeypatch, data=value, payload=selected)
+    assert result['acquisition_scope'] == dict(missing_sections=['description'],
+        unverified_materials=['附图', 'PDF', '法律状态', '工程试验'], warnings=['正文缺失，未获取附图。'])
+    assert result['model_draft']['limitations'] == []
+    assert result['model_draft']['inferences'][0]['text'] == '可能需要改造验证'

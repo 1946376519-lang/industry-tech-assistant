@@ -115,7 +115,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```powershell
 & .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 & .\.venv\Scripts\python.exe -m pytest -m "not browser" -q
-node --test tests/test_card_state.mjs
+node --test tests/*.mjs
 & .\.venv\Scripts\python.exe -m pytest -m browser -q
 ```
 
@@ -182,15 +182,15 @@ $env:BGE_MODEL_PATH = (Resolve-Path './outputs/bge-probe/model').Path
 
 ## 专利证据卡
 
-在多路匹配结果中，先为一件专利点击“读取中文全文”，再主动点击“生成专利证据卡”。后端重新核对公开号、原检索位置和正文 SHA256，随后将原匹配需求及这件专利正文发送给已配置的 DeepSeek，一次生成技术思路、条件、局限、初步关联与待验证问题。每条引文须在指定章节和段落逐字连续出现；原文变化、超过400段/40000字符或任何引文不合格时，不采用结果，不自动截断或重试。
+在多路匹配结果中，先为一件专利点击“读取中文全文”，再主动点击“生成专利证据卡”。后端重新核对公开号、原检索位置和正文 SHA256，将正文编为原文单元；DeepSeek一次提取技术思路、条件、明确局限、初步推测、需求关联与待验证问题，只选择依据编号，由程序复制原话。编号不符、每项超过3处依据、原文变化或超过400段/40000字符上限时，不采用结果，不自动截断、修剪或重试。
 
-点击“查看原文”可以展开生成时的原文快照并高亮引文。AI原稿只读，“证据卡人工备注”单独保存。重新生成须先确认，新稿生成后再选择采用或保留旧版；采用时保留旧稿和对应备注。独立下载`patent-evidence-card/1.0`，多路记录1.1也包含证据卡及历史。页面刷新前仍须下载。
+点击“查看原文”展开生成时的快照并定位到所选单元。原文明示局限、AI初步推测、本次未获取/核验的信息与待验证问题分开展示；系统获取范围由程序保存。AI原稿只读，“证据卡人工备注”单独保存。重新生成须确认，新稿再选择采用或保留旧版；采用时保留旧稿及备注。新卡独立下载`patent-evidence-card/1.1`，仍能保存1.0旧卡历史；多路记录也包含卡片与历史。刷新前请下载。见[引用改造说明](docs/verification/evidence-units.md)。
 
 逐字定位仅确认出处，不能证明模型解释或工业适用性。真实样例的17处引文均能定位，但人工抽查发现一项把系统获取范围误作专利局限，已在备注标记。后续独立评测的实际结果见[运行简报](docs/engineering/evidence-evaluation-brief-2026-10-21.md)，原始链路见[证据卡验证](docs/verification/patent-evidence.md)。
 
 ## 独立证据质量评测
 
-`evals`是独立命令行评测工具，正式网页仍仅使用DeepSeek。冻结公开专利和需求后，对照两版提示词；DeepSeek Flash生成，先检查结构与逐字出处，再由月之暗面Kimi K3逐条辅助复核。复核结果也检查覆盖与引用，不作为专家金标准。
+`evals`是独立命令行评测工具，正式网页仍仅使用DeepSeek。旧对照实验保留原提示与格式；新流程用原文编号生成，由Kimi K3按自动清单每批最多3项复核。漏项、超时、预算触限均保留未完成状态；模型意见不作为专家金标准。新流程仍用原20元/20次账本，命令与验证见[说明](docs/verification/evidence-units.md)。
 
 离线检查不消耗API token：
 
