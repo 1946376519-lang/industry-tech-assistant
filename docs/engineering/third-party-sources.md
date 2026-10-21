@@ -1,6 +1,14 @@
 # 第三方来源、开源资产与实际采用记录
 
-整理日期：2026-10-20。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
+整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
+
+### D022 独立证据质量评测采用补记（2026-10-21）
+
+WF09新增自编命令行评测编排、异常注入、检查意见校验及整数费用账本；复用现有httpx/Pydantic与CNIPA正文适配器，无新依赖。DeepSeek Flash仍负责正式产出；月之暗面`kimi-k3`仅通过官方API进行评测辅助复核，使用独立密钥、JSON模式、max思考及12288输出上限，未接入产品配置、下载权重、微调或采用其开源代码。
+
+依据[模型说明](https://platform.kimi.com/docs/models)、[K3调用说明](https://platform.kimi.com/docs/guide/kimi-k3-quickstart)、[JSON模式](https://platform.kimi.com/docs/guide/use-json-mode-feature-of-kimi-api)与[官方价格](https://platform.kimi.com/docs/pricing/chat)实现API适配；这是服务调用，不作为开源模型采用。K3思考token纳入输出及预算，模型意见也须核对覆盖和逐字出处；模型间一致不等于专家正确性。DeepSeek本次费用依据[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)采用高峰未缓存上限。实际调用、用量和不确定费用见[运行简报](evidence-evaluation-brief-2026-10-21.md)及[脱敏摘要](evidence/evidence-evaluation-2026-10-21/summary.json)。
+
+本次没有新增BGE推理、权重或引用论文；BGE与FlagEmbedding的既有采用边界保持如下表。Sci2Pol仍仅为后续简报及分项评价思想参考，没有使用其代码、评测集或微调流程。
 
 ### D021 专利证据卡采用补记（2026-10-20）
 
@@ -18,6 +26,7 @@ WF08复用已有DeepSeek Chat Completions服务与CNIPA正文适配器，未新�
 | **PyTorch**：[官方](https://pytorch.org/)；[源码及许可](https://github.com/pytorch/pytorch) | 独立 BGE 环境 `torch 2.10.0+cu128`；CUDA 构建版本及设备见[结果](evidence/bge-probe-2026-10-20/results.json) | 第三方软件依赖；以对应发行包 LICENSE、第三方依赖声明为准，后续分发时需完整核对 | GPU 张量运算、FP16 权重运行、`eval()`、`inference_mode()`、CUDA 同步计时与分配器显存记录 | 半精度推理不等于量化或自动混合精度训练；没有修改 PyTorch 源码 |
 | **Hugging Face Transformers**：[官方代码](https://github.com/huggingface/transformers) | 独立 BGE 环境 `4.57.6` | 第三方软件依赖；分发时以所用发行包 LICENSE 与依赖声明为准 | 加载本地分词器及序列分类模型，设置 `local_files_only=True`、`trust_remote_code=False`，执行配对编码与前向推理 | 不是 Hugging Face 远端推理 API；没有允许执行远端自定义模型代码 |
 | **DeepSeek API**：[官方接口文档](https://api-docs.deepseek.com/) | 代码默认请求别名 `deepseek-flash`，可由配置覆盖；历史真实调用未保存底层版本，不推断为 R1 或 V3 | 外部服务调用，遵守服务商条款；调用 API 不等于获得或采用开源权重许可 | 后端 httpx 调用 Chat Completions；JSON 模式、关闭 thinking、60 秒超时、最大输出 4096 tokens；随后由本项目校验 | 没有下载其权重或开展训练。历史需求卡一次及本轮检索词一次公开示例真实调用与离线模拟测试分开记录；密钥不写入文档 |
+| **月之暗面Kimi API**：[官方文档](https://platform.kimi.com/docs/models) | 评测请求型号`kimi-k3`；本轮未留存响应model字段，供应商底层权重修订未获得 | 外部付费API，非开源权重/代码复用；遵守服务商条款 | 仅独立评测的逐项语义辅助复核，httpx直连官方域名，JSON输出、思考max、输出12288 tokens/总超时180秒；共享20元/20次账本 | 正式应用继续仅DeepSeek；没有下载权重、训练、集成Kimi SDK或将模型意见当专家金标准 |
 | **FastAPI／Pydantic／httpx／Uvicorn／python-dotenv**：[FastAPI](https://github.com/fastapi/fastapi)、[Pydantic](https://github.com/pydantic/pydantic)、[httpx](https://github.com/encode/httpx)、[Uvicorn](https://github.com/encode/uvicorn)、[dotenv](https://github.com/theskumar/python-dotenv) | 已验证应用环境分别为 `0.148.0 / 2.14.1 / 0.28.1 / 0.54.0 / 1.2.4`；依赖约束见 `requirements.txt`，不是完整锁文件 | 各第三方软件遵守各自发行包许可；本表不替代分发前完整依赖清单 | HTTP 服务、严格结构校验、外部请求、服务启动和本地配置读取；业务流程由项目自行编写 | 没有据此声称原创框架；测试环境版本与未来安装结果应分别记录 |
 
 固定权重 SHA256：`d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286`。使用开源模型与库不等于本项目已经开源；项目仓库当前为私有。

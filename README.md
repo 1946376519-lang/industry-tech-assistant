@@ -186,4 +186,16 @@ $env:BGE_MODEL_PATH = (Resolve-Path './outputs/bge-probe/model').Path
 
 点击“查看原文”可以展开生成时的原文快照并高亮引文。AI原稿只读，“证据卡人工备注”单独保存。重新生成须先确认，新稿生成后再选择采用或保留旧版；采用时保留旧稿和对应备注。独立下载`patent-evidence-card/1.0`，多路记录1.1也包含证据卡及历史。页面刷新前仍须下载。
 
-逐字定位仅确认出处，不能证明模型解释或工业适用性。真实样例的17处引文均能定位，但人工抽查发现一项把系统获取范围误作专利局限，已在备注标记；提示词随后收紧，尚未再次真实调用评价改善。详见[证据卡验证](docs/verification/patent-evidence.md)。
+逐字定位仅确认出处，不能证明模型解释或工业适用性。真实样例的17处引文均能定位，但人工抽查发现一项把系统获取范围误作专利局限，已在备注标记。后续独立评测的实际结果见[运行简报](docs/engineering/evidence-evaluation-brief-2026-10-21.md)，原始链路见[证据卡验证](docs/verification/patent-evidence.md)。
+
+## 独立证据质量评测
+
+`evals`是独立命令行评测工具，正式网页仍仅使用DeepSeek。冻结公开专利和需求后，对照两版提示词；DeepSeek Flash生成，先检查结构与逐字出处，再由月之暗面Kimi K3逐条辅助复核。复核结果也检查覆盖与引用，不作为专家金标准。
+
+离线检查不消耗API token：
+
+```powershell
+& ./.venv/Scripts/python.exe -m evals.run_patent_evidence --out outputs/evidence-eval-2026-10-21 --offline
+```
+
+公开来源准备与真实模型调用分别需要显式`--prepare`、`--live`。付费模式最多20次尝试、共享20元保守预算账本，不自动重试；不能删除账本重新消费。当前命令依赖本机已有的公开示例导出，未做通用样本上传界面。参数、复现条件和费用边界见[评测说明](docs/verification/evidence-evaluation.md)。

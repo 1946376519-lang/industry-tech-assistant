@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import contextmanager
 import json
+import random
 import socket
 import threading
 import time
@@ -11,6 +12,19 @@ import uvicorn
 
 from app.config import Settings
 from app.main import create_app
+
+
+def _bind_browser_socket():
+    """Reserve a browser-safe private port without releasing it before serving."""
+    for port in random.sample(range(49152, 65536), 100):
+        sock = socket.socket()
+        try:
+            sock.bind(("127.0.0.1", port))
+        except OSError:
+            sock.close()
+        else:
+            return sock
+    raise RuntimeError("No free private port found for the local browser test server")
 
 
 @pytest.fixture(scope="module")
@@ -52,21 +66,19 @@ def app_server():
             return httpx.Response(200, json={"choices": [{"message": {"content": content}, "finish_reason": "stop"}]})
 
         app = create_app(Settings(api_key="test-only-key" if key else None), httpx.MockTransport(handler))
-        sock = socket.socket()
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
-        server = uvicorn.Server(uvicorn.Config(app, log_level="error", lifespan="off"))
-        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
-        thread.start()
-        try:
-            deadline = time.monotonic() + 8
-            while not server.started and thread.is_alive() and time.monotonic() < deadline:
-                time.sleep(0.02)
-            if not server.started:
-                raise RuntimeError("Local test server did not start")
-            yield f"http://127.0.0.1:{port}", calls
-        finally:
-            server.should_exit = True
-            thread.join(timeout=5)
-            sock.close()
+        with _bind_browser_socket() as sock:
+            port = sock.getsockname()[1]
+            server = uvicorn.Server(uvicorn.Config(app, log_level="error", lifespan="off"))
+            thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+            thread.start()
+            try:
+                deadline = time.monotonic() + 8
+                while not server.started and thread.is_alive() and time.monotonic() < deadline:
+                    time.sleep(0.02)
+                if not server.started:
+                    raise RuntimeError("Local test server did not start")
+                yield f"http://127.0.0.1:{port}", calls
+            finally:
+                server.should_exit = True
+                thread.join(timeout=5)
     return serve

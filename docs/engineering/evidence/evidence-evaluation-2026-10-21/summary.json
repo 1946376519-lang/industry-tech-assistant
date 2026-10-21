@@ -1,0 +1,587 @@
+{
+  "schema_version": "sanitized-evidence-evaluation/1.0",
+  "date": "2026-10-21",
+  "model_identity_basis": "Requested model IDs; provider response model field was not retained; underlying revision unknown.",
+  "authorized": {
+    "budget_cny": 20,
+    "max_attempts": 20,
+    "product_provider": "deepseek",
+    "generation_model": "deepseek-flash",
+    "judge_model": "kimi-k3"
+  },
+  "main_run": {
+    "created_at": "2026-10-21T09:31:52.153379+00:00",
+    "finished_at": "2026-10-21T09:42:21.411161+00:00",
+    "planned_jobs": 10,
+    "completed_jobs": 10,
+    "by_variant": {
+      "baseline": {
+        "jobs": 5,
+        "valid_generations": 2,
+        "valid_judgments": 1,
+        "verdicts": {
+          "supported": 11
+        }
+      },
+      "current": {
+        "jobs": 5,
+        "valid_generations": 2,
+        "valid_judgments": 0,
+        "verdicts": {}
+      }
+    },
+    "results": [
+      {
+        "case_id": "CN105835964A",
+        "variant": "baseline",
+        "generation_valid": false,
+        "generation_error": "Citation is not an exact substring in its declared paragraph",
+        "citation_count": 0,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "skipped",
+        "judgment_error": null,
+        "verdict_counts": {},
+        "offline_summary": null
+      },
+      {
+        "case_id": "CN105835964A",
+        "variant": "current",
+        "generation_valid": false,
+        "generation_error": "Citation is not an exact substring in its declared paragraph",
+        "citation_count": 0,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "skipped",
+        "judgment_error": null,
+        "verdict_counts": {},
+        "offline_summary": null
+      },
+      {
+        "case_id": "CN121849250A",
+        "variant": "current",
+        "generation_valid": true,
+        "generation_error": null,
+        "citation_count": 18,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "failed",
+        "judgment_error": "Judgment must review each known item exactly once",
+        "verdict_counts": {},
+        "offline_summary": {
+          "mutation_count": 11,
+          "rejection_count": 11,
+          "passed_count": 11
+        }
+      },
+      {
+        "case_id": "CN121849250A",
+        "variant": "baseline",
+        "generation_valid": true,
+        "generation_error": null,
+        "citation_count": 22,
+        "semantic_risk_flags": [],
+        "judgment_valid": true,
+        "judgment_status": "completed",
+        "judgment_error": null,
+        "verdict_counts": {
+          "supported": 11
+        },
+        "offline_summary": {
+          "mutation_count": 11,
+          "rejection_count": 11,
+          "passed_count": 11
+        }
+      },
+      {
+        "case_id": "CN112693530A",
+        "variant": "baseline",
+        "generation_valid": false,
+        "generation_error": "Citation is not an exact substring in its declared paragraph",
+        "citation_count": 0,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "skipped",
+        "judgment_error": null,
+        "verdict_counts": {},
+        "offline_summary": null
+      },
+      {
+        "case_id": "CN112693530A",
+        "variant": "current",
+        "generation_valid": false,
+        "generation_error": "Citation is not an exact substring in its declared paragraph",
+        "citation_count": 0,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "skipped",
+        "judgment_error": null,
+        "verdict_counts": {},
+        "offline_summary": null
+      },
+      {
+        "case_id": "CN122830835A",
+        "variant": "current",
+        "generation_valid": true,
+        "generation_error": null,
+        "citation_count": 19,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "failed",
+        "judgment_error": "timeout",
+        "verdict_counts": {},
+        "offline_summary": {
+          "mutation_count": 11,
+          "rejection_count": 11,
+          "passed_count": 11
+        }
+      },
+      {
+        "case_id": "CN122830835A",
+        "variant": "baseline",
+        "generation_valid": false,
+        "generation_error": "Citation is not an exact substring in its declared paragraph",
+        "citation_count": 0,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "skipped",
+        "judgment_error": null,
+        "verdict_counts": {},
+        "offline_summary": null
+      },
+      {
+        "case_id": "CN116227042A",
+        "variant": "baseline",
+        "generation_valid": true,
+        "generation_error": null,
+        "citation_count": 18,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "failed",
+        "judgment_error": "timeout",
+        "verdict_counts": {},
+        "offline_summary": {
+          "mutation_count": 11,
+          "rejection_count": 11,
+          "passed_count": 11
+        }
+      },
+      {
+        "case_id": "CN116227042A",
+        "variant": "current",
+        "generation_valid": false,
+        "generation_error": "Citation is not an exact substring in its declared paragraph",
+        "citation_count": 0,
+        "semantic_risk_flags": [],
+        "judgment_valid": false,
+        "judgment_status": "skipped",
+        "judgment_error": null,
+        "verdict_counts": {},
+        "offline_summary": null
+      }
+    ]
+  },
+  "corpus": [
+    {
+      "publication_number": "CN105835964A",
+      "title": "控制具有活动的升力和下压力产生气动系统的车辆的方法",
+      "paragraph_count": 77,
+      "character_count": 13177,
+      "source_hash": "78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595"
+    },
+    {
+      "publication_number": "CN121849250A",
+      "title": "具有设置有偏转器的下压力翼部的道路车辆",
+      "paragraph_count": 60,
+      "character_count": 3950,
+      "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5"
+    },
+    {
+      "publication_number": "CN112693530A",
+      "title": "下压力自适应调节装置、下压力自适应调节方法及汽车",
+      "paragraph_count": 51,
+      "character_count": 5320,
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9"
+    },
+    {
+      "publication_number": "CN122830835A",
+      "title": "空气动力学载荷增加的汽车",
+      "paragraph_count": 104,
+      "character_count": 8135,
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b"
+    },
+    {
+      "publication_number": "CN116227042A",
+      "title": "车辆风阻系数确定方法、设备和存储介质",
+      "paragraph_count": 105,
+      "character_count": 10535,
+      "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1"
+    }
+  ],
+  "preparation": [
+    {
+      "publication_number": "CN105835964A",
+      "status": "prepared",
+      "paragraphs": 77
+    },
+    {
+      "publication_number": "CN121849250A",
+      "status": "prepared",
+      "paragraphs": 60
+    },
+    {
+      "publication_number": "CN112693530A",
+      "status": "prepared",
+      "paragraphs": 51
+    },
+    {
+      "publication_number": "CN201613954U",
+      "status": "failed",
+      "error": "RetrievalError"
+    },
+    {
+      "publication_number": "CN203268172U",
+      "status": "failed",
+      "error": "RetrievalError"
+    },
+    {
+      "publication_number": "CN122830835A",
+      "status": "prepared",
+      "paragraphs": 104
+    },
+    {
+      "publication_number": "CN1293134A",
+      "status": "failed",
+      "error": "RetrievalError",
+      "error_code": "evidence_source_unavailable"
+    },
+    {
+      "publication_number": "CN116227042A",
+      "status": "prepared",
+      "paragraphs": 105
+    }
+  ],
+  "source_http_requests": 26,
+  "control": {
+    "control_id": "known-acquisition-scope-error",
+    "human_assembled": true,
+    "structural_valid": true,
+    "citation_count": 2,
+    "judgment_valid": true,
+    "error": null,
+    "reviews": [
+      {
+        "item_id": "technical_points:0",
+        "verdict": "supported"
+      },
+      {
+        "item_id": "limitations:0",
+        "verdict": "unsupported"
+      },
+      {
+        "item_id": "relevance",
+        "verdict": "unclear"
+      }
+    ]
+  },
+  "offline_public_replay": {
+    "source_hash": "78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595",
+    "structural_valid": true,
+    "citation_count": 17,
+    "summary": {
+      "mutation_count": 10,
+      "rejection_count": 10,
+      "passed_count": 10
+    }
+  },
+  "accounting": {
+    "cost_basis": "conservative_upper_estimate",
+    "total_calls": 15,
+    "total_upper_cny": 8.538694,
+    "providers": {
+      "deepseek": {
+        "calls": 10,
+        "known_usage_calls": 10,
+        "known_usage": {
+          "completion_tokens": 21039,
+          "prompt_tokens": 71351,
+          "total_tokens": 92390
+        },
+        "settled_upper_cny": 0.311014,
+        "uncertain_reserved_upper_cny": 0.0,
+        "total_upper_cny": 0.311014
+      },
+      "moonshot": {
+        "calls": 5,
+        "known_usage_calls": 3,
+        "known_usage": {
+          "completion_tokens": 12558,
+          "prompt_tokens": 24235,
+          "reasoning_tokens": 8266,
+          "total_tokens": 36793
+        },
+        "settled_upper_cny": 2.2252,
+        "uncertain_reserved_upper_cny": 6.00248,
+        "total_upper_cny": 8.22768
+      }
+    },
+    "records": [
+      {
+        "task_id": "CN105835964A-baseline",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:31:52.153379Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 2324,
+          "prompt_tokens": 9666,
+          "total_tokens": 11990
+        },
+        "reserved_microcny": 124044,
+        "charge_microcny": 37924
+      },
+      {
+        "task_id": "CN105835964A-current",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:32:02.246813Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 2342,
+          "prompt_tokens": 9723,
+          "total_tokens": 12065
+        },
+        "reserved_microcny": 124586,
+        "charge_microcny": 38182
+      },
+      {
+        "task_id": "CN121849250A-current",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:32:12.738532Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 2457,
+          "prompt_tokens": 4321,
+          "total_tokens": 6778
+        },
+        "reserved_microcny": 68734,
+        "charge_microcny": 28298
+      },
+      {
+        "task_id": "CN121849250A-current",
+        "stage": "judge",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "created_at": "2026-10-21T09:32:22.874182Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 4446,
+          "prompt_tokens": 7049,
+          "reasoning_tokens": 3255,
+          "total_tokens": 11495
+        },
+        "reserved_microcny": 2409120,
+        "charge_microcny": 726560
+      },
+      {
+        "task_id": "CN121849250A-baseline",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:34:10.814624Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 2579,
+          "prompt_tokens": 4264,
+          "total_tokens": 6843
+        },
+        "reserved_microcny": 68192,
+        "charge_microcny": 29160
+      },
+      {
+        "task_id": "CN121849250A-baseline",
+        "stage": "judge",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "created_at": "2026-10-21T09:34:21.005139Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 3157,
+          "prompt_tokens": 7145,
+          "reasoning_tokens": 596,
+          "total_tokens": 10302
+        },
+        "reserved_microcny": 2423520,
+        "charge_microcny": 601500
+      },
+      {
+        "task_id": "CN112693530A-baseline",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:35:33.012242Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 2062,
+          "prompt_tokens": 4996,
+          "total_tokens": 7058
+        },
+        "reserved_microcny": 73984,
+        "charge_microcny": 26488
+      },
+      {
+        "task_id": "CN112693530A-current",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:35:40.731797Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 1859,
+          "prompt_tokens": 5053,
+          "total_tokens": 6912
+        },
+        "reserved_microcny": 74526,
+        "charge_microcny": 24978
+      },
+      {
+        "task_id": "CN122830835A-current",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:35:48.192596Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 1785,
+          "prompt_tokens": 7840,
+          "total_tokens": 9625
+        },
+        "reserved_microcny": 97406,
+        "charge_microcny": 29960
+      },
+      {
+        "task_id": "CN122830835A-current",
+        "stage": "judge",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "created_at": "2026-10-21T09:35:56.025826Z",
+        "status": "uncertain",
+        "error": "timeout",
+        "usage": null,
+        "reserved_microcny": 2858560,
+        "charge_microcny": 2858560
+      },
+      {
+        "task_id": "CN122830835A-baseline",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:38:56.029036Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 2049,
+          "prompt_tokens": 7783,
+          "total_tokens": 9832
+        },
+        "reserved_microcny": 96864,
+        "charge_microcny": 31958
+      },
+      {
+        "task_id": "CN116227042A-baseline",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:39:05.307272Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 1670,
+          "prompt_tokens": 8824,
+          "total_tokens": 10494
+        },
+        "reserved_microcny": 112072,
+        "charge_microcny": 31008
+      },
+      {
+        "task_id": "CN116227042A-baseline",
+        "stage": "judge",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "created_at": "2026-10-21T09:39:13.219491Z",
+        "status": "uncertain",
+        "error": "timeout",
+        "usage": null,
+        "reserved_microcny": 3143920,
+        "charge_microcny": 3143920
+      },
+      {
+        "task_id": "CN116227042A-current",
+        "stage": "generate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "created_at": "2026-10-21T09:42:13.258680Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 1912,
+          "prompt_tokens": 8881,
+          "total_tokens": 10793
+        },
+        "reserved_microcny": 112614,
+        "charge_microcny": 33058
+      },
+      {
+        "task_id": "control-known-acquisition-scope-error",
+        "stage": "judge",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "created_at": "2026-10-21T09:42:34.587710Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 4955,
+          "prompt_tokens": 10041,
+          "reasoning_tokens": 4415,
+          "total_tokens": 14996
+        },
+        "reserved_microcny": 3119880,
+        "charge_microcny": 897140
+      }
+    ]
+  },
+  "verification": {
+    "python_unique_tests": 420,
+    "python_elapsed_seconds": 54.04,
+    "javascript_unique_tests": 69,
+    "javascript_elapsed_ms": 136.9916,
+    "independent_pre_live_eval_tests": 88
+  },
+  "local_artifact_hashes": {
+    "cases.json": "f9708fefdd61dc27930132c5b5d91296892f9c817645fb1ebcaa58708041e45e",
+    "results.json": "5551ad17126535797ce0bdf90e903179d1b3f20af9b297731ac98eff1f2d5f3d",
+    "budget-ledger.json": "fe8e175b084322aa5562bfba84f8afc7ba658af074d189e98b70a70c6a86239a",
+    "control-results.json": "c6a8deaee3f070ea4cd1ca5229e525a0c66de983b3ca9f3b3a387ca4c6434fde",
+    "offline-public.json": "525e58929a9d7fec004df5e283ead293b67625203322fef15546b4e148c3ef33",
+    "report.html": "e7341ce7905497012087277b1aae5683af2233280cfc86f48eea1f5b41dc47e7"
+  },
+  "limitations": [
+    "公开车辆气动主题的便利样本，不是随机样本或企业试点。",
+    "规则仅检查结构与出处；模型辅助复核不是专家金标准或语义准确率。",
+    "单样本每版只生成一次，差异也可能来自随机生成，不作统计因果结论。",
+    "无附图、PDF、法律状态或工程试验。正式程序仍仅使用DeepSeek。"
+  ]
+}
