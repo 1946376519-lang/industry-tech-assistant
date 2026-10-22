@@ -1,0 +1,65 @@
+{
+  "schema_version": "semantic-answer-archive/1.0",
+  "recorded_date": "2026-10-23",
+  "authorization": {
+    "maximum_requests": 16,
+    "budget_cny": 1,
+    "automatic_retries": false
+  },
+  "scored_cases": 36,
+  "unlabelled_cases": 10,
+  "excluded_identity_cases": 15,
+  "label_scope": "controlled rule agreement, not expert industrial accuracy",
+  "preflight_state_is_historical": true,
+  "paid_rerun_requires_new_authorization": true,
+  "files": {
+    "results.json": {
+      "bytes": 99931,
+      "sha256": "e8166610a177acf1c1cc7ea603682df82cb881643910ea4571dbb15cae81fbe8",
+      "source": "outputs/semantic-answer-live-2026-10-23/results.json",
+      "mode": "original_byte_copy"
+    },
+    "report.html": {
+      "bytes": 58020,
+      "sha256": "1366930a3e0e3b682ae20569817c9b5e738d59cd78d5ec3e2474267b0c50413f",
+      "source": "outputs/semantic-answer-live-2026-10-23/report.html",
+      "mode": "original_byte_copy"
+    },
+    "budget-ledger.json": {
+      "bytes": 6936,
+      "sha256": "a07524e9e104d0e26b82be6b1be6ddfdc194bc2df022025e599db0b531835030",
+      "source": "outputs/semantic-answer-live-2026-10-23/budget-ledger.json",
+      "mode": "original_byte_copy"
+    },
+    "preparation.json": {
+      "bytes": 1537,
+      "sha256": "47c70caeb43a5abaa23089111430daff57ddd6cca130c63305b97b82da351cda",
+      "source": "outputs/semantic-answer-preflight-2026-10-23/preparation.json",
+      "mode": "original_byte_copy"
+    },
+    "requests-preview.json": {
+      "bytes": 55207,
+      "sha256": "904071539f45c98b1f08032b31b84f236af2fbdd247f3303b1109d739f4843d3",
+      "source": "outputs/semantic-answer-preflight-2026-10-23/requests-preview.json",
+      "mode": "original_byte_copy"
+    },
+    "cases.json": {
+      "bytes": 36994,
+      "sha256": "bfe74e1f14d74ada274ec80691d8fe75f3928cf6439b012f6e9551ae7467e623",
+      "source": "outputs/semantic-answer-preflight-2026-10-23/cases.json",
+      "mode": "original_byte_copy"
+    },
+    "system-prompt.txt": {
+      "bytes": 1334,
+      "sha256": "81dec2f28944457b5db4ade8d3e3196d7465acf3753077abc52168effc82400f",
+      "source": "outputs/semantic-answer-preflight-2026-10-23/system-prompt.txt",
+      "mode": "original_byte_copy"
+    },
+    "runner-snapshot.py": {
+      "bytes": 14541,
+      "sha256": "cec91b7d70acb05b6ceb06aa8b5fe19f84ca84d93c1c0323665f7e448035df2f",
+      "source": "outputs/semantic-answer-preflight-2026-10-23/run_live.py",
+      "mode": "original_byte_copy"
+    }
+  }
+}

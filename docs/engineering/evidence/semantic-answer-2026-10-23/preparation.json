@@ -1,0 +1,32 @@
+{
+  "schema_version": "semantic-answer-preparation/1.0",
+  "recorded_date": "2026-10-23",
+  "status": "awaiting_new_budget_authorization",
+  "paid_api_calls": 0,
+  "source_dataset_sha256": "1edcdf26451b126d6716c99314d103d443bf73fec12a876739bca9e0aa8683be",
+  "cases_canonical_sha256": "c1c471f230233dabf0d30a5945c9b003831aa82e4ebca0e8f410a07de0b15326",
+  "system_prompt_sha256": "de7c92617f4b753d1d05e6f50fb9318920c77a9cc42118ec232a2520c8eeaa99",
+  "planned_cases": 46,
+  "controlled_scored": 36,
+  "unlabelled_exploratory": 10,
+  "excluded_identity_controls": 15,
+  "maximum_requests": 16,
+  "maximum_items_per_request": 3,
+  "automatic_retries": false,
+  "requested_model": "deepseek-flash",
+  "documented_version": "DeepSeek-V4.1-Flash-1017",
+  "returned_model_version": null,
+  "price_checked_on": "2026-10-23",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "input_peak_uncached_cny_per_million": 2,
+  "output_peak_cny_per_million": 8,
+  "reserved_upper_cny": 0.629776,
+  "maximum_output_tokens_per_request": 4096,
+  "scoring": "controlled label matches / 36, fixed denominator; completed-label agreement and incomplete count also separate; public opinions never enter accuracy",
+  "limitations": [
+    "Not expert gold or industrial accuracy",
+    "Rules supplied in prompt; controlled convenience cases, not held-out generalization",
+    "No before/after causal improvement claim from different test sets",
+    "No prior 18-call/1-CNY authorization reused"
+  ]
+}
