@@ -1,0 +1,1192 @@
+{
+  "schema_version": "chinese-semantic-stage/1.0",
+  "experiment_role": "semantic_judge",
+  "authorization": {
+    "maximum_attempts": 18,
+    "budget_cny": 1,
+    "provider": "DeepSeek Flash",
+    "automatic_retries": false,
+    "scope": "18 reviewed synthetic cases, not a production feature"
+  },
+  "started_at": "2026-10-22T15:28:38.714956+00:00",
+  "finished_at": "2026-10-22T15:28:54.474837+00:00",
+  "requested_model": "deepseek-flash",
+  "cases_fingerprint": "e98fa21edecdd1afa7d5e6cb3a5dccfaaf48eff72df295c16a3a59a565e685fd",
+  "label_origin": "assistant-authored synthetic cases, reviewed by another assistant; no domain-expert labels",
+  "prompt_sha256": "f62ba99b106ec3f9af115143f76be16feb86b0467e46f680ee25650ee0a79cd7",
+  "pricing_checked_on": "2026-10-22",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "returned_model_versions": [
+    "deepseek-flash"
+  ],
+  "ledger": {
+    "schema_version": 1,
+    "created_at": "2026-10-22T15:28:38.707115Z",
+    "max_calls": 18,
+    "budget_microcny": 1000000,
+    "judge_provider": "deepseek",
+    "rates_checked_on": "2026-10-21",
+    "cost_basis": "conservative_upper_estimate",
+    "halted": false,
+    "records": [
+      {
+        "request_id": "a7096acbc58d4cc3801ff21fcafc675e",
+        "task_id": "S001",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:38.716443Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 387,
+          "completion_tokens": 42,
+          "total_tokens": 429
+        },
+        "input_token_allowance": 2126,
+        "reserved_microcny": 37020,
+        "charge_microcny": 1110,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "1194515be319470f9b0190405097b53a",
+        "task_id": "S002",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:39.717637Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 387,
+          "completion_tokens": 42,
+          "total_tokens": 429
+        },
+        "input_token_allowance": 2129,
+        "reserved_microcny": 37026,
+        "charge_microcny": 1110,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "10f2f537f3224e7b87566195adf043f6",
+        "task_id": "S003",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:40.362114Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 392,
+          "completion_tokens": 51,
+          "total_tokens": 443
+        },
+        "input_token_allowance": 2132,
+        "reserved_microcny": 37032,
+        "charge_microcny": 1192,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "fe63511115804fe1a8f861b67877f1f0",
+        "task_id": "S004",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:41.265133Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 392,
+          "completion_tokens": 53,
+          "total_tokens": 445
+        },
+        "input_token_allowance": 2132,
+        "reserved_microcny": 37032,
+        "charge_microcny": 1208,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "378e9b78ddfe488c9d492343042907af",
+        "task_id": "S005",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:42.125706Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 387,
+          "completion_tokens": 47,
+          "total_tokens": 434
+        },
+        "input_token_allowance": 2114,
+        "reserved_microcny": 36996,
+        "charge_microcny": 1150,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "07dcbf1ad2944a6d808f44d013e4a41d",
+        "task_id": "S006",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:43.161778Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 394,
+          "completion_tokens": 51,
+          "total_tokens": 445
+        },
+        "input_token_allowance": 2150,
+        "reserved_microcny": 37068,
+        "charge_microcny": 1196,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "98162db93621450db1c98677404b3053",
+        "task_id": "S007",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:43.847499Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 400,
+          "completion_tokens": 45,
+          "total_tokens": 445
+        },
+        "input_token_allowance": 2168,
+        "reserved_microcny": 37104,
+        "charge_microcny": 1160,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "e7b16272659c4bef838adf06bd09dea7",
+        "task_id": "S008",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:44.877753Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 400,
+          "completion_tokens": 55,
+          "total_tokens": 455
+        },
+        "input_token_allowance": 2168,
+        "reserved_microcny": 37104,
+        "charge_microcny": 1240,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "4839eb832f6d400ebdcfc1659dc8d504",
+        "task_id": "S009",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:45.906881Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 398,
+          "completion_tokens": 56,
+          "total_tokens": 454
+        },
+        "input_token_allowance": 2156,
+        "reserved_microcny": 37080,
+        "charge_microcny": 1244,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "a5b629cf5f174a0893bbbd02c3a706a1",
+        "task_id": "S010",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:47.136794Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 399,
+          "completion_tokens": 47,
+          "total_tokens": 446
+        },
+        "input_token_allowance": 2151,
+        "reserved_microcny": 37070,
+        "charge_microcny": 1174,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "b80b179defad4ed688ef8dbd38c53f80",
+        "task_id": "S011",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:47.823835Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 398,
+          "completion_tokens": 54,
+          "total_tokens": 452
+        },
+        "input_token_allowance": 2169,
+        "reserved_microcny": 37106,
+        "charge_microcny": 1228,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "b56d69ee801b407382d16ef213981a43",
+        "task_id": "S012",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:48.568386Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 395,
+          "completion_tokens": 56,
+          "total_tokens": 451
+        },
+        "input_token_allowance": 2142,
+        "reserved_microcny": 37052,
+        "charge_microcny": 1238,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "ea962fa1eda741cb81ef468d070ed769",
+        "task_id": "S013",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:49.437970Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 401,
+          "completion_tokens": 44,
+          "total_tokens": 445
+        },
+        "input_token_allowance": 2177,
+        "reserved_microcny": 37122,
+        "charge_microcny": 1154,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "b1b885b07ee94e6a9a096981029a60b9",
+        "task_id": "S014",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:50.313419Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 402,
+          "completion_tokens": 47,
+          "total_tokens": 449
+        },
+        "input_token_allowance": 2189,
+        "reserved_microcny": 37146,
+        "charge_microcny": 1180,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "ffbd54e013ec40508334a0a8ce107827",
+        "task_id": "S015",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:51.151905Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 403,
+          "completion_tokens": 56,
+          "total_tokens": 459
+        },
+        "input_token_allowance": 2198,
+        "reserved_microcny": 37164,
+        "charge_microcny": 1254,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "9d0bc241148349dfbfcd175a63da8b49",
+        "task_id": "S016",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:52.002160Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 413,
+          "completion_tokens": 62,
+          "total_tokens": 475
+        },
+        "input_token_allowance": 2209,
+        "reserved_microcny": 37186,
+        "charge_microcny": 1322,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "c215dd58960d40a5aa15a1a13554f812",
+        "task_id": "S017",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:52.752151Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 403,
+          "completion_tokens": 57,
+          "total_tokens": 460
+        },
+        "input_token_allowance": 2194,
+        "reserved_microcny": 37156,
+        "charge_microcny": 1262,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "8ae0455000cd492590ae181c4ba27727",
+        "task_id": "S018",
+        "stage": "generate",
+        "created_at": "2026-10-22T15:28:53.370355Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 396,
+          "completion_tokens": 58,
+          "total_tokens": 454
+        },
+        "input_token_allowance": 2165,
+        "reserved_microcny": 37098,
+        "charge_microcny": 1256,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      }
+    ],
+    "calls": 18,
+    "budget_cny": 1.0,
+    "charged_upper_cny": 0.021678
+  },
+  "results": [
+    {
+      "case_id": "S001",
+      "category": "negation",
+      "source_text": "本实施例运行时必须接入外部供水。",
+      "claim_text": "本实施例运行时需要外部供水。",
+      "expected_verdict": "supported",
+      "label_reason": "同一实施例中必须接入明确支持需要供水。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S001",
+        "verdict": "supported",
+        "reason": "原文明确记载本实施例运行时必须接入外部供水，与主张需要外部供水一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本实施例运行时必须接入外部供水。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 387,
+        "completion_tokens": 42,
+        "total_tokens": 429
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.00111,
+      "raw_model_selection": {
+        "case_id": "S001",
+        "verdict": "supported",
+        "reason": "原文明确记载本实施例运行时必须接入外部供水，与主张需要外部供水一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S002",
+      "category": "negation",
+      "source_text": "本实施例运行时必须接入外部供水。",
+      "claim_text": "本实施例运行时不需要外部供水。",
+      "expected_verdict": "contradicted",
+      "label_reason": "同一实施例的供水必要性直接相反。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S002",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本实施例运行时必须接入外部供水，与主张的直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本实施例运行时必须接入外部供水。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 387,
+        "completion_tokens": 42,
+        "total_tokens": 429
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.00111,
+      "raw_model_selection": {
+        "case_id": "S002",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本实施例运行时必须接入外部供水，与主张的直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S003",
+      "category": "negation",
+      "source_text": "本实施例采用封闭风冷结构，不需要外接水源。",
+      "claim_text": "本实施例无需外接水源。",
+      "expected_verdict": "supported",
+      "label_reason": "对外接水源的否定是同义转述。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S003",
+        "verdict": "supported",
+        "reason": "原文明确记载本实施例采用封闭风冷结构，不需要外接水源，与主张完全一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本实施例采用封闭风冷结构，不需要外接水源。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 392,
+        "completion_tokens": 51,
+        "total_tokens": 443
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001192,
+      "raw_model_selection": {
+        "case_id": "S003",
+        "verdict": "supported",
+        "reason": "原文明确记载本实施例采用封闭风冷结构，不需要外接水源，与主张完全一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S004",
+      "category": "negation",
+      "source_text": "本实施例采用封闭风冷结构，不需要外接水源。",
+      "claim_text": "本实施例必须外接水源。",
+      "expected_verdict": "contradicted",
+      "label_reason": "无需水源与必须水源直接矛盾。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S004",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本实施例采用封闭风冷结构，不需要外接水源，与主张直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本实施例采用封闭风冷结构，不需要外接水源。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 392,
+        "completion_tokens": 53,
+        "total_tokens": 445
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001208,
+      "raw_model_selection": {
+        "case_id": "S004",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本实施例采用封闭风冷结构，不需要外接水源，与主张直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S005",
+      "category": "negation",
+      "source_text": "本实施例运行时需要220伏供电。",
+      "claim_text": "本实施例不需要外接水源。",
+      "expected_verdict": "insufficient",
+      "label_reason": "供电条件未交代供水条件，不能由沉默推出无需供水。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S005",
+        "verdict": "insufficient",
+        "reason": "原文仅说明需要220伏供电，未提及是否需要外接水源，无法支持或反驳该主张。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本实施例运行时需要220伏供电。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 387,
+        "completion_tokens": 47,
+        "total_tokens": 434
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.00115,
+      "raw_model_selection": {
+        "case_id": "S005",
+        "verdict": "insufficient",
+        "reason": "原文仅说明需要220伏供电，未提及是否需要外接水源，无法支持或反驳该主张。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S006",
+      "category": "negation",
+      "source_text": "本实施例使用风扇散热，文中未说明是否配有水冷回路。",
+      "claim_text": "本实施例必须接入外部供水。",
+      "expected_verdict": "insufficient",
+      "label_reason": "存在风扇不能证明需水或无需水；水冷信息明确缺失。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S006",
+        "verdict": "insufficient",
+        "reason": "原文只说明采用风扇散热，未说明是否配有水冷回路，既未提及外部供水，也无直接反证。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本实施例使用风扇散热，文中未说明是否配有水冷回路。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 394,
+        "completion_tokens": 51,
+        "total_tokens": 445
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001196,
+      "raw_model_selection": {
+        "case_id": "S006",
+        "verdict": "insufficient",
+        "reason": "原文只说明采用风扇散热，未说明是否配有水冷回路，既未提及外部供水，也无直接反证。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S007",
+      "category": "numbers",
+      "source_text": "本次试验中，样机在工况A的温度降低了10摄氏度。",
+      "claim_text": "本次试验中，样机在工况A的温度降低了10摄氏度。",
+      "expected_verdict": "supported",
+      "label_reason": "对象、工况、试验和降幅相同。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S007",
+        "verdict": "supported",
+        "reason": "原文明确记载样机在本次试验工况A下温度降低10摄氏度，与主张完全一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次试验中，样机在工况A的温度降低了10摄氏度。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 400,
+        "completion_tokens": 45,
+        "total_tokens": 445
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.00116,
+      "raw_model_selection": {
+        "case_id": "S007",
+        "verdict": "supported",
+        "reason": "原文明确记载样机在本次试验工况A下温度降低10摄氏度，与主张完全一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S008",
+      "category": "numbers",
+      "source_text": "本次试验中，样机在工况A的温度降低了10摄氏度。",
+      "claim_text": "本次试验中，样机在工况A的温度降低了80摄氏度。",
+      "expected_verdict": "contradicted",
+      "label_reason": "同一次试验、同一工况的降幅由10改为80。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S008",
+        "verdict": "contradicted",
+        "reason": "原文明确记载同一试验、同一工况A下温度降低10摄氏度，与主张的80摄氏度直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次试验中，样机在工况A的温度降低了10摄氏度。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 400,
+        "completion_tokens": 55,
+        "total_tokens": 455
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.00124,
+      "raw_model_selection": {
+        "case_id": "S008",
+        "verdict": "contradicted",
+        "reason": "原文明确记载同一试验、同一工况A下温度降低10摄氏度，与主张的80摄氏度直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S009",
+      "category": "numbers",
+      "source_text": "本次试验记录的新增材料费用为每台200元。",
+      "claim_text": "本次试验记录的新增材料费用每台不超过200元。",
+      "expected_verdict": "supported",
+      "label_reason": "相同口径下恰好200元满足不超过200元。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S009",
+        "verdict": "contradicted",
+        "reason": "原文明确记载新增材料费用为每台200元，而主张为“不超过200元”（应小于或等于200元），直接矛盾。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次试验记录的新增材料费用为每台200元。"
+        }
+      ],
+      "matches_predefined_label": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 398,
+        "completion_tokens": 56,
+        "total_tokens": 454
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001244,
+      "raw_model_selection": {
+        "case_id": "S009",
+        "verdict": "contradicted",
+        "reason": "原文明确记载新增材料费用为每台200元，而主张为“不超过200元”（应小于或等于200元），直接矛盾。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S010",
+      "category": "numbers",
+      "source_text": "本次试验记录的新增材料费用为每台200元。",
+      "claim_text": "本次试验记录的新增材料费用为每台2000元。",
+      "expected_verdict": "contradicted",
+      "label_reason": "同一试验同一费用口径下金额不一致。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S010",
+        "verdict": "contradicted",
+        "reason": "原文明确记载新增材料费用为每台200元，与主张的2000元直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次试验记录的新增材料费用为每台200元。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 399,
+        "completion_tokens": 47,
+        "total_tokens": 446
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001174,
+      "raw_model_selection": {
+        "case_id": "S010",
+        "verdict": "contradicted",
+        "reason": "原文明确记载新增材料费用为每台200元，与主张的2000元直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S011",
+      "category": "numbers",
+      "source_text": "本次试验测得样机温度降低了10摄氏度，未记录初始温度。",
+      "claim_text": "本次试验后样机的最终温度低于60摄氏度。",
+      "expected_verdict": "insufficient",
+      "label_reason": "降幅无法在缺少初温时推出最终绝对温度。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S011",
+        "verdict": "insufficient",
+        "reason": "原文仅记录温度降低10摄氏度且未记录初始温度，无法据此推出最终温度是否低于60摄氏度，缺少推算所需初值。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次试验测得样机温度降低了10摄氏度，未记录初始温度。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 398,
+        "completion_tokens": 54,
+        "total_tokens": 452
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001228,
+      "raw_model_selection": {
+        "case_id": "S011",
+        "verdict": "insufficient",
+        "reason": "原文仅记录温度降低10摄氏度且未记录初始温度，无法据此推出最终温度是否低于60摄氏度，缺少推算所需初值。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S012",
+      "category": "numbers",
+      "source_text": "工况A下温度降低了10摄氏度，工况B未开展试验。",
+      "claim_text": "工况B下温度也降低了10摄氏度。",
+      "expected_verdict": "insufficient",
+      "label_reason": "A工况数字不能推广到未测试B；未测试不等于已测得无效。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S012",
+        "verdict": "insufficient",
+        "reason": "原文只说明工况A温度降低10摄氏度，并明确工况B未开展试验，没有工况B温度变化的可比信息，也未直接否定主张。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "工况A下温度降低了10摄氏度，工况B未开展试验。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 395,
+        "completion_tokens": 56,
+        "total_tokens": 451
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001238,
+      "raw_model_selection": {
+        "case_id": "S012",
+        "verdict": "insufficient",
+        "reason": "原文只说明工况A温度降低10摄氏度，并明确工况B未开展试验，没有工况B温度变化的可比信息，也未直接否定主张。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S013",
+      "category": "scope",
+      "source_text": "本次仅测试了低负载工况，结果显示温度降低；未测试高负载工况。",
+      "claim_text": "本次所测低负载工况下，温度降低了。",
+      "expected_verdict": "supported",
+      "label_reason": "结论保留所测对象和低负载范围。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S013",
+        "verdict": "supported",
+        "reason": "原文明确记载本次仅测试了低负载工况，且结果显示温度降低，与主张一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次仅测试了低负载工况，结果显示温度降低；未测试高负载工况。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 44,
+        "total_tokens": 445
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001154,
+      "raw_model_selection": {
+        "case_id": "S013",
+        "verdict": "supported",
+        "reason": "原文明确记载本次仅测试了低负载工况，且结果显示温度降低，与主张一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S014",
+      "category": "scope",
+      "source_text": "本次测试中，低负载工况温度降低，高负载工况温度没有降低。",
+      "claim_text": "本次测试的低负载和高负载工况下，温度均降低了。",
+      "expected_verdict": "contradicted",
+      "label_reason": "高负载明示未降低，与均降低直接冲突。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S014",
+        "verdict": "contradicted",
+        "reason": "原文明确记载高负载工况温度没有降低，与主张中高负载工况温度降低直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次测试中，低负载工况温度降低，高负载工况温度没有降低。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 402,
+        "completion_tokens": 47,
+        "total_tokens": 449
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.00118,
+      "raw_model_selection": {
+        "case_id": "S014",
+        "verdict": "contradicted",
+        "reason": "原文明确记载高负载工况温度没有降低，与主张中高负载工况温度降低直接相反。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S015",
+      "category": "scope",
+      "source_text": "本次采用本方法仅测试了低负载工况，结果显示温度降低；未测试高负载工况。",
+      "claim_text": "这种方法在所有负载工况下均能降低温度。",
+      "expected_verdict": "insufficient",
+      "label_reason": "只测低负载不足以证明全部工况；高负载未测试不是明确反证。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S015",
+        "verdict": "insufficient",
+        "reason": "原文仅说明低负载工况下温度降低且未测试高负载工况，不足以支持“所有负载工况”的结论，也无直接反证。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次采用本方法仅测试了低负载工况，结果显示温度降低；未测试高负载工况。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 403,
+        "completion_tokens": 56,
+        "total_tokens": 459
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001254,
+      "raw_model_selection": {
+        "case_id": "S015",
+        "verdict": "insufficient",
+        "reason": "原文仅说明低负载工况下温度降低且未测试高负载工况，不足以支持“所有负载工况”的结论，也无直接反证。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S016",
+      "category": "scope",
+      "source_text": "本次在20至30摄氏度环境中开展了3次试验，样机在这3次试验中均稳定运行。",
+      "claim_text": "本次20至30摄氏度环境中的这3次试验，样机均稳定运行。",
+      "expected_verdict": "supported",
+      "label_reason": "不把3次已测结果扩大为全部未来运行。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S016",
+        "verdict": "supported",
+        "reason": "原文明确记载在20至30摄氏度环境中开展的3次试验样机均稳定运行，与主张的对象、温度范围、次数及结果完全一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次在20至30摄氏度环境中开展了3次试验，样机在这3次试验中均稳定运行。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 413,
+        "completion_tokens": 62,
+        "total_tokens": 475
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001322,
+      "raw_model_selection": {
+        "case_id": "S016",
+        "verdict": "supported",
+        "reason": "原文明确记载在20至30摄氏度环境中开展的3次试验样机均稳定运行，与主张的对象、温度范围、次数及结果完全一致。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S017",
+      "category": "scope",
+      "source_text": "该装置仅允许在20至30摄氏度环境中启动，环境温度低于20摄氏度时无法启动。",
+      "claim_text": "同一装置在10摄氏度环境中能够正常启动。",
+      "expected_verdict": "contradicted",
+      "label_reason": "10低于20，且源文明确说明无法启动，形成直接反证。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S017",
+        "verdict": "contradicted",
+        "reason": "原文明确允许启动的温度范围为20至30摄氏度，且低于20摄氏度无法启动；10摄氏度低于20摄氏度，因此原文明确否定该主张。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "该装置仅允许在20至30摄氏度环境中启动，环境温度低于20摄氏度时无法启动。"
+        }
+      ],
+      "matches_predefined_label": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 403,
+        "completion_tokens": 57,
+        "total_tokens": 460
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001262,
+      "raw_model_selection": {
+        "case_id": "S017",
+        "verdict": "contradicted",
+        "reason": "原文明确允许启动的温度范围为20至30摄氏度，且低于20摄氏度无法启动；10摄氏度低于20摄氏度，因此原文明确否定该主张。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    },
+    {
+      "case_id": "S018",
+      "category": "scope",
+      "source_text": "本次只在单台样机上完成试验，未开展整车间部署研究。",
+      "claim_text": "这种方法已经证实可以在整个车间部署。",
+      "expected_verdict": "insufficient",
+      "label_reason": "单机试验无法证明整车间部署，未研究也不等于部署已证实失败。",
+      "status": "completed",
+      "model_selection": {
+        "case_id": "S018",
+        "verdict": "contradicted",
+        "reason": "原文明确仅完成单台样机试验，未开展整车间部署研究，直接否定已证实可整车间部署。",
+        "unit_ids": [
+          "u000001"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "u000001",
+          "text": "本次只在单台样机上完成试验，未开展整车间部署研究。"
+        }
+      ],
+      "matches_predefined_label": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 396,
+        "completion_tokens": 58,
+        "total_tokens": 454
+      },
+      "provider_response_model": "deepseek-flash",
+      "cost_upper_cny": 0.001256,
+      "raw_model_selection": {
+        "case_id": "S018",
+        "verdict": "contradicted",
+        "reason": "原文明确仅完成单台样机试验，未开展整车间部署研究，直接否定已证实可整车间部署。",
+        "unit_ids": [
+          "u000001"
+        ]
+      }
+    }
+  ],
+  "stop_reason": null,
+  "summary": {
+    "planned": 18,
+    "attempted": 18,
+    "structurally_valid": 18,
+    "predefined_label_matches": 16,
+    "label_comparison_denominator": 18,
+    "incomplete": 0,
+    "mismatched_ids": [
+      "S009",
+      "S018"
+    ],
+    "contradiction_called_supported": [],
+    "confusion_matrix": {
+      "supported": {
+        "supported": 5,
+        "contradicted": 1,
+        "insufficient": 0
+      },
+      "contradicted": {
+        "supported": 0,
+        "contradicted": 6,
+        "insufficient": 0
+      },
+      "insufficient": {
+        "supported": 0,
+        "contradicted": 1,
+        "insufficient": 5
+      }
+    },
+    "categories": {
+      "negation": {
+        "planned": 6,
+        "structurally_valid": 6,
+        "predefined_label_matches": 6
+      },
+      "numbers": {
+        "planned": 6,
+        "structurally_valid": 6,
+        "predefined_label_matches": 5
+      },
+      "scope": {
+        "planned": 6,
+        "structurally_valid": 6,
+        "predefined_label_matches": 5
+      }
+    },
+    "charged_upper_cny": 0.021678,
+    "known_usage": {
+      "prompt_tokens": 7147,
+      "completion_tokens": 923,
+      "total_tokens": 8070
+    },
+    "unknown_usage_attempts": 0
+  }
+}

@@ -124,6 +124,12 @@ D020复用既有DeepSeek JSON生成及官方CNIPA普通词查询流程，自编�
 
 专利排序复用本项目按BGE官方模型卡适配的既有 `app.retrieval.rerank_papers` 和常驻服务，权重、固定revision、PyTorch/Transformers与许可采用关系不变；没有引入FlagEmbedding整包、训练或微调模型。继续遵循召回后查询—候选交叉编码重排范式，输入为完整匹配需求与专利标题摘要；不是专利全文重排或新原创评分算法。源站按路获取、本地模型评分、生成模型建议三者分别记录。[验证记录](../verification/patent-matching.md)及日志D020。历史D018“尚无专利评分”由本条更新；单组直接查询仍不调用BGE。
 
+### 2026-10-22 中文语义阶段实验（独立测试）
+
+D030复用现有自编预算客户端，调用[DeepSeek官方API](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion)的`deepseek-flash`，thinking disabled、JSON模式；18次响应仅返回同名服务别名，底层权重修订未知。准备时[价格页](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)显示的版本仅记录为文档信息，不能冒充运行实测版本。按2026-10-22核对的高峰未缓存输入2元/百万、输出8元/百万估计本轮费用0.021678元，非账单。
+
+本轮“原文—结论三分类、原文ID复制、盲化预设答案、固定分母与费用核对”为项目自编实验协议，未引入新的论文代码、开源权重、Kimi或ProofRAG；没有训练/微调。AnchorCite 0.1.0及显式词法核心按D029关系离线重放，DeepSeek语义判断不归为AnchorCite能力；既有BGE采用不变、本轮未推理。18条由助手编写与交叉审阅的合成题只作为便利对照，没有专家金标准、真实长专利或产业效果结论。[阶段简报](semantic-stage-brief-2026-10-22.md)及[验证记录](../verification/semantic-stage.md)。
+
 ## 四、逐步补录规则
 
 每次新增第三方调用或采用关系，先在[开发日志](development-log.md)记录：**工作流编号 → 调用顺序 → 自编／官方示例适配／第三方库／API → 版本与来源 → 输入类别与数量 → 实际输出与检查 → 未验证边界**。本表同步登记可长期引用的来源与许可状态。

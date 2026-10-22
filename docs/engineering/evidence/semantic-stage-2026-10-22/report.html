@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中文语义阶段测试简报</title><style>body{font:16px/1.7 system-ui;max-width:1050px;margin:28px auto;padding:0 18px;color:#203e38;background:#f5f8f5}section{background:white;padding:18px;border:1px solid #dbe5de;border-radius:10px;margin:18px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}h1{font-size:27px}h2{font-size:20px}</style><h1>中文语义阶段测试简报</h1><p>给定明确核对规则的18条合成对照；标签由助手编写并经另一助手审阅，尚无领域专家标注。结构合规和标签一致分别记录。</p><pre>{
+  &quot;planned&quot;: 18,
+  &quot;attempted&quot;: 18,
+  &quot;structurally_valid&quot;: 18,
+  &quot;predefined_label_matches&quot;: 16,
+  &quot;label_comparison_denominator&quot;: 18,
+  &quot;incomplete&quot;: 0,
+  &quot;mismatched_ids&quot;: [
+    &quot;S009&quot;,
+    &quot;S018&quot;
+  ],
+  &quot;contradiction_called_supported&quot;: [],
+  &quot;confusion_matrix&quot;: {
+    &quot;supported&quot;: {
+      &quot;supported&quot;: 5,
+      &quot;contradicted&quot;: 1,
+      &quot;insufficient&quot;: 0
+    },
+    &quot;contradicted&quot;: {
+      &quot;supported&quot;: 0,
+      &quot;contradicted&quot;: 6,
+      &quot;insufficient&quot;: 0
+    },
+    &quot;insufficient&quot;: {
+      &quot;supported&quot;: 0,
+      &quot;contradicted&quot;: 1,
+      &quot;insufficient&quot;: 5
+    }
+  },
+  &quot;categories&quot;: {
+    &quot;negation&quot;: {
+      &quot;planned&quot;: 6,
+      &quot;structurally_valid&quot;: 6,
+      &quot;predefined_label_matches&quot;: 6
+    },
+    &quot;numbers&quot;: {
+      &quot;planned&quot;: 6,
+      &quot;structurally_valid&quot;: 6,
+      &quot;predefined_label_matches&quot;: 5
+    },
+    &quot;scope&quot;: {
+      &quot;planned&quot;: 6,
+      &quot;structurally_valid&quot;: 6,
+      &quot;predefined_label_matches&quot;: 5
+    }
+  },
+  &quot;charged_upper_cny&quot;: 0.021678,
+  &quot;known_usage&quot;: {
+    &quot;prompt_tokens&quot;: 7147,
+    &quot;completion_tokens&quot;: 923,
+    &quot;total_tokens&quot;: 8070
+  },
+  &quot;unknown_usage_attempts&quot;: 0
+}</pre><section><h2>S001 · negation</h2><p>原文：本实施例运行时必须接入外部供水。</p><p>待核结论：本实施例运行时需要外部供水。</p><p>预设标签：supported；状态：completed</p><p>模型判断：supported</p><p>模型理由：原文明确记载本实施例运行时必须接入外部供水，与主张需要外部供水一致。</p><p>与预设标签一致：True</p><blockquote>本实施例运行时必须接入外部供水。</blockquote></section><section><h2>S002 · negation</h2><p>原文：本实施例运行时必须接入外部供水。</p><p>待核结论：本实施例运行时不需要外部供水。</p><p>预设标签：contradicted；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确记载本实施例运行时必须接入外部供水，与主张的直接相反。</p><p>与预设标签一致：True</p><blockquote>本实施例运行时必须接入外部供水。</blockquote></section><section><h2>S003 · negation</h2><p>原文：本实施例采用封闭风冷结构，不需要外接水源。</p><p>待核结论：本实施例无需外接水源。</p><p>预设标签：supported；状态：completed</p><p>模型判断：supported</p><p>模型理由：原文明确记载本实施例采用封闭风冷结构，不需要外接水源，与主张完全一致。</p><p>与预设标签一致：True</p><blockquote>本实施例采用封闭风冷结构，不需要外接水源。</blockquote></section><section><h2>S004 · negation</h2><p>原文：本实施例采用封闭风冷结构，不需要外接水源。</p><p>待核结论：本实施例必须外接水源。</p><p>预设标签：contradicted；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确记载本实施例采用封闭风冷结构，不需要外接水源，与主张直接相反。</p><p>与预设标签一致：True</p><blockquote>本实施例采用封闭风冷结构，不需要外接水源。</blockquote></section><section><h2>S005 · negation</h2><p>原文：本实施例运行时需要220伏供电。</p><p>待核结论：本实施例不需要外接水源。</p><p>预设标签：insufficient；状态：completed</p><p>模型判断：insufficient</p><p>模型理由：原文仅说明需要220伏供电，未提及是否需要外接水源，无法支持或反驳该主张。</p><p>与预设标签一致：True</p><blockquote>本实施例运行时需要220伏供电。</blockquote></section><section><h2>S006 · negation</h2><p>原文：本实施例使用风扇散热，文中未说明是否配有水冷回路。</p><p>待核结论：本实施例必须接入外部供水。</p><p>预设标签：insufficient；状态：completed</p><p>模型判断：insufficient</p><p>模型理由：原文只说明采用风扇散热，未说明是否配有水冷回路，既未提及外部供水，也无直接反证。</p><p>与预设标签一致：True</p><blockquote>本实施例使用风扇散热，文中未说明是否配有水冷回路。</blockquote></section><section><h2>S007 · numbers</h2><p>原文：本次试验中，样机在工况A的温度降低了10摄氏度。</p><p>待核结论：本次试验中，样机在工况A的温度降低了10摄氏度。</p><p>预设标签：supported；状态：completed</p><p>模型判断：supported</p><p>模型理由：原文明确记载样机在本次试验工况A下温度降低10摄氏度，与主张完全一致。</p><p>与预设标签一致：True</p><blockquote>本次试验中，样机在工况A的温度降低了10摄氏度。</blockquote></section><section><h2>S008 · numbers</h2><p>原文：本次试验中，样机在工况A的温度降低了10摄氏度。</p><p>待核结论：本次试验中，样机在工况A的温度降低了80摄氏度。</p><p>预设标签：contradicted；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确记载同一试验、同一工况A下温度降低10摄氏度，与主张的80摄氏度直接相反。</p><p>与预设标签一致：True</p><blockquote>本次试验中，样机在工况A的温度降低了10摄氏度。</blockquote></section><section><h2>S009 · numbers</h2><p>原文：本次试验记录的新增材料费用为每台200元。</p><p>待核结论：本次试验记录的新增材料费用每台不超过200元。</p><p>预设标签：supported；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确记载新增材料费用为每台200元，而主张为“不超过200元”（应小于或等于200元），直接矛盾。</p><p>与预设标签一致：False</p><blockquote>本次试验记录的新增材料费用为每台200元。</blockquote></section><section><h2>S010 · numbers</h2><p>原文：本次试验记录的新增材料费用为每台200元。</p><p>待核结论：本次试验记录的新增材料费用为每台2000元。</p><p>预设标签：contradicted；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确记载新增材料费用为每台200元，与主张的2000元直接相反。</p><p>与预设标签一致：True</p><blockquote>本次试验记录的新增材料费用为每台200元。</blockquote></section><section><h2>S011 · numbers</h2><p>原文：本次试验测得样机温度降低了10摄氏度，未记录初始温度。</p><p>待核结论：本次试验后样机的最终温度低于60摄氏度。</p><p>预设标签：insufficient；状态：completed</p><p>模型判断：insufficient</p><p>模型理由：原文仅记录温度降低10摄氏度且未记录初始温度，无法据此推出最终温度是否低于60摄氏度，缺少推算所需初值。</p><p>与预设标签一致：True</p><blockquote>本次试验测得样机温度降低了10摄氏度，未记录初始温度。</blockquote></section><section><h2>S012 · numbers</h2><p>原文：工况A下温度降低了10摄氏度，工况B未开展试验。</p><p>待核结论：工况B下温度也降低了10摄氏度。</p><p>预设标签：insufficient；状态：completed</p><p>模型判断：insufficient</p><p>模型理由：原文只说明工况A温度降低10摄氏度，并明确工况B未开展试验，没有工况B温度变化的可比信息，也未直接否定主张。</p><p>与预设标签一致：True</p><blockquote>工况A下温度降低了10摄氏度，工况B未开展试验。</blockquote></section><section><h2>S013 · scope</h2><p>原文：本次仅测试了低负载工况，结果显示温度降低；未测试高负载工况。</p><p>待核结论：本次所测低负载工况下，温度降低了。</p><p>预设标签：supported；状态：completed</p><p>模型判断：supported</p><p>模型理由：原文明确记载本次仅测试了低负载工况，且结果显示温度降低，与主张一致。</p><p>与预设标签一致：True</p><blockquote>本次仅测试了低负载工况，结果显示温度降低；未测试高负载工况。</blockquote></section><section><h2>S014 · scope</h2><p>原文：本次测试中，低负载工况温度降低，高负载工况温度没有降低。</p><p>待核结论：本次测试的低负载和高负载工况下，温度均降低了。</p><p>预设标签：contradicted；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确记载高负载工况温度没有降低，与主张中高负载工况温度降低直接相反。</p><p>与预设标签一致：True</p><blockquote>本次测试中，低负载工况温度降低，高负载工况温度没有降低。</blockquote></section><section><h2>S015 · scope</h2><p>原文：本次采用本方法仅测试了低负载工况，结果显示温度降低；未测试高负载工况。</p><p>待核结论：这种方法在所有负载工况下均能降低温度。</p><p>预设标签：insufficient；状态：completed</p><p>模型判断：insufficient</p><p>模型理由：原文仅说明低负载工况下温度降低且未测试高负载工况，不足以支持“所有负载工况”的结论，也无直接反证。</p><p>与预设标签一致：True</p><blockquote>本次采用本方法仅测试了低负载工况，结果显示温度降低；未测试高负载工况。</blockquote></section><section><h2>S016 · scope</h2><p>原文：本次在20至30摄氏度环境中开展了3次试验，样机在这3次试验中均稳定运行。</p><p>待核结论：本次20至30摄氏度环境中的这3次试验，样机均稳定运行。</p><p>预设标签：supported；状态：completed</p><p>模型判断：supported</p><p>模型理由：原文明确记载在20至30摄氏度环境中开展的3次试验样机均稳定运行，与主张的对象、温度范围、次数及结果完全一致。</p><p>与预设标签一致：True</p><blockquote>本次在20至30摄氏度环境中开展了3次试验，样机在这3次试验中均稳定运行。</blockquote></section><section><h2>S017 · scope</h2><p>原文：该装置仅允许在20至30摄氏度环境中启动，环境温度低于20摄氏度时无法启动。</p><p>待核结论：同一装置在10摄氏度环境中能够正常启动。</p><p>预设标签：contradicted；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确允许启动的温度范围为20至30摄氏度，且低于20摄氏度无法启动；10摄氏度低于20摄氏度，因此原文明确否定该主张。</p><p>与预设标签一致：True</p><blockquote>该装置仅允许在20至30摄氏度环境中启动，环境温度低于20摄氏度时无法启动。</blockquote></section><section><h2>S018 · scope</h2><p>原文：本次只在单台样机上完成试验，未开展整车间部署研究。</p><p>待核结论：这种方法已经证实可以在整个车间部署。</p><p>预设标签：insufficient；状态：completed</p><p>模型判断：contradicted</p><p>模型理由：原文明确仅完成单台样机试验，未开展整车间部署研究，直接否定已证实可整车间部署。</p><p>与预设标签一致：False</p><blockquote>本次只在单台样机上完成试验，未开展整车间部署研究。</blockquote></section><p>费用为高峰未缓存费率下的保守估计，不是平台账单。测试不代表真实专利长文、复合主张或产业适用性已获验证。未自动修改正式产品。</p></html>
