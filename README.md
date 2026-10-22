@@ -40,6 +40,20 @@ BGE 重排使用官方 `BAAI/bge-reranker-v2-m3` 开源权重，以 PyTorch/Tran
 
 三种状态不代表整体工程可行性。仅对照取得的专利文字，不核验附图、法律状态或工程试验；本轮开发全部使用合成输入和模拟响应，无真实模型调用。详见[条件对照验收记录](docs/verification/patent-condition-comparison.md)。
 
+## AnchorCite离线引用诊断（2026-10-22）
+
+可读取下载的当前证据卡或条件对照JSON，生成独立的引用定位报告；也可运行16条固定合成对照。只使用`anchorcite==0.1.0`轻量核心，不加载语义模型，不调用API，不改正式界面和原始导出。
+
+在项目目录运行：
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r requirements-anchorcite.txt
+& .\.venv\Scripts\python.exe -m evals.run_anchorcite --probe --output outputs/anchorcite-probe
+& .\.venv\Scripts\python.exe -m evals.run_anchorcite --input "下载的证据卡.json" --output outputs/anchorcite-check
+```
+
+打开输出目录中的`report.html`即可阅读，`report.json`保留结构化结果。**原版核心会丢失汉字信息，词法高分不能当作解释正确。**本次合成对照中，中文条件相反的文本仍得1.0；报告明确保留“未进行语义核验”。详见[验证记录与归档报告](docs/verification/anchorcite.md)。
+
 ## 第一个功能：需求卡
 
 在同一张表单中直接填写需求，或输入一段技术需求描述，由 DeepSeek 辅助整理以下信息，再由使用者核对：

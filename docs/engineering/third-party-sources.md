@@ -2,6 +2,16 @@
 
 整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
 
+### D029 AnchorCite轻量核心实际采用（2026-10-22）
+
+用户选择“先完成基础适配与中文验证”。实际安装并导入**AnchorCite 0.1.0官方Python包代码**，许可MIT，Copyright 2026 Ali Abdulla；不是仅引用思想，也不是接入一个新基础模型。固定tag commit `a45371ebe7b7854981e5dab0af5530212b77d6d8`，wheel SHA256 `d6bad02df4d72490bc8c17084effb8b4b7fe38d5d553917a63e5ab608d9938b3`，12个源码/标记文件与tag比较一致。[PyPI](https://pypi.org/project/anchorcite/)、[固定源码](https://github.com/ali1051/anchorcite/tree/a45371ebe7b7854981e5dab0af5530212b77d6d8)、[MIT许可](https://github.com/ali1051/anchorcite/blob/a45371ebe7b7854981e5dab0af5530212b77d6d8/LICENSE)。
+
+WF11为自编离线适配：当前导出稿→本地来源/原引用检查→仅原选引用传入官方`anchor_claim`，显式`LexicalScorer`→再次检查候选码点位置/分数→独立JSON与HTML。另以官方分词/分句函数诊断16条合成对照。包的BM25、句子候选、近似匹配及词汇覆盖代码实际运行；没有修改上游源码或复制整包进仓库。未使用`verify_answer`的通过比例、子句部分命中或英语基准结果作为本项目质量结论。
+
+未安装`[model]`、sentence-transformers或额外torch依赖，未加载其默认`BAAI/bge-small-en-v1.5`和`lytang/MiniCheck-DeBERTa-v3-Large`，没有新权重、训练、模型API或神经语义核验。默认API会按环境选择scorer，显式词法选择避免隐式模型下载；命令行另禁止网络。现有BGE重排权重、DeepSeek产品与Kimi独立评测采用关系不变；ProofRAG未安装或采用。
+
+真实轻量核心16例有3个文字候选，其中2个预设不成立改写仍有候选；纯中文逐字相同也可能无候选，中文条件反向样例得1.0。所有诊断保持未进行语义核验，不包装为正确率、工程判断或正式产品核验通过。输入为人工合成便利材料，无私有企业文本；新增模型调用和费用均0。固定输入、原始报告、清单和边界见[验证记录](../verification/anchorcite.md)。
+
 ### D028 企业条件对照采用补记（2026-10-22）
 
 WF10新增自编的条件选择/确认、单件专利对照、严格结果校验及版本导出；复用DeepSeek Chat Completions、CNIPA网页适配、原文单元编号和SHA256，无新依赖、权重、数据源或训练。准备条件不调用模型；用户主动生成时重新核对正文，只发一次DeepSeek请求。BGE只负责前序候选排序，不参与本步，也没有新增Kimi产品调用。本轮软件验收全部为合成资料/模拟响应，真实模型、CNIPA、OpenAlex和BGE推理次数均为0。
