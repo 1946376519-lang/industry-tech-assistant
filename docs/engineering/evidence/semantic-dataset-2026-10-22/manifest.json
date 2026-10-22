@@ -1,0 +1,49 @@
+{
+  "schema_version": "offline-semantic-dataset-archive/1.0",
+  "recorded_date": "2026-10-22",
+  "api_calls": 0,
+  "model_evaluated": 0,
+  "original_cases_copied": false,
+  "files": {
+    "dataset.json": {
+      "bytes": 88917,
+      "sha256": "1edcdf26451b126d6716c99314d103d443bf73fec12a876739bca9e0aa8683be",
+      "source": "outputs/semantic-dataset-final-2026-10-22/dataset.json",
+      "copy_mode": "original_bytes"
+    },
+    "report.html": {
+      "bytes": 90438,
+      "sha256": "05c923b369874150f9333627fa4025de8e48fd3bf39b8aa7ab1168e305b0f2c8",
+      "source": "outputs/semantic-dataset-final-2026-10-22/report.html",
+      "copy_mode": "original_bytes"
+    }
+  },
+  "source_fingerprints": [
+    {
+      "publication_number": "CN105835964A",
+      "source_hash": "78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595"
+    },
+    {
+      "publication_number": "CN121849250A",
+      "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5"
+    },
+    {
+      "publication_number": "CN112693530A",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9"
+    },
+    {
+      "publication_number": "CN122830835A",
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b"
+    },
+    {
+      "publication_number": "CN116227042A",
+      "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1"
+    }
+  ],
+  "implementation_normalized_text_sha256": {
+    "evals/controlled_cases.py": "f0333748009d13b7004e25c59b5998314b0c8ee1af0f962f300ea1e2cb78f089",
+    "evals/public_fragments.py": "97dc5296919417f1d96081499a562a50886500a41229e5824df45c741ef8f4d3",
+    "evals/run_semantic_dataset.py": "4677cd26866efc9856a94f8c8e62b636c55965063638c8b89546d9ec68104022"
+  },
+  "caveat": "source fingerprint self-consistency is not industrial truth or current website verification"
+}

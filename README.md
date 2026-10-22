@@ -222,3 +222,11 @@ $env:BGE_MODEL_PATH = (Resolve-Path './outputs/bge-probe/model').Path
 ```
 
 公开来源准备与真实模型调用分别需要显式`--prepare`、`--live`。付费模式最多20次尝试、共享20元保守预算账本，不自动重试；不能删除账本重新消费。当前命令依赖本机已有的公开示例导出，未做通用样本上传界面。参数、复现条件和费用边界见[评测说明](docs/verification/evidence-evaluation.md)。
+
+## 离线中文反例题集
+
+```powershell
+& ./.venv/Scripts/python.exe -m evals.run_semantic_dataset --output outputs/semantic-dataset-new
+```
+
+生成数字上下限、长度单位和“未研究／反证”等36条受控合成题；有此前冻结的公开专利case时可另加`--public-input`筛选原文、保留出处，并生成不自动贴对错标签的改写挑战。输出新目录中的JSON与可离线阅读的HTML，既有目录不覆盖。没有付费运行开关、不联网、不消耗API token；预期关系不是模型成绩，也不证明工程有效。详见[使用、范围及验证](docs/verification/semantic-dataset.md)。
