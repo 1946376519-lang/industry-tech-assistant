@@ -1,6 +1,6 @@
 # Patent Condition Comparison Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** 在现有单件专利证据卡后增加可确认、可追溯、可下载的企业条件对照。
 
@@ -76,11 +76,11 @@
 
 **Interfaces:** 使用Shared Interfaces Backend；前端以规范响应为唯一服务器事实来源。
 
-- [ ] 写失败单元/API测试：输入上限、ID数量、三状态、零引用、未知/重复单元、漏项/新增/乱序、1200总长、来源变化及不配置时0模型调用。
-- [ ] 运行`.venv/Scripts/python.exe -m pytest -q tests/test_patent_comparison.py tests/test_patent_comparison_api.py`，先确认失败原因是新契约未实现。
-- [ ] 实现严格模型、提示词、前置来源核对、单次请求与程序复制；接口专用错误文案，不改旧生成器行为。
-- [ ] 加入8条信息不足、截断/no retry、partial、重复JSON key、usage unknown/完整总数及旧卡不进入模型输入的用例；模型和CNIPA全部模拟。
-- [ ] 运行Task1测试与既有`test_patent_evidence*`后端/API回归，记录RED/GREEN、调用计数及变更。
+- [x] 写失败单元/API测试：输入上限、ID数量、三状态、零引用、未知/重复单元、漏项/新增/乱序、1200总长、来源变化及不配置时0模型调用。
+- [x] 运行`.venv/Scripts/python.exe -m pytest -q tests/test_patent_comparison.py tests/test_patent_comparison_api.py`，先确认失败原因是新契约未实现。
+- [x] 实现严格模型、提示词、前置来源核对、单次请求与程序复制；接口专用错误文案，不改旧生成器行为。
+- [x] 加入8条信息不足、截断/no retry、partial、重复JSON key、usage unknown/完整总数及旧卡不进入模型输入的用例；模型和CNIPA全部模拟。
+- [x] 运行Task1测试与既有`test_patent_evidence*`后端/API回归，记录RED/GREEN、调用计数及变更。
 
 ## Task 2 Per-patent editor state and response validation
 
@@ -88,11 +88,11 @@
 
 **Interfaces:** 实现Shared Interfaces Frontend state module，响应遵循Backend契约；现有`checkedEvidenceSource`,`evidenceManifest`,`evidenceSourceHash`,`evidenceSourceUnits`可复用，不能改变旧卡兼容。
 
-- [ ] 写Node失败测试：导入/超过8条全选行为、编辑来源/稳定ID、重载确认、确认与父源变动、API payload不包含BGE/旧模型稿。
-- [ ] 运行`node --test tests/test_patent_comparison_state.mjs`确认RED。
-- [ ] 实现状态、深拷贝、同步可用性与异步哈希核验，模型选择/扩展完全对应、usage/citation_count/scope严格核对。
-- [ ] 追加非BMP/重复文字、未知单元、迟到/核对期间变更、父卡1.0/1.1、逐版本basis与history/export、失效下载测试。
-- [ ] Task2 Node测试GREEN，记录使用的规范响应夹具和边界。
+- [x] 写Node失败测试：导入/超过8条全选行为、编辑来源/稳定ID、重载确认、确认与父源变动、API payload不包含BGE/旧模型稿。
+- [x] 运行`node --test tests/test_patent_comparison_state.mjs`确认RED。
+- [x] 实现状态、深拷贝、同步可用性与异步哈希核验，模型选择/扩展完全对应、usage/citation_count/scope严格核对。
+- [x] 追加非BMP/重复文字、未知单元、迟到/核对期间变更、父卡1.0/1.1、逐版本basis与history/export、失效下载测试。
+- [x] Task2 Node测试GREEN，记录使用的规范响应夹具和边界。
 
 ## Task 3 Page integration and browser evidence
 
@@ -100,21 +100,21 @@
 
 **Interfaces:** 使用Task2函数与panel契约，`/api/patents/comparison`沿用现有request超时/全局busy；视图复用导出的`createEvidenceCitation`（旧`citation`函数保持语义）。
 
-- [ ] 先写模拟浏览器测试，沿用证据卡fixture经过真实页面，确认新增面板/按钮不存在而失败。
-- [ ] 面板实现：新旧需求、全部可选条件、编辑/重载确认、生成确认、状态文字/引用/问题/范围、备注/版本与独立下载；窄屏按条目排列。
-- [ ] 智能记录独立保存comparison状态，提供稳定record_identity；更新需求/父卡/正文立即撤销确认并标旧结果；其他旧导出不混入新协议。
-- [ ] 浏览器模拟测试覆盖0调用准备、一次生成、禁止待采用稿覆盖、重新核对、引用高亮、下载全部版本、键盘/390px无横向溢出；不访问真实模型。
-- [ ] 运行新浏览器测试与旧证据卡/智能检索浏览器回归，检查控制台和布局。
+- [x] 先写模拟浏览器测试，沿用证据卡fixture经过真实页面，确认新增面板/按钮不存在而失败。
+- [x] 面板实现：新旧需求、全部可选条件、编辑/重载确认、生成确认、状态文字/引用/问题/范围、备注/版本与独立下载；窄屏按条目排列。
+- [x] 智能记录独立保存comparison状态，提供稳定record_identity；更新需求/父卡/正文立即撤销确认并标旧结果；其他旧导出不混入新协议。
+- [x] 浏览器模拟测试覆盖0调用准备、一次生成、禁止待采用稿覆盖、重新核对、引用高亮、下载全部版本、键盘/390px无横向溢出；不访问真实模型。
+- [x] 运行新浏览器测试与旧证据卡/智能检索浏览器回归，检查控制台和布局。
 
 ## Task 4 Verification documentation review and local delivery
 
 **Files:** 新`docs/verification/patent-condition-comparison.md`；更新README、工程日志、简明技术交接、来源表、团队日志。测试/服务日志与截图只在忽略outputs。
 
-- [ ] 运行完整Python与`node --test tests/*.mjs`，只统计唯一最终用例，不与子集累计。
-- [ ] 独立整分支审查：重点五项Review Focus、引用/输入与历史来源、异常不增加付费请求；修复确认问题并有RED/GREEN依据。
-- [ ] 登记Sci2Pol、Ai2 Scholar QA、案例推理仅思想参考；不采用代码/权重/数据，不声称通用工业适用性算法或专家训练。
-- [ ] 写实际实现/模拟验收/未验证语义和真实调用边界，扫描密钥、绝对路径和敏感原文，git diff --check。
-- [ ] 本地提交，不推送/合并/部署；安全重启本机8000开发服务以加载新代码，保留当前用户页面输入，不自动刷新，告知用户新开页面后使用。
+- [x] 运行完整Python与`node --test tests/*.mjs`，只统计唯一最终用例，不与子集累计。
+- [x] 独立整分支审查：重点五项Review Focus、引用/输入与历史来源、异常不增加付费请求；修复确认问题并有RED/GREEN依据。
+- [x] 登记Sci2Pol、Ai2 Scholar QA、案例推理仅思想参考；不采用代码/权重/数据，不声称通用工业适用性算法或专家训练。
+- [x] 写实际实现/模拟验收/未验证语义和真实调用边界，扫描密钥、绝对路径和敏感原文，git diff --check。
+- [x] 本地提交，不推送/合并/部署；安全重启本机8000开发服务以加载新代码，保留当前用户页面输入，不自动刷新，告知用户新开页面后使用。
 
 ## Completion rule
 

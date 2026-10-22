@@ -2,7 +2,7 @@ import {checkedEvidenceSource,evidenceManifest} from './patent-evidence-state.mj
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const names={claims:'权利要求',description:'说明书'};
 function action(text,callback,locked){const el=node('button',text,'secondary');el.type='button';el.dataset.evidenceAction='true';el.dataset.evidenceBlocked='false';el.disabled=locked;el.addEventListener('click',callback);return el;}
-function citation(ref,source,units) {
+export function createEvidenceCitation(ref,source,units) {
  const unit=units?.find(item=>item.unit_id===ref.unit_id);
  const box=node('details',undefined,'patent-evidence-citation');box.append(node('summary',`查看原文：${names[ref.section]} ${ref.paragraph_id}${unit?` · 原文片段 ${unit.unit_id}`:''}`));
  const part=source[ref.section].find(p=>p.id===ref.paragraph_id);
@@ -11,6 +11,7 @@ function citation(ref,source,units) {
  const before=unit?characters.slice(0,index).join(''):part.text.slice(0,index),after=unit?characters.slice(unit.end).join(''):part.text.slice(index+ref.quote.length);
  text.append(document.createTextNode(before),node('mark',ref.quote),document.createTextNode(after));box.append(text);return box;
 }
+const citation=createEvidenceCitation;
 function findings(label,items,source,units,emptyText='原文中未提取到明确内容，仍需人工检查。'){const section=node('section',undefined,'patent-evidence-findings');section.append(node('h6',label));if(!items.length)section.append(node('p',emptyText,'help'));for(const item of items){const finding=node('div',undefined,'patent-evidence-finding');finding.append(node('p',item.text,'patent-text'));for(const ref of item.citations)finding.append(citation(ref,source,units));section.append(finding);}return section;}
 function acquisitionScope(scope){
  const section=node('section',undefined,'patent-evidence-findings');section.append(node('h6','本次未获取或未核验的信息'));

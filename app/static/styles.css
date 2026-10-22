@@ -14,3 +14,23 @@
 @media(max-width:430px){.patent-smart-panel{padding:12px}.patent-smart-query{grid-template-columns:minmax(0,1fr) 85px;gap:8px}.patent-smart-panel .search-action{align-items:stretch;flex-direction:column}.patent-smart-panel .result-header{flex-wrap:wrap;gap:12px}}
 .patent-evidence-panel{margin-top:22px;padding:18px;border:1px solid #c5d9ca;border-radius:9px;background:#fbfdf9;min-width:0;overflow-wrap:anywhere}.patent-evidence-panel h5{margin:0;font-size:14px}.patent-evidence-panel h6{margin:18px 0 6px;font-size:12px}.patent-evidence-check{padding:10px 12px;background:#e9f3ec;border-radius:6px;color:#285c46;font-size:12px}.patent-evidence-findings{border-top:1px solid var(--line);margin-top:16px}.patent-evidence-finding{margin:12px 0}.patent-evidence-citation{padding:9px 12px;border-left:3px solid #bbd2c1;background:#f0f5ed;font-size:12px}.patent-evidence-citation summary{color:var(--green);cursor:pointer}.patent-evidence-source mark{background:#ffe7a1;color:inherit;padding:1px 0}.patent-evidence-notes{margin-top:8px;font-weight:400}.patent-evidence-panel>label{margin-top:22px}.patent-evidence-confirm,.patent-evidence-pending{margin-top:16px;padding:14px;border:1px solid #e5d6ae;border-radius:7px;background:#fffaf0}.patent-evidence-confirm button{margin:4px 12px 4px 0}.patent-evidence-history{margin-top:18px}.patent-evidence-revision{padding:12px 0;border-top:1px solid var(--line)}.patent-evidence-findings ul{padding-left:20px;font-size:12px;color:#526b5f}.patent-evidence-panel button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 @media(max-width:430px){.patent-evidence-panel{padding:12px}.patent-evidence-citation{padding:8px}.patent-evidence-confirm,.patent-evidence-pending{padding:10px}.patent-evidence-confirm button{display:block;width:100%;margin:8px 0}}
+/* Confirmed enterprise conditions and source-grounded comparisons. */
+.patent-comparison-panel{margin-top:1.5rem;border-top:1px solid #dce6e1;padding-top:1rem;overflow-wrap:anywhere}
+.patent-comparison-panel>summary{font-weight:700;font-size:1.1rem;cursor:pointer}
+.patent-comparison-panel>label{display:block;margin:1rem 0}
+.comparison-condition{border:1px solid #dce6e1;border-radius:10px;padding:1rem;margin:1rem 0;min-width:0}
+.comparison-select,.comparison-confirm{display:flex!important;align-items:center;gap:.6rem;min-width:0}
+.comparison-select input,.comparison-confirm input{width:auto;flex:none;min-height:1rem}
+.comparison-condition-settings{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin-top:.6rem}
+.comparison-condition-settings label{flex:1;min-width:7rem}
+.comparison-condition-settings select{display:block;width:100%}
+.comparison-condition-settings button{width:auto}
+.comparison-row{margin:1rem 0;padding:1rem;border-left:4px solid #91afa3;background:#f6f8f6;border-radius:6px;min-width:0}
+.comparison-row h6{font-size:1rem;margin:0 0 .7rem}
+.comparison-status{display:inline-block;margin-bottom:.3rem}
+.comparison-conflict{border-left-color:#be7a52}
+.comparison-insufficient{border-left-color:#a5a5a5}
+.comparison-pending{padding:1rem;border:1px solid #e1c89b;margin-top:1rem;border-radius:10px}
+.comparison-current,.comparison-history,.comparison-preview{min-width:0;overflow-wrap:anywhere}
+.comparison-reload{padding:1rem;background:#fff6e8;margin-top:1rem}
+@media(max-width:600px){.comparison-condition,.comparison-row,.comparison-pending{padding:.7rem}.comparison-condition-settings{display:grid;grid-template-columns:1fr}.comparison-condition-settings label{min-width:0}.patent-comparison-panel button{max-width:100%;white-space:normal}.patent-comparison-panel textarea{min-width:0}}

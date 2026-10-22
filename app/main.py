@@ -18,6 +18,8 @@ from app.patent_intelligence_models import PatentPlanInput, PatentRerankInput
 from app.patent_intelligence import generate_patent_plan, rerank_patents
 from app.patent_evidence import generate_patent_evidence
 from app.patent_evidence_models import PatentEvidenceInput
+from app.patent_comparison import generate_patent_comparison
+from app.patent_comparison_models import PatentComparisonInput
 from app.retrieval import retrieval_status, search_papers
 from app.search_plans import generate_search_plan
 
@@ -58,6 +60,7 @@ def create_app(
             '/api/patents/plan': '请提供1至2000字符的技术需求，不含额外字段。',
             '/api/patents/rerank': '匹配需求须为1至600字符，每批1至30件专利，公开号唯一；标题最多2000字符、摘要最多30000字符。',
             '/api/patents/evidence': '请提供有效的专利来源位置、正文校验值和1至600字符的匹配需求，不含额外字段。',
+            '/api/patents/comparison': '请提供有效的专利来源位置、正文校验值、1至2000码点需求背景和1至8条已确认条件；每条条件1至300码点、编号唯一且不含额外字段。',
         }
         return JSONResponse(status_code=422, content={"error": {
             "code": "invalid_input", "message": messages.get(request.url.path, "请输入非空需求描述，最多 6,000 字符。")}})
@@ -113,5 +116,9 @@ def create_app(
     @app.post('/api/patents/evidence')
     async def patents_evidence(body: PatentEvidenceInput):
         return await generate_patent_evidence(body, settings, transport, cnipa_transport)
+
+    @app.post('/api/patents/comparison')
+    async def patents_comparison(body: PatentComparisonInput):
+        return await generate_patent_comparison(body, settings, transport, cnipa_transport)
 
     return app
