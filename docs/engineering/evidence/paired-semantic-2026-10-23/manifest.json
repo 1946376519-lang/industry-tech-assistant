@@ -1,0 +1,50 @@
+{
+  "schema_version": "paired-semantic-archive/1.0",
+  "recorded_date": "2026-10-23",
+  "execution": {
+    "api_requests": 16,
+    "automatic_retries": 0,
+    "budget_cny": 1,
+    "charged_upper_cny": 0.038168,
+    "known_input_tokens": 9220,
+    "known_output_tokens": 2466,
+    "unknown_usage_requests": 0
+  },
+  "prior_preparation": "docs/engineering/evidence/review-sandbox-2026-10-23/sandbox.json",
+  "prior_preparation_sha256": "799e5f1efee5620bcb346272c6edb7653b924dd61f47bb75e69c8b1609d49e4a",
+  "source_code_commit": "5162bd4",
+  "files": {
+    "results.json": {
+      "bytes": 132496,
+      "sha256": "ac88bb7ab6e718a9ef9b42f069d23026ecf6d5bef4853000ccdca34cd0236cb1",
+      "source": "outputs/paired-eval-live-2026-10-23/results.json"
+    },
+    "budget-ledger.json": {
+      "bytes": 7067,
+      "sha256": "d37e5916ce08cc5c64714b5a3b71b317a3fe8d95ace14198a5eef1698f63affe",
+      "source": "outputs/paired-eval-live-2026-10-23/budget-ledger.json"
+    },
+    "report.html": {
+      "bytes": 19978,
+      "sha256": "a232f63ae0f0122bc46b1db25658d3f14abb47cdddee9691daa85ea7f325399f",
+      "source": "outputs/paired-eval-live-2026-10-23/report.html"
+    },
+    "run_live.py": {
+      "bytes": 16136,
+      "sha256": "b7b11f2cad6d18cb1b09fec942289b5a1f6a64d2a6eeb6cc9c833f6cecb3d137",
+      "source": "outputs/paired-eval-preflight-2026-10-23/run_live.py"
+    },
+    "test_run.py": {
+      "bytes": 5682,
+      "sha256": "aaf5593cac3193c973217df37df6fcb17615b22ceacdd26d07b47c9eccd436fc",
+      "source": "outputs/paired-eval-preflight-2026-10-23/test_run.py"
+    }
+  },
+  "notes": [
+    "Raw-byte copies, not rerendered or rescored",
+    "Archived runner is for audit only; no future paid execution authorization",
+    "Raw-label and accepted-answer scores are separate; four invalid enum outputs not corrected",
+    "24 synthetic template-family cases, not industrial or expert gold accuracy",
+    "Ledger profile date inherited 2026-10-21; experiment pricing rechecked 2026-10-23"
+  ]
+}

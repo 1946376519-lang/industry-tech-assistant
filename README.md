@@ -232,3 +232,5 @@ $env:BGE_MODEL_PATH = (Resolve-Path './outputs/bge-probe/model').Path
 生成数字上下限、长度单位和“未研究／反证”等36条受控合成题；有此前冻结的公开专利case时可另加`--public-input`筛选原文、保留出处，并生成不自动贴对错标签的改写挑战。输出新目录中的JSON与可离线阅读的HTML，既有目录不覆盖。没有付费运行开关、不联网、不消耗API token；预期关系不是模型成绩，也不证明工程有效。详见[使用、范围及验证](docs/verification/semantic-dataset.md)。
 
 复核改进沙盒可用`python -m evals.review_sandbox --output outputs/review-sandbox-new`离线生成24条新规则题及原/新协议双臂盲化预览。它还可只读旧回答给出数值侧栏与理由回看提示，不自动修正答案、不产生新准确率。公开片段可按旧段编号排除并增加类型覆盖；详情及可选输入见[复核沙盒说明](docs/verification/review-sandbox.md)。
+
+独立批准后已完成一次同24题的DeepSeek Flash对照：两版正确且接收均17/24，改进版原始标签19/24但4条非法枚举拒收；没有证明整体提升。16次调用、保守费用0.038168元，正式页面未变。见[易读简报](docs/engineering/paired-semantic-brief-2026-10-23.md)；原始归档和旧账本保留，后续收费运行须新批准。

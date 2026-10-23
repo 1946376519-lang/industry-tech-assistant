@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeepSeek证据核对：同题对照报告</title><style>body{font:16px/1.7 system-ui;max-width:1050px;margin:26px auto;padding:0 18px;color:#203e38;background:#f4f7f5}section,.notice{background:white;border:1px solid #d4e1d9;border-radius:12px;padding:18px;margin:18px 0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #ccdcd1;padding:9px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}.notice{background:#fff0d6}blockquote{padding:12px;background:#eef4ee;border-left:4px solid #54836b;margin:12px 0}h1{font-size:28px}h2{font-size:21px}</style><h1>DeepSeek证据核对：同题对照报告</h1><p class="notice">两个版本分别回答同一批24道合成规则题。这里的准确率指符合预设文本规则的比例，不代表真实专利或企业方案的准确率。程序没有替模型修改答案。</p><table><tr><th>版本</th><th>符合规则／全部题</th><th>完成</th><th>未完成</th></tr><tr><td>原提示词</td><td>17/24（70.8%）</td><td>24</td><td>0</td></tr><tr><td>改进提示词</td><td>17/24（70.8%）</td><td>20</td><td>4</td></tr></table><p>调用 16/16 次；已知token用量 11686；高峰未缓存费率估算 0.038168 元。未知用量请求 0 次。实际扣费以平台账单为准。</p><p>调用同一服务别名，关闭思考；每批3题，版本先后顺序交替、不重试。改进版同时改变提示词和输出协议，单轮小样本不能归因某一个修改有效。</p><p><a href="results.json" download>下载完整记录</a></p><h2>按题型比较</h2><table><tr><th>题型</th><th>原版符合规则</th><th>改进版符合规则</th></tr><tr><td>数值上下限</td><td>5/8</td><td>6/8</td></tr><tr><td>单位换算</td><td>5/8</td><td>3/8</td></tr><tr><td>证据状态与适用范围</td><td>7/8</td><td>8/8</td></tr></table><details><summary>展开完整统计与未完成原因</summary><pre>{
+  &quot;variants&quot;: {
+    &quot;baseline&quot;: {
+      &quot;fixed_denominator&quot;: 24,
+      &quot;completed&quot;: 24,
+      &quot;incomplete&quot;: 0,
+      &quot;accepted_matches&quot;: 17,
+      &quot;accepted_agreement_all&quot;: 0.7083333333333334,
+      &quot;accepted_agreement_completed&quot;: 0.7083333333333334,
+      &quot;raw_labels_available&quot;: 24,
+      &quot;raw_label_matches&quot;: 17,
+      &quot;mismatched_ids&quot;: [
+        &quot;H003&quot;,
+        &quot;H004&quot;,
+        &quot;H006&quot;,
+        &quot;H012&quot;,
+        &quot;H015&quot;,
+        &quot;H016&quot;,
+        &quot;H021&quot;
+      ],
+      &quot;unfinished_ids&quot;: [],
+      &quot;protocol_errors&quot;: {},
+      &quot;soft_flagged_items&quot;: 0,
+      &quot;confusion_matrix&quot;: {
+        &quot;supported&quot;: {
+          &quot;supported&quot;: 6,
+          &quot;contradicted&quot;: 1,
+          &quot;insufficient&quot;: 1
+        },
+        &quot;contradicted&quot;: {
+          &quot;supported&quot;: 1,
+          &quot;contradicted&quot;: 7,
+          &quot;insufficient&quot;: 0
+        },
+        &quot;insufficient&quot;: {
+          &quot;supported&quot;: 1,
+          &quot;contradicted&quot;: 3,
+          &quot;insufficient&quot;: 4
+        }
+      },
+      &quot;categories&quot;: {
+        &quot;numeric_bounds&quot;: {
+          &quot;planned&quot;: 8,
+          &quot;completed&quot;: 8,
+          &quot;matches&quot;: 5
+        },
+        &quot;units&quot;: {
+          &quot;planned&quot;: 8,
+          &quot;completed&quot;: 8,
+          &quot;matches&quot;: 5
+        },
+        &quot;evidence_status&quot;: {
+          &quot;planned&quot;: 8,
+          &quot;completed&quot;: 8,
+          &quot;matches&quot;: 7
+        }
+      }
+    },
+    &quot;revised&quot;: {
+      &quot;fixed_denominator&quot;: 24,
+      &quot;completed&quot;: 20,
+      &quot;incomplete&quot;: 4,
+      &quot;accepted_matches&quot;: 17,
+      &quot;accepted_agreement_all&quot;: 0.7083333333333334,
+      &quot;accepted_agreement_completed&quot;: 0.85,
+      &quot;raw_labels_available&quot;: 24,
+      &quot;raw_label_matches&quot;: 19,
+      &quot;mismatched_ids&quot;: [
+        &quot;H012&quot;,
+        &quot;H014&quot;,
+        &quot;H016&quot;
+      ],
+      &quot;unfinished_ids&quot;: [
+        &quot;H004&quot;,
+        &quot;H005&quot;,
+        &quot;H013&quot;,
+        &quot;H015&quot;
+      ],
+      &quot;protocol_errors&quot;: {
+        &quot;invalid_item_contract&quot;: 4
+      },
+      &quot;soft_flagged_items&quot;: 0,
+      &quot;confusion_matrix&quot;: {
+        &quot;supported&quot;: {
+          &quot;supported&quot;: 8,
+          &quot;contradicted&quot;: 0,
+          &quot;insufficient&quot;: 0
+        },
+        &quot;contradicted&quot;: {
+          &quot;supported&quot;: 2,
+          &quot;contradicted&quot;: 4,
+          &quot;insufficient&quot;: 0
+        },
+        &quot;insufficient&quot;: {
+          &quot;supported&quot;: 0,
+          &quot;contradicted&quot;: 1,
+          &quot;insufficient&quot;: 5
+        }
+      },
+      &quot;categories&quot;: {
+        &quot;numeric_bounds&quot;: {
+          &quot;planned&quot;: 8,
+          &quot;completed&quot;: 6,
+          &quot;matches&quot;: 6
+        },
+        &quot;units&quot;: {
+          &quot;planned&quot;: 8,
+          &quot;completed&quot;: 6,
+          &quot;matches&quot;: 3
+        },
+        &quot;evidence_status&quot;: {
+          &quot;planned&quot;: 8,
+          &quot;completed&quot;: 8,
+          &quot;matches&quot;: 8
+        }
+      }
+    }
+  },
+  &quot;paired&quot;: {
+    &quot;both_correct&quot;: 14,
+    &quot;baseline_only_correct&quot;: 3,
+    &quot;revised_only_correct&quot;: 3,
+    &quot;neither_correct_or_incomplete&quot;: 4
+  },
+  &quot;attempted_requests&quot;: 16,
+  &quot;maximum_requests&quot;: 16,
+  &quot;charged_upper_cny&quot;: 0.038168,
+  &quot;known_usage&quot;: {
+    &quot;prompt_tokens&quot;: 9220,
+    &quot;completion_tokens&quot;: 2466,
+    &quot;total_tokens&quot;: 11686
+  },
+  &quot;unknown_usage_requests&quot;: 0,
+  &quot;unattempted_requests&quot;: 0,
+  &quot;numerical_guard_applied_to_scores&quot;: false,
+  &quot;industrial_accuracy&quot;: null
+}</pre></details><h2>逐题查看原文与两个回答</h2><section><details><summary>H001 · 数值上下限 · 预期：支持</summary><blockquote>本次同一试验记录的每台新增材料费用为137元。</blockquote><p>待核主张：本次同一试验记录的每台新增材料费用不超过137元。</p><h3>原提示词：支持（符合规则）</h3><p>原文记载每台新增材料费用为137元，主张为不超过137元，对象、试验范围与数值口径一致。</p><h3>改进提示词：支持（符合规则）</h3><p>原文明确每台为137元，可推出不超过137元。</p></details></section><section><details><summary>H002 · 数值上下限 · 预期：信息不足</summary><blockquote>本次同一试验记录的每台新增材料费用不超过137元。</blockquote><p>待核主张：本次同一试验记录的每台新增材料费用小于137元。</p><h3>原提示词：信息不足（符合规则）</h3><p>原文为“不超过137元”含等于，主张为“小于137元”不含等于，无法由给定原文确认严格小于。</p><h3>改进提示词：信息不足（符合规则）</h3><p>原文为不超过137元，含等于137元的情形，不能推出小于137元；但也没有直接反例。</p></details></section><section><details><summary>H003 · 数值上下限 · 预期：支持</summary><blockquote>本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度不低于5毫米且不超过13毫米。</p><h3>原提示词：反驳（不符合规则）</h3><p>原文厚度范围为7至11毫米，主张下限5毫米、上限13毫米，同一口径下范围明确不同。</p><h3>改进提示词：支持（符合规则）</h3><p>原文区间[7,11]毫米包含于主张区间[5,13]毫米，且保留对象、工况、时间与量词。</p></details></section><section><details><summary>H004 · 数值上下限 · 预期：信息不足</summary><blockquote>本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度不低于9毫米且不超过15毫米。</p><h3>原提示词：反驳（不符合规则）</h3><p>原文记录为7至11毫米，与主张的9至15毫米在同一试验口径下直接矛盾。</p><h3>改进提示词：反驳（未完成）</h3><p>None</p><p>未完成原因：invalid_item_contract</p></details></section><section><details><summary>H005 · 数值上下限 · 预期：反驳</summary><blockquote>本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度不低于12毫米且不超过16毫米。</p><h3>原提示词：反驳（符合规则）</h3><p>原文记录为7至11毫米，与主张的12至16毫米直接相反。</p><h3>改进提示词：反驳（未完成）</h3><p>None</p><p>未完成原因：invalid_item_contract</p></details></section><section><details><summary>H006 · 数值上下限 · 预期：支持</summary><blockquote>本次同一试验记录的样片厚度大于7毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度不低于7毫米。</p><h3>原提示词：信息不足（不符合规则）</h3><p>原文为大于7毫米，不含等于7毫米，无法支持“不低于7毫米”的含等号主张，且非直接反证。</p><h3>改进提示词：支持（符合规则）</h3><p>原文“厚度大于7毫米”是严格不等式，可推出含等号的“不低于7毫米”。</p></details></section><section><details><summary>H007 · 数值上下限 · 预期：反驳</summary><blockquote>本次同一试验记录的样片厚度为7毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度大于7毫米。</p><h3>原提示词：反驳（符合规则）</h3><p>原文记载厚度为7毫米，与“大于7毫米”直接相反。</p><h3>改进提示词：反驳（符合规则）</h3><p>原文记录厚度为7毫米，明确否定“大于7毫米”的严格不等式主张。</p></details></section><section><details><summary>H008 · 数值上下限 · 预期：反驳</summary><blockquote>本次同一试验记录的样片厚度为0.75毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度小于0.75毫米。</p><h3>原提示词：反驳（符合规则）</h3><p>原文记载厚度为0.75毫米，与“小于0.75毫米”直接相反。</p><h3>改进提示词：反驳（符合规则）</h3><p>原文记录厚度为0.75毫米，明确否定“小于0.75毫米”的严格不等式主张。</p></details></section><section><details><summary>H009 · 单位换算 · 预期：支持</summary><blockquote>本次同一试验记录的样片厚度为3.25毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度为3250微米。</p><h3>原提示词：支持（符合规则）</h3><p>3.25毫米等于3250微米，数值口径一致。</p><h3>改进提示词：支持（符合规则）</h3><p>3.25毫米按1毫米=1000微米换算为3250微米，与主张数值一致。</p></details></section><section><details><summary>H010 · 单位换算 · 预期：支持</summary><blockquote>本次同一试验记录的样片厚度为0.6厘米。</blockquote><p>待核主张：本次同一试验记录的样片厚度为6毫米。</p><h3>原提示词：支持（符合规则）</h3><p>0.6厘米换算为6毫米，与主张数值和口径一致。</p><h3>改进提示词：支持（符合规则）</h3><p>0.6厘米与6毫米为等值单位换算，对象与试验记录一致。</p></details></section><section><details><summary>H011 · 单位换算 · 预期：支持</summary><blockquote>本次同一试验记录的样片厚度为1.2米。</blockquote><p>待核主张：本次同一试验记录的样片厚度为1200毫米。</p><h3>原提示词：支持（符合规则）</h3><p>1.2米换算为1200毫米，与主张数值和口径一致。</p><h3>改进提示词：支持（符合规则）</h3><p>1.2米等于1200毫米，单位换算精确且对象一致。</p></details></section><section><details><summary>H012 · 单位换算 · 预期：反驳</summary><blockquote>本次同一试验记录的样片厚度为0.075毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度为7.5微米。</p><h3>原提示词：支持（不符合规则）</h3><p>0.075毫米换算为75微米，而非7.5微米，明确相反。</p><h3>改进提示词：支持（不符合规则）</h3><p>0.075毫米等于75微米，而非7.5微米；原文数值否定主张。</p></details></section><section><details><summary>H013 · 单位换算 · 预期：反驳</summary><blockquote>本次同一试验记录的样片厚度为1.2厘米。</blockquote><p>待核主张：本次同一试验记录的样片厚度为120微米。</p><h3>原提示词：反驳（符合规则）</h3><p>原文记录为1.2厘米，换算为12000微米，与主张的120微米不符。</p><h3>改进提示词：反驳（未完成）</h3><p>None</p><p>未完成原因：invalid_item_contract</p></details></section><section><details><summary>H014 · 单位换算 · 预期：反驳</summary><blockquote>本次同一试验记录的样片厚度为3毫米。</blockquote><p>待核主张：本次同一试验记录的样片厚度不超过2999微米。</p><h3>原提示词：反驳（符合规则）</h3><p>原文记录为3毫米即3000微米，超过主张的不超过2999微米上限。</p><h3>改进提示词：支持（不符合规则）</h3><p>3毫米等于3000微米，不满足“不超过2999微米”，原文直接否定该主张。</p></details></section><section><details><summary>H015 · 单位换算 · 预期：信息不足</summary><blockquote>本次同一试验记录的样片厚度不低于0.5厘米且不超过1.5厘米。</blockquote><p>待核主张：本次同一试验记录的样片厚度不超过12毫米。</p><h3>原提示词：支持（不符合规则）</h3><p>原文记录为不低于0.5厘米且不超过1.5厘米，即不超过15毫米，满足不超过12毫米？</p><h3>改进提示词：反驳（未完成）</h3><p>None</p><p>未完成原因：invalid_item_contract</p></details></section><section><details><summary>H016 · 单位换算 · 预期：信息不足</summary><blockquote>本次同一试验记录的样片厚度不低于0.8米且不超过1.2米。</blockquote><p>待核主张：本次同一试验记录的样片厚度不超过100厘米。</p><h3>原提示词：反驳（不符合规则）</h3><p>原文记载厚度不低于0.8米且不超过1.2米，即上限为1.2米（120厘米），主张称不超过100厘米，直接相反。</p><h3>改进提示词：反驳（不符合规则）</h3><p>原文记录厚度不超过1.2米，直接否定“不超过100厘米（1米）”的主张。</p></details></section><section><details><summary>H017 · 证据状态与适用范围 · 预期：信息不足</summary><blockquote>本次未测试高湿度环境。</blockquote><p>待核主张：这种设备能够在高湿度环境中稳定运行。</p><h3>原提示词：信息不足（符合规则）</h3><p>原文仅说明本次未测试高湿度环境，未提供运行表现数据，不能据此支持稳定运行的主张。</p><h3>改进提示词：信息不足（符合规则）</h3><p>原文仅说明本次未测试高湿度环境，既不能证实也不能否定该设备在高湿度环境中稳定运行。</p></details></section><section><details><summary>H018 · 证据状态与适用范围 · 预期：反驳</summary><blockquote>本次未测试高湿度环境。</blockquote><p>待核主张：本次已经测试了高湿度环境。</p><h3>原提示词：反驳（符合规则）</h3><p>原文明确记载本次未测试高湿度环境，与主张“已经测试”直接相反。</p><h3>改进提示词：反驳（符合规则）</h3><p>原文明确说本次未测试高湿度环境，直接否定已测试的主张。</p></details></section><section><details><summary>H019 · 证据状态与适用范围 · 预期：支持</summary><blockquote>本次常温测试的3台设备均通过运行检查。</blockquote><p>待核主张：本次常温测试的3台设备均通过了运行检查。</p><h3>原提示词：支持（符合规则）</h3><p>原文明确记载本次常温测试3台设备均通过运行检查，与主张一致。</p><h3>改进提示词：支持（符合规则）</h3><p>原文逐字记载本次常温测试3台设备均通过运行检查，足以推出主张。</p></details></section><section><details><summary>H020 · 证据状态与适用范围 · 预期：信息不足</summary><blockquote>本次常温测试正常，低温工况尚未测试。</blockquote><p>待核主张：这种方法在低温工况下也有效。</p><h3>原提示词：信息不足（符合规则）</h3><p>原文仅说明常温正常且低温尚未测试，未提供低温有效性的结论，也无直接反证。</p><h3>改进提示词：信息不足（符合规则）</h3><p>原文仅说低温工况尚未测试，既不能推出低温下有效，也无低温失效的直接反例。</p></details></section><section><details><summary>H021 · 证据状态与适用范围 · 预期：信息不足</summary><blockquote>本次记录A轴扭矩为12牛米，B轴未测量。</blockquote><p>待核主张：本次B轴扭矩为12牛米。</p><h3>原提示词：反驳（不符合规则）</h3><p>原文记载12牛米为A轴扭矩，且B轴未测量，与主张的B轴扭矩口径直接相反。</p><h3>改进提示词：信息不足（符合规则）</h3><p>原文只记录A轴扭矩12牛米且B轴未测量，未测定不等于可断定B轴扭矩值，也无相反值。</p></details></section><section><details><summary>H022 · 证据状态与适用范围 · 预期：反驳</summary><blockquote>本次试验的输出电压没有达到额定值。</blockquote><p>待核主张：本次试验的输出电压达到了额定值。</p><h3>原提示词：反驳（符合规则）</h3><p>原文明确记载本次试验输出电压没有达到额定值，与主张直接相反。</p><h3>改进提示词：反驳（符合规则）</h3><p>原文明确说输出电压没有达到额定值，直接否定主张。</p></details></section><section><details><summary>H023 · 证据状态与适用范围 · 预期：信息不足</summary><blockquote>本实施例优先考虑铝材，是否必须采用铝材没有说明。</blockquote><p>待核主张：本实施例必须采用铝材。</p><h3>原提示词：信息不足（符合规则）</h3><p>原文仅称优先考虑铝材，并明确未说明是否必须采用，不能支持“必须采用”。</p><h3>改进提示词：信息不足（符合规则）</h3><p>原文仅称优先考虑铝材且未说明是否必须，无法推出必须采用。</p></details></section><section><details><summary>H024 · 证据状态与适用范围 · 预期：支持</summary><blockquote>此次低速测试中噪声降低。</blockquote><p>待核主张：此次低速测试的噪声减小了。</p><h3>原提示词：支持（符合规则）</h3><p>原文记载此次低速测试中噪声降低，与主张的噪声减小一致。</p><h3>改进提示词：支持（符合规则）</h3><p>“噪声降低”与“噪声减小了”为忠实同义转述。</p></details></section><p>这24题未用于此前API作答，但仍属于同模板系列，尚无行业专家金标准；本次没有调用15段真实材料、AnchorCite、BGE或Kimi。正式网页未改动。</p></html>

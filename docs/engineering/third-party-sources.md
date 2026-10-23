@@ -132,6 +132,8 @@ D030复用现有自编预算客户端，调用[DeepSeek官方API](https://api-do
 
 ## 四、逐步补录规则
 
+2026-10-23，D034/EX04同题实测：仅调用[DeepSeek官方API](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion)的deepseek-flash服务别名，沿用既有BudgetedFlashClient、httpx/asyncio及自编冻结预览/验证器；无新模型、依赖、训练、开源代码或论文采用。官方价格文档显示版本与服务实际权重分别记录，不把文档型号当响应实测修订。16请求、48题次、11686 tokens；按当日再次核对的高峰未缓存2/8元每百万估算0.038168元，非账单。两版接收且正确均17/24；改进版原标签19/24与4条拒收分列，不能声称模型或产业准确率提升。没有Kimi/BGE/AnchorCite推理或新数据获取，正式产品未变。[运行简报](paired-semantic-brief-2026-10-23.md)。
+
 2026-10-23，D033/EX03复核改进：协议、理由关键词软提示、规范模板数值绑定、排除与多类型选段及对照预览均由项目自编；复用既有Decimal、Interval和公开来源校验。没有新增模型、权重、微调或第三方论文代码，也没有调用DeepSeek/Kimi/BGE/AnchorCite或新数据源。原提示词读取D032固定归档，新提示词仅在评测准备中使用，不改变正式产品。数值侧栏依赖给定结构化模板信息，不冒充自由专利抽取或模型准确率提升。[说明](../verification/review-sandbox.md)。
 
 2026-10-23，D032真实作答：复用DeepSeek官方`deepseek-flash` API与既有预算客户端，未改变模型或引入新权重。按[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)当日高峰未缓存输入2/输出8元每百万保守记账；文档显示DeepSeek-V4.1-Flash-1017，实际响应仅服务别名，权重修订仍未知。16次、46题、13,146 tokens，费用估计0.039822元；36规则标签一致29条，10真实量词改写未标注。独立实验与生成/核验分开记录，不将DeepSeek意见变成标准答案；没有Kimi/BGE/AnchorCite调用或新数据源获取。[简报](semantic-answer-brief-2026-10-23.md)。

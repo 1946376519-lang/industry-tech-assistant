@@ -27,14 +27,22 @@
 
 独立CLI安装已有网络审计hook，拒绝socket解析/连接/绑定；没有live执行开关，不加载密钥或模型。公共字段白名单投影及HTML转义保留；调用者仍须确保输入确为公开内容，来源哈希只作快照自一致性核对。
 
-## 待批准对照
+## 调用前冻结的对照设计
 
 同一24题的相同原文与主张，baseline/revised各回答一次；8组每组3题，共16请求、48次题目回答，按组交替版本先后顺序。模型请求不含预期标签、分类、结构化oracle、数值侧栏或修改记录。分别统计两组固定24分母的标签一致数、有效返回/未完成、软标记和混淆矩阵，不将数值规则自动替换的结果并入成绩；单轮对照不能给统计因果或广泛泛化结论。
 
-按2026-10-23重新核对的DeepSeek高峰未缓存输入2元/百万、输出8元/百万、每请求最多4096输出token，实际序列化请求总预留**0.6158元**，建议新预算上限1元、最多16次、不重试。此为预留估计，非实际账单或已获新授权。[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+按2026-10-23重新核对的DeepSeek高峰未缓存输入2元/百万、输出8元/百万、每请求最多4096输出token，实际序列化请求总预留**0.6158元**，报价新预算上限1元、最多16次、不重试。这是调用前估计，原沙盒归档仍保持not_run原件；之后用户单独批准，实际结果见下节。[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+
+## 已批准真实对照：2026-10-23
+
+用户明确批准“最多16次、预算1元”后，独立临时执行器读取原字节冻结预览，复用既有BudgetedFlashClient建立新账本；没有给离线沙盒增加live开关。16请求顺序完成、0重试/超时/未知用量，48条逐题记录，模型返回别名deepseek-flash、具体权重修订未知。原版24完成、改进版20完成；两版正确且接收均17/24＝70.8%。改进版原始verdict符合规则19/24单列，不能把未接收的4条排除后报85%作为主成绩，也没有用数值侧栏替换模型答案。
+
+4条拒收H004/H005/H013/H015都在evidence_relation误填contradicted而非counterexample；其中H005/H013原verdict正确，H004/H015还存在语义错误。两版均有范围重叠误作反证，改进版H012/H014理由否定主张但标签支持，现有软关键词未提示；协议字段一致不能证明语义自洽。没有事后改名、改标签、改评分或补跑。
+
+输入9220＋输出2466＝11686 tokens，保守38168微元＝0.038168元。账本rates_checked_on继承旧客户端日期，本轮另记10月23日核价。独立复算请求、逐题标签、配对变化、混淆矩阵及账本相符，未证明整体提升；15段新公开材料本轮未调用。执行器、测试、结果与账本原字节保存，脚本仅供审计、不授权未来重复收费。[易读简报](../engineering/paired-semantic-brief-2026-10-23.md) · [逐题报告](../engineering/evidence/paired-semantic-2026-10-23/report.html) · [归档清单](../engineering/evidence/paired-semantic-2026-10-23/manifest.json)。
 
 ## 验证与归档
 
 先失败用例再实现；软件回归、审查修复与实际数字见持续日志D033。覆盖规则绑定/条件改变退出、标签独立性、软标记不改答案、关系标签冲突、跨题引用、盲化及双臂同题、公开字段排除/多样性/旧段排除、原输入/旧目录保护。题集/预览/报告与代码版本保持校验值，不提交模型、密钥、原企业需求或环境日志。
 
-[沙盒报告](../engineering/evidence/review-sandbox-2026-10-23/report.html) · [完整记录](../engineering/evidence/review-sandbox-2026-10-23/sandbox.json) · [归档清单](../engineering/evidence/review-sandbox-2026-10-23/manifest.json)。正式接入、自由文本数值抽取及真实对照成绩尚未实施或验证。
+[调用前沙盒报告](../engineering/evidence/review-sandbox-2026-10-23/report.html) · [冻结记录](../engineering/evidence/review-sandbox-2026-10-23/sandbox.json) · [原准备清单](../engineering/evidence/review-sandbox-2026-10-23/manifest.json)。真实对照结果另见D034；正式接入、自由文本数值抽取及产业效果尚未实施或验证。
