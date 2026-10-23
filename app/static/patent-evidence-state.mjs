@@ -83,3 +83,34 @@ export function adoptEvidence(state,id){return updateEntry(state,id,entry=>{if(!
 export function keepEvidence(state,id){return updateEntry(state,id,entry=>({...entry,pending_run:null}));}
 export function evidenceCardsForExport(record){return copy(Object.fromEntries(Object.entries(record?.evidence_cards||{}).map(([id,entry])=>[id,{run:entry.run,review_notes:entry.review_notes,history:entry.history||[],pending_run:entry.pending_run||null,notes_need_review:Boolean(entry.notes_need_review)}])));}
 export function buildEvidenceExport(state,id,nowISO){const entry=evidenceCardsForExport(state.record)[id];if(!entry)fail('该专利尚无可下载的证据卡。');return {schema_version:entry.run.schema_version,exported_at:nowISO,...entry};}
+
+// Revalidate a cached adopted card without sending a request or modifying its entry.
+export async function checkEvidenceRunForReuse(run,record,publicationNumber,fulltext) {
+ try {
+  const frozen=copy(run),source=frozen.source_snapshot;
+  if(frozen.publication_number!==publicationNumber)fail('采用稿与所选公开号不一致。');
+  const payload={...Object.fromEntries(['query','field','page','position'].map(key=>[key,source[key]])),
+   publication_number:publicationNumber,need_snapshot:frozen.need_snapshot,ranking_query:frozen.ranking_query,
+   expected_source_hash:await evidenceSourceHash(checkedEvidenceSource(source))};
+  const clean=await checkedRun(frozen,payload);
+  const loaded=checkedEvidenceSource(fulltext);
+  if(fulltext.provider!==PATENT_PROVIDER||fulltext.source_url!==PATENT_SOURCE||loaded.publication_number!==publicationNumber)
+   fail('当前正文的官方来源或公开号无效。');
+  const location=value=>{
+   string(value.query,'来源检索词',100);
+   if(!['title','abstract'].includes(value.field)||!Number.isInteger(value.page)||value.page<1||value.page>500
+    ||!Number.isInteger(value.position)||value.position<0||value.position>9)fail('来源位置无效。');
+   return Object.fromEntries(['query','field','page','position'].map(key=>[key,value[key]]));
+  };
+  location(source);location(fulltext);
+  const missing=['claims','description'].filter(key=>!loaded[key].length);
+  if(!same([...fulltext.missing_sections].sort(),missing.sort())||loaded.status!==(missing.length?'partial':'available')
+   ||!Array.isArray(fulltext.warnings)||fulltext.warnings.some(item=>typeof item!=='string'))fail('当前正文获取范围无效。');
+  const current=context(record,publicationNumber);
+  if(!same(evidenceManifest(clean.source_snapshot),loaded)||!same(location(source),location(fulltext))
+   ||!same(location(source),location(current))||clean.need_snapshot!==current.need_snapshot||clean.ranking_query!==current.ranking_query
+   ||!same(source.missing_sections,fulltext.missing_sections)||!same(source.warnings,fulltext.warnings))
+   throw Object.assign(Error('采用证据卡与当前正文或检索版本不同。'),{kind:'stale'});
+  return clean;
+ }catch(error){if(!error.kind)error.kind='invalid_source';throw error;}
+}

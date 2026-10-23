@@ -374,3 +374,35 @@ export function keepComparison(state) {
 export function buildComparisonExport(state, context, nowISO) {
   return {schema_version: SCHEMA, exported_at: nowISO, stale: comparisonIsStale(state, context), ...copy(entryFor(state))};
 }
+
+// Read-only validation of an adopted revision, including its original expanded citations.
+export async function checkComparisonRevisionForReuse(revision, context) {
+  try {
+    const frozen = copy(revision), result = frozen.result, input = frozen.confirmed_input;
+    exact(input, ['need_context', 'conditions_confirmed', 'conditions'], '冻结确认输入');
+    if (input.conditions_confirmed !== true || input.need_context !== result.need_context
+      || !same(input.conditions, result.conditions)) fail('冻结确认条件与采用结果不一致。');
+    if (!Array.isArray(input.conditions) || input.conditions.length < 1 || input.conditions.length > 8
+      || new Set(input.conditions.map(item => item.condition_id)).size !== input.conditions.length) fail('冻结条件数量或ID无效。');
+    const source = sourceDetails(result.source_snapshot), parent = frozen.parent_evidence;
+    if (!parent || parent.publication_number !== result.publication_number || parent.title !== result.title
+      || parent.source_hash !== result.source_snapshot.source_hash || !same(parent.source_location, source.route)) {
+      fail('冻结父证据身份与采用来源不一致。');
+    }
+    text(frozen.record_identity, '冻结检索身份', 1000000);
+    if (!object(frozen.demand_card_snapshot) || !object(frozen.condition_origins)
+      || !same(Object.keys(frozen.condition_origins).sort(), input.conditions.map(item => item.condition_id).sort())) {
+      fail('冻结需求或条件来源不完整。');
+    }
+    const basis = {...frozen, source};
+    const payload = {...source.route, ...copy(input), expected_source_hash: await evidenceSourceHash(result.source_snapshot)};
+    const checked = await checkedResponse(result, {basis, payload});
+    const current = contextSnapshot({...context, parent_pending: false});
+    if (!same(frozen.parent_evidence, current.parent_evidence)
+      || !same(frozen.demand_card_snapshot, current.demand_card_snapshot)
+      || frozen.record_identity !== current.record_identity || !same(source, current.source)) {
+      throw Object.assign(Error('采用条件对照与当前需求、父卡或来源版本不同。'), {kind: 'stale'});
+    }
+    return {...frozen, result: checked};
+  } catch (error) { if (!error.kind) error.kind = 'invalid_source'; throw error; }
+}
