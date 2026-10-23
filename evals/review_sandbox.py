@@ -54,14 +54,16 @@ def audit_legacy_run(run):
         items_needing_review=sum(bool(i['review_flags']) or not i['protocol_valid'] for i in items)),items=items)
 
 
-def prepare_comparison(heldout):
+def prepare_comparison(heldout, *, candidate_variant='revised'):
+    if candidate_variant not in ('revised','simplified'):
+        raise ValueError('Unknown candidate protocol')
     batches=[]
     for start in range(0,len(heldout),3):
         group=heldout[start:start+3]
         projected=[dict(case_id=c['case_id'],claim_text=c['claim_text'],
                         source_units=[dict(unit_id=c['case_id']+'_main',text=c['source_text'])]) for c in group]
         pair=f'p{start//3+1:03d}'
-        variants=('baseline','revised') if start//3%2==0 else ('revised','baseline')
+        variants=('baseline',candidate_variant) if start//3%2==0 else (candidate_variant,'baseline')
         for variant in variants:
             messages=review_messages(projected,variant)
             request=dict(model='deepseek-flash',messages=messages,response_format=dict(type='json_object'),
@@ -80,7 +82,7 @@ def prepare_comparison(heldout):
         scoring_scope='Two model variants on identical raw text; numeric side diagnostics excluded from model accuracy')
 
 
-def build_sandbox(prior_run=None, public_cases=None, prior_dataset=None):
+def build_sandbox(prior_run=None, public_cases=None, prior_dataset=None, *, candidate_variant='revised'):
     heldout=build_holdout_cases()
     audit=audit_legacy_run(prior_run) if prior_run is not None else dict(summary=dict(items=0,model_calls=0,corrected_answers=0),items=[])
     public=dict(fragments=[],source_summaries=[],rejections=[],limits={})
@@ -94,28 +96,36 @@ def build_sandbox(prior_run=None, public_cases=None, prior_dataset=None):
             excluded.append(tuple(f[k] for k in ('publication_number','section','paragraph_id')))
         from evals.public_fragments import build_public_fragments
         public=build_public_fragments(public_cases,exclude_paragraphs=excluded,diverse=True)
+    protocol=dict(version='semantic-review/2.0',relation_mapping=dict(entails='supported',counterexample='contradicted',not_established='insufficient'),
+        lexical_flags='review hints only; no correction or semantic proof',numeric_scope='bound structured templates only')
+    if candidate_variant=='simplified':
+        protocol=dict(version='semantic-review/3.0',output_fields=['case_id','verdict','reason','unit_ids'],
+            lexical_flags='bounded cues with local negation/quote suppression; review hints only, never correction',
+            numeric_scope='bound structured templates only')
     return dict(schema_version='review-sandbox/1.0',created_at=datetime.now(timezone.utc).isoformat(),
         execution=dict(api_calls=0,models_loaded=False,mode='offline_preparation'),
-        protocol=dict(version='semantic-review/2.0',relation_mapping=dict(entails='supported',counterexample='contradicted',not_established='insufficient'),
-            lexical_flags='review hints only; no correction or semantic proof',numeric_scope='bound structured templates only'),
+        protocol=protocol,
         historical_audit=audit,holdout_cases=heldout,
         holdout_summary=dict(count=len(heldout),categories=dict(Counter(c['category'] for c in heldout)),
                              expected_labels=dict(Counter(c['expected_verdict'] for c in heldout)),model_evaluated=0),
-        public=public,comparison=prepare_comparison(heldout))
+        public=public,comparison=prepare_comparison(heldout,candidate_variant=candidate_variant))
 
 
 def render_report(d):
     esc=lambda x:html.escape(str(x),quote=True)
+    simplified=d['protocol']['version']=='semantic-review/3.0'
+    explanation=('简化版只填一次最终判断，另给简短理由及原文编号；理由矛盾和问句只提示回看，不自动改答案。'
+        if simplified else '原改进协议要求原文关系与最终标签一致；措辞提示不能证明对错，也不自动纠正模型。')
     p=['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
        '<title>证据复核改进沙盒</title><style>body{font:16px/1.7 system-ui;max-width:1050px;margin:28px auto;padding:0 18px;color:#203e38;background:#f4f7f5}section,.notice{background:white;border:1px solid #d4e1d9;border-radius:12px;padding:18px;margin:18px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}.notice{background:#fff0d6}h1{font-size:28px}h2{font-size:21px}blockquote{padding:12px;background:#eef4ee;border-left:4px solid #54836b;margin:12px 0}</style>',
        '<h1>证据复核改进沙盒</h1><p class="notice"><strong>尚未进行真实对照评测，API费用0元。</strong>下面是已保存回答的离线提示与新测试准备，没有新的模型准确率。</p>',
-       '<p>新协议要求原文关系与最终标签一致；措辞提示不能证明对错，也不自动纠正模型。数值侧栏使用已给定的结构化模板数据，不是从任意专利独立抽数，不能混入模型准确率。</p>',
+       '<p>'+explanation+'本次尚未调用模型。数值侧栏使用已给定的结构化模板数据，不是从任意专利独立抽数，不能混入模型准确率。</p>',
        '<p><a href="sandbox.json" download>下载沙盒记录</a></p>',
        '<h2>一、已保存回答的离线回看提示</h2><pre>'+esc(json.dumps(d['historical_audit']['summary'],ensure_ascii=False,indent=2))+'</pre>']
     for item in d['historical_audit']['items']:
         if not item['review_flags'] and item['protocol_valid']: continue
         p.append('<section><h2>'+esc(item['case_id'])+'</h2><p>主张：'+esc(item['claim_text'])+'</p><p>原模型标签：'+esc(item['raw_model_verdict'])+'；原理由：'+esc(item['reason'])+'</p><p>回看提示：'+esc(item['review_flags'])+'</p><p>数值诊断：'+esc(item['numeric_guard'])+'</p><strong>原答案未修改，本条未重新调用模型。</strong></section>')
-    p.append('<h2>二、24条新保留规则题</h2><p>没有用于此前API作答；仍是同方法生成的便利样例，不是行业金标准或独立的广泛泛化评测。预期标签不发送给模型。</p>')
+    p.append('<h2>二、24条开发规则题</h2><p>题集在D033准备时未作答，随后已用于D034模型对照；再次使用只作开发回归，不能称未见新题或独立泛化评测。预期标签不发送给模型，本次预览尚未作答。</p>')
     for c in d['holdout_cases']:
         p.append('<section><details><summary>'+esc(c['case_id'])+' · '+esc(c['category'])+'</summary><blockquote>'+esc(c['source_text'])+'</blockquote><p>主张：'+esc(c['claim_text'])+'</p><p>规则预期：'+esc(c['expected_verdict'])+'；模型尚未作答</p></details></section>')
     p.append('<h2>三、排除旧片段后的公开材料</h2><p>只读旧快照，不联网补取；原文不改，所有改写仍无标准标签。相邻上下文可能与历史材料重叠，不声称所有文字均未见过。</p>')
@@ -124,7 +134,7 @@ def render_report(d):
         if f.get('challenge_case'):
             p.append('<p>未标注改写：</p><blockquote>'+esc(f['challenge_case']['claim_text'])+'</blockquote>')
         p.append('<details><summary>来源与上下文</summary><pre>'+esc(json.dumps({k:v for k,v in f.items() if k not in ('identity_case','challenge_case')},ensure_ascii=False,indent=2))+'</pre></details></section>')
-    p.append('<h2>四、待批准的真实对照</h2><p>同一24题、相同原文与主张，原提示词和新提示词各作答一次；共16请求，每批最多3题。不会向模型提供数值侧栏、预期答案或推导。</p><p>按已记录保守费率预留 '+str(d['comparison']['budget_estimate_cny'])+' 元；实际运行前重新核价与确认预算。当前评分：尚未运行。</p></html>')
+    p.append('<h2>四、后续请求预览（未执行）</h2><p>同一24题、相同原文与主张，原提示词和候选提示词各一份请求预览；共16请求，每批最多3题。不会向模型提供数值侧栏、预期答案或推导。这是已用题开发回归，不是新的独立效果证明。</p><p>按已记录保守费率预留 '+str(d['comparison']['budget_estimate_cny'])+' 元；真实运行另需重新核价与批准，本次没有新预算或API调用。当前评分：尚未运行。</p></html>')
     return ''.join(p)
 
 
@@ -138,12 +148,14 @@ def main(argv=None):
     parser.add_argument('--prior-run',type=Path)
     parser.add_argument('--public-input',type=Path)
     parser.add_argument('--prior-dataset',type=Path)
+    parser.add_argument('--candidate-variant',choices=('revised','simplified'),default='revised')
     parser.add_argument('--output',type=Path,default=Path('outputs/review-sandbox'))
     args=parser.parse_args(argv)
     try:
         if args.output.exists() or args.output.is_symlink(): raise ValueError('Output must be new')
         d=build_sandbox(_read(args.prior_run) if args.prior_run else None,
-            _read(args.public_input) if args.public_input else None,_read(args.prior_dataset) if args.prior_dataset else None)
+            _read(args.public_input) if args.public_input else None,_read(args.prior_dataset) if args.prior_dataset else None,
+            candidate_variant=args.candidate_variant)
         raw=json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n'
         rendered=render_report(d)
         args.output.mkdir(parents=True,exist_ok=False)

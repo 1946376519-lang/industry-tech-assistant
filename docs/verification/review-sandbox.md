@@ -43,6 +43,22 @@
 
 ## 验证与归档
 
+### 简化版semantic-review/3.0（D035，离线）
+
+原baseline/revised提示词、关系枚举、错误处理和软提示均保持原样；新增显式`simplified`分支，仅要求case_id、verdict、reason、unit_ids四字段。多余字段（包括evidence_relation=null）、漏答、重复/跨题编号、不合法标签或理由仍拒收，支持/反驳仍至少一处原文ID。复制原文与原形状核对沿用已有程序，没有将旧回答删除字段后作为新模型作答。
+
+新增`simplified_reason_flags`只读取标签和1—200码点理由，检查理由否定/缺证/支持措辞与标签张力，以及未解决问句；通过匹配引述去除和常见局部否定前缀避让降低明显误报。仅设flags/needs_review，不改valid、标签、原理由、引用或评分。嵌套/不成对引述、复杂否定、指代、范围及同义转述仍可能误报/漏报；无提示不是语义正确证明，也不是新的LLM-as-Judge或中文推理模型。
+
+```powershell
+& ./.venv/Scripts/python.exe -m evals.review_sandbox --candidate-variant simplified --output outputs/simplified-new
+```
+
+离线CLI没有付费开关，仍安装网络审计hook；默认revised保持兼容，新分支须显式选定。24题已用于D034，当前输出明确只作已用题开发回归，不能称新保留题或独立模型效果。原/简化预览模型尚未执行，status=not_run、scores=null，后续收费须新批准。
+
+只读D034原回答进行理由诊断：48条中4条提示、涉及H012/H014/H015三题；H012原版/改进版及H014改进版为否定理由/支持标签，H015原版为理由问句。保留旧状态/标签，未自动修正、剥离字段、改评分或调用模型。这些已知错误参与规则开发，只能说明指定提示生效，不能计算新准确率或提示精确率。旧48条完整validation字典、请求messages及默认comparison冻结回归一致。新增34项；tests目录全量922项通过、1条既有提示。详见D035。
+
+[离线回看报告](../engineering/evidence/simplified-review-2026-10-23/diagnostics.html) · [诊断JSON](../engineering/evidence/simplified-review-2026-10-23/diagnostics.json) · [未执行预览](../engineering/evidence/simplified-review-2026-10-23/report.html) · [原字节清单](../engineering/evidence/simplified-review-2026-10-23/manifest.json)。本轮API调用/费用0，正式网页未改。
+
 先失败用例再实现；软件回归、审查修复与实际数字见持续日志D033。覆盖规则绑定/条件改变退出、标签独立性、软标记不改答案、关系标签冲突、跨题引用、盲化及双臂同题、公开字段排除/多样性/旧段排除、原输入/旧目录保护。题集/预览/报告与代码版本保持校验值，不提交模型、密钥、原企业需求或环境日志。
 
 [调用前沙盒报告](../engineering/evidence/review-sandbox-2026-10-23/report.html) · [冻结记录](../engineering/evidence/review-sandbox-2026-10-23/sandbox.json) · [原准备清单](../engineering/evidence/review-sandbox-2026-10-23/manifest.json)。真实对照结果另见D034；正式接入、自由文本数值抽取及产业效果尚未实施或验证。

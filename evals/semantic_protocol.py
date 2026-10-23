@@ -46,6 +46,8 @@ def review_messages(cases, variant):
         prompt=ROOT/'docs/engineering/evidence/semantic-answer-2026-10-23/system-prompt.txt'
     elif variant=='revised':
         prompt=Path(__file__).with_name('semantic_review_prompt.txt')
+    elif variant=='simplified':
+        prompt=Path(__file__).with_name('semantic_simplified_prompt.txt')
     else:
         raise ValueError('Unknown protocol variant')
     return [dict(role='system',content=prompt.read_text(encoding='utf-8')),
@@ -62,6 +64,35 @@ def _reason_flags(verdict, reason):
     return flags
 
 
+def simplified_reason_flags(verdict, reason):
+    """Bounded lexical review cues, not a semantic judge or an answer repair.
+
+    Matching quotes and common local negation are suppressed conservatively.
+    Scope, paraphrases, nested/unmatched quotes and double negation remain
+    unresolved. A clean result is never evidence that a judgment is correct.
+    Legacy variants deliberately keep their original hints unchanged.
+    """
+    if type(verdict) is not str or verdict not in LABELS or not isinstance(reason,str) or not reason.strip() or len(reason)>200:
+        raise ValueError('Invalid verdict or reason for diagnostics')
+    text=re.sub(r'“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』|"[^"\n]*"', '', reason)
+    negated=re.compile(r'(?:并非|不是|并不|不代表|不等于|没有发现|未发现|没有|并无|未能|不能|无法|不)(?:明确|直接)?$')
+    def cue(pattern):
+        return any(not negated.search(text[:m.start()].rstrip()) for m in re.finditer(pattern,text))
+    missing=r'(?:不能|无法)推出(?!相反(?:的)?结论)|不足以证明|不足以支持|无法证明|不能证明|证据不足|无法判断|不能据此认定|无法支持|不能支持'
+    refutation=r'(?:否定|反驳)(?:了)?(?:该|这一|这个)?主张|(?:构成|存在)(?:直接)?反例|明确相反|直接矛盾|不满足'
+    entailment=r'(?:足以支持|支持)(?:该|这一|这个)?主张|(?:可|可以|能够)推出(?:该|这一|这个)?主张|必然满足'
+    flags=[]
+    if verdict in ('supported','contradicted') and cue(missing):
+        flags.append('reason_suggests_missing_evidence')
+    if verdict=='supported' and cue(refutation):
+        flags.append('reason_suggests_refutation')
+    if verdict in ('contradicted','insufficient') and cue(entailment):
+        flags.append('reason_suggests_entailment')
+    if re.search(r'[?？]',text):
+        flags.append('reason_contains_unresolved_question')
+    return flags
+
+
 def validate_reviews(payload, cases, variant):
     """Keep raw output; hard protocol errors are incomplete, lexical flags are soft.
 
@@ -70,7 +101,7 @@ def validate_reviews(payload, cases, variant):
     model verdict, correctness score or valid-response count automatically.
     """
     projected=_project_cases(cases)
-    if variant not in ('baseline','revised'): raise ValueError('Unknown protocol variant')
+    if variant not in ('baseline','revised','simplified'): raise ValueError('Unknown protocol variant')
     known={c['case_id']:c for c in projected}
     def empty(error):
         return dict(valid=False,error=error,model_verdict=None,raw_model_verdict=None,
@@ -103,7 +134,7 @@ def validate_reviews(payload, cases, variant):
             if RELATION_VERDICT[relation]!=verdict:
                 value.update(error='relation_verdict_mismatch',flags=['relation_verdict_mismatch'],reason=reason)
                 continue
-        flags=_reason_flags(verdict,reason)
+        flags=simplified_reason_flags(verdict,reason) if variant=='simplified' else _reason_flags(verdict,reason)
         value.update(valid=True,error=None,model_verdict=verdict,reason=reason,unit_ids=list(ids),
             copied_evidence=[deepcopy(units[i]) for i in ids],flags=flags,needs_review=bool(flags))
     return results

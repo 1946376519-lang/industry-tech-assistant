@@ -234,3 +234,5 @@ $env:BGE_MODEL_PATH = (Resolve-Path './outputs/bge-probe/model').Path
 复核改进沙盒可用`python -m evals.review_sandbox --output outputs/review-sandbox-new`离线生成24条新规则题及原/新协议双臂盲化预览。它还可只读旧回答给出数值侧栏与理由回看提示，不自动修正答案、不产生新准确率。公开片段可按旧段编号排除并增加类型覆盖；详情及可选输入见[复核沙盒说明](docs/verification/review-sandbox.md)。
 
 独立批准后已完成一次同24题的DeepSeek Flash对照：两版正确且接收均17/24，改进版原始标签19/24但4条非法枚举拒收；没有证明整体提升。16次调用、保守费用0.038168元，正式页面未变。见[易读简报](docs/engineering/paired-semantic-brief-2026-10-23.md)；原始归档和旧账本保留，后续收费运行须新批准。
+
+后续简化版已完成离线开发，可运行`python -m evals.review_sandbox --candidate-variant simplified --output outputs/simplified-new`生成显式新分支预览：模型只填最终标签、理由、原文ID及题号，取消重复关系字段，保留严格引用检查。理由/标签矛盾或疑问只给回看提示，不自动改判。24题已用于D034，再次使用属于开发回归；简化版尚未真实调用模型，没有新准确率。[只读旧答诊断](docs/engineering/evidence/simplified-review-2026-10-23/diagnostics.html)及[方法](docs/verification/review-sandbox.md)。
