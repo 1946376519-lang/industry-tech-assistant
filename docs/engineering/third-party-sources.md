@@ -132,6 +132,8 @@ D030复用现有自编预算客户端，调用[DeepSeek官方API](https://api-do
 
 ## 四、逐步补录规则
 
+2026-10-23，D033/EX03复核改进：协议、理由关键词软提示、规范模板数值绑定、排除与多类型选段及对照预览均由项目自编；复用既有Decimal、Interval和公开来源校验。没有新增模型、权重、微调或第三方论文代码，也没有调用DeepSeek/Kimi/BGE/AnchorCite或新数据源。原提示词读取D032固定归档，新提示词仅在评测准备中使用，不改变正式产品。数值侧栏依赖给定结构化模板信息，不冒充自由专利抽取或模型准确率提升。[说明](../verification/review-sandbox.md)。
+
 2026-10-23，D032真实作答：复用DeepSeek官方`deepseek-flash` API与既有预算客户端，未改变模型或引入新权重。按[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)当日高峰未缓存输入2/输出8元每百万保守记账；文档显示DeepSeek-V4.1-Flash-1017，实际响应仅服务别名，权重修订仍未知。16次、46题、13,146 tokens，费用估计0.039822元；36规则标签一致29条，10真实量词改写未标注。独立实验与生成/核验分开记录，不将DeepSeek意见变成标准答案；没有Kimi/BGE/AnchorCite调用或新数据源获取。[简报](semantic-answer-brief-2026-10-23.md)。
 
 2026-10-22，D031/EX02离线题集：区间比较、受控文字模板、公开字段投影和报告均为项目自编，使用Python标准库Decimal/正则/JSON/HTML转义及已有冻结case来源校验；未新增第三方依赖、论文代码、模型权重、训练或微调。CNIPA仅是此前已保存公开文本的来源，本次没有新请求；BGE、AnchorCite、DeepSeek和Kimi均未运行。36条规则题的预期不是专家标注，15条原文恒等对照不是工程真值，10条改写均无自动标签。[验证说明](../verification/semantic-dataset.md)。

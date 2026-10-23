@@ -1,0 +1,55 @@
+{
+  "schema_version": "review-sandbox-archive/1.0",
+  "recorded_date": "2026-10-23",
+  "api_calls": 0,
+  "model_comparison_status": "not_run",
+  "new_budget_authorization": null,
+  "files": {
+    "sandbox.json": {
+      "bytes": 182848,
+      "sha256": "799e5f1efee5620bcb346272c6edb7653b924dd61f47bb75e69c8b1609d49e4a",
+      "source": "outputs/review-sandbox-final-2026-10-23/sandbox.json"
+    },
+    "report.html": {
+      "bytes": 75439,
+      "sha256": "cf8e6e612bde11e18c28c30b8b9bb9fc90b692b755f8cf10e66f177dc21ce8cd",
+      "source": "outputs/review-sandbox-final-2026-10-23/report.html"
+    }
+  },
+  "implementation_normalized_text_sha256": {
+    "evals/semantic_protocol.py": "8dd4b8db319c838a93a47f8d2cd80f337f407e46b9f5da463a891418a4ee68ff",
+    "evals/semantic_review_prompt.txt": "449773c0a2cddfb4098c45b29bc1094aff24a4eedca60809eae0bf31ad5cf014",
+    "evals/semantic_holdout.py": "b614ff8e5434aad82c9434364fbd0deabb3da68c330251ffa8b997f2d4a992c9",
+    "evals/numeric_guard.py": "5a64f15aced29a0d80c636361eddec7949e1fa9fd8b1d93aad5dbd538652a2a5",
+    "evals/review_sandbox.py": "e2e0276988f54508b0b9ee1381ddb7fab578fcd68ad765aaebd7e5d75f3edd04",
+    "evals/public_fragments.py": "28aaa812ec80cc3091e078b80aa67c7ada7398855056d035370b2f3c25a9ce3c"
+  },
+  "historical_inputs": {
+    "docs/engineering/evidence/semantic-dataset-2026-10-22/dataset.json": "1edcdf26451b126d6716c99314d103d443bf73fec12a876739bca9e0aa8683be",
+    "docs/engineering/evidence/semantic-answer-2026-10-23/results.json": "e8166610a177acf1c1cc7ea603682df82cb881643910ea4571dbb15cae81fbe8"
+  },
+  "public_source_fingerprints": [
+    {
+      "publication_number": "CN105835964A",
+      "source_hash": "78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595"
+    },
+    {
+      "publication_number": "CN121849250A",
+      "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5"
+    },
+    {
+      "publication_number": "CN112693530A",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9"
+    },
+    {
+      "publication_number": "CN122830835A",
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b"
+    },
+    {
+      "publication_number": "CN116227042A",
+      "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1"
+    }
+  ],
+  "original_cases_or_requirements_copied": false,
+  "caveat": "Numeric diagnostic uses given structured template values, never used to revise model accuracy"
+}

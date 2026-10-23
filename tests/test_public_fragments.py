@@ -219,3 +219,95 @@ def test_challenge_numeric_edit_is_independent_of_process_decimal_precision():
                                  '长度为1,000mm。', '长度为1×10^2mm。'])
 def test_no_challenge_when_no_safe_length_or_word_edit_exists(text):
     assert build([frozen_case([text])])['fragments'][0]['challenge_case'] is None
+
+
+def test_exclusion_uses_publication_section_and_paragraph_id_without_removing_context():
+    first = frozen_case(['厚度为2毫米。', '未开展高负载试验。'],
+                        ['宽度为3毫米。'], publication='CN119000001A')
+    second = frozen_case(['厚度为4毫米。'], publication='CN119000002A')
+    original = deepcopy([first, second])
+    result = build([first, second], exclude_paragraphs=[('CN119000001A', 'claims', 'c1')])
+    selected = {(r['publication_number'], r['section'], r['paragraph_id']) for r in result['fragments']}
+    assert selected == {('CN119000001A', 'description', 'd1'),
+                        ('CN119000001A', 'claims', 'c2'), ('CN119000002A', 'claims', 'c1')}
+    assert next(r for r in result['fragments'] if r['paragraph_id'] == 'c2')['context']['previous']['text'] == '厚度为2毫米。'
+    assert any(r['reason'] == 'excluded_paragraph' and r['publication_number'] == 'CN119000001A'
+               and r['section'] == 'claims' and r['paragraph_id'] == 'c1' for r in result['rejections'])
+    assert [first, second] == original
+    assert 'PRIVATE_' not in json.dumps(result, ensure_ascii=False)
+
+
+@pytest.mark.parametrize('exclusions', [
+    None, 'CN119000001A', {'publication_number': 'CN119000001A'},
+    [('CN119000001A', 'claims')], [('CN119000001A', 'claims', 1)],
+    [('', 'claims', 'c1')], [('CN119000001A', 'other', 'c1')],
+    [('CN119000001A', 'claims', '')],
+    [('CN119000001A', 'claims', f'c{i}') for i in range(2001)],
+], ids=['none', 'string', 'mapping', 'short_key', 'nonstring_id', 'empty_publication',
+        'invalid_section', 'empty_id', 'too_many'])
+def test_rejects_malformed_or_excessive_exclusions(exclusions):
+    with pytest.raises(ValueError, match='exclude_paragraphs'):
+        build([frozen_case()], exclude_paragraphs=exclusions)
+
+
+@pytest.mark.parametrize('exclusions', [
+    [('CN119000001A', 'claims', 'c1')],
+    {('CN119000001A', 'claims', 'c1')},
+    (('CN119000001A', 'claims', 'c1'),),
+])
+def test_excluding_every_paragraph_returns_no_replacement(exclusions):
+    result = build([frozen_case()], exclude_paragraphs=exclusions, diverse=True)
+    assert result['fragments'] == []
+    assert result['source_summaries'][0]['selected_count'] == 0
+
+
+def test_diverse_selection_prioritizes_each_primary_tag_then_fills_in_original_order():
+    case = frozen_case(['厚度为2毫米。', '宽度为3毫米。', '未开展高负载试验。'])
+    assert [r['paragraph_id'] for r in build([case])['fragments']] == ['c1', 'c2', 'c3']
+    result = build([case], diverse=True)
+    assert [r['paragraph_id'] for r in result['fragments']] == ['c1', 'c3', 'c2']
+    assert [r['selection_tags'][0] for r in result['fragments']] == [
+        'numeric_or_comparison', 'negation_or_evidence_state', 'numeric_or_comparison']
+
+
+def test_diversity_is_per_source_and_multi_tag_paragraphs_only_use_one_slot():
+    case = frozen_case(['优选厚度为2毫米且不需要供水。', '宽度为3毫米。',
+                        '未开展高负载试验。', '优选采用铜材。'])
+    other = frozen_case(['长度为4毫米。', '高度为5毫米。', '无需供水。'], publication='CN119000002A')
+    result = build([other, case], diverse=True)
+    selected = [(r['publication_number'], r['paragraph_id']) for r in result['fragments']]
+    assert selected == [('CN119000001A', 'c1'), ('CN119000001A', 'c3'), ('CN119000001A', 'c4'),
+                        ('CN119000002A', 'c1'), ('CN119000002A', 'c3'), ('CN119000002A', 'c2')]
+    assert result == build([case, other], diverse=True)
+
+
+@pytest.mark.parametrize('diverse', [None, 0, 1, 'true'])
+def test_diverse_must_be_a_boolean(diverse):
+    with pytest.raises(ValueError, match='diverse'):
+        build([frozen_case()], diverse=diverse)
+
+
+def test_single_direct_no_need_challenge_preserves_unicode_offsets_and_null_label():
+    text = '\n😀该装置不需要外接水源。\r\n'
+    fragment = build([frozen_case([text])])['fragments'][0]
+    challenge = fragment['challenge_case']
+    assert challenge is not None
+    assert challenge['claim_text'] == '\n😀该装置需要外接水源。\r\n'
+    assert challenge['expected_verdict'] is None
+    edit = challenge['edit']
+    assert edit == dict(start=5, end=8, before='不需要', after='需要')
+    assert text[edit['start']:edit['end']] == edit['before']
+    assert fragment['text'] == fragment['identity_case']['claim_text'] == text
+
+
+@pytest.mark.parametrize('text', [
+    '该装置并非不需要外接水源。', '该装置并不是完全不需要外接水源。',
+    '该装置未必不需要外接水源。', '该装置不一定不需要外接水源。',
+    '该装置不需要不供水。', '该装置不需要未处理的水。',
+    '该装置不需要外接水源，也不需要外接气源。',
+    '如果该装置不需要水，则采用风冷。', '该装置在不需要水时可切换模式。',
+    '报告声称该装置不需要外接水源。', '该装置“不需要”外接水源。',
+    '应去掉不需要的部件。', '该装置不需要外接水源吗？', '该装置不需要外接水源?',
+])
+def test_unsafe_no_need_scope_does_not_receive_a_negation_challenge(text):
+    assert build([frozen_case([text])])['fragments'][0]['challenge_case'] is None
