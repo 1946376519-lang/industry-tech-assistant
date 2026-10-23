@@ -132,6 +132,8 @@ D030复用现有自编预算客户端，调用[DeepSeek官方API](https://api-do
 
 ## 四、逐步补录规则
 
+2026-10-23，D037设计参考：重新核对[Sci2Pol v2](https://arxiv.org/html/2509.21493v2)§2.3、§2.4、附录H.7及表59与[作者仓库](https://github.com/WeiminWu2000/Sci2Pol)。仅借鉴分阶段组织证据、区分发现/方法/启示及有依据的读者导向简报；本项目企业条件矩阵、跨专利引用身份和版本管理为拟自编工程适配。未集成Sci2Pol代码、语料、微调权重或评分器，未复现论文结果；没有本轮模型调用。五阶段taxonomy不是五个已部署模型。具体设计、首版范围与后续生成边界见[设计稿](../superpowers/specs/2026-10-23-multi-patent-evidence-design.md)，状态为待核对，不能称新功能已实现。
+
 2026-10-23，D035/EX05简化：四字段新评测分支、理由关键词及局部否定/引述避让、只读回放由项目自编，复用既有JSON/正则/HTML转义/哈希与原文编号检查，无新增论文代码、依赖、权重或训练。只读D034保存的DeepSeek合成题回答不等于再次调用DeepSeek；本轮DeepSeek/Kimi/BGE/AnchorCite调用均0。词法提示不能称语义模型、自动纠错或准确率提升；旧版结果未改变。[离线诊断](evidence/simplified-review-2026-10-23/diagnostics.html)及[验证说明](../verification/review-sandbox.md)。
 
 2026-10-23，D034/EX04同题实测：仅调用[DeepSeek官方API](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion)的deepseek-flash服务别名，沿用既有BudgetedFlashClient、httpx/asyncio及自编冻结预览/验证器；无新模型、依赖、训练、开源代码或论文采用。官方价格文档显示版本与服务实际权重分别记录，不把文档型号当响应实测修订。16请求、48题次、11686 tokens；按当日再次核对的高峰未缓存2/8元每百万估算0.038168元，非账单。两版接收且正确均17/24；改进版原标签19/24与4条拒收分列，不能声称模型或产业准确率提升。没有Kimi/BGE/AnchorCite推理或新数据获取，正式产品未变。[运行简报](paired-semantic-brief-2026-10-23.md)。
