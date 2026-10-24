@@ -93,7 +93,7 @@
         <fieldset id="patent-smart-fields"><legend class="sr-only">多路专利匹配输入</legend>
           <label for="patent-smart-need">专利技术需求</label><textarea id="patent-smart-need" rows="3" aria-label="专利技术需求" placeholder="例如：希望改善汽车高速行驶时的下压力"></textarea>
           <div class="search-action"><button id="patent-smart-plan" class="secondary" type="button">生成专利检索方案</button><p class="help">也可直接填写下方查询和匹配需求。方案生成后，请核对词义、扩展词和检索字段。</p></div>
-          <details id="patent-smart-plan-details" hidden open><summary>查看概念、场景与扩展建议</summary><p id="patent-smart-plan-concepts" class="help"></p><p id="patent-smart-plan-contexts" class="help"></p><p id="patent-smart-plan-expansions" class="help"></p><p id="patent-smart-plan-explanation" class="help"></p><p id="patent-smart-plan-metadata" class="help"></p></details>
+          <details id="patent-smart-plan-details" hidden open><summary>查看概念、场景与扩展建议</summary><p id="patent-smart-plan-concepts" class="help"></p><p id="patent-smart-plan-contexts" class="help"></p><p id="patent-smart-plan-expansions" class="help"></p><p id="patent-smart-plan-ranking" class="help"></p><p id="patent-smart-plan-explanation" class="help"></p><p id="patent-smart-plan-metadata" class="help"></p></details>
           <div class="patent-smart-queries">
             <div class="patent-smart-query"><label>专利查询词 1<input id="patent-smart-query-1" aria-label="专利查询词 1" type="text"></label><label>专利查询字段 1<select id="patent-smart-field-1" aria-label="专利查询字段 1"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
             <div class="patent-smart-query"><label>专利查询词 2<input id="patent-smart-query-2" aria-label="专利查询词 2" type="text"></label><label>专利查询字段 2<select id="patent-smart-field-2" aria-label="专利查询字段 2"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
@@ -101,7 +101,7 @@
             <div class="patent-smart-query"><label>专利查询词 4<input id="patent-smart-query-4" aria-label="专利查询词 4" type="text"></label><label>专利查询字段 4<select id="patent-smart-field-4" aria-label="专利查询字段 4"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
           </div>
           <p class="help">最多 4 路不同的名称／摘要普通关键字查询，每路 1–100 字符；留空的行不参与检索。概念用于扩大召回，应用场景可在下方匹配需求中保留。</p>
-          <label for="patent-smart-ranking">专利匹配需求</label><textarea id="patent-smart-ranking" aria-label="专利匹配需求" rows="4" placeholder="填写简洁的技术主题、对象与目标"></textarea><p class="help">默认采用需求卡的技术问题，可手动改为已核对的主题词。完整需求与约束保留在上方技术需求及快照中；主题评分可能错配，不代表条件满足，需另行对照原文。1–600 字符，本地模型另有 192 token 上限，人工输入不会自动截断。</p>
+          <label for="patent-smart-ranking">专利匹配需求</label><textarea id="patent-smart-ranking" aria-label="专利匹配需求" rows="4" placeholder="填写简洁的技术主题、对象与目标"></textarea><p class="help">默认采用需求卡的技术问题，可手动改为已核对的主题词。生成检索方案后保留这里的匹配主题，AI建议另列供核对。完整需求与约束保留在上方技术需求及快照中；主题评分可能错配，不代表条件满足，需另行对照原文。1–600 字符，本地模型另有 192 token 上限，人工输入不会自动截断。</p>
           <div class="search-action"><button id="patent-smart-search" class="primary" type="button">多路检索并排序</button></div>
         </fieldset>
         <button id="patent-smart-stop" class="secondary" type="button" hidden>停止多路检索</button>

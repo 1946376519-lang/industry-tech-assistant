@@ -32,7 +32,8 @@ export function applySmartPlan(state,plan) {
  const queries=checkedQueries(plan.queries);
  if(!plan.ranking_query.trim()||Array.from(plan.ranking_query).length>600)throw Error('方案匹配需求必须为 1–600 字符。');
  const clean={...Object.fromEntries(['technical_concepts','application_contexts','expansion_terms','ranking_query','explanation_zh','model','generated_at'].map(field=>[field,copy(plan[field])])),queries:queries.map((q,i)=>({...q,rationale:typeof plan.queries[i].rationale==='string'?plan.queries[i].rationale:''}))};
- return {...state,plan:clean,queries,ranking_query:plan.ranking_query,ranking_manual:true};
+ // Keep the model topic in its proposal; query generation never changes the actual topic or its origin.
+ return {...state,plan:clean,queries};
 }
 function freshRecord(state) {
  const queries=checkedQueries(state.queries);

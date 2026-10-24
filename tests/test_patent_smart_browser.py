@@ -88,6 +88,8 @@ def install(page, fail_source=False, stop_second=False, fail_ranking=False, zero
 
 def make_plan(page):
     page.locator('#patent-smart-need').fill('下压力 汽车')
+    # Explicit input: generating a plan preserves this field rather than supplying it.
+    page.get_by_label('专利匹配需求', exact=True).fill(PLAN['ranking_query'])
     page.get_by_role('button', name='生成专利检索方案', exact=True).click()
     expect(page.get_by_label('专利查询词 1', exact=True)).to_have_value('下压力')
     expect(page.get_by_label('专利匹配需求', exact=True)).to_have_value(PLAN['ranking_query'])

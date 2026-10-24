@@ -22,7 +22,7 @@ def plan_payload():
     }
 
 
-def call_plan(payload=None, status=200, finish='stop'):
+def call_plan(payload=None, status=200, finish='stop', text=' 下压力 汽车 '):
     from app.patent_intelligence import generate_patent_plan
     from app.patent_intelligence_models import PatentPlanInput
     calls = []
@@ -32,7 +32,7 @@ def call_plan(payload=None, status=200, finish='stop'):
         return httpx.Response(status, json={'choices': [{'finish_reason': finish,
             'message': {'content': json.dumps(payload if payload is not None else plan_payload(), ensure_ascii=False)}}]})
 
-    result = asyncio.run(generate_patent_plan(PatentPlanInput(text=' 下压力 汽车 '),
+    result = asyncio.run(generate_patent_plan(PatentPlanInput(text=text),
         Settings(api_key='unit-secret'), httpx.MockTransport(handler)))
     return result, calls
 
@@ -50,6 +50,25 @@ def test_plan_separates_concept_and_context_and_makes_one_generation_call():
     assert request['thinking'] == {'type': 'disabled'}
     assert request['response_format'] == {'type': 'json_object'}
     assert json.loads(request['messages'][1]['content']) == {'text': '下压力 汽车'}
+
+
+def test_plan_requests_reviewable_topic_suggestion_and_preserves_complete_need():
+    full_need = '汽车行驶中增加气动下压力；预算十万元，部署到现有车辆，停机时间不超过一天。'
+    result, calls = call_plan(text=full_need)
+
+    assert len(calls) == 1
+    request = json.loads(calls[0].content)
+    assert request['max_tokens'] == 4096
+    assert json.loads(request['messages'][1]['content']) == {'text': full_need}
+    guidance = request['messages'][0]['content']
+    assert '简洁技术主题建议' in guidance
+    assert '核心技术对象、技术问题和所属领域' in guidance
+    assert '不编造领域、技术或目标' in guidance
+    assert '不要把预算、部署、停机等适用性条件及其他约束写入 ranking_query' in guidance
+    assert '完整需求保留，供后续适用性分析使用' in guidance
+    assert '待人工核对的AI建议' in guidance
+    assert '客户端不会自动采用或覆盖使用者当前的BGE排序主题' in guidance
+    assert result['ranking_query'] == '汽车行驶中增加气动下压力'
 
 
 @pytest.mark.parametrize('mutation', [

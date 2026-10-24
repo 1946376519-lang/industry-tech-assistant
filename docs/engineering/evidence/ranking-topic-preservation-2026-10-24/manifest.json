@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-24",
+  "data_kind": "synthetic software validation; no paid API",
+  "files": [
+    {
+      "name": "state-check.json",
+      "bytes": 2321,
+      "sha256": "111a795d1dffc9c31db668a3b2958bbc6286588e2f241c24ada5bf14b71e4a64"
+    },
+    {
+      "name": "topic-preserved.png",
+      "bytes": 63513,
+      "sha256": "e63d36015a4e13b1f8d8a801a232e49338d1d0556e836c09a99ea17389a0b8f0"
+    },
+    {
+      "name": "summary.json",
+      "bytes": 1253,
+      "sha256": "73f432f4e598651856fbcb12d1c953cf53ee69b196d70c6119c9b76ab71606be"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "data_kind": "synthetic; no API or inference calls",
+  "before": {
+    "ranking_query": "工业以太网故障恢复",
+    "ranking_manual": true,
+    "need": "技术问题：恢复工业网络通信\n目标：业务恢复不超过60秒\n应用场景：制造车间\n已有条件：保留PLC\n限制条件：预算5万元；本地部署，数据不上传；停机不超过2小时"
+  },
+  "after": {
+    "ranking_query": "工业以太网故障恢复",
+    "ranking_manual": true,
+    "need": "技术问题：恢复工业网络通信\n目标：业务恢复不超过60秒\n应用场景：制造车间\n已有条件：保留PLC\n限制条件：预算5万元；本地部署，数据不上传；停机不超过2小时",
+    "queries": [
+      {
+        "query": "网络自愈",
+        "field": "title"
+      }
+    ],
+    "original_ai_suggestion": "恢复工业网络通信，预算5万元，本地部署，停机不超过2小时"
+  },
+  "pending_snapshot": {
+    "ranking_query": "工业以太网故障恢复",
+    "need_snapshot": "技术问题：恢复工业网络通信\n目标：业务恢复不超过60秒\n应用场景：制造车间\n已有条件：保留PLC\n限制条件：预算5万元；本地部署，数据不上传；停机不超过2小时",
+    "demand_snapshot": {
+      "problem": "恢复工业网络通信",
+      "goals": [
+        "业务恢复不超过60秒"
+      ],
+      "contexts": [
+        "制造车间"
+      ],
+      "existing_conditions": [
+        "保留PLC"
+      ],
+      "constraints": [
+        "预算5万元",
+        "本地部署，数据不上传",
+        "停机不超过2小时"
+      ],
+      "open_questions": []
+    },
+    "plan_snapshot": {
+      "technical_concepts": [
+        "网络自愈"
+      ],
+      "application_contexts": [
+        "工业网络"
+      ],
+      "expansion_terms": [],
+      "ranking_query": "恢复工业网络通信，预算5万元，本地部署，停机不超过2小时",
+      "explanation_zh": "故意保留含完整条件的合成建议，以验证不会覆盖当前主题。",
+      "model": "synthetic-model",
+      "generated_at": "2026-10-24T10:00:00Z",
+      "queries": [
+        {
+          "query": "网络自愈",
+          "field": "title",
+          "rationale": "合成测试"
+        }
+      ]
+    }
+  },
+  "new_api_calls": 0
+}

@@ -213,7 +213,18 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
  async function generatePlan(){
   if(locked||isBusy())return;updateDemand(getDraft());const text=state.need.trim();if(!text||Array.from(text).length>2000){message('请填写 1–2,000 字符技术需求，内容不会自动截断。','error');return;}
   start('plan');message('正在调用一次 DeepSeek 生成方案，请稍候……');
-  try{state=applySmartPlan(state,await request('/api/patents/plan',{text},65000));inputsFromState();const plan=state.plan;$('patent-smart-plan-details').hidden=false;$('patent-smart-plan-concepts').textContent=`技术概念：${plan.technical_concepts.join('、')||'未提供'}`;$('patent-smart-plan-contexts').textContent=`应用场景：${plan.application_contexts.join('、')||'未提供'}`;$('patent-smart-plan-expansions').textContent=`扩展建议（须人工核对）：${plan.expansion_terms.join('、')||'未提供'}`;$('patent-smart-plan-explanation').textContent=plan.explanation_zh;$('patent-smart-plan-metadata').textContent=`模型：${plan.model} · ${plan.generated_at}`;message('方案已生成。请审核并修改查询，再主动点击“多路检索并排序”。','success');renderIdentity();}
+  try{
+   state=applySmartPlan(state,await request('/api/patents/plan',{text},65000));inputsFromState();const plan=state.plan;
+   $('patent-smart-plan-details').hidden=false;
+   $('patent-smart-plan-concepts').textContent=`技术概念：${plan.technical_concepts.join('、')||'未提供'}`;
+   $('patent-smart-plan-contexts').textContent=`应用场景：${plan.application_contexts.join('、')||'未提供'}`;
+   $('patent-smart-plan-expansions').textContent=`扩展建议（须人工核对）：${plan.expansion_terms.join('、')||'未提供'}`;
+   $('patent-smart-plan-ranking').textContent=`AI建议匹配主题（未自动应用，可核对后手动修改匹配需求）：${plan.ranking_query}`;
+   $('patent-smart-plan-explanation').textContent=plan.explanation_zh;
+   $('patent-smart-plan-metadata').textContent=`模型：${plan.model} · ${plan.generated_at}`;
+   const notice=state.ranking_query.trim()?'方案已生成，当前匹配主题已保留。':'方案已生成；匹配主题尚未填写，请先填写“专利匹配需求”。';
+   message(`${notice}请审核并修改查询，再主动点击“多路检索并排序”。`,'success');renderIdentity();
+  }
   catch(error){message(`生成失败：${error.message}。原有输入与记录保留，可手动填写。`,'error');}finally{end();}
  }
  async function loadFulltext(id){
