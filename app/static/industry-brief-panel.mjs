@@ -24,7 +24,9 @@ export function createIndustryBriefPanel({brief,routeState,context,locked,error,
    // srcdoc resolves relative links against the parent URL. Keep reference jumps inside the document.
    frame.addEventListener('load',()=>frame.contentDocument?.addEventListener('click',event=>{
     const link=event.target.closest?.('a[href^="#ref-"]');if(!link)return;
-    event.preventDefault();frame.contentDocument.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView({block:'start'});
+    event.preventDefault();const target=frame.contentDocument.getElementById(link.getAttribute('href').slice(1));
+    for(let ancestor=target?.parentElement;ancestor;ancestor=ancestor.parentElement)if(ancestor.tagName==='DETAILS')ancestor.open=true;
+    target?.scrollIntoView({block:'start'});
    }));
    frame.srcdoc=html;panel.append(frame);
   }catch(e){panel.append(node('p',e.message,'status error brief-error'));}

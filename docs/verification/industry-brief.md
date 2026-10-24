@@ -42,3 +42,13 @@
 [公开真实简报HTML](../engineering/evidence/industry-brief-2026-10-24/real-brief.html) · [简报JSON及全部冻结结果](../engineering/evidence/industry-brief-2026-10-24/real-brief.json) · [来源与限制](../engineering/evidence/industry-brief-2026-10-24/provenance.json) · [调用账本](../engineering/evidence/industry-brief-2026-10-24/budget-ledger.json) · [脱敏原字节清单](../engineering/evidence/industry-brief-2026-10-24/manifest.json)。详细请求/响应、执行脚本、截图和日志保留本机忽略目录`outputs/industry-brief-2026-10-24/`。
 
 未验证来源最新状态、模型解释准确率、企业硬约束、跨专利组合或工程效果；不能把格式/引用通过称为产业可行。项目保存恢复、论文证据与专利综合、真实企业案例和专家评议仍未完成。
+
+## 第五节折叠交互补充（2026-10-24）
+
+按使用者截图要求，网页第五节原文依据/来源整体默认收起，标题可展开/收起。独立HTML通过原生details/summary和片段导航展开；iframe预览在滚动前由可信父页面打开目标的details祖先。打印CSS使用`::details-content`可见性及正文display规则，不依赖用户先手动展开；CSP、原文编号和JSON不变，不新增独立HTML脚本。
+
+新断言先见2失败/1通过，改动后`.venv/Scripts/python.exe -m pytest tests/test_industry_brief_browser.py tests/test_candidate_routes_browser.py -q` **6通过/12.49秒**；`node --test tests/*.mjs` **145通过**。本轮未重跑全量Python，不把先前969项当本轮结果。检查包括预览展开、独立文件点击/直接带hash定位、打印媒体可见性、下载及旧稿，全部使用合成输入，无真实模型调用。
+
+另打开实际65条原文的公开样例，确认默认隐藏、引用展开、打印首末原文均可见且没有外部HTTP请求；保存本机截图和QA结果。独立只读代码审查未发现重要问题。适用浏览器为本机Chrome155；其他浏览器尚未实测。
+
+[折叠版样例](../engineering/evidence/industry-brief-2026-10-24/real-brief-collapsible.html)由原JSON重新渲染，原9件档案及旧PDF未修改；[展示派生清单](../engineering/evidence/industry-brief-2026-10-24/folded-view-manifest.json)记录输入/渲染器/原HTML/新HTML哈希。本轮API调用和费用0，未新增模型、依赖或来源。

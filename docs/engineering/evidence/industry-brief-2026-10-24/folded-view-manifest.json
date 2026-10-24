@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-24",
+  "source_json": "real-brief.json",
+  "source_sha256": "7c9291d66449c73e714927fdfe97931711312424bbaa9eedeeaa0efc3b00dd18",
+  "original_html_sha256": "a6574e00bc291f013adf171219a27f047749f2370105811708e1591f07dd98bf",
+  "renderer": "app/static/industry-brief.mjs",
+  "renderer_sha256": "a2e1d8756d9a3f75ba537eae64f76d981eee006bde5c2bed4513c2a0dfd2352e",
+  "output": "real-brief-collapsible.html",
+  "bytes": 54037,
+  "sha256": "a29e750fc46ab27f3ed58d34b73ece607d8463db572ee6d31c441dcc24c8ded1",
+  "reference_count": 65,
+  "new_api_calls": 0,
+  "notes": "Display-only derivative; original raw archives and JSON preserved. Collapsed on screen; citations reveal original; print retains full content."
+}

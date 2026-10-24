@@ -1,5 +1,8 @@
 """Brief browser acceptance uses only synthetic sources and mocked model responses."""
 import json
+from pathlib import Path
+import shutil
+import subprocess
 
 import pytest
 from playwright.sync_api import expect
@@ -32,8 +35,10 @@ def test_adopted_brief_preview_download_stale_and_no_extra_model_calls(page,app_
         expect(frame.get_by_role('heading',name='产业技术简报',exact=True)).to_be_visible()
         expect(frame.locator('body')).to_contain_text('条件冲突')
         expect(frame.locator('body')).to_contain_text('信息不足')
+        expect(frame.locator('.brief-evidence .reference').first).to_be_hidden()
         frame.locator('a[href^="#ref-"]').first.click()
         expect(frame.locator('#ref-e000001')).to_be_visible()
+        expect(frame.locator('.brief-evidence')).to_have_attribute('open','')
         data=json.loads(download_brief(page,panel,'下载简报JSON'))
         html=download_brief(page,panel,'下载简报HTML')
         assert data['schema_version']=='industry-technical-brief/1.0' and data['stale'] is False
@@ -73,3 +78,28 @@ def test_brief_html_injection_is_literal_and_print_control_uses_preview(page,app
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         assert len(calls['routes'])==1 and errors==[]
+
+
+def test_standalone_collapsed_sources_reveal_on_reference_deeplink_and_print(page,tmp_path):
+    root=Path(__file__).resolve().parents[1]
+    code="""import {makeBriefFixture} from './tests/fixtures/brief-fixtures.mjs';
+import {buildIndustryBrief,buildBriefExport,renderBriefHTML} from './app/static/industry-brief.mjs';
+const {state,context}=await makeBriefFixture();const now='2026-10-24T14:30:00Z';
+process.stdout.write(renderBriefHTML(buildBriefExport(buildIndustryBrief(state,context,now),state,context,now)));"""
+    result=subprocess.run([shutil.which('node'),'--input-type=module','-e',code],cwd=root,
+        capture_output=True,text=True,encoding='utf-8',timeout=15,check=True)
+    html=tmp_path/'brief.html';html.write_text(result.stdout,encoding='utf-8')
+    requests=[];page.on('request',lambda req:requests.append(req.url) if req.url.startswith(('https:','http:')) else None)
+    page.goto(html.as_uri())
+    folded=page.locator('.brief-evidence');target=page.locator('#ref-e000001')
+    expect(target).to_be_hidden()
+    page.locator('a[href="#ref-e000001"]').first.click()
+    expect(target).to_be_visible();expect(folded).to_have_attribute('open','')
+    folded.locator('summary').click();expect(target).to_be_hidden()
+    page.emulate_media(media='print')
+    expect(target).to_be_visible();expect(page.locator('.reference').last).to_be_visible()
+    page.emulate_media(media='screen');expect(target).to_be_hidden()
+    page.goto(html.as_uri()+'#ref-e000001')
+    expect(target).to_be_visible();expect(folded).to_have_attribute('open','')
+    expect(page.locator('script')).to_have_count(0)
+    assert requests==[]
