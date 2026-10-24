@@ -11,11 +11,13 @@ import {createRoutesState,confirmRoutes,beginRoutes,routesPayload,acceptRoutes,f
 import {createCandidateRoutesPanel} from './candidate-routes.mjs';
 import {buildIndustryBrief,buildBriefExport,renderBriefHTML} from './industry-brief.mjs';
 import {createIndustryBriefPanel} from './industry-brief-panel.mjs';
+import {createResultDisclosures} from './result-disclosure.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const fieldName=field=>field==='abstract'?'摘要':'名称';
 const statusName=status=>({available:'中文全文可用',partial:'中文全文部分可用',unavailable:'中文全文不可用'}[status]||'中文全文尚未读取');
 export function initPatentSmart({getDraft,isBusy,setBusy}) {
+ const disclosures=createResultDisclosures();
  let state=createSmartState(getDraft()),locked=false,action=null,controller=null,stopped=false,evidenceRunID=0,comparisonRunID=0,comparisonSession=0;
  let multiState=createMultiPatentState(),multiRunID=0,activeMultiRequest=null;
  let routeState=createRoutesState(),routesRunID=0,activeRoutesRequest=null;
@@ -138,7 +140,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
  function card(row) {
   const article=node('article',undefined,'patent-smart-card patent-card');article.dataset.publication=row.publication_number;
   const heading=node('div',undefined,'patent-card-heading');heading.append(node('h4',row.title,'patent-title'),node('span',row.score===null?'未评分':`展示分 ${row.score.toFixed(4)}`,'patent-text-status'));article.append(heading);
-  article.append(node('p',`公开号：${row.publication_number} · 申请人：${row.applicants.join('、')||'未提供'}`,'patent-meta'));
+  article.append(node('p',`申请人：${row.applicants.join('、')||'未提供'}`,'patent-meta'));
   const origins=node('details');origins.append(node('summary',`查看匹配来源（${row.origins.length} 处）`));
   for(const origin of row.origins)origins.append(node('p',`${fieldName(origin.field)}：${origin.query} · 第 ${origin.page} 页 · 原始位置 ${origin.position+1} · 来源原序 ${origin.source_rank} · ${origin.retrieved_at}`,'patent-meta'));
   origins.append(node('p',`IPC：${row.ipc.join('、')||'未提供'} · 公开日：${row.publication_date||'未提供'}`,'patent-meta'));
@@ -161,9 +163,10 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
    onEdit:edit=>changeComparison(id,item=>editComparison(item,edit)),onConfirm:checked=>changeComparison(id,item=>confirmComparison(item,comparisonContext(id),checked)),onGenerate:()=>generateComparison(id),
    onNotes:notes=>{try{storeComparison(id,setComparisonNotes(comparisonState(id),notes));renderMulti();}catch(error){message(error.message,'error');}},
    onAdopt:()=>changeComparison(id,adoptComparison),onKeep:()=>changeComparison(id,keepComparison),
-   onDownload:()=>{try{const now=new Date();downloadJSON(buildComparisonExport(comparisonState(id),comparisonContext(id),now.toISOString()),`patent-comparison-${id}-${now.toISOString().replace(/[:.]/g,'-')}.json`);}catch(error){message(error.message,'error');}}}));return article;
+   onDownload:()=>{try{const now=new Date();downloadJSON(buildComparisonExport(comparisonState(id),comparisonContext(id),now.toISOString()),`patent-comparison-${id}-${now.toISOString().replace(/[:.]/g,'-')}.json`);}catch(error){message(error.message,'error');}}}));return disclosures.wrap(article,{key:row.publication_number,identity:`公开号：${row.publication_number}`});
  }
  function render() {
+  disclosures.remember($('patent-smart-results'));
   for(const [id,item]of Object.entries(state.record?.condition_comparisons||{}))if(item.confirmed){let current=false;try{current=confirmComparison(item,comparisonContext(id)).confirmation.fingerprint===item.confirmation?.fingerprint;}catch{}if(!current)storeComparison(id,{...item,confirmed:false,confirmation:null});}
   const openPanels=new Set(Array.from($('patent-smart-results').querySelectorAll('.patent-comparison-panel[open]')).map(el=>el.dataset.publication));
   const focused=document.activeElement,focusPanel=focused?.closest('.patent-comparison-panel'),focus=focusPanel?{id:focusPanel.dataset.publication,key:focused.dataset.comparisonKey,start:focused.selectionStart,end:focused.selectionEnd}:null;
@@ -198,7 +201,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   start('search');
   try {
    while(!stopped){const route=nextSmartRoute(state);if(!route)break;message(`正在获取${fieldName(route.field)}“${route.query}”第 ${route.page} 页……`);
-    try{const response=await request('/api/patents/search',{query:route.query,field:route.field,page:route.page},65000);if(stopped)break;state=acceptSmartPage(state,response);render();}
+    try{const response=await request('/api/patents/search',{query:route.query,field:route.field,page:route.page},65000);if(stopped)break;const newSearch=!state.pending.committed;state=acceptSmartPage(state,response);if(newSearch)disclosures.reset();render();}
     catch(error){if(stopped)break;state=failSmartRoute(state,error.message);render();}
    }
    const committed=state.pending?.committed;state=finishSmartRound(state,stopped?'用户停止多路检索，已接收候选和此前评分保留。':null);render();

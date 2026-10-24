@@ -95,6 +95,7 @@ def test_groups_order_full_export_and_untrusted_text(page, app_server):
         assert page.locator('a[href^="javascript:"]').count() == 0
         expect(page.locator("#recommended-list .paper-card").first).to_contain_text("评分仅使用标题与摘要的部分内容")
         assert "raw_score" not in page.locator("#recommended-list .paper-card").first.inner_text()
+        page.locator("#recommended-list .paper-card > .result-disclosure > summary").first.click()
         page.locator("#recommended-list .score-details > summary").first.click()
         expect(page.locator("#recommended-list .paper-card").first).to_contain_text("原始模型分")
         exported = download_search(page)

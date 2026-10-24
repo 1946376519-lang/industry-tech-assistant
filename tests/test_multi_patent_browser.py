@@ -94,6 +94,7 @@ def prepare_multi(page, comparisons=3):
     expect(page.locator('#patent-smart-list .patent-smart-card')).to_have_count(3)
     for i,pub in enumerate(PUBS):
         card=page.locator(f'.patent-smart-card[data-publication="{pub}"]')
+        card.locator(':scope > .result-disclosure > summary').click()
         card.get_by_role('button',name='读取中文全文',exact=True).click()
         card.get_by_role('button',name='生成专利证据卡',exact=True).click()
         expect(card.locator('.patent-evidence-current')).to_be_visible()

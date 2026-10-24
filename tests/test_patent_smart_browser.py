@@ -109,6 +109,7 @@ def test_plan_review_multiroute_dedup_score_fulltext_origin_and_export(page, app
         expect(page.locator('#patent-smart-list .patent-smart-card')).to_have_count(1)
         expect(page.locator('#patent-smart-status')).to_contain_text('完成')
         assert '井下压力计' not in page.locator('#patent-smart-results').inner_text()
+        page.locator('#patent-smart-list .patent-smart-card').first.locator(':scope > .result-disclosure > summary').click()
         page.locator('#patent-smart-list .patent-smart-card').first.get_by_role('button', name='读取中文全文', exact=True).click()
         expect(page.locator('#patent-smart-results')).to_contain_text('说明书未返回')
         data = export_record(page)

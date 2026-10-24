@@ -93,6 +93,7 @@ def test_patent_pagination_coverage_fulltext_and_export_without_models(page, app
         expect(page.locator('#patent-summary')).to_contain_text('23')
         page.get_by_role('button', name='继续获取下一页', exact=True).click()
         expect(page.locator('#patent-results .patent-card').first).to_contain_text('电机散热结构 2-0')
+        page.locator('#patent-results .patent-card').first.locator(':scope > .result-disclosure > summary').click()
         page.locator('#patent-results .patent-card').first.get_by_role('button', name='读取中文全文', exact=True).click()
         expect(page.locator('#patent-results .patent-card').first).to_contain_text('cl0001')
         exported = download(page)
@@ -124,6 +125,7 @@ def test_failed_new_search_keeps_original_snapshot_for_selected_fulltext(page, a
         page.locator('#search-patents').click()
         expect(page.locator('#patent-status')).to_contain_text('官方检索暂时不可用')
         expect(page.locator('#patent-results .patent-card')).to_have_count(10)
+        page.locator('#patent-results .patent-card').first.locator(':scope > .result-disclosure > summary').click()
         page.locator('#patent-results .patent-card').first.get_by_role('button', name='读取中文全文', exact=True).click()
         expect(page.locator('#patent-results .patent-card').first).to_contain_text('cl0001')
         assert calls['fulltext'][0]['query'] == '电机散热'

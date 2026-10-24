@@ -77,6 +77,7 @@ def prepare(page):
     page.get_by_role('button',name='多路检索并排序',exact=True).click()
     expect(page.locator('#patent-smart-status')).to_contain_text('完成')
     card=page.locator('#patent-smart-list .patent-smart-card').first
+    card.locator(':scope > .result-disclosure > summary').click()
     card.get_by_role('button',name='读取中文全文',exact=True).click()
     expect(card).to_contain_text('说明书未返回')
     return card

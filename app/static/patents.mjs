@@ -1,6 +1,7 @@
 import {PATENT_SOURCE, createPatentState, editPatentInput, syncPatentDemand, validatePatentInputs, beginPatentSearch,
   beginPatentNextPage, patentSearchPayload, acceptPatentPage, failPatentSearch, viewPatentPage, isPatentRecordStale,
   beginPatentFulltext, patentFulltextPayload, acceptPatentFulltext, failPatentFulltext, buildPatentExport} from './patent-state.mjs';
+import {createResultDisclosures} from './result-disclosure.mjs';
 
 const $ = id => document.getElementById(id);
 const fieldName = field => field === 'abstract' ? '摘要' : '名称';
@@ -21,6 +22,7 @@ async function requestJSON(url, payload, signal) {
 }
 
 export function initPatents({getDraft, isBusy, setBusy}) {
+  const disclosures = createResultDisclosures();
   let state = createPatentState(getDraft());
   let locked = false;
   let action = null;
@@ -81,7 +83,7 @@ export function initPatents({getDraft, isBusy, setBusy}) {
     article.dataset.publication = record.publication_number;
     const heading = node('div', undefined, 'patent-card-heading');
     heading.append(node('h4', record.title || '来源未提供名称', 'patent-title'), node('span', statusName(record.fulltext_status), 'patent-text-status'));
-    article.append(heading, node('p', `公开号：${record.publication_number} · 来源原序：${record.source_rank}`, 'patent-meta'),
+    article.append(heading, node('p', `来源原序：${record.source_rank}`, 'patent-meta'),
       node('p', `申请人：${record.applicants.join('、') || '未提供'} · 公开日：${record.publication_date || '未提供'}`, 'patent-meta'));
     const bibliographic = node('details', undefined, 'patent-bibliographic');
     bibliographic.append(node('summary', '查看著录信息与官方入口'), node('p', `申请号：${record.application_number || '未提供'}\n申请日：${record.application_date || '未提供'}\nIPC：${record.ipc.join('、') || '未提供'}\n来源第 ${record.page} 页 · 原始位置 ${record.position + 1}`, 'patent-text'));
@@ -103,10 +105,11 @@ export function initPatents({getDraft, isBusy, setBusy}) {
       for (const warning of fulltext.warnings) content.append(node('p', warning, 'patent-warning'));
       content.append(fulltextSection('权利要求', fulltext.claims), fulltextSection('说明书', fulltext.description)); article.append(content);
     }
-    return article;
+    return disclosures.wrap(article, {key: record.publication_number, identity: `公开号：${record.publication_number}`});
   }
 
   function renderResults() {
+    disclosures.remember($('patent-results'));
     const record = state.record;
     $('patent-results').hidden = !record;
     renderIdentity();
@@ -153,6 +156,7 @@ export function initPatents({getDraft, isBusy, setBusy}) {
       const response = await requestJSON('/api/patents/search', payload, operation.signal);
       if (operation.id !== operationId) return;
       state = acceptPatentPage(state, requestId, response);
+      if (!nextPage) disclosures.reset();
       renderResults();
       message('patent-status', `已接收第 ${payload.page} 页。请主动查看候选；需要更多结果时再获取下一页。`, 'success');
       message('patent-download-status', '');

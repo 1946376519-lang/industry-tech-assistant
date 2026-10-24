@@ -1,6 +1,7 @@
 import {createRetrievalState, syncDemand, knownDemand, editInput, applySearchPlan, validateInputs,
   beginSearch, acceptSearch, failSearch, cancelSearch, isRecordStale, papersForGroup, buildRetrievalExport} from './retrieval-state.mjs';
 import {createStreamState, applyStreamEvent, interruptedRecord, readSearchResponse, stopText} from './retrieval-stream.mjs';
+import {createResultDisclosures} from './result-disclosure.mjs';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text, className) => {
@@ -87,6 +88,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
   let unscoredLimit = 50;
   let activeSearch = null;
   let shownRecord = null;
+  const resultDisclosures=createResultDisclosures();
 
   function message(id, text, kind = '') {
     $(id).textContent = text; $(id).className = `status ${kind}`;
@@ -141,11 +143,13 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
   function renderGroup(group, orderId, listId, limit = null) {
     let papers = papersForGroup(state.record.papers, group, orderId ? $(orderId).value : 'original');
     if (limit !== null) papers = papers.slice(0, limit);
-    $(listId).replaceChildren(...papers.map(paper => paperCard(paper, state.record)));
+    $(listId).replaceChildren(...papers.map(paper => resultDisclosures.wrap(paperCard(paper, state.record),
+      {key:paper.id,identity:`${paper.year||'年份未提供'} · 点击标题展开／收起详情`})));
     if (!papers.length) $(listId).append(node('p', group === 'recommended' ? '本批候选中暂无推荐区论文。可以核对检索词与匹配需求后再次检索。' : '本组暂无候选。', 'empty-result'));
   }
 
   function renderResults() {
+    resultDisclosures.remember($('retrieval-results'));
     const record = state.record;
     $('retrieval-results').hidden = !record;
     $('download-retrieval').disabled = !record;
@@ -258,6 +262,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
       });
       if (operation.id !== operationId) return;
       state = acceptSearch(state, requestId, result);
+      resultDisclosures.reset();
       renderResults();
       if (result.rerank.status === 'succeeded') {
         $('bge-status').textContent = 'BGE 本次重排成功';
@@ -280,7 +285,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
       const reason = operation.signal.aborted ? operation.signal.reason === 'user_stopped' ? 'user_stopped' : 'time_limit' : 'connection_lost';
       const partial = interruptedRecord(checkpoint,reason);
       if (partial) {
-        state = acceptSearch(state,requestId,partial); renderResults();
+        state = acceptSearch(state,requestId,partial); resultDisclosures.reset(); renderResults();
         $('bge-status').textContent = '本次操作已停止';
         message('retrieval-status', `${stopText(reason)}，已获取的 ${partial.papers.length} 篇候选和已校验评分保留，可下载检查点。`, 'error');
       } else {
