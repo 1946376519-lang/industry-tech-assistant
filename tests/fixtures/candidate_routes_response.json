@@ -1,0 +1,652 @@
+{
+  "schema_version": "candidate-technical-routes/1.0",
+  "input_snapshot": {
+    "confirmed": true,
+    "matrix_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "need_context": "降低电机温度",
+    "conditions": [
+      {
+        "condition_id": "c0001",
+        "text": "现场无供水",
+        "category": "constraint",
+        "requirement": "mandatory"
+      },
+      {
+        "condition_id": "c0002",
+        "text": "需确认安装空间",
+        "category": "existing",
+        "requirement": "context"
+      }
+    ],
+    "selected_ids": [
+      "CN105835960A",
+      "CN105835961A",
+      "CN105835962A"
+    ],
+    "materials": [
+      {
+        "publication_number": "CN105835960A",
+        "source_snapshot": {
+          "provider": "CNIPA重点产业专利信息服务平台",
+          "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+          "retrieved_at": "2026-10-24T01:00:00Z",
+          "query": "电机散热",
+          "field": "title",
+          "page": 1,
+          "position": 0,
+          "publication_number": "CN105835960A",
+          "title": "合成散热装置1",
+          "status": "available",
+          "claims": [
+            {
+              "id": "cl0001",
+              "number": "1",
+              "text": "😀首句；重复。重复。"
+            }
+          ],
+          "description": [
+            {
+              "id": "p0001",
+              "number": "0001",
+              "text": "采用风冷。"
+            }
+          ],
+          "missing_sections": [],
+          "warnings": []
+        },
+        "source_hash": "c729e62657dfcaf161d08f10386770688ba27e82b346e0f4232b413871cf9922",
+        "evidence": {
+          "generated_at": "2026-10-24T01:01:00Z",
+          "need_snapshot": "降低电机温度",
+          "ranking_query": "电机散热",
+          "model_draft": {
+            "technical_points": [
+              {
+                "text": "原文重复句示例",
+                "citations": [
+                  {
+                    "unit_id": "u000003",
+                    "section": "claims",
+                    "paragraph_id": "cl0001",
+                    "quote": "重复。"
+                  }
+                ]
+              }
+            ],
+            "conditions": [],
+            "limitations": [],
+            "inferences": [],
+            "relevance": {
+              "level": "unclear",
+              "text": "合成材料",
+              "citations": []
+            },
+            "open_questions": [
+              "需确认工况。"
+            ]
+          }
+        },
+        "comparison": {
+          "generated_at": "2026-10-24T01:02:00Z",
+          "need_context": "降低电机温度",
+          "conditions": [
+            {
+              "condition_id": "c0001",
+              "text": "现场无供水",
+              "category": "constraint",
+              "requirement": "mandatory"
+            },
+            {
+              "condition_id": "c0002",
+              "text": "需确认安装空间",
+              "category": "existing",
+              "requirement": "context"
+            }
+          ],
+          "model_selection": {
+            "comparisons": [
+              {
+                "condition_id": "c0001",
+                "status": "consistent",
+                "explanation": "合成初步条件判断",
+                "unit_ids": [
+                  "u000003"
+                ],
+                "follow_up_question": null
+              },
+              {
+                "condition_id": "c0002",
+                "status": "insufficient",
+                "explanation": "合成初步条件判断",
+                "unit_ids": [],
+                "follow_up_question": "需核对安装空间。"
+              }
+            ]
+          },
+          "comparisons": [
+            {
+              "condition": {
+                "condition_id": "c0001",
+                "text": "现场无供水",
+                "category": "constraint",
+                "requirement": "mandatory"
+              },
+              "status": "consistent",
+              "explanation": "合成初步条件判断",
+              "citations": [
+                {
+                  "unit_id": "u000003",
+                  "section": "claims",
+                  "paragraph_id": "cl0001",
+                  "quote": "重复。"
+                }
+              ],
+              "follow_up_question": null
+            },
+            {
+              "condition": {
+                "condition_id": "c0002",
+                "text": "需确认安装空间",
+                "category": "existing",
+                "requirement": "context"
+              },
+              "status": "insufficient",
+              "explanation": "合成初步条件判断",
+              "citations": [],
+              "follow_up_question": "需核对安装空间。"
+            }
+          ],
+          "parent_evidence": {
+            "generated_at": "2026-10-24T01:01:00Z",
+            "source_hash": "c729e62657dfcaf161d08f10386770688ba27e82b346e0f4232b413871cf9922"
+          }
+        }
+      },
+      {
+        "publication_number": "CN105835961A",
+        "source_snapshot": {
+          "provider": "CNIPA重点产业专利信息服务平台",
+          "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+          "retrieved_at": "2026-10-24T01:00:00Z",
+          "query": "电机散热",
+          "field": "title",
+          "page": 1,
+          "position": 1,
+          "publication_number": "CN105835961A",
+          "title": "合成散热装置2",
+          "status": "available",
+          "claims": [
+            {
+              "id": "cl0001",
+              "number": "1",
+              "text": "😀首句；重复。重复。"
+            }
+          ],
+          "description": [
+            {
+              "id": "p0001",
+              "number": "0001",
+              "text": "采用风冷。"
+            }
+          ],
+          "missing_sections": [],
+          "warnings": []
+        },
+        "source_hash": "bd64448353a74513826a961edea91130d8eeb1d1ab3150e0cf0025eb4053a27b",
+        "evidence": {
+          "generated_at": "2026-10-24T01:01:00Z",
+          "need_snapshot": "降低电机温度",
+          "ranking_query": "电机散热",
+          "model_draft": {
+            "technical_points": [
+              {
+                "text": "原文重复句示例",
+                "citations": [
+                  {
+                    "unit_id": "u000003",
+                    "section": "claims",
+                    "paragraph_id": "cl0001",
+                    "quote": "重复。"
+                  }
+                ]
+              }
+            ],
+            "conditions": [],
+            "limitations": [],
+            "inferences": [],
+            "relevance": {
+              "level": "unclear",
+              "text": "合成材料",
+              "citations": []
+            },
+            "open_questions": [
+              "需确认工况。"
+            ]
+          }
+        },
+        "comparison": {
+          "generated_at": "2026-10-24T01:02:00Z",
+          "need_context": "降低电机温度",
+          "conditions": [
+            {
+              "condition_id": "c0001",
+              "text": "现场无供水",
+              "category": "constraint",
+              "requirement": "mandatory"
+            },
+            {
+              "condition_id": "c0002",
+              "text": "需确认安装空间",
+              "category": "existing",
+              "requirement": "context"
+            }
+          ],
+          "model_selection": {
+            "comparisons": [
+              {
+                "condition_id": "c0001",
+                "status": "conflict",
+                "explanation": "合成初步条件判断",
+                "unit_ids": [
+                  "u000003"
+                ],
+                "follow_up_question": null
+              },
+              {
+                "condition_id": "c0002",
+                "status": "insufficient",
+                "explanation": "合成初步条件判断",
+                "unit_ids": [],
+                "follow_up_question": "需核对安装空间。"
+              }
+            ]
+          },
+          "comparisons": [
+            {
+              "condition": {
+                "condition_id": "c0001",
+                "text": "现场无供水",
+                "category": "constraint",
+                "requirement": "mandatory"
+              },
+              "status": "conflict",
+              "explanation": "合成初步条件判断",
+              "citations": [
+                {
+                  "unit_id": "u000003",
+                  "section": "claims",
+                  "paragraph_id": "cl0001",
+                  "quote": "重复。"
+                }
+              ],
+              "follow_up_question": null
+            },
+            {
+              "condition": {
+                "condition_id": "c0002",
+                "text": "需确认安装空间",
+                "category": "existing",
+                "requirement": "context"
+              },
+              "status": "insufficient",
+              "explanation": "合成初步条件判断",
+              "citations": [],
+              "follow_up_question": "需核对安装空间。"
+            }
+          ],
+          "parent_evidence": {
+            "generated_at": "2026-10-24T01:01:00Z",
+            "source_hash": "bd64448353a74513826a961edea91130d8eeb1d1ab3150e0cf0025eb4053a27b"
+          }
+        }
+      },
+      {
+        "publication_number": "CN105835962A",
+        "source_snapshot": {
+          "provider": "CNIPA重点产业专利信息服务平台",
+          "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+          "retrieved_at": "2026-10-24T01:00:00Z",
+          "query": "电机散热",
+          "field": "title",
+          "page": 1,
+          "position": 2,
+          "publication_number": "CN105835962A",
+          "title": "合成散热装置3",
+          "status": "available",
+          "claims": [
+            {
+              "id": "cl0001",
+              "number": "1",
+              "text": "😀首句；重复。重复。"
+            }
+          ],
+          "description": [
+            {
+              "id": "p0001",
+              "number": "0001",
+              "text": "采用风冷。"
+            }
+          ],
+          "missing_sections": [],
+          "warnings": []
+        },
+        "source_hash": "d7016abc65f9d94323635be51be9bd5c8d4566c29729a2aad5c163410964adc5",
+        "evidence": {
+          "generated_at": "2026-10-24T01:01:00Z",
+          "need_snapshot": "降低电机温度",
+          "ranking_query": "电机散热",
+          "model_draft": {
+            "technical_points": [
+              {
+                "text": "原文重复句示例",
+                "citations": [
+                  {
+                    "unit_id": "u000003",
+                    "section": "claims",
+                    "paragraph_id": "cl0001",
+                    "quote": "重复。"
+                  }
+                ]
+              }
+            ],
+            "conditions": [],
+            "limitations": [],
+            "inferences": [],
+            "relevance": {
+              "level": "unclear",
+              "text": "合成材料",
+              "citations": []
+            },
+            "open_questions": [
+              "需确认工况。"
+            ]
+          }
+        },
+        "comparison": {
+          "generated_at": "2026-10-24T01:02:00Z",
+          "need_context": "降低电机温度",
+          "conditions": [
+            {
+              "condition_id": "c0001",
+              "text": "现场无供水",
+              "category": "constraint",
+              "requirement": "mandatory"
+            },
+            {
+              "condition_id": "c0002",
+              "text": "需确认安装空间",
+              "category": "existing",
+              "requirement": "context"
+            }
+          ],
+          "model_selection": {
+            "comparisons": [
+              {
+                "condition_id": "c0001",
+                "status": "consistent",
+                "explanation": "合成初步条件判断",
+                "unit_ids": [
+                  "u000003"
+                ],
+                "follow_up_question": null
+              },
+              {
+                "condition_id": "c0002",
+                "status": "insufficient",
+                "explanation": "合成初步条件判断",
+                "unit_ids": [],
+                "follow_up_question": "需核对安装空间。"
+              }
+            ]
+          },
+          "comparisons": [
+            {
+              "condition": {
+                "condition_id": "c0001",
+                "text": "现场无供水",
+                "category": "constraint",
+                "requirement": "mandatory"
+              },
+              "status": "consistent",
+              "explanation": "合成初步条件判断",
+              "citations": [
+                {
+                  "unit_id": "u000003",
+                  "section": "claims",
+                  "paragraph_id": "cl0001",
+                  "quote": "重复。"
+                }
+              ],
+              "follow_up_question": null
+            },
+            {
+              "condition": {
+                "condition_id": "c0002",
+                "text": "需确认安装空间",
+                "category": "existing",
+                "requirement": "context"
+              },
+              "status": "insufficient",
+              "explanation": "合成初步条件判断",
+              "citations": [],
+              "follow_up_question": "需核对安装空间。"
+            }
+          ],
+          "parent_evidence": {
+            "generated_at": "2026-10-24T01:01:00Z",
+            "source_hash": "d7016abc65f9d94323635be51be9bd5c8d4566c29729a2aad5c163410964adc5"
+          }
+        }
+      }
+    ],
+    "excluded": []
+  },
+  "reference_registry": [
+    {
+      "reference_id": "e000001",
+      "publication_number": "CN105835960A",
+      "source_hash": "c729e62657dfcaf161d08f10386770688ba27e82b346e0f4232b413871cf9922",
+      "unit_id": "u000003",
+      "section": "claims",
+      "paragraph_id": "cl0001",
+      "start": 7,
+      "end": 10,
+      "quote": "重复。"
+    },
+    {
+      "reference_id": "e000002",
+      "publication_number": "CN105835961A",
+      "source_hash": "bd64448353a74513826a961edea91130d8eeb1d1ab3150e0cf0025eb4053a27b",
+      "unit_id": "u000003",
+      "section": "claims",
+      "paragraph_id": "cl0001",
+      "start": 7,
+      "end": 10,
+      "quote": "重复。"
+    },
+    {
+      "reference_id": "e000003",
+      "publication_number": "CN105835962A",
+      "source_hash": "d7016abc65f9d94323635be51be9bd5c8d4566c29729a2aad5c163410964adc5",
+      "unit_id": "u000003",
+      "section": "claims",
+      "paragraph_id": "cl0001",
+      "start": 7,
+      "end": 10,
+      "quote": "重复。"
+    }
+  ],
+  "model_selection": {
+    "routes": [
+      {
+        "route_id": "r0001",
+        "title": "候选风冷思路",
+        "target_problem": "降低电机温度",
+        "proposal": "考虑外加散热结构，效果需试验。",
+        "technical_basis": [
+          {
+            "text": "依据给定原文进一步调查。",
+            "reference_ids": [
+              "e000001",
+              "e000002"
+            ]
+          }
+        ],
+        "assumptions": [
+          "需要安装空间。"
+        ],
+        "gaps": [
+          "现场负载未知。"
+        ],
+        "verification_steps": [
+          "记录相同负载下的温度并比较。"
+        ]
+      }
+    ],
+    "no_route_reason": null,
+    "open_questions": [
+      "现场工况是什么？"
+    ]
+  },
+  "routes": [
+    {
+      "route_id": "r0001",
+      "title": "候选风冷思路",
+      "target_problem": "降低电机温度",
+      "proposal": "考虑外加散热结构，效果需试验。",
+      "assumptions": [
+        "需要安装空间。"
+      ],
+      "gaps": [
+        "现场负载未知。"
+      ],
+      "verification_steps": [
+        "记录相同负载下的温度并比较。"
+      ],
+      "technical_basis": [
+        {
+          "text": "依据给定原文进一步调查。",
+          "citations": [
+            {
+              "reference_id": "e000001",
+              "publication_number": "CN105835960A",
+              "source_hash": "c729e62657dfcaf161d08f10386770688ba27e82b346e0f4232b413871cf9922",
+              "unit_id": "u000003",
+              "section": "claims",
+              "paragraph_id": "cl0001",
+              "start": 7,
+              "end": 10,
+              "quote": "重复。"
+            },
+            {
+              "reference_id": "e000002",
+              "publication_number": "CN105835961A",
+              "source_hash": "bd64448353a74513826a961edea91130d8eeb1d1ab3150e0cf0025eb4053a27b",
+              "unit_id": "u000003",
+              "section": "claims",
+              "paragraph_id": "cl0001",
+              "start": 7,
+              "end": 10,
+              "quote": "重复。"
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "CN105835960A",
+        "CN105835961A"
+      ],
+      "kind": "cross_source_inference",
+      "condition_comparisons": [
+        {
+          "condition": {
+            "condition_id": "c0001",
+            "text": "现场无供水",
+            "category": "constraint",
+            "requirement": "mandatory"
+          },
+          "comparisons": [
+            {
+              "publication_number": "CN105835960A",
+              "title": "合成散热装置1",
+              "status": "consistent",
+              "explanation": "合成初步条件判断",
+              "citations": [
+                {
+                  "reference_id": "e000001",
+                  "publication_number": "CN105835960A",
+                  "source_hash": "c729e62657dfcaf161d08f10386770688ba27e82b346e0f4232b413871cf9922",
+                  "unit_id": "u000003",
+                  "section": "claims",
+                  "paragraph_id": "cl0001",
+                  "start": 7,
+                  "end": 10,
+                  "quote": "重复。"
+                }
+              ],
+              "follow_up_question": null
+            },
+            {
+              "publication_number": "CN105835961A",
+              "title": "合成散热装置2",
+              "status": "conflict",
+              "explanation": "合成初步条件判断",
+              "citations": [
+                {
+                  "reference_id": "e000002",
+                  "publication_number": "CN105835961A",
+                  "source_hash": "bd64448353a74513826a961edea91130d8eeb1d1ab3150e0cf0025eb4053a27b",
+                  "unit_id": "u000003",
+                  "section": "claims",
+                  "paragraph_id": "cl0001",
+                  "start": 7,
+                  "end": 10,
+                  "quote": "重复。"
+                }
+              ],
+              "follow_up_question": null
+            }
+          ]
+        },
+        {
+          "condition": {
+            "condition_id": "c0002",
+            "text": "需确认安装空间",
+            "category": "existing",
+            "requirement": "context"
+          },
+          "comparisons": [
+            {
+              "publication_number": "CN105835960A",
+              "title": "合成散热装置1",
+              "status": "insufficient",
+              "explanation": "合成初步条件判断",
+              "citations": [],
+              "follow_up_question": "需核对安装空间。"
+            },
+            {
+              "publication_number": "CN105835961A",
+              "title": "合成散热装置2",
+              "status": "insufficient",
+              "explanation": "合成初步条件判断",
+              "citations": [],
+              "follow_up_question": "需核对安装空间。"
+            }
+          ]
+        }
+      ],
+      "mandatory_conflict": true,
+      "has_information_gap": true
+    }
+  ],
+  "no_route_reason": null,
+  "open_questions": [
+    "现场工况是什么？"
+  ],
+  "model": "synthetic-flash",
+  "provider_response_model": null,
+  "generated_at": "2026-10-24T01:04:00Z",
+  "usage": null,
+  "usage_status": "unknown",
+  "scope_note": "候选技术路线属于应用推断，仅依据本次纳入的已采用证据及所引用片段；已核对冻结快照与引用自一致，未重新检查源站最新状态，也不认证客户端材料来源。原文引用存在不代表解释成立，旧条件对照仍是模型初读；跨材料组合及工程效果均待验证。未核验附图、PDF、法律状态或专利许可。采用仅表示选作工作材料。"
+}
