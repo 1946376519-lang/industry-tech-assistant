@@ -2,6 +2,7 @@
 from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
+from pydantic_core import PydanticCustomError
 
 from app.models import StrictModel
 from app.patent_models import PatentFulltextInput
@@ -65,17 +66,17 @@ class ComparisonSelectionItem(StrictModel):
     @classmethod
     def substantive_text(cls, value):
         if value is not None and not value.strip():
-            raise ValueError('理由和问题须为非空文本')
+            raise PydanticCustomError('blank_text', '理由和问题须为非空文本')
         return value
 
     @model_validator(mode='after')
     def require_support_or_question(self):
         if len(set(self.unit_ids)) != len(self.unit_ids):
-            raise ValueError('引用单元不能重复')
+            raise PydanticCustomError('duplicate_unit_ids', '引用单元不能重复')
         if self.status != 'insufficient' and not self.unit_ids:
-            raise ValueError('条件一致或冲突必须选择原文单元')
+            raise PydanticCustomError('support_required', '条件一致或冲突必须选择原文单元')
         if self.status == 'insufficient' and self.follow_up_question is None:
-            raise ValueError('信息不足必须提出待补问题')
+            raise PydanticCustomError('follow_up_required', '信息不足必须提出待补问题')
         return self
 
 
@@ -85,7 +86,7 @@ class PatentComparisonSelection(StrictModel):
     @model_validator(mode='after')
     def distinct_and_bounded(self):
         if len({row.condition_id for row in self.comparisons}) != len(self.comparisons):
-            raise ValueError('每个条件只能有一个结果')
+            raise PydanticCustomError('duplicate_condition_ids', '每个条件只能有一个结果')
         if sum(len(row.explanation) + len(row.follow_up_question or '') for row in self.comparisons) > 1200:
-            raise ValueError('全部理由和问题合计不能超过1200码点')
+            raise PydanticCustomError('total_text_too_long', '全部理由和问题合计不能超过1200码点')
         return self

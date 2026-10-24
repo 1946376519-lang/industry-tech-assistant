@@ -9,9 +9,11 @@ import hashlib
 import json
 
 import httpx
+from pydantic import ValidationError
 
 from app.cnipa import fetch_patent_fulltext
 from app.evidence_units import build_source_units
+from app.model_rejections import ModelRejection, read_model_response, schema_rejection, strict_json_object
 from app.paper_models import RetrievalError
 from app.patent_evidence_models import PatentEvidenceDraft, PatentEvidenceSelection
 from app.patent_models import PatentFulltextInput
@@ -27,6 +29,9 @@ SYSTEM_PROMPT = '''你是企业技术文献阅读助手。任务是提取中文�
 只根据给定 source_units 中的权利要求书和说明书原文提取已明确表达的技术思路、适用条件和局限。
 不能编造参数、性能、工艺效果、工程可行性、法律状态或专利许可结论。条件或局限没有明文依据时应留空；
 将仍需确认的内容写成 open_questions 问题，不能把未找到信息写成已证明不存在。
+limitations只记录原文明确陈述的本专利技术限制或适用边界，必须有对应单元支持；
+背景技术中既有方案的问题、摘要或正文未提及某项资料，不能自动视为本专利方案的局限。
+未提取到明示局限时保留空数组；适配疑问归open_questions，推断归inferences。
 source_snapshot 的 status 及系统的 missing_sections、warnings 是获取范围，不是专利原文明示的局限；
 不得将未获取附图、PDF、法律状态等系统说明写入 limitations，也不得用专利结尾的通用范围声明支持这些说明。
 technical_points、conditions、limitations 只能写原文明示的内容；根据原文作出的推断必须单独放在
@@ -53,8 +58,12 @@ def patent_source_hash(fulltext):
     return hashlib.sha256(json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest()
 
 
-def invalid_response():
-    return RetrievalError('invalid_evidence_response', '模型返回内容未通过格式或指定段落的逐字引用检查，未生成证据卡。请核对后主动重试。')
+def invalid_response(rejection=None):
+    if rejection is None:
+        rejection = ModelRejection('schema_validation', [((), 'schema_invalid')])
+    return RetrievalError('invalid_evidence_response',
+        f'模型返回内容被拒收（{rejection.describe()}），未生成证据卡。请核对提示后主动重试。',
+        diagnostics=rejection.diagnostics)
 
 
 def invalid_source():
@@ -136,33 +145,28 @@ def generation_payload(body, snapshot):
 
 def selected_draft(payload, snapshot):
     """Expand validated model selections into server-copied canonical references."""
-    selected = PatentEvidenceSelection.model_validate(payload)
+    try:
+        selected = PatentEvidenceSelection.model_validate(payload)
+    except ValidationError as error:
+        raise schema_rejection(error) from None
     units = {unit['unit_id']: unit for unit in build_source_units(snapshot)}
 
-    def expand(finding):
+    def expand(finding, path):
         citations = []
-        for identifier in finding.unit_ids:
+        for index, identifier in enumerate(finding.unit_ids):
             unit = units.get(identifier)
             if unit is None:
-                raise ValueError('Unknown source unit ID')
+                raise ModelRejection('unknown_source_unit', [(path + ('unit_ids', index), 'unknown_source_unit')],
+                    unknown_unit_ids=[identifier])
             citations.append(dict(unit_id=identifier, section=unit['section'],
                                   paragraph_id=unit['paragraph_id'], quote=unit['text']))
         return dict(text=finding.text, citations=citations)
 
-    result = {name: [expand(finding) for finding in getattr(selected, name)]
+    result = {name: [expand(finding, (name, index)) for index, finding in enumerate(getattr(selected, name))]
               for name in ('technical_points', 'conditions', 'limitations', 'inferences')}
-    result['relevance'] = dict(level=selected.relevance.level, **expand(selected.relevance))
+    result['relevance'] = dict(level=selected.relevance.level, **expand(selected.relevance, ('relevance',)))
     result['open_questions'] = selected.open_questions
     return checked_draft(result, snapshot)
-
-
-def strict_json_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError('Duplicate JSON key')
-        result[key] = value
-    return result
 
 
 def usage_values(envelope):
@@ -194,16 +198,13 @@ async def call_model(body, snapshot, settings, transport):
     if response.status_code == 429:
         raise RetrievalError('rate_limited', '模型服务请求过于频繁，请稍后主动重试。', 429)
     if response.status_code != 200:
-        raise invalid_response()
+        raise invalid_response(ModelRejection('provider_response', [((), 'http_status')]))
     try:
-        envelope = response.json()
-        choice = envelope['choices'][0]
-        content = choice['message']['content']
-        if choice.get('finish_reason') != 'stop' or not isinstance(content, str) or not content.strip():
-            raise ValueError('Incomplete response')
-        payload = json.loads(content, object_pairs_hook=strict_json_object)
+        envelope, payload = read_model_response(response)
         draft, count = selected_draft(payload, snapshot)
-    except (ValueError, TypeError, KeyError, IndexError):
+    except ModelRejection as rejection:
+        raise invalid_response(rejection) from None
+    except (ValueError, TypeError, KeyError, IndexError, RecursionError):
         raise invalid_response() from None
     response_model = envelope.get('model')
     if not isinstance(response_model, str) or not response_model.strip():

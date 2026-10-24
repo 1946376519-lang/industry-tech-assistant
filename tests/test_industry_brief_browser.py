@@ -103,3 +103,29 @@ process.stdout.write(renderBriefHTML(buildBriefExport(buildIndustryBrief(state,c
     expect(target).to_be_visible();expect(folded).to_have_attribute('open','')
     expect(page.locator('script')).to_have_count(0)
     assert requests==[]
+
+
+def test_real_archived_source_hints_are_separate_clickable_and_printable(page,tmp_path):
+    root=Path(__file__).resolve().parents[1]
+    code="""import {readFileSync} from 'node:fs';
+import {renderBriefHTML} from './app/static/industry-brief.mjs';
+const data=JSON.parse(readFileSync('docs/engineering/evidence/industry-brief-2026-10-24/real-brief.json','utf8'));
+process.stdout.write(renderBriefHTML(data));"""
+    result=subprocess.run([shutil.which('node'),'--input-type=module','-e',code],cwd=root,
+        capture_output=True,text=True,encoding='utf-8',timeout=15,check=True)
+    html=tmp_path/'review.html';html.write_text(result.stdout,encoding='utf-8')
+    page.goto(html.as_uri());body=page.locator('body')
+    expect(body).to_contain_text('路线横向对照')
+    expect(body).to_contain_text('后续取证工作表')
+    link=page.locator('a[href^="#ref-review-r0003-3-"]').last
+    target=page.locator(link.get_attribute('href'))
+    expect(target).to_be_hidden();link.click();expect(target).to_be_visible()
+    expect(page.locator('.brief-evidence')).to_have_attribute('open','')
+    expect(body).to_contain_text('非已采用技术依据')
+    assert page.locator('.review-hint').filter(has_text='p0047').count()>=1
+    page.locator('.brief-evidence>summary').click()
+    page.emulate_media(media='print');expect(target).to_be_visible()
+    page.emulate_media(media='screen');expect(target).to_be_hidden()
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+    expect(page.locator('script,img,iframe')).to_have_count(0)

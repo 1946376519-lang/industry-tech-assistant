@@ -2,6 +2,12 @@
 
 整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
 
+### D048 试用后补齐（2026-10-24）
+
+数量/阶段提示、安全模型拒收诊断、路线横表、取证工作表及原文回查均为项目自编；使用既有Pydantic、JSON解析、原生ES Modules/DOM、Unicode码点和SHA256，不增加第三方包或新模型。回查是同路线冻结全文上的词片匹配及共享符号的相邻公式导航，未调用AnchorCite或神经语义检查，也不是新验证依据。Sci2Pol仍仅参考读者导向/依据与启示分层思想，不用其模型、代码或语料；ProofRAG仍未接入。
+
+BGE继续实际使用BAAI官方Apache-2.0权重，固定revision `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`，PyTorch2.10.0+cu128/Transformers4.57.6本机CUDA FP16，按官方配对示例适配并另做官方方式直接推理核对；FlagEmbedding仍为用法参考，未安装整包或调用FlagReranker。26次本机pair forward/4条唯一公开材料/未训练或改阈值；默认改核心技术问题，语义排序反例保留。DeepSeek提示词澄清但未实调，Kimi未调用；本轮无付费API或CNIPA/OpenAlex刷新。[排查](../verification/bge-relevance-query.md) · [补齐范围](../verification/reliability-and-brief.md)。
+
 ### D043 候选技术路线采用补记（2026-10-24）
 
 WF13为本项目自编工程实现：已确认矩阵→可用证据投影/排除原因→冻结来源与完整条件核对→跨专利原文编号表→主动单次DeepSeek→程序复制引文及旧条件结果→前端独立核对→待采用/当前/历史与独立JSON。使用现有Python/FastAPI/Pydantic/httpx和原生JavaScript/Web Crypto，无新依赖、权重、数据源或训练。运行时继续请求现有DeepSeek配置，候选路线超时90秒、输出4096 tokens、不自动重试；旧需求/证据等入口原限额不变。实际底层模型版本缺失时记录未知，不能据别名推断为某组开源权重。

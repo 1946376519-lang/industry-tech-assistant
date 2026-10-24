@@ -35,6 +35,37 @@ test('nonready columns are explicitly excluded while a ready baseline can genera
  m.columns.forEach(c=>{c.availability='missing_comparison';c.reasons=['尚未生成'];});
  await assert.rejects(R.projectRoutesMatrix(m),/可用/);
 });
+
+for(const count of [1,2])test(`${count} selected materials can produce adopted single-source routes with limited scope`,async()=>{
+ const ctx=await setup(count);let state=R.confirmRoutes(R.createRoutesState(),ctx,true);
+ state=await R.beginRoutes(state,ctx,'small');const payload=R.routesPayload(state);
+ assert.equal(payload.selected_ids.length,count);assert.equal(payload.materials.length,count);
+ state=R.adoptRoutes(await R.acceptRoutes(state,ctx,'small',reply(payload)),ctx);
+ const result=state.entry.result,route=result.routes[0];
+ assert.equal(route.kind,'application_inference');assert.deepEqual(route.source_ids,[payload.selected_ids[0]]);
+ assert.equal(route.condition_comparisons.length,3);
+ assert.deepEqual(route.condition_comparisons.map(row=>row.comparisons[0].status),['consistent','conflict','insufficient']);
+ const out=R.buildRoutesExport(state,ctx,'2026-10-24T02:00:00Z');
+ assert.match(out.current.material_scope,/阶段性/);assert.match(out.current.material_scope,/覆盖有限/);
+ if(count===1)assert.match(out.current.material_scope,/不构成跨材料对照/);
+ assert.deepEqual(out.current.result.input_snapshot,payload);
+});
+
+test('two selected with one ready stays single-material through production preparation and export',async()=>{
+ const context=await makeMultiFixture(2),ids=context.visible_ids;
+ delete context.smart_state.record.condition_comparisons[ids[1]];
+ let multi=selectMultiPatents(createMultiPatentState(),ids,context);
+ multi=confirmMultiBasis(chooseMultiBasis(multi,ids[0],context),context);
+ multi=await buildMultiPatentMatrix(multi,()=>({state:multi,context,request_id:'m'}),'m','2026-10-24T01:03:00Z');
+ const ctx={multi_state:multi,multi_context:context};
+ let state=await R.beginRoutes(R.confirmRoutes(R.createRoutesState(),ctx,true),ctx,'one-ready'),payload=R.routesPayload(state);
+ assert.deepEqual(payload.selected_ids,ids);assert.equal(payload.materials.length,1);
+ assert.equal(payload.excluded[0].publication_number,ids[1]);assert.equal(payload.excluded[0].availability,'missing_comparison');
+ state=R.adoptRoutes(await R.acceptRoutes(state,ctx,'one-ready',reply(payload)),ctx);
+ const out=R.buildRoutesExport(state,ctx,'later');assert.match(out.current.material_scope,/选择2件.*纳入1件/);
+ assert.match(out.current.material_scope,/不构成跨材料对照/);
+ assert.equal(out.current.result.routes[0].kind,'application_inference');
+});
 test('first result stays pending; adoption keeps old versions and notes are independent',async()=>{
  const ctx=await setup();let s=await R.beginRoutes(R.confirmRoutes(R.createRoutesState(),ctx,true),ctx,'a');
  const response=reply(R.routesPayload(s));s=await R.acceptRoutes(s,ctx,'a',response);

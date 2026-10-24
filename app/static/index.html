@@ -54,9 +54,9 @@
           </div>
           <div>
             <label for="ranking-query">本次匹配需求</label>
-            <textarea id="ranking-query" aria-label="本次匹配需求" rows="6" aria-describedby="ranking-help ranking-count" placeholder="填写技术对象、目标、场景与关键约束"></textarea>
-            <div class="input-meta"><span id="ranking-help">BGE 将用这段文字比较论文</span><span id="ranking-count">0 / 600 字符</span></div>
-            <p class="help">默认依次组合需求卡中的技术问题、目标、场景、已有条件与限制，不采用待确认事项。人工修改后会保留文字。模型另有 192 token 上限，可能提示进一步缩短。</p>
+            <textarea id="ranking-query" aria-label="本次匹配需求" rows="6" aria-describedby="ranking-help ranking-count" placeholder="填写简洁的技术主题、对象与目标"></textarea>
+            <div class="input-meta"><span id="ranking-help">BGE 用这段主题文字比较标题与摘要</span><span id="ranking-count">0 / 600 字符</span></div>
+            <p class="help">默认采用需求卡的技术问题，可改为已核对的简洁主题词；人工修改后保留。完整需求与约束仍保存在需求快照中。主题评分可能错配，不代表已满足预算、部署等条件，需另行核对证据。模型另有 192 token 上限，超限须手动缩短。</p>
             <p id="ranking-limit" class="review-note" hidden>匹配需求超过 600 字符，请手动缩短后再检索；完整内容已保留。</p>
             <p id="ranking-review" class="review-note" hidden>需求卡已变化，请重新核对人工填写的匹配需求；内容未被覆盖。</p>
           </div>
@@ -101,7 +101,7 @@
             <div class="patent-smart-query"><label>专利查询词 4<input id="patent-smart-query-4" aria-label="专利查询词 4" type="text"></label><label>专利查询字段 4<select id="patent-smart-field-4" aria-label="专利查询字段 4"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
           </div>
           <p class="help">最多 4 路不同的名称／摘要普通关键字查询，每路 1–100 字符；留空的行不参与检索。概念用于扩大召回，应用场景可在下方匹配需求中保留。</p>
-          <label for="patent-smart-ranking">专利匹配需求</label><textarea id="patent-smart-ranking" aria-label="专利匹配需求" rows="4" placeholder="技术对象、目标、应用场景与关键约束"></textarea><p class="help">1–600 字符，本地模型另有 192 token 上限。默认只组合需求卡已知信息；人工输入不会自动截断。</p>
+          <label for="patent-smart-ranking">专利匹配需求</label><textarea id="patent-smart-ranking" aria-label="专利匹配需求" rows="4" placeholder="填写简洁的技术主题、对象与目标"></textarea><p class="help">默认采用需求卡的技术问题，可手动改为已核对的主题词。完整需求与约束保留在上方技术需求及快照中；主题评分可能错配，不代表条件满足，需另行对照原文。1–600 字符，本地模型另有 192 token 上限，人工输入不会自动截断。</p>
           <div class="search-action"><button id="patent-smart-search" class="primary" type="button">多路检索并排序</button></div>
         </fieldset>
         <button id="patent-smart-stop" class="secondary" type="button" hidden>停止多路检索</button>

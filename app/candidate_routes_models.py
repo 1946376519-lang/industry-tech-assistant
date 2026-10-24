@@ -32,7 +32,7 @@ class CandidateRoutesInput(StrictModel):
     matrix_id: Hash
     need_context: str = Field(min_length=1,max_length=2000)
     conditions: list[PatentCondition] = Field(min_length=1,max_length=8)
-    selected_ids: list[Publication] = Field(min_length=3,max_length=5)
+    selected_ids: list[Publication] = Field(min_length=1,max_length=5)
     materials: list[RouteMaterial] = Field(min_length=1,max_length=5)
     excluded: list[RouteExcluded] = Field(max_length=4)
 

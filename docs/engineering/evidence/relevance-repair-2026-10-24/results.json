@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-10-24T15:03:02.581877+00:00",
+  "fixture_sha256": "a9e902680f0e69e8fe775aa2bb8329da43dcc453539fe079d4a0b8a0bb69b873",
+  "scope": "Constructed industrial-network demand with four saved public records; diagnostic ordering regression, not accuracy or industrial feasibility evaluation",
+  "actual_pair_forwards": 8,
+  "runs": [
+    {
+      "query_variant": "full_structured",
+      "query_sha256": "d5053e3ef6d518aec36bf44a21b461a2fcdda78b72088cb79097f2e314bb438d",
+      "pair_sha256": {
+        "https://openalex.org/W2554953808": "c4b394923a6134fa6ebd2a978d0e2a52f80d2510f48ee8e7023bdfe4401875fe",
+        "https://openalex.org/W2610790980": "a6b1bdf1d929a9c9c6407144012fafa2e28b8b54305d427339f30c167ddb8165",
+        "CN1561915A": "46e788a22d55f71cbb771658236f4134c6dfddccee869de208163ad502c24f6c",
+        "CN121508753A": "61f9ff922e0f147cdf4e6aa4814aa4e25ef795481bbe02cf05e65c10aa36f0d3"
+      },
+      "expected_core_orderings": [
+        {
+          "more_relevant": "https://openalex.org/W2554953808",
+          "less_relevant": "https://openalex.org/W2610790980",
+          "observed": false
+        },
+        {
+          "more_relevant": "CN121508753A",
+          "less_relevant": "CN1561915A",
+          "observed": false
+        }
+      ],
+      "payload": {
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda:0",
+        "dtype": "float16",
+        "max_length": 512,
+        "query_max_tokens": 192,
+        "batch_size": 3,
+        "duration_ms": 341.6404000017792,
+        "scores": [
+          {
+            "id": "https://openalex.org/W2554953808",
+            "raw_score": -1.55078125,
+            "tokens_before": 540,
+            "tokens_after": 512,
+            "truncated": true,
+            "display_score": -0.6500530799322479,
+            "input_ids_sha256": "6aa30307dc6df277a0d16dac60f627647a2b769ec36bf9cd6246583598694bf5",
+            "passage_used_sha256": "7f3c1de0bd991fa3a92167cb1fe4365d63a8d79319a305ae09fe8dd9cbb56b73"
+          },
+          {
+            "id": "https://openalex.org/W2610790980",
+            "raw_score": 3.814453125,
+            "tokens_before": 250,
+            "tokens_after": 250,
+            "truncated": false,
+            "display_score": 0.956851867139763,
+            "input_ids_sha256": "eab3382f5ebf9bc447429c8c68870952731538bbca1e62be4b4854ce44e47e10",
+            "passage_used_sha256": "ac162f57b3657e57bd2ad9872d1e68faba5e6fb958915b3e7b60129aac84afda"
+          },
+          {
+            "id": "CN1561915A",
+            "raw_score": 2.224609375,
+            "tokens_before": 394,
+            "tokens_after": 394,
+            "truncated": false,
+            "display_score": 0.8048755524835555,
+            "input_ids_sha256": "2a464c1bb921ccf7226876110263f17a8605aa03a7db804bf9a41d2e7fba0929",
+            "passage_used_sha256": "f4921420b2233ea7eb83dc4b003e560a13c2acae4671fef13736a7da1d89a3bc"
+          },
+          {
+            "id": "CN121508753A",
+            "raw_score": 0.283203125,
+            "tokens_before": 366,
+            "tokens_after": 366,
+            "truncated": false,
+            "display_score": 0.1406626742803149,
+            "input_ids_sha256": "4a87c7d106fd1fa60d67e36b48ae0cfbf7b69b4c649834169249aa3b99dd22bd",
+            "passage_used_sha256": "264f87ec9a7e60b539b8e4c6584442190e681bf2d8469a769128234f4f0422d2"
+          }
+        ]
+      }
+    },
+    {
+      "query_variant": "core_problem",
+      "query_sha256": "d33b6cc19c584f2ed7097acd1f0853ce9ba231b138d3a8a18301982c9bf5f6ea",
+      "pair_sha256": {
+        "https://openalex.org/W2554953808": "cf8ef6232f707b85079f28503788cc935abc93c28d3b7a47ca0081171dbf8c57",
+        "https://openalex.org/W2610790980": "d296ba9e470e7dd4a8608246cbee24e7c59bbd6bb7d1af2d367b4e3663cded5a",
+        "CN1561915A": "b9313fd16c15088efe88c00e339a2bbacdbc2048e87aabe0df6be475646f22fe",
+        "CN121508753A": "1783318e530824f48fae1d109fd5e00e34aa6ae43bd802faaf6b4809c13a07c4"
+      },
+      "expected_core_orderings": [
+        {
+          "more_relevant": "https://openalex.org/W2554953808",
+          "less_relevant": "https://openalex.org/W2610790980",
+          "observed": true
+        },
+        {
+          "more_relevant": "CN121508753A",
+          "less_relevant": "CN1561915A",
+          "observed": false
+        }
+      ],
+      "payload": {
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda:0",
+        "dtype": "float16",
+        "max_length": 512,
+        "query_max_tokens": 192,
+        "batch_size": 3,
+        "duration_ms": 296.60589998820797,
+        "scores": [
+          {
+            "id": "https://openalex.org/W2554953808",
+            "raw_score": -4.1953125,
+            "tokens_before": 425,
+            "tokens_after": 425,
+            "truncated": false,
+            "display_score": -0.9703151655315034,
+            "input_ids_sha256": "7bd0dea1b78839c785693e64b1ae2a415473e07993e9cb3207267236de7f12fc",
+            "passage_used_sha256": "19625d310204444a9911b55f149d6082759c852dbe6ecabe12997c22a583c30d"
+          },
+          {
+            "id": "https://openalex.org/W2610790980",
+            "raw_score": -10.7890625,
+            "tokens_before": 135,
+            "tokens_after": 135,
+            "truncated": false,
+            "display_score": -0.9999587531554174,
+            "input_ids_sha256": "888ca2ba0f320c73b69dc11decb7d553ba07a11ce02a606123f0ce28752bf033",
+            "passage_used_sha256": "ac162f57b3657e57bd2ad9872d1e68faba5e6fb958915b3e7b60129aac84afda"
+          },
+          {
+            "id": "CN1561915A",
+            "raw_score": -5.84765625,
+            "tokens_before": 279,
+            "tokens_after": 279,
+            "truncated": false,
+            "display_score": -0.9942433039304672,
+            "input_ids_sha256": "28d39c2ca2eb261712e5a06a36a4741aa76b84fe73cdcb2695cc6daa4b3f21d7",
+            "passage_used_sha256": "f4921420b2233ea7eb83dc4b003e560a13c2acae4671fef13736a7da1d89a3bc"
+          },
+          {
+            "id": "CN121508753A",
+            "raw_score": -7.22265625,
+            "tokens_before": 251,
+            "tokens_after": 251,
+            "truncated": false,
+            "display_score": -0.998541342321374,
+            "input_ids_sha256": "8c740728123893e50a53d938e86d0933d9d82b36784b3ff77250cd61ef77481d",
+            "passage_used_sha256": "264f87ec9a7e60b539b8e4c6584442190e681bf2d8469a769128234f4f0422d2"
+          }
+        ]
+      }
+    }
+  ],
+  "archive_form": "Selected score, metadata and hash proof; complete original response retained in ignored investigation outputs",
+  "original_response_file_sha256": "e01bbc81e1c4ec4830dd6150ae77e574f9480cee6a97693a7ff446c5673a3c91"
+}

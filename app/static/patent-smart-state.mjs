@@ -1,13 +1,13 @@
 import {evidenceCardsForExport} from './patent-evidence-state.mjs';
-import {defaultRankingQuery} from './retrieval-state.mjs';
+import {defaultRankingQuery, knownDemandText} from './retrieval-state.mjs';
 import {PATENT_SOURCE, PATENT_PROVIDER, createPatentState, beginPatentSearch, beginPatentNextPage,
  acceptPatentPage, validatePatentInputs, beginPatentFulltext, acceptPatentFulltext} from './patent-state.mjs';
 const copy = value => structuredClone(value);
 const key = value => JSON.stringify(value);
 const strList = value => Array.isArray(value) && value.every(item => typeof item === 'string');
 export function createSmartState(draft) {
- const known=defaultRankingQuery(draft);
- return {need:known,ranking_query:known,need_manual:false,ranking_manual:false,queries:[],plan:null,demand:copy(draft),record:null,pending:null,fulltext_pending:null,fulltext_errors:{},evidence_pending:null,evidence_errors:{},errors:[]};
+ const known=knownDemandText(draft);
+ return {need:known,ranking_query:defaultRankingQuery(draft),need_manual:false,ranking_manual:false,queries:[],plan:null,demand:copy(draft),record:null,pending:null,fulltext_pending:null,fulltext_errors:{},evidence_pending:null,evidence_errors:{},errors:[]};
 }
 export function editSmartInput(state,field,value) {
  if(!['need','ranking_query','queries'].includes(field))throw Error('未知多路检索输入。');
@@ -15,8 +15,8 @@ export function editSmartInput(state,field,value) {
 }
 export function syncSmartDemand(state,draft) {
  if(key(state.demand)===key(draft))return state;
- const known=defaultRankingQuery(draft);
- return {...state,demand:copy(draft),need:state.need_manual?state.need:known,ranking_query:state.ranking_manual?state.ranking_query:known};
+ const known=knownDemandText(draft);
+ return {...state,demand:copy(draft),need:state.need_manual?state.need:known,ranking_query:state.ranking_manual?state.ranking_query:defaultRankingQuery(draft)};
 }
 function checkedQueries(queries) {
  if(!Array.isArray(queries)||queries.length<1||queries.length>4)throw Error('请填写 1–4 路查询。');

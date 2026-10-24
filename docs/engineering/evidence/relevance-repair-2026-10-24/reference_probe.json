@@ -1,0 +1,41 @@
+{
+  "torch": "2.10.0+cu128",
+  "dtype": "torch.float16",
+  "training": false,
+  "device": "cuda:0",
+  "default_attention": "sdpa",
+  "inputs_equal_saved": [
+    true,
+    true
+  ],
+  "runs": [
+    {
+      "mode": "default",
+      "scores": [
+        {
+          "id": "https://openalex.org/W2554953808",
+          "raw_score": -1.5400390625
+        },
+        {
+          "id": "https://openalex.org/W2610790980",
+          "raw_score": 3.80859375
+        }
+      ]
+    },
+    {
+      "mode": "unsupported_dynamic_override_same_backend",
+      "scores": [
+        {
+          "id": "https://openalex.org/W2554953808",
+          "raw_score": -1.5400390625
+        },
+        {
+          "id": "https://openalex.org/W2610790980",
+          "raw_score": 3.80859375
+        }
+      ]
+    }
+  ],
+  "attention_override_supported": false,
+  "note": "Dynamic attention switching was unsupported for this XLMRoberta class. The second run is repeated default-backend inference, not an eager comparison."
+}

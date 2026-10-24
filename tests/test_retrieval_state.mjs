@@ -5,14 +5,23 @@ import * as retrieval from '../app/static/retrieval-state.mjs';
 const draft = () => ({problem: '降低风机噪声', goals: [{text: '低于60分贝', source_quote: null, origin: 'manual'}], contexts: [{text: '室内'}], existing_conditions: [{text: '保留主机'}], constraints: [{text: '每台200元'}], open_questions: ['转速待确认']});
 const response = (papers = []) => ({provider: 'OpenAlex', retrieved_at: '2026-10-20T01:00:00Z', query: 'fan noise', ranking_query: '降低风机噪声', reported_total: 100, upstream_count: papers.length, invalid_count: 0, duplicate_count: 0, papers, rerank: {status: 'succeeded', metadata: {model: 'BAAI/bge-reranker-v2-m3', revision: 'fixed'}}, score_transform: 'tanh_half_logit_v1', thresholds: {recommended: {lower: 0, upper: 1}}});
 
-test('known facts omit unanswered questions and preserve default ranking field order without truncation', () => {
+test('topical ranking uses the core problem while demand snapshots retain all known conditions', () => {
   assert.equal(typeof retrieval.createRetrievalState, 'function');
   assert.deepEqual(retrieval.knownDemand(draft()), {problem: '降低风机噪声', goals: ['低于60分贝'], contexts: ['室内'], existing_conditions: ['保留主机'], constraints: ['每台200元']});
-  assert.equal(retrieval.defaultRankingQuery(draft()), '技术问题：降低风机噪声\n目标：低于60分贝\n应用场景：室内\n已有条件：保留主机\n限制条件：每台200元');
+  assert.equal(retrieval.defaultRankingQuery(draft()), '降低风机噪声');
+  const pending = retrieval.beginSearch({...retrieval.createRetrievalState(draft()), query: 'fan noise'}).pending;
+  assert.equal(pending.ranking_query, '降低风机噪声');
+  assert.equal(pending.demand_snapshot.constraints[0].text, '每台200元');
+  assert.equal(pending.demand_snapshot.goals[0].text, '低于60分贝');
   const long = draft(); long.problem = '长'.repeat(700);
   const state = retrieval.createRetrievalState(long);
   assert.ok(state.ranking_query.includes('长'.repeat(700)));
   assert.match(retrieval.validateInputs({...state, query: 'fan'}), /600/);
+});
+
+test('core problem whitespace is trimmed without silently clipping a long problem', () => {
+  assert.equal(retrieval.defaultRankingQuery({...draft(), problem: '  恢复工业网络通信  '}), '恢复工业网络通信');
+  assert.equal(retrieval.defaultRankingQuery({...draft(), problem: '长'.repeat(700)}), '长'.repeat(700));
 });
 
 test('default ranking follows card changes while manually edited ranking and model query need review', () => {

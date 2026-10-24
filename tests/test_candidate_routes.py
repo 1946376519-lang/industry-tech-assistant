@@ -12,6 +12,21 @@ def route_input():
     return json.loads((Path(__file__).parent/'fixtures/candidate_routes_input.json').read_text(encoding='utf-8'))
 
 
+def sized_route_input(count):
+    from app.patent_evidence import patent_source_hash
+    value=route_input()
+    while len(value['materials'])<count:
+        material=deepcopy(value['materials'][0])
+        material['publication_number']=f"CN10583596{len(value['materials'])}A"
+        material['source_snapshot']['publication_number']=material['publication_number']
+        digest=patent_source_hash(material['source_snapshot'])
+        material['source_hash']=digest;material['comparison']['parent_evidence']['source_hash']=digest
+        value['materials'].append(material)
+    value['materials']=value['materials'][:count]
+    value['selected_ids']=[m['publication_number'] for m in value['materials']]
+    return value
+
+
 def selection(refs=None):
     return dict(routes=[dict(route_id='r0001',title='候选风冷思路',target_problem='降低电机温度',
         proposal='考虑外加散热结构，效果需试验。',technical_basis=[dict(text='依据给定原文进一步调查。',
@@ -35,6 +50,31 @@ def test_prepare_rebuilds_cross_patent_registry_and_keeps_full_conditions():
     assert {r['quote'] for r in p['reference_registry']}=={'重复。'}
     assert 'source_snapshot' not in p['model_payload']
     assert all('source_snapshot' not in item for item in p['model_payload']['materials'])
+
+
+@pytest.mark.parametrize('count',[1,2,3,5])
+def test_small_valid_material_sets_keep_conditions_and_single_source_kind(count):
+    from app.candidate_routes import expand_routes
+    value=sized_route_input(count)
+    prepared=prepare(value)
+    route=expand_routes(selection(),prepared)[0]
+    assert len(prepared['reference_registry'])==count
+    assert route['kind']=='application_inference'
+    assert route['source_ids']==value['selected_ids'][:1]
+    assert len(route['condition_comparisons'])==len(value['conditions'])
+    assert [row['comparisons'][0]['status'] for row in route['condition_comparisons']]==['consistent','insufficient']
+    assert route['has_information_gap'] is True
+
+
+def test_two_selected_with_one_ready_retains_explicit_exclusion():
+    value=route_input()
+    value['selected_ids']=value['selected_ids'][:2]
+    value['materials']=value['materials'][:1]
+    value['excluded']=[dict(publication_number=value['selected_ids'][1],title='合成排除材料',
+                            availability='missing_comparison',reasons=['尚未生成'])]
+    prepared=prepare(value)
+    assert len(prepared['reference_registry'])==1
+    assert prepared['input_snapshot']['excluded']==value['excluded']
 
 
 @pytest.mark.parametrize('change',[

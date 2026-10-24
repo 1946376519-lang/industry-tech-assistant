@@ -12,7 +12,7 @@ const searched = () => {
  state=smart.acceptSmartPage(state,page('气动',1,[item(),item('CN200A',1,1)]));
  return smart.finishSmartRound(state);
 };
-const scores = (rows) => ({ranking_query:'技术问题：汽车下压力\n应用场景：汽车', records:rows, score_transform:'tanh_half_logit_v1', thresholds:{recommended:{lower:0,upper:1,lower_inclusive:true,upper_inclusive:true},supplementary:{lower:-.5,upper:0,lower_inclusive:true,upper_inclusive:false},below_threshold:{lower:-1,upper:-.5,lower_inclusive:true,upper_inclusive:false}},rerank:{status:'succeeded',error:null,metadata:{model:'BAAI/bge-reranker-v2-m3',revision:'953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e',device:'cuda:0',dtype:'float16',max_length:512,query_max_tokens:192,batch_size:3,duration_ms:12}}});
+const scores = (rows) => ({ranking_query:'汽车下压力', records:rows, score_transform:'tanh_half_logit_v1', thresholds:{recommended:{lower:0,upper:1,lower_inclusive:true,upper_inclusive:true},supplementary:{lower:-.5,upper:0,lower_inclusive:true,upper_inclusive:false},below_threshold:{lower:-1,upper:-.5,lower_inclusive:true,upper_inclusive:false}},rerank:{status:'succeeded',error:null,metadata:{model:'BAAI/bge-reranker-v2-m3',revision:'953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e',device:'cuda:0',dtype:'float16',max_length:512,query_max_tokens:192,batch_size:3,duration_ms:12}}});
 const score=(id,raw=2)=>({publication_number:id,raw_score:raw,score:Math.tanh(raw/2),display_group:raw>=0?'recommended':raw>=-1?'supplementary':'below_threshold',rerank_rank:1,unscored_reason:null,tokens_before:4,tokens_after:4,truncated:false,passage_used:'汽车气动\n减少升力',input_ids:[1,2,3,4]});
 
 test('known demand defaults omit unconfirmed facts and preserve manual edits',()=>{
@@ -21,6 +21,21 @@ test('known demand defaults omit unconfirmed facts and preserve manual edits',()
  state=smart.editSmartInput(state,'need','手写需求');
  state=smart.syncSmartDemand(state,{...draft(),problem:'新问题'});
  assert.equal(state.need,'手写需求'); assert.match(state.ranking_query,/新问题/);
+});
+
+test('patent topical ranking leaves full conditions available to planning and saved evidence',()=>{
+ const card={...draft(),problem:'  恢复工业网络通信  ',goals:[{text:'60秒内恢复'}],constraints:[{text:'本地部署，不得上传数据'}]};
+ let state=smart.createSmartState(card);
+ assert.equal(state.ranking_query,'恢复工业网络通信');
+ assert.match(state.need,/60秒内恢复/);assert.match(state.need,/本地部署，不得上传数据/);
+ state=smart.beginSmartRound(smart.editSmartInput(state,'queries',[{query:'工业网络',field:'title'}]));
+ assert.equal(state.pending.record.ranking_query,'恢复工业网络通信');
+ assert.match(state.pending.record.need_snapshot,/本地部署，不得上传数据/);
+ assert.equal(state.pending.record.demand_snapshot.constraints[0].text,'本地部署，不得上传数据');
+ state=smart.syncSmartDemand(state,{...card,problem:'保持网络可用',constraints:['预算5万元']});
+ assert.equal(state.ranking_query,'保持网络可用');assert.match(state.need,/预算5万元/);
+ state=smart.editSmartInput(state,'ranking_query','人工匹配需求');
+ assert.equal(smart.syncSmartDemand(state,card).ranking_query,'人工匹配需求');
 });
 test('route validation rejects operators duplicate routes and overflow without silent truncation',()=>{
  assert.throws(()=>smart.beginSmartRound({...initial(),queries:[{query:'名称=下压力',field:'title'}]}),/关键字|字符/);

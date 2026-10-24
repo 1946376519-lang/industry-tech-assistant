@@ -9,11 +9,15 @@ export function knownDemand(draft) {
     [field, (draft[field] || []).map(textOf).filter(Boolean)]))};
 }
 
-export function defaultRankingQuery(draft) {
+export function knownDemandText(draft) {
   return Object.entries(knownDemand(draft)).flatMap(([field, value]) => {
     const text = Array.isArray(value) ? value.join('；') : value;
     return text ? [`${LABELS[field]}：${text}`] : [];
   }).join('\n');
+}
+
+export function defaultRankingQuery(draft) {
+  return (draft.problem || '').trim();
 }
 
 export function createRetrievalState(draft) {

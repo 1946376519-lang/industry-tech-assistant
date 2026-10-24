@@ -12,6 +12,15 @@ export const MULTI_SCOPE = '本表汇集已采用的模型初步阅读结果，�
 export const MULTI_AVAILABILITY = {ready:'可用',missing_comparison:'尚未生成',pending_review:'需处理新稿',
   different_basis:'需要统一条件',stale:'已过期',invalid_source:'来源或引用无效'};
 
+export function describeMaterialScope(selectedCount,includedCount) {
+  if (!Number.isInteger(selectedCount) || selectedCount<1 || selectedCount>5
+      || !Number.isInteger(includedCount) || includedCount<1 || includedCount>selectedCount) fail('材料范围数量无效。');
+  const counts=`本次选择${selectedCount}件，纳入${includedCount}件可用材料`;
+  if (includedCount===1) return `阶段性结果：${counts}；不构成跨材料对照，材料覆盖有限，仅按共同条件整理本件材料。`;
+  if (includedCount===2) return `阶段性结果：${counts}；材料覆盖有限，仅比较本次材料及共同条件。`;
+  return `${counts}；仅比较本次材料及共同条件，不代表覆盖全部相关成果。`;
+}
+
 export function createMultiPatentState() {
   return {selected_ids:[],basis_id:null,basis_confirmation:null,matrix:null,matrix_guard:null,error:null};
 }
@@ -86,7 +95,7 @@ function freeze(value) {
 export async function buildMultiPatentMatrix(state,readCurrent,requestId,nowISO) {
   const initial = readCurrent(), context = initial.context;
   if (initial.state!==state || initial.request_id!==requestId) fail('本次整理已失效，请重新操作。');
-  if (state.selected_ids.length<3 || state.selected_ids.length>5) fail('整理时请选择3—5件专利。');
+  if (state.selected_ids.length<1 || state.selected_ids.length>5) fail('整理时请选择1—5件专利。');
   state.selected_ids.forEach(id=>eligible(context,id));
   const basis = commonInput(state,context);
   if (!state.basis_confirmation?.checked || state.basis_confirmation.fingerprint!==confirmationKey(state,context))
@@ -153,5 +162,6 @@ export function multiMatrixIsStale(state,context) {
 }
 export function buildMultiMatrixExport(state,context,nowISO) {
   if (!state.matrix) fail('请先整理多份证据对照。');
-  return {...copy(state.matrix),exported_at:nowISO,...multiMatrixIsStale(state,context)};
+  return {...copy(state.matrix),exported_at:nowISO,...multiMatrixIsStale(state,context),
+    material_scope:describeMaterialScope(state.matrix.input_snapshot.selected_ids.length,state.matrix.columns.filter(col=>col.availability==='ready').length)};
 }

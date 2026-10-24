@@ -1,0 +1,107 @@
+{
+  "tokenizer_class": "XLMRobertaTokenizerFast",
+  "traces": [
+    {
+      "id": "https://openalex.org/W2554953808",
+      "title": "RPE: A Seamless Redundancy Protocol for Ethernet Networks",
+      "query_tokens": 144,
+      "stored_equals_official": true,
+      "engine_equals_official": true,
+      "stored_length": 512,
+      "expected_length": 512,
+      "raw_score": -1.55078125,
+      "stored_special_positions": [
+        [
+          0,
+          0
+        ],
+        [
+          145,
+          2
+        ],
+        [
+          146,
+          2
+        ],
+        [
+          511,
+          2
+        ]
+      ],
+      "expected_special_positions": [
+        [
+          0,
+          0
+        ],
+        [
+          145,
+          2
+        ],
+        [
+          146,
+          2
+        ],
+        [
+          511,
+          2
+        ]
+      ],
+      "saved_passage_equals_current_engine": true,
+      "first_difference": null,
+      "stored_input_ids_sha256": "6aa30307dc6df277a0d16dac60f627647a2b769ec36bf9cd6246583598694bf5",
+      "query_sha256": "d5053e3ef6d518aec36bf44a21b461a2fcdda78b72088cb79097f2e314bb438d"
+    },
+    {
+      "id": "https://openalex.org/W2610790980",
+      "title": "Roundtable on Fermilab III, The Great Computer Debate and Technology for the Nineties",
+      "query_tokens": 144,
+      "stored_equals_official": true,
+      "engine_equals_official": true,
+      "stored_length": 250,
+      "expected_length": 250,
+      "raw_score": 3.814453125,
+      "stored_special_positions": [
+        [
+          0,
+          0
+        ],
+        [
+          145,
+          2
+        ],
+        [
+          146,
+          2
+        ],
+        [
+          249,
+          2
+        ]
+      ],
+      "expected_special_positions": [
+        [
+          0,
+          0
+        ],
+        [
+          145,
+          2
+        ],
+        [
+          146,
+          2
+        ],
+        [
+          249,
+          2
+        ]
+      ],
+      "saved_passage_equals_current_engine": true,
+      "first_difference": null,
+      "stored_input_ids_sha256": "eab3382f5ebf9bc447429c8c68870952731538bbca1e62be4b4854ce44e47e10",
+      "query_sha256": "d5053e3ef6d518aec36bf44a21b461a2fcdda78b72088cb79097f2e314bb438d"
+    }
+  ],
+  "original_trace_file_sha256": "9183f5a1cdd1371649d33abb6e7ae134ae9b4f43d16ee706fdbd810930a0f924",
+  "archive_form": "Selected equality, boundary and hash proof; full decoded trace retained in ignored investigation outputs"
+}

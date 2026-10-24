@@ -240,7 +240,7 @@ def test_long_default_ranking_remains_visible_and_requires_manual_shortening(pag
         page.goto(url)
         page.get_by_label("技术问题", exact=True).fill("甲" * 601)
         page.get_by_label("检索词", exact=True).fill("noise")
-        expect(page.get_by_label("本次匹配需求", exact=True)).to_have_value("技术问题：" + "甲" * 601)
+        expect(page.get_by_label("本次匹配需求", exact=True)).to_have_value("甲" * 601)
         expect(page.locator("#ranking-limit")).to_be_visible()
         page.get_by_role("button", name="检索并排序", exact=True).click()
         expect(page.locator("#retrieval-status")).to_contain_text("600")

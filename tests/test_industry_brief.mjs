@@ -70,3 +70,27 @@ test('tampered citations and hidden conditions cannot be turned into a brief',as
   assert.throws(()=>B.buildIndustryBrief({...state,entry:{...state.entry,result:bad}},context,NOW));
  }
 });
+
+test('brief includes separate reading aids and old exports can render them without altering routes',async()=>{
+ const {state,context}=await makeBriefFixture();
+ const out=B.buildBriefExport(B.buildIndustryBrief(state,context,NOW),state,context,NOW);
+ assert.equal(out.document.reading_aids.schema_version,'industry-reading-aids/1.0');
+ assert.deepEqual(out.document.route_result,state.entry.result);
+ const html=B.renderBriefHTML(out);
+ for(const phrase of ['路线横向对照','后续取证工作表','原始判断依据','原文回查线索','尚未确认'])assert.ok(html.includes(phrase),phrase);
+ const old=structuredClone(out);delete old.document.reading_aids;
+ assert.ok(B.renderBriefHTML(old).includes('路线横向对照'));
+ assert.equal('reading_aids' in old.document,false);
+ const forged=structuredClone(out);forged.document.reading_aids={route_comparison:[{title:'伪造已核实结论'}]};
+ assert.equal(B.renderBriefHTML(forged).includes('伪造已核实结论'),false);
+});
+
+test('real source review quotes escape text, retain exact position and navigate with independent IDs',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const out=JSON.parse(readFileSync(new URL('../docs/engineering/evidence/industry-brief-2026-10-24/real-brief.json',import.meta.url),'utf8'));
+ const before=JSON.stringify(out),html=B.renderBriefHTML(out);
+ assert.ok(html.includes('p0047'));assert.ok(html.includes('D2=（D1+C）-S'));
+ assert.ok(html.includes('href="#ref-review-r0003-3-'));
+ assert.ok(html.includes('id="ref-review-r0003-3-'));
+ assert.ok(html.includes('非已采用技术依据'));assert.equal(JSON.stringify(out),before);
+});

@@ -80,7 +80,10 @@ def create_app(
 
     @app.exception_handler(RetrievalError)
     async def retrieval_error(request, error: RetrievalError):
-        return JSONResponse(status_code=error.status_code, content={'error': {'code': error.code, 'message': error.message}})
+        detail = {'code': error.code, 'message': error.message}
+        if error.diagnostics is not None:
+            detail['diagnostics'] = error.diagnostics
+        return JSONResponse(status_code=error.status_code, content={'error': detail})
 
     @app.get('/api/retrieval-status')
     async def status_retrieval():

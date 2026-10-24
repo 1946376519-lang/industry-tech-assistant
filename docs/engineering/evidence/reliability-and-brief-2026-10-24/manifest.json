@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-24",
+  "input": {
+    "path": "docs/engineering/evidence/industry-brief-2026-10-24/real-brief.json",
+    "sha256": "7c9291d66449c73e714927fdfe97931711312424bbaa9eedeeaa0efc3b00dd18"
+  },
+  "scope": "旧公开汽车气动专利简报的确定性阅读辅助派生稿，不是网络韧性新任务简报；没有重新调用生成模型。原件字节不变。",
+  "new_api_calls": 0,
+  "renderer_files": [
+    {
+      "path": "app/static/industry-brief.mjs",
+      "sha256": "697bd03746bccf50333de80da4872922893b836e810ac4557b4dafd680a5fae5"
+    },
+    {
+      "path": "app/static/brief-reading-aids.mjs",
+      "sha256": "481ea30e722b5bba6f2facead2f44067f7a676ecd85d6115550dade2bed42ae4"
+    },
+    {
+      "path": "app/static/brief-reading-aids-view.mjs",
+      "sha256": "05f5a227bc3033891458a2e53e292bad35b49d2a24b1dabf1850a43a186863ea"
+    },
+    {
+      "path": "app/static/multi-patent-state.mjs",
+      "sha256": "0ef16c654f87647412c1c677b4c50986ece6e2eaff017bf5ff2d905cbdfe635d"
+    }
+  ],
+  "files": [
+    {
+      "name": "reading-aids.json",
+      "sha256": "59ac6e23e3c4ef7d8836c3cd56ac86a4ec6180f40d7a6a9a6e2dfa2843828168"
+    },
+    {
+      "name": "real-brief-reading-aids.html",
+      "sha256": "c01ced9bb34f05cb047fa87ddfcd05cd592ab86f8927e0c89f84d3d771b510e8"
+    },
+    {
+      "name": "summary.json",
+      "sha256": "e182425bcf2045509a19af3ae010b90613685b1899fb9862147c4523db2b9641"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "runs": [
+    {
+      "name": "full",
+      "query": "技术问题：如何在不更换现有工业网关和PLC的条件下，提高中小制造企业车间网络的故障恢复能力？\n目标：网络故障后业务恢复时间不超过60秒。\n应用场景：中小制造企业车间的工业以太网，需在生产期间发现异常并恢复通信。\n已有条件：已有工业网关和PLC；设备型号、协议兼容性及故障日志仍需补充。\n限制条件：不得更换现有工业网关和PLC。；方案只能本地部署，生产数据不得上传外部云。；改造预算不超过5万元。；单次停机改造窗口不超过2小时。",
+      "payload": {
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda:0",
+        "dtype": "float16",
+        "max_length": 512,
+        "query_max_tokens": 192,
+        "batch_size": 3,
+        "duration_ms": 47.964599973056465,
+        "scores": [
+          {
+            "id": "https://openalex.org/W2554953808",
+            "raw_score": -1.5400390625,
+            "tokens_before": 540,
+            "tokens_after": 512,
+            "truncated": true,
+            "input_ids_sha256": "6aa30307dc6df277a0d16dac60f627647a2b769ec36bf9cd6246583598694bf5",
+            "passage_used_sha256": "7f3c1de0bd991fa3a92167cb1fe4365d63a8d79319a305ae09fe8dd9cbb56b73"
+          },
+          {
+            "id": "https://openalex.org/W2610790980",
+            "raw_score": 3.80859375,
+            "tokens_before": 250,
+            "tokens_after": 250,
+            "truncated": false,
+            "input_ids_sha256": "eab3382f5ebf9bc447429c8c68870952731538bbca1e62be4b4854ce44e47e10",
+            "passage_used_sha256": "ac162f57b3657e57bd2ad9872d1e68faba5e6fb958915b3e7b60129aac84afda"
+          }
+        ]
+      }
+    },
+    {
+      "name": "core_zh",
+      "query": "如何在不更换现有工业网关和PLC的条件下，提高工业以太网的网络故障恢复能力？",
+      "payload": {
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda:0",
+        "dtype": "float16",
+        "max_length": 512,
+        "query_max_tokens": 192,
+        "batch_size": 3,
+        "duration_ms": 56.066300021484494,
+        "scores": [
+          {
+            "id": "https://openalex.org/W2554953808",
+            "raw_score": -1.0263671875,
+            "tokens_before": 423,
+            "tokens_after": 423,
+            "truncated": false,
+            "input_ids_sha256": "a40c3558ae853ffff174de3c9ed809e9f7482e27597ead2d63602fecc3518290",
+            "passage_used_sha256": "19625d310204444a9911b55f149d6082759c852dbe6ecabe12997c22a583c30d"
+          },
+          {
+            "id": "https://openalex.org/W2610790980",
+            "raw_score": -10.9921875,
+            "tokens_before": 133,
+            "tokens_after": 133,
+            "truncated": false,
+            "input_ids_sha256": "f493995e89651c12db5eb4c81b97de4a91bd4193fab4dcf642fb255fa567961c",
+            "passage_used_sha256": "ac162f57b3657e57bd2ad9872d1e68faba5e6fb958915b3e7b60129aac84afda"
+          }
+        ]
+      }
+    },
+    {
+      "name": "core_en",
+      "query": "Improve industrial Ethernet network fault recovery and resilience while retaining existing industrial gateways and PLCs.",
+      "payload": {
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda:0",
+        "dtype": "float16",
+        "max_length": 512,
+        "query_max_tokens": 192,
+        "batch_size": 3,
+        "duration_ms": 47.96270001679659,
+        "scores": [
+          {
+            "id": "https://openalex.org/W2554953808",
+            "raw_score": -0.677734375,
+            "tokens_before": 419,
+            "tokens_after": 419,
+            "truncated": false,
+            "input_ids_sha256": "34a50ce0600ed52a1c2370d0d906d991982b612a42209588fb57dc6d24ecc58a",
+            "passage_used_sha256": "19625d310204444a9911b55f149d6082759c852dbe6ecabe12997c22a583c30d"
+          },
+          {
+            "id": "https://openalex.org/W2610790980",
+            "raw_score": -10.765625,
+            "tokens_before": 129,
+            "tokens_after": 129,
+            "truncated": false,
+            "input_ids_sha256": "ee7aa2a676a3d7c53ac607d3ce6853cc3048770feb38103a1fc878568bd637b4",
+            "passage_used_sha256": "ac162f57b3657e57bd2ad9872d1e68faba5e6fb958915b3e7b60129aac84afda"
+          }
+        ]
+      }
+    }
+  ],
+  "archive_form": "Selected exploratory score, metadata and hash proof; complete original retained in ignored investigation outputs",
+  "original_response_file_sha256": "f0b6208e3b52f30eb2154cf233c5ad04fe862d2ab351a3d865caf8405382d5ae"
+}

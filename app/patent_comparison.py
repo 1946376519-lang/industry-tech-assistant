@@ -8,12 +8,14 @@ from datetime import datetime, timezone
 import json
 
 import httpx
+from pydantic import ValidationError
 
 from app.cnipa import ENTRY, PROVIDER, fetch_patent_fulltext
 from app.evidence_units import build_source_units
+from app.model_rejections import ModelRejection, read_model_response, schema_rejection
 from app.paper_models import RetrievalError
 from app.patent_comparison_models import PatentComparisonSelection
-from app.patent_evidence import check_source, patent_source_hash, strict_json_object
+from app.patent_evidence import check_source, patent_source_hash
 from app.patent_models import PatentFulltextInput
 
 
@@ -28,6 +30,9 @@ SYSTEM_PROMPT = '''你是企业技术文献阅读助手，逐条对照用户确�
 status只能为consistent、conflict、insufficient，属于模型初步对照，不是工程可行性、成功率或整体适用结论。
 consistent：原文明示可比较且相符的该条条件，必须选择1至3个原文单元；
 复合条件仅部分获支持时不能概括为全部一致。requirement保留用户含义，不把背景或偏好改为硬性要求。
+category为context或existing且requirement为context时，用户已确认的背景是适配前提；
+不要求专利重复写出企业名称、现有设备或安装地点。应对照方案在此前提下所需的接口、改造范围与工况；
+缺少这些可比信息时，指出具体待核实关系，不能仅以“专利未提及本企业背景”为充分理由。
 conflict：原文明确要求的必要条件与该条企业要求冲突，必须选择1至3个单元，理由须说明具体方案与必要性。
 某个实施例的可选材料或参数不得外推为整件专利必要条件；有其他可选方案、范围不明或未写时用insufficient。
 insufficient：条件不清、正文缺失、缺少足够可比信息或适用口径不明；可选择0至3个单元，必须提出一项待补问题。
@@ -44,9 +49,12 @@ source_snapshot.status及acquisition_scope只说明本次获取范围，不是�
 comparisons为1至8项，与所有输入条件一一对应。不要为了填引用而选择无关单元。'''
 
 
-def invalid_response():
+def invalid_response(rejection=None):
+    if rejection is None:
+        rejection = ModelRejection('schema_validation', [((), 'schema_invalid')])
     return RetrievalError('invalid_comparison_response',
-        '模型返回内容未通过条件对照格式或原文单元检查，未生成条件对照。请核对后主动重试。')
+        f'模型返回内容被拒收（{rejection.describe()}），未生成条件对照。请核对提示后主动重试。',
+        diagnostics=rejection.diagnostics)
 
 
 def acquisition_scope(snapshot):
@@ -77,19 +85,27 @@ def generation_payload(body, snapshot, units):
 
 
 def selected_comparisons(payload, body, units):
-    selected = PatentComparisonSelection.model_validate(payload)
+    try:
+        selected = PatentComparisonSelection.model_validate(payload)
+    except ValidationError as error:
+        raise schema_rejection(error) from None
     selections = {row.condition_id: row for row in selected.comparisons}
-    if set(selections) != {condition.condition_id for condition in body.conditions}:
-        raise ValueError('Selected condition IDs do not match the confirmed input')
+    expected = {condition.condition_id for condition in body.conditions}
+    if set(selections) != expected:
+        raise ModelRejection('condition_id_mismatch', [(('comparisons',), 'condition_id_mismatch')],
+            missing_condition_ids=expected - set(selections), unexpected_condition_ids=set(selections) - expected)
     registry = {unit['unit_id']: unit for unit in units}
     comparisons, citation_count = [], 0
+    model_indexes = {row.condition_id: index for index, row in enumerate(selected.comparisons)}
     for condition in body.conditions:
         row = selections[condition.condition_id]
         citations = []
-        for identifier in row.unit_ids:
+        for index, identifier in enumerate(row.unit_ids):
             unit = registry.get(identifier)
             if unit is None:
-                raise ValueError('Unknown source unit ID')
+                raise ModelRejection('unknown_source_unit',
+                    [(('comparisons', model_indexes[row.condition_id], 'unit_ids', index), 'unknown_source_unit')],
+                    unknown_unit_ids=[identifier])
             citations.append(dict(unit_id=identifier, section=unit['section'],
                 paragraph_id=unit['paragraph_id'], quote=unit['text']))
         citation_count += len(citations)
@@ -129,17 +145,12 @@ async def call_model(body, snapshot, units, settings, transport):
     if response.status_code == 429:
         raise RetrievalError('rate_limited', '模型服务请求过于频繁，未生成条件对照。请稍后主动重试。', 429)
     if response.status_code != 200:
-        raise invalid_response()
+        raise invalid_response(ModelRejection('provider_response', [((), 'http_status')]))
     try:
-        envelope = json.loads(response.content, object_pairs_hook=strict_json_object)
-        if not isinstance(envelope, dict):
-            raise ValueError('Invalid envelope')
-        choice = envelope['choices'][0]
-        content = choice['message']['content']
-        if choice.get('finish_reason') != 'stop' or not isinstance(content, str) or not content.strip():
-            raise ValueError('Incomplete response')
-        payload = json.loads(content, object_pairs_hook=strict_json_object)
+        envelope, payload = read_model_response(response)
         selection, comparisons, count = selected_comparisons(payload, body, units)
+    except ModelRejection as rejection:
+        raise invalid_response(rejection) from None
     except (ValueError, TypeError, KeyError, IndexError, RecursionError):
         raise invalid_response() from None
     response_model = envelope.get('model')

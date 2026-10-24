@@ -1,6 +1,7 @@
 import {ROUTES_SCOPE,routesReadiness,routesIsStale} from './candidate-routes-state.mjs';
 import {createEvidenceCitation} from './patent-evidence.mjs';
 import {evidenceSourceUnits} from './evidence-units.mjs';
+import {describeMaterialScope} from './multi-patent-state.mjs';
 
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const statuses={consistent:'条件一致',conflict:'条件冲突',insufficient:'信息不足'};
@@ -24,6 +25,7 @@ function citations(target,refs,result){
 function revisionView(revision,context,label,className){
  const result=revision.result,section=node('section',undefined,className),stale=routesIsStale(revision,context);
  section.append(node('h5',label));
+ section.append(node('p',describeMaterialScope(result.input_snapshot.selected_ids.length,result.input_snapshot.materials.length),'routes-material-scope help'));
  if(stale.stale)section.append(node('p',`需重新生成：${stale.reasons.join('；')}`,'patent-warning routes-stale'));
  section.append(node('p',`模型：${result.model}${result.provider_response_model?` · 返回名称：${result.provider_response_model}`:''} · ${result.generated_at}`,'patent-meta'));
  section.append(node('p',result.usage_status==='reported'?`本次模型用量：输入 ${result.usage.prompt_tokens}、输出 ${result.usage.completion_tokens}，合计 ${result.usage.total_tokens} tokens；旧证据生成用量不重复计入。`:'本次模型用量：服务未报告，记为未知；不按0计算。','help'));
@@ -70,6 +72,7 @@ export function createCandidateRoutesPanel({state,context,locked,onConfirm,onGen
  if(!ready.available)panel.append(node('p',ready.reason,'help'));
  else{
   panel.append(node('p',`本次纳入 ${ready.included.length} 件可用证据：${ready.included.map(c=>c.publication_number).join('、')}`,'patent-meta'));
+  panel.append(node('p',describeMaterialScope(ready.included.length+ready.excluded.length,ready.included.length),'routes-material-scope help'));
   for(const col of ready.excluded)panel.append(node('p',`排除 ${col.publication_number}：${col.reasons.join('；')}`,'patent-warning'));
  }
  const label=node('label',undefined,'routes-confirm'),check=node('input');check.type='checkbox';check.checked=ready.confirmed;

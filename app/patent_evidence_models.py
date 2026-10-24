@@ -2,6 +2,7 @@
 from typing import Literal
 
 from pydantic import Field, field_validator, model_serializer, model_validator
+from pydantic_core import PydanticCustomError
 
 from app.models import StrictModel
 from app.patent_models import PatentFulltextInput
@@ -50,7 +51,7 @@ class EvidenceStatement(StrictModel):
     @classmethod
     def nonblank(cls, value):
         if not value.strip():
-            raise ValueError('结论不能为空')
+            raise PydanticCustomError('blank_text', '结论不能为空')
         return value
 
 
@@ -67,7 +68,7 @@ class EvidenceRelevance(StrictModel):
     @classmethod
     def nonblank(cls, value):
         if not value.strip():
-            raise ValueError('关联说明不能为空')
+            raise PydanticCustomError('blank_text', '关联说明不能为空')
         return value
 
     @model_validator(mode='after')
@@ -89,7 +90,7 @@ class PatentEvidenceDraft(StrictModel):
     @classmethod
     def bounded_questions(cls, values):
         if any(not value.strip() or len(value) > 300 for value in values):
-            raise ValueError('待验证问题须为1至300字的非空文本')
+            raise PydanticCustomError('question_length', '待验证问题须为1至300字的非空文本')
         return values
 
 
@@ -100,7 +101,7 @@ class UnitSelectionFinding(EvidenceStatement):
     @classmethod
     def distinct_ids(cls, values):
         if len(set(values)) != len(values):
-            raise ValueError('引用单元不能重复')
+            raise PydanticCustomError('duplicate_unit_ids', '引用单元不能重复')
         return values
 
 
@@ -112,7 +113,7 @@ class UnitSelectionRelevance(UnitSelectionFinding):
     @model_validator(mode='after')
     def require_support(self):
         if self.level != 'unclear' and not self.unit_ids:
-            raise ValueError('直接或间接关联必须提供原文单元')
+            raise PydanticCustomError('support_required', '直接或间接关联必须提供原文单元')
         return self
 
 
@@ -129,5 +130,5 @@ class PatentEvidenceSelection(StrictModel):
     @classmethod
     def bounded_questions(cls, values):
         if any(not value.strip() or len(value) > 300 for value in values):
-            raise ValueError('待验证问题须为1至300字的非空文本')
+            raise PydanticCustomError('question_length', '待验证问题须为1至300字的非空文本')
         return values

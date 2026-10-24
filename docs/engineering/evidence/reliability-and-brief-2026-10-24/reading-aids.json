@@ -1,0 +1,1076 @@
+{
+  "schema_version": "industry-reading-aids/1.0",
+  "method": "deterministic_reading_and_verification_hints",
+  "new_model_calls": 0,
+  "scope_note": "以下为程序生成的阅读与取证建议，不是原文技术结论或新增模型判断。词片相近不能据此认定语义支持、缺口已补齐或工程可行；不生成路线成功率或适用性排名。",
+  "material_coverage": {
+    "selected_count": 3,
+    "included_count": 3,
+    "excluded_count": 0,
+    "statement": "本次选择3件，纳入3件可用材料；仅比较本次材料及共同条件，不代表覆盖全部相关成果。"
+  },
+  "route_comparison": [
+    {
+      "route_id": "r0001",
+      "title": "翼部嵌入式可动偏转器调节下压力与阻力",
+      "target_problem": "如何在不改变整体翼型外形的前提下，通过可动偏转器在道路车辆翼部上选择性地调节下压力与空气动力学阻力的取舍关系。",
+      "source_ids": [
+        "CN121849250A"
+      ],
+      "mandatory_conflicts": [],
+      "unknown_conditions": [
+        {
+          "condition_id": "c0002",
+          "text": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+          "source_ids": [
+            "CN121849250A"
+          ]
+        }
+      ],
+      "assumptions": [
+        "偏转器可集成在道路车辆可用翼部结构上，且其移动机构与翼部安装空间相容（安装空间尚未确定）。",
+        "偏转器位置与下压力、阻力的关系可在目标速度范围内被观察和比较（速度范围尚未确定）。",
+        "驱动方式可参考其他专利的电机+控制思路或另行设计，本文献未限定驱动机构。"
+      ],
+      "gaps": [
+        "CN121849250A未明确偏转器的驱动机构、控制方式与触发条件，需补充资料或另行设计。",
+        "偏转器位置与下压力、阻力的变化关系尚无量化数据，原文未给出具体数值。",
+        "目标车型、速度范围、安装空间未定，与本文献的适配性未验证。",
+        "本文献仅获取权利要求书与说明书段落，未获取附图与法律状态。"
+      ],
+      "model_verification_steps": [
+        "收集CN121849250A完整说明书与附图，确认偏转器安装位置、驱动机构及狭缝布置细节。",
+        "建立翼部+偏转器的简化或CFD模型，对比静止位置与操作位置下的下压力与阻力趋势（不预设数值结论）。",
+        "若具备条件，在受控风洞或台架中对缩比或样件进行位置对比测量，记录下压力与阻力随偏转器位置的变化。",
+        "补充检索同族或相近专利，确认偏转器驱动与控制方案的公开情况，避免与未获取内容冲突。"
+      ]
+    },
+    {
+      "route_id": "r0002",
+      "title": "前保险杠/翼子板可伸缩导流鳍闭环调节前轴下压力",
+      "target_problem": "如何在道路车辆前轴附近通过可伸缩转动导流鳍，并依据传感器反馈选择性地增加前轴下压力。",
+      "source_ids": [
+        "CN112693530A"
+      ],
+      "mandatory_conflicts": [],
+      "unknown_conditions": [
+        {
+          "condition_id": "c0002",
+          "text": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+          "source_ids": [
+            "CN112693530A"
+          ]
+        }
+      ],
+      "assumptions": [
+        "前保险杠或前翼子板附近具备布置槽孔与导流鳍的安装空间（目标车型未定）。",
+        "导流鳍伸缩与角度调节可在目标速度范围内被观察和比较，原文未限定速度范围。",
+        "ECU判断逻辑与预设公式可另行定义，本文献未公开公式具体形式。"
+      ],
+      "gaps": [
+        "导流鳍的尺寸、曲率、数量取值原文仅称按需而定，缺乏具体参数。",
+        "ECU预设公式与前轴下压力临界值未公开，无法直接复用判断逻辑。",
+        "风速、湿度等环境因素对导流鳍效果的影响程度原文未量化。",
+        "槽孔密封、防尘防水、电机功率与响应等工程细节未记载。",
+        "原文未提供风洞或实车试验数据，实际效果需另行验证。"
+      ],
+      "model_verification_steps": [
+        "补充检索CN112693530A完整说明书，确认导流鳍结构、槽孔与防风档板细节及是否有附图数据。",
+        "在CFD或台架中对比导流鳍隐藏与伸出不同角度下的前轴附近流场与载荷趋势，不预设阈值。",
+        "设计传感器反馈与执行器的桌面联调或台架试验，验证伸出/角度调节的响应与可重复性。",
+        "评估槽孔密封与防尘防水方案，补充工程可行性资料。"
+      ]
+    },
+    {
+      "route_id": "r0003",
+      "title": "前轮罩—前顶盖通风管道与翼型件协同管理下压力",
+      "target_problem": "如何通过前轮罩与前顶盖之间的空气通路降低轮罩内压力，并与产生下压力的翼型件布置协同讨论下压力与阻力的平衡。",
+      "source_ids": [
+        "CN122830835A"
+      ],
+      "mandatory_conflicts": [],
+      "unknown_conditions": [
+        {
+          "condition_id": "c0002",
+          "text": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+          "source_ids": [
+            "CN122830835A"
+          ]
+        }
+      ],
+      "assumptions": [
+        "目标道路车辆具备前顶盖与前轮罩之间布置管道的结构条件（车型与安装空间未定）。",
+        "管道泄压与翼型件下压力之间的协同关系可在目标速度范围内被观察和比较。",
+        "型式认证安全要求可在后续阶段单独评估，本文献背景仅提及部分方案受限。"
+      ],
+      "gaps": [
+        "适用于何种目标车型、速度范围与安装空间未明确。",
+        "轮罩泄压方案对下压力与阻力的具体效果缺乏风洞或道路试验数据。",
+        "倾斜叶片数量、角度与分流区域的设计依据未量化。",
+        "翼型件与冷却管道入口的纵向距离、弦长等关系式的完整数值范围未列出。",
+        "与型式认证安全法规的符合性未说明，背景仅指出百叶窗方案有时受限。"
+      ],
+      "model_verification_steps": [
+        "补充检索CN122830835A完整说明书与附图，确认管道布置、垫圈与倾斜叶片的具体结构。",
+        "通过CFD对比有/无轮罩—前顶盖管道条件下轮罩内压力、底部流场与下压力/阻力趋势。",
+        "若条件允许，在风洞中对缩比模型进行通风开口开闭对比测量，记录载荷变化趋势。",
+        "梳理目标市场型式认证相关安全条款，作为后续合规讨论的资料补充（不作法律结论）。"
+      ]
+    }
+  ],
+  "verification_tasks": [
+    {
+      "task_id": "r0001-c0001",
+      "route_id": "r0001",
+      "kind": "enterprise_condition",
+      "condition_id": "c0001",
+      "question": "研究通过车辆气动结构产生或调节下压力的技术思路",
+      "priority": "后续验证条件",
+      "criterion_original": "研究通过车辆气动结构产生或调节下压力的技术思路",
+      "criterion_requirement": "preference",
+      "information_needed": "与该问题有关的现场参数、原文说明或可重复试验记录",
+      "acquisition_method": "先回看原文并收集相关现场资料，再确定可比较的工况、观测量和试验方法；不预设性能结果。",
+      "recorded_statuses": [
+        {
+          "publication_number": "CN121849250A",
+          "status": "consistent"
+        }
+      ],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0001-c0002",
+      "route_id": "r0001",
+      "kind": "enterprise_condition",
+      "condition_id": "c0002",
+      "question": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+      "priority": "补充条件信息",
+      "criterion_original": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+      "criterion_requirement": "context",
+      "information_needed": "已确认背景下仍缺少的具体适配信息",
+      "acquisition_method": "请现场人员补充型号、工况和接口等相关资料；背景本身作为用户提供的前提，继续核对技术关系。",
+      "recorded_statuses": [
+        {
+          "publication_number": "CN121849250A",
+          "status": "insufficient"
+        }
+      ],
+      "recorded_questions": [
+        "研发阅读是否仅需技术思路，而不要求车型与实测数据？"
+      ],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0001-gap-0",
+      "route_id": "r0001",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "CN121849250A未明确偏转器的驱动机构、控制方式与触发条件，需补充资料或另行设计。",
+      "priority": "补充取证",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "回看本次取得范围和相关原文；必要时补取资料，再由技术人员确定试验问题和判定口径。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0001-gap-1",
+      "route_id": "r0001",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "偏转器位置与下压力、阻力的变化关系尚无量化数据，原文未给出具体数值。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0001-gap-2",
+      "route_id": "r0001",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "目标车型、速度范围、安装空间未定，与本文献的适配性未验证。",
+      "priority": "补充取证",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "回看本次取得范围和相关原文；必要时补取资料，再由技术人员确定试验问题和判定口径。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0001-gap-3",
+      "route_id": "r0001",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "本文献仅获取权利要求书与说明书段落，未获取附图与法律状态。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0002-c0001",
+      "route_id": "r0002",
+      "kind": "enterprise_condition",
+      "condition_id": "c0001",
+      "question": "研究通过车辆气动结构产生或调节下压力的技术思路",
+      "priority": "后续验证条件",
+      "criterion_original": "研究通过车辆气动结构产生或调节下压力的技术思路",
+      "criterion_requirement": "preference",
+      "information_needed": "与该问题有关的现场参数、原文说明或可重复试验记录",
+      "acquisition_method": "先回看原文并收集相关现场资料，再确定可比较的工况、观测量和试验方法；不预设性能结果。",
+      "recorded_statuses": [
+        {
+          "publication_number": "CN112693530A",
+          "status": "consistent"
+        }
+      ],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0002-c0002",
+      "route_id": "r0002",
+      "kind": "enterprise_condition",
+      "condition_id": "c0002",
+      "question": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+      "priority": "补充条件信息",
+      "criterion_original": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+      "criterion_requirement": "context",
+      "information_needed": "已确认背景下仍缺少的具体适配信息",
+      "acquisition_method": "请现场人员补充型号、工况和接口等相关资料；背景本身作为用户提供的前提，继续核对技术关系。",
+      "recorded_statuses": [
+        {
+          "publication_number": "CN112693530A",
+          "status": "insufficient"
+        }
+      ],
+      "recorded_questions": [
+        "本专利的汽车方案是否可纳入道路车辆目标车型的研发阅读范围？"
+      ],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0002-gap-0",
+      "route_id": "r0002",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "导流鳍的尺寸、曲率、数量取值原文仅称按需而定，缺乏具体参数。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0002-gap-1",
+      "route_id": "r0002",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "ECU预设公式与前轴下压力临界值未公开，无法直接复用判断逻辑。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0002-gap-2",
+      "route_id": "r0002",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "风速、湿度等环境因素对导流鳍效果的影响程度原文未量化。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0002-gap-3",
+      "route_id": "r0002",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "槽孔密封、防尘防水、电机功率与响应等工程细节未记载。",
+      "priority": "补充取证",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "回看本次取得范围和相关原文；必要时补取资料，再由技术人员确定试验问题和判定口径。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0002-gap-4",
+      "route_id": "r0002",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "原文未提供风洞或实车试验数据，实际效果需另行验证。",
+      "priority": "补充取证",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "回看本次取得范围和相关原文；必要时补取资料，再由技术人员确定试验问题和判定口径。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0003-c0001",
+      "route_id": "r0003",
+      "kind": "enterprise_condition",
+      "condition_id": "c0001",
+      "question": "研究通过车辆气动结构产生或调节下压力的技术思路",
+      "priority": "后续验证条件",
+      "criterion_original": "研究通过车辆气动结构产生或调节下压力的技术思路",
+      "criterion_requirement": "preference",
+      "information_needed": "与该问题有关的现场参数、原文说明或可重复试验记录",
+      "acquisition_method": "先回看原文并收集相关现场资料，再确定可比较的工况、观测量和试验方法；不预设性能结果。",
+      "recorded_statuses": [
+        {
+          "publication_number": "CN122830835A",
+          "status": "consistent"
+        }
+      ],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0003-c0002",
+      "route_id": "r0003",
+      "kind": "enterprise_condition",
+      "condition_id": "c0002",
+      "question": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+      "priority": "补充条件信息",
+      "criterion_original": "道路车辆的公开专利研发阅读，尚无目标车型及现场实测数据",
+      "criterion_requirement": "context",
+      "information_needed": "已确认背景下仍缺少的具体适配信息",
+      "acquisition_method": "请现场人员补充型号、工况和接口等相关资料；背景本身作为用户提供的前提，继续核对技术关系。",
+      "recorded_statuses": [
+        {
+          "publication_number": "CN122830835A",
+          "status": "insufficient"
+        }
+      ],
+      "recorded_questions": [
+        "目标车型类别及是否仅需专利阅读、不依赖现场实测？"
+      ],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0003-gap-0",
+      "route_id": "r0003",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "适用于何种目标车型、速度范围与安装空间未明确。",
+      "priority": "补充取证",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "回看本次取得范围和相关原文；必要时补取资料，再由技术人员确定试验问题和判定口径。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0003-gap-1",
+      "route_id": "r0003",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "轮罩泄压方案对下压力与阻力的具体效果缺乏风洞或道路试验数据。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0003-gap-2",
+      "route_id": "r0003",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "倾斜叶片数量、角度与分流区域的设计依据未量化。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0003-gap-3",
+      "route_id": "r0003",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "翼型件与冷却管道入口的纵向距离、弦长等关系式的完整数值范围未列出。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    },
+    {
+      "task_id": "r0003-gap-4",
+      "route_id": "r0003",
+      "kind": "source_gap",
+      "condition_id": null,
+      "question": "与型式认证安全法规的符合性未说明，背景仅指出百叶窗方案有时受限。",
+      "priority": "先核对已有原文线索",
+      "criterion_original": null,
+      "criterion_requirement": null,
+      "information_needed": "确认这是原文已有信息、本次未获取内容，还是仍待验证的问题。",
+      "acquisition_method": "先核对本简报列出的原文单元；确认信息范围后再决定是否需要补取材料或安排试验。",
+      "recorded_statuses": [],
+      "recorded_questions": [],
+      "status": "未执行，待核对"
+    }
+  ],
+  "source_rechecks": [
+    {
+      "route_id": "r0001",
+      "gap_index": 0,
+      "query": "CN121849250A未明确偏转器的驱动机构、控制方式与触发条件，需补充资料或另行设计。",
+      "resolved": false,
+      "hints": [],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0001",
+      "gap_index": 1,
+      "query": "偏转器位置与下压力、阻力的变化关系尚无量化数据，原文未给出具体数值。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0001-1-0",
+          "publication_number": "CN121849250A",
+          "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+          "unit_id": "u000062",
+          "section": "description",
+          "paragraph_id": "p0039",
+          "start": 0,
+          "end": 49,
+          "quote": "偏转器32在其静止位置时由翼部23产生的下压力大于偏转器32在其操作位置时由翼部23产生的下压力。",
+          "matched_terms": [
+            "偏转",
+            "转器",
+            "位置",
+            "下压",
+            "压力"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0001-1-1",
+          "publication_number": "CN121849250A",
+          "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+          "unit_id": "u000006",
+          "section": "claims",
+          "paragraph_id": "cl0001",
+          "start": 130,
+          "end": 272,
+          "quote": "并且其特征在于，所述下压力翼部（23）设置有偏转器（32），所述偏转器（32）能够相对于所述下压力翼部（23）在静止位置与操作位置之间移动，在所述静止位置，所述偏转器（32）基本上包含在所述下压力翼部（23）的翼型件中，在所述操作位置，所述偏转器（32）从所述下压力翼部（23）突出。",
+          "matched_terms": [
+            "偏转",
+            "转器",
+            "位置",
+            "置与",
+            "下压",
+            "压力"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0001-1-2",
+          "publication_number": "CN121849250A",
+          "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+          "unit_id": "u000072",
+          "section": "description",
+          "paragraph_id": "p0048",
+          "start": 0,
+          "end": 68,
+          "quote": "根据本文未示出的变型，偏转器32安装在后翼部的下部面上并且可在其静止位置与其操作位置之间移动，所述后翼部在乘客舱4的后部安装在车身5上。",
+          "matched_terms": [
+            "偏转",
+            "转器",
+            "位置",
+            "置与",
+            "的变",
+            "文未"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0001",
+      "gap_index": 2,
+      "query": "目标车型、速度范围、安装空间未定，与本文献的适配性未验证。",
+      "resolved": false,
+      "hints": [],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0001",
+      "gap_index": 3,
+      "query": "本文献仅获取权利要求书与说明书段落，未获取附图与法律状态。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0001-3-0",
+          "publication_number": "CN121849250A",
+          "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+          "unit_id": "u000032",
+          "section": "description",
+          "paragraph_id": "p0011",
+          "start": 0,
+          "end": 29,
+          "quote": "根据本发明，提供了一种如所附权利要求中要求保护的道路车辆。",
+          "matched_terms": [
+            "权利",
+            "利要",
+            "要求"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0001-3-1",
+          "publication_number": "CN121849250A",
+          "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+          "unit_id": "u000018",
+          "section": "claims",
+          "paragraph_id": "cl0012",
+          "start": 0,
+          "end": 64,
+          "quote": "12.根据权利要求10或11所述的道路车辆，其特征在于，所述偏转器（32）安装在所述下压力翼部（23）的所述第一元件（24）上。",
+          "matched_terms": [
+            "权利",
+            "利要",
+            "要求"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0001-3-2",
+          "publication_number": "CN121849250A",
+          "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+          "unit_id": "u000008",
+          "section": "claims",
+          "paragraph_id": "cl0003",
+          "start": 0,
+          "end": 70,
+          "quote": "3.根据权利要求1或2所述的道路车辆，其特征在于，当所述偏转器（32）处于其操作位置时，所述偏转器（32）从所述前翼部（23）朝向路面突出。",
+          "matched_terms": [
+            "权利",
+            "利要",
+            "要求"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0002",
+      "gap_index": 0,
+      "query": "导流鳍的尺寸、曲率、数量取值原文仅称按需而定，缺乏具体参数。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0002-0-0",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000052",
+          "section": "description",
+          "paragraph_id": "p0027",
+          "start": 134,
+          "end": 156,
+          "quote": "导流鳍13的长度和曲率可根据具体需要而定的。",
+          "matched_terms": [
+            "导流",
+            "流鳍",
+            "曲率",
+            "而定"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0002-0-1",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000060",
+          "section": "description",
+          "paragraph_id": "p0032",
+          "start": 0,
+          "end": 40,
+          "quote": "导流鳍13具有角度可自适应调节、长度和曲率根据需要选择、数量根据需要增减的特点。",
+          "matched_terms": [
+            "导流",
+            "流鳍",
+            "曲率",
+            "数量"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0002-0-2",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000025",
+          "section": "description",
+          "paragraph_id": "p0009",
+          "start": 0,
+          "end": 28,
+          "quote": "进一步地，所述导流鳍的形状为直线形、内凹弧形、外凸弧形。",
+          "matched_terms": [
+            "导流",
+            "流鳍",
+            "鳍的"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0002",
+      "gap_index": 1,
+      "query": "ECU预设公式与前轴下压力临界值未公开，无法直接复用判断逻辑。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0002-1-0",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000070",
+          "section": "description",
+          "paragraph_id": "p0037",
+          "start": 50,
+          "end": 164,
+          "quote": "ECU18接收压力传感器15实时监测汽车前轴下压力以及监测器16实时监测的温度、湿度、风速、及车速，ECU18存储预设公式以及数据如前轴下压力临界值，ECU18计算导流鳍13旋转角度等，ECU18控制电机12的正转、反转及关闭。",
+          "matched_terms": [
+            "预设",
+            "设公",
+            "公式",
+            "前轴",
+            "轴下",
+            "下压",
+            "压力",
+            "力临",
+            "临界",
+            "界值"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0002-1-1",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000032",
+          "section": "description",
+          "paragraph_id": "p0016",
+          "start": 0,
+          "end": 189,
+          "quote": "本发明还提供一种下压力自适应调节方法，所述下压力调节方法为：压力传感器实时监测汽车前轴下压力并将监测数据反馈给ECU，同时监测器实时监测环境中的温度、湿度、风速、及车速并将监测数据反馈给所述ECU，所述ECU根据预设公式及上述监测数据来判断汽车附着力是否不足，当判断汽车附着力不足时，所述ECU控制电机的输出轴带动导流鳍伸出槽孔并根据所述ECU计算结果控制所述导流鳍的旋转角度；",
+          "matched_terms": [
+            "ecu",
+            "预设",
+            "设公",
+            "公式",
+            "前轴",
+            "轴下",
+            "下压",
+            "压力",
+            "判断"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0002-1-2",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000010",
+          "section": "claims",
+          "paragraph_id": "cl0009",
+          "start": 0,
+          "end": 240,
+          "quote": "9.一种下压力自适应调节方法，其特征在于：所述下压力调节方法为：压力传感器(15)实时监测汽车前轴下压力并将监测数据反馈给ECU(18)，同时监测器(16)实时监测环境中的温度、湿度、风速、及车速并将监测数据反馈给所述ECU(18)，所述ECU(18)根据预设公式及上述监测数据来判断汽车附着力是否不足，当判断汽车附着力不足时，所述ECU(18)控制电机(12)的输出轴(122)带动导流鳍(13)伸出槽孔(24)并根据所述ECU(18)计算结果控制所述导流鳍(13)的旋转角度；",
+          "matched_terms": [
+            "ecu",
+            "预设",
+            "设公",
+            "公式",
+            "前轴",
+            "轴下",
+            "下压",
+            "压力",
+            "判断"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0002",
+      "gap_index": 2,
+      "query": "风速、湿度等环境因素对导流鳍效果的影响程度原文未量化。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0002-2-0",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000070",
+          "section": "description",
+          "paragraph_id": "p0037",
+          "start": 50,
+          "end": 164,
+          "quote": "ECU18接收压力传感器15实时监测汽车前轴下压力以及监测器16实时监测的温度、湿度、风速、及车速，ECU18存储预设公式以及数据如前轴下压力临界值，ECU18计算导流鳍13旋转角度等，ECU18控制电机12的正转、反转及关闭。",
+          "matched_terms": [
+            "风速",
+            "湿度",
+            "度等",
+            "导流",
+            "流鳍"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0002-2-1",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000051",
+          "section": "description",
+          "paragraph_id": "p0027",
+          "start": 91,
+          "end": 134,
+          "quote": "导流鳍13的形状优选内凹弧形，因为内凹弧形的导流鳍13对于提升前轴下压力的效果更显著。",
+          "matched_terms": [
+            "导流",
+            "流鳍",
+            "效果"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0002-2-2",
+          "publication_number": "CN112693530A",
+          "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+          "unit_id": "u000032",
+          "section": "description",
+          "paragraph_id": "p0016",
+          "start": 0,
+          "end": 189,
+          "quote": "本发明还提供一种下压力自适应调节方法，所述下压力调节方法为：压力传感器实时监测汽车前轴下压力并将监测数据反馈给ECU，同时监测器实时监测环境中的温度、湿度、风速、及车速并将监测数据反馈给所述ECU，所述ECU根据预设公式及上述监测数据来判断汽车附着力是否不足，当判断汽车附着力不足时，所述ECU控制电机的输出轴带动导流鳍伸出槽孔并根据所述ECU计算结果控制所述导流鳍的旋转角度；",
+          "matched_terms": [
+            "风速",
+            "湿度",
+            "环境",
+            "导流",
+            "流鳍"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0002",
+      "gap_index": 3,
+      "query": "槽孔密封、防尘防水、电机功率与响应等工程细节未记载。",
+      "resolved": false,
+      "hints": [],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0002",
+      "gap_index": 4,
+      "query": "原文未提供风洞或实车试验数据，实际效果需另行验证。",
+      "resolved": false,
+      "hints": [],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0003",
+      "gap_index": 0,
+      "query": "适用于何种目标车型、速度范围与安装空间未明确。",
+      "resolved": false,
+      "hints": [],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0003",
+      "gap_index": 1,
+      "query": "轮罩泄压方案对下压力与阻力的具体效果缺乏风洞或道路试验数据。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0003-1-0",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000113",
+          "section": "description",
+          "paragraph_id": "p0055",
+          "start": 0,
+          "end": 49,
+          "quote": "特别地，上述汽车1具有优异的空气动力学效率，因为所产生的下压力与阻力的比率非常有利（即，非常高）。",
+          "matched_terms": [
+            "下压",
+            "压力",
+            "力与",
+            "与阻",
+            "阻力",
+            "力的"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0003-1-1",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000026",
+          "section": "description",
+          "paragraph_id": "p0006",
+          "start": 58,
+          "end": 115,
+          "quote": "因此，汽车的空气动力学效率被评估为随下压力与对应的空气动力学阻力的比率而变：该比率越高，汽车的空气动力学效率越高。",
+          "matched_terms": [
+            "下压",
+            "压力",
+            "力与",
+            "阻力",
+            "力的"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0003-1-2",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000025",
+          "section": "description",
+          "paragraph_id": "p0006",
+          "start": 0,
+          "end": 58,
+          "quote": "在高性能汽车中，空气动力学被设计成产生高空气动力学载荷（即朝下的空气动力学下压力），同时试图使空气动力学阻力最小化。",
+          "matched_terms": [
+            "下压",
+            "压力",
+            "阻力"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0003",
+      "gap_index": 2,
+      "query": "倾斜叶片数量、角度与分流区域的设计依据未量化。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0003-2-0",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000072",
+          "section": "description",
+          "paragraph_id": "p0032",
+          "start": 0,
+          "end": 50,
+          "quote": "如图6中最佳所示，前顶盖8的每个通风开口11设置有将通风开口11分成三个不同区域的两个倾斜叶片16；",
+          "matched_terms": [
+            "倾斜",
+            "斜叶",
+            "叶片",
+            "区域",
+            "域的"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0003-2-1",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000073",
+          "section": "description",
+          "paragraph_id": "p0032",
+          "start": 50,
+          "end": 134,
+          "quote": "替代地，前顶盖8的每个通风开口11仅设置有将通风开口11分成两个不同区域的单个倾斜叶片16，或者设置有将通风开口11分成四个或更多个不同区域的三个或更多个倾斜叶片16。",
+          "matched_terms": [
+            "倾斜",
+            "斜叶",
+            "叶片",
+            "区域",
+            "域的"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0003-2-2",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000015",
+          "section": "claims",
+          "paragraph_id": "cl0007",
+          "start": 0,
+          "end": 86,
+          "quote": "7.根据权利要求6所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有恰好两个倾斜叶片（16），所述两个倾斜叶片将所述通风开口（11）分成恰好三个不同区域。",
+          "matched_terms": [
+            "倾斜",
+            "斜叶",
+            "叶片",
+            "区域"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0003",
+      "gap_index": 3,
+      "query": "翼型件与冷却管道入口的纵向距离、弦长等关系式的完整数值范围未列出。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0003-3-0",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000102",
+          "section": "description",
+          "paragraph_id": "p0046",
+          "start": 69,
+          "end": 184,
+          "quote": "另外，每个翼型件23的前缘与冷却管道19的入口开口20的后缘相距纵向距离D1（即，沿着纵向方向X测量的距离），使得纵向距离D1与弦长C的总和与分界面板26的纵向长度S（即，沿着纵向方向X测量的长度）之间的差在从零到弦长C的范围内。",
+          "matched_terms": [
+            "翼型",
+            "型件",
+            "与冷",
+            "冷却",
+            "却管",
+            "管道",
+            "入口",
+            "的纵",
+            "纵向",
+            "向距",
+            "距离",
+            "弦长"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0003-3-1",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000104",
+          "section": "description",
+          "paragraph_id": "p0047",
+          "start": 0,
+          "end": 11,
+          "quote": "D2=（D1+C）-S",
+          "matched_terms": [],
+          "method": "adjacent_formula"
+        },
+        {
+          "review_id": "ref-review-r0003-3-2",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000105",
+          "section": "description",
+          "paragraph_id": "p0048",
+          "start": 0,
+          "end": 8,
+          "quote": "D2：纵向距离；",
+          "matched_terms": [
+            "纵向",
+            "向距",
+            "距离"
+          ],
+          "method": "lexical_overlap"
+        },
+        {
+          "review_id": "ref-review-r0003-3-3",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000149",
+          "section": "description",
+          "paragraph_id": "p0080",
+          "start": 0,
+          "end": 6,
+          "quote": "19冷却管道",
+          "matched_terms": [
+            "冷却",
+            "却管",
+            "管道"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    },
+    {
+      "route_id": "r0003",
+      "gap_index": 4,
+      "query": "与型式认证安全法规的符合性未说明，背景仅指出百叶窗方案有时受限。",
+      "resolved": false,
+      "hints": [
+        {
+          "review_id": "ref-review-r0003-4-0",
+          "publication_number": "CN122830835A",
+          "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+          "unit_id": "u000030",
+          "section": "description",
+          "paragraph_id": "p0007",
+          "start": 197,
+          "end": 274,
+          "quote": "然而，根据开口的实施方式，有时在进行正常道路使用的型式认证的高性能汽车中，并不总是能够使用这种类型的方案，因为它必须符合型式认证法规中规定的所有安全要求。",
+          "matched_terms": [
+            "型式",
+            "式认",
+            "认证",
+            "安全",
+            "法规",
+            "符合",
+            "有时"
+          ],
+          "method": "lexical_overlap"
+        }
+      ],
+      "note": "程序按词片查找的原文回查线索，尚未确认原文能否填补该缺口；未新增或替换已采用证据。"
+    }
+  ]
+}

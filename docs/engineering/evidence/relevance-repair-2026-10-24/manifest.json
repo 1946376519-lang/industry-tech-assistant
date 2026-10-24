@@ -1,0 +1,78 @@
+{
+  "scope": "Selected non-sensitive public-record diagnostic evidence; original user trial and ignored raw probe evidence preserved",
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "unique_public_records": 4,
+  "actual_local_pair_forwards": 26,
+  "forward_breakdown": {
+    "exploratory_live": 6,
+    "independent_official_default": 2,
+    "repeated_default_after_unsupported_dynamic_override": 2,
+    "predeclared_full_vs_core": 8,
+    "predeclared_confirmed_topics": 8
+  },
+  "unsupported_attempt": {
+    "action": "Dynamic switch to eager attention",
+    "supported": false,
+    "pair_forwards_from_override_itself": 0,
+    "subsequent_same_backend_pair_forwards": 2,
+    "included_in_total": true
+  },
+  "paid_model_calls": 0,
+  "external_data_refreshes": 0,
+  "service_restarts": 0,
+  "weights_changes": 0,
+  "credential_and_machine_path_scan": "passed",
+  "files": [
+    {
+      "path": "cases.json",
+      "bytes": 7658,
+      "sha256": "a9e902680f0e69e8fe775aa2bb8329da43dcc453539fe079d4a0b8a0bb69b873"
+    },
+    {
+      "path": "confirmed-topic-queries/cases.json",
+      "bytes": 7221,
+      "sha256": "ffe91e6b5cfd2caab6dbf04ee7fdde97da4e4ad59e17536e75d24926748557b0"
+    },
+    {
+      "path": "confirmed-topic-queries/results.json",
+      "bytes": 6978,
+      "sha256": "185b0b4b632f2c9ff88948ca70d59e39b38d1b968bd180cbfee75cdf10ca66cc"
+    },
+    {
+      "path": "confirmed-topic-queries/run_probe.py",
+      "bytes": 3425,
+      "sha256": "0cf2471d0dc2961706012c4c4055a0154dc784f0686888f0c9286c2d710a7a6c"
+    },
+    {
+      "path": "live_probe.json",
+      "bytes": 4922,
+      "sha256": "7dfbc98f9fab889bc187e8ec8230b2603d4bc65a3098039e9f48776cab24415a"
+    },
+    {
+      "path": "model-assets.json",
+      "bytes": 1172,
+      "sha256": "fa705551ef943fc17e0a52e06327644511abef237decbc70d5c78a8720790397"
+    },
+    {
+      "path": "reference_probe.json",
+      "bytes": 1037,
+      "sha256": "ba0192d9938690a336c7f896d23d7658dc86864bd8d76675c6891b8dd97c010e"
+    },
+    {
+      "path": "results.json",
+      "bytes": 6958,
+      "sha256": "ecf94275fbd71e04db75f5c7ad80123f20c9a2a0df072553ea237147c89e1f30"
+    },
+    {
+      "path": "run_probe.py",
+      "bytes": 3425,
+      "sha256": "0cf2471d0dc2961706012c4c4055a0154dc784f0686888f0c9286c2d710a7a6c"
+    },
+    {
+      "path": "token_trace.json",
+      "bytes": 2576,
+      "sha256": "2ce305fed24d54a2f1ae81c3f6bf3863dd3a7f79bb20192bbe646cb92a7a281a"
+    }
+  ]
+}

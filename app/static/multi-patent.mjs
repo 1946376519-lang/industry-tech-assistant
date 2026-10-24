@@ -1,4 +1,4 @@
-import {MULTI_SCOPE,MULTI_AVAILABILITY,confirmMultiBasis,multiMatrixIsStale} from './multi-patent-state.mjs';
+import {MULTI_SCOPE,MULTI_AVAILABILITY,confirmMultiBasis,multiMatrixIsStale,describeMaterialScope} from './multi-patent-state.mjs';
 import {createEvidenceCitation} from './patent-evidence.mjs';
 
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
@@ -54,7 +54,7 @@ function columnView(column,conditions) {
 /** Local-only view. Callbacks own state changes; this module has no request path. */
 export function createMultiPatentPanel({state,context,locked,onSelect,onBasis,onConfirm,onBuild,onDownload}) {
   const panel=node('section',undefined,'multi-patent-content');
-  panel.append(node('h4','多份专利证据对照'),node('p','选3—5件已有1.1证据卡的专利，以同一组已确认条件整理；本次整理不调用AI。','help'));
+  panel.append(node('h4','多份专利证据对照'),node('p','选1—5件已有1.1证据卡的专利，至少1件须有有效条件对照，以同一组已确认条件整理；本次整理不调用AI。','help'));
   const record=context.smart_state.record;
   const picker=node('details',undefined,'multi-picker');picker.open=true;picker.dataset.multiKey='picker';
   picker.append(node('summary',`选择专利与共同条件（已选${state.selected_ids.length}/5）`));
@@ -90,13 +90,14 @@ export function createMultiPatentPanel({state,context,locked,onSelect,onBasis,on
   checkbox.type='checkbox';checkbox.checked=confirmed;checkbox.addEventListener('change',()=>onConfirm(checkbox.checked));
   confirmation.append(checkbox,node('span','我已核对本次共同条件'));picker.append(confirmation);
   const actions=node('div',undefined,'multi-actions');
-  actions.append(button('整理多份证据对照',onBuild,locked,!confirmed||state.selected_ids.length<3,'build'),
+  actions.append(button('整理多份证据对照',onBuild,locked,!confirmed||state.selected_ids.length<1,'build'),
     button('下载多份证据对照',onDownload,locked,!state.matrix,'download'));picker.append(actions);panel.append(picker);
   if(state.error)panel.append(node('p',state.error,'status error'));
   if(state.matrix) {
     const stale=multiMatrixIsStale(state,context);
     if(stale.stale)panel.append(node('p',`需重新整理：${stale.reasons.join('；')}`,'multi-stale'));
     panel.append(node('p',`整理时间：${state.matrix.generated_at} · 本次新增API调用：0`,'patent-meta'),
+      node('p',describeMaterialScope(state.matrix.input_snapshot.selected_ids.length,state.matrix.columns.filter(col=>col.availability==='ready').length),'multi-material-scope help'),
       node('p',`本表共同背景：${state.matrix.need_context}`,'help'));
     const table=node('div',undefined,'multi-matrix');table.setAttribute('role','group');table.setAttribute('aria-label','共同条件证据对照');
     for(const col of state.matrix.columns)table.append(columnView(col,state.matrix.common_conditions));panel.append(table);

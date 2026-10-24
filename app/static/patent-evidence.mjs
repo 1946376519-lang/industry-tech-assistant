@@ -30,7 +30,7 @@ function draftView(run,className){
  }
  view.append(node('p',run.scope_note,'help'));
  const basis=node('details',undefined,'patent-evidence-basis');basis.append(node('summary','查看证据卡的原始需求与来源版本'),node('p',`原始需求：${run.need_snapshot||'未填写'}\n实际匹配需求：${run.ranking_query}\n公开号：${run.publication_number}\n正文版本 SHA-256：${source.source_hash}`,'patent-text'));view.append(basis);
- for(const [label,field]of [['技术思路','technical_points'],['原文所列条件','conditions'],['原文明示局限','limitations']])view.append(findings(label,draft[field],source,run.source_units));
+ for(const [label,field]of [['技术思路','technical_points'],['原文所列条件','conditions'],['原文明示局限','limitations']])view.append(findings(label,draft[field],source,run.source_units,field==='limitations'?'本次已取得正文中未提取到明示技术局限；不代表专利不存在局限。':undefined));
  if(draft.inferences)view.append(findings('AI初步推测（待验证）',draft.inferences,source,run.source_units,'未生成初步推测，请结合原文与工况人工核对。'));
  if(run.acquisition_scope)view.append(acquisitionScope(run.acquisition_scope));
  const rel=node('section',undefined,'patent-evidence-findings');rel.append(node('h6','与需求关联'),node('p',`模型初步判断：${{direct:'直接关联',indirect:'间接关联',unclear:'暂不明确'}[draft.relevance.level]}。${draft.relevance.text}`,'patent-text'));for(const ref of draft.relevance.citations)rel.append(citation(ref,source,run.source_units));view.append(rel);

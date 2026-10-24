@@ -1,4 +1,4 @@
-import {multiMatrixIsStale} from './multi-patent-state.mjs';
+import {multiMatrixIsStale,describeMaterialScope} from './multi-patent-state.mjs';
 import {verifyMultiPatentBundle} from './multi-patent-source.mjs';
 import {evidenceSourceUnits,hasEvidenceText} from './evidence-units.mjs';
 
@@ -175,6 +175,7 @@ export function buildRoutesExport(state,context,nowISO){
  if(state.notes_error)fail(state.notes_error);
  if(!state.entry&&!state.pending_revision)fail('尚无完整路线稿可下载。');
  const record=revision=>revision?{result:clone(revision.result),...routesIsStale(revision,context),
+  material_scope:describeMaterialScope(revision.result.input_snapshot.selected_ids.length,revision.result.input_snapshot.materials.length),
   ...(revision.notes_snapshot!==undefined?{notes_snapshot:revision.notes_snapshot}:{})}:null;
  return {schema_version:'candidate-technical-routes/1.0',exported_at:nowISO,current:record(state.entry),pending:record(state.pending_revision),
   history:state.history.map(record),review_notes:state.notes,notes_need_review:state.notes_need_review,scope_note:ROUTES_SCOPE};

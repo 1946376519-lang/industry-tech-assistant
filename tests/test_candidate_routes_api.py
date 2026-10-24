@@ -7,7 +7,7 @@ import pytest
 
 from app.config import Settings
 from app.main import create_app
-from test_candidate_routes import route_input,selection
+from test_candidate_routes import route_input,selection,sized_route_input
 
 
 def test_route_api_single_call_no_source_refresh_and_exact_response():
@@ -27,6 +27,35 @@ def test_route_api_single_call_no_source_refresh_and_exact_response():
     assert data['usage']['total_tokens']==15 and data['usage_status']=='reported'
     assert '快照' in data['scope_note']
     assert 'source_snapshot' not in json.loads(calls[0]['messages'][1]['content'])
+
+
+@pytest.mark.parametrize('count',[1,2,3,5])
+def test_small_route_input_reaches_one_mocked_generation_with_full_conditions(count):
+    value=sized_route_input(count)
+    calls=[]
+    def model(request):
+        calls.append(json.loads(request.content))
+        return httpx.Response(200,json=dict(choices=[dict(finish_reason='stop',message=dict(content=json.dumps(selection())))]))
+    def forbidden(request):raise AssertionError('Small frozen sets must not refresh sources')
+    with TestClient(create_app(Settings(api_key='synthetic-key'),transport=httpx.MockTransport(model),cnipa_transport=httpx.MockTransport(forbidden))) as client:
+        response=client.post('/api/patents/routes',json=value)
+    assert response.status_code==200,response.text
+    data=response.json();assert len(calls)==1
+    assert data['input_snapshot']==value
+    assert data['routes'][0]['kind']=='application_inference'
+    assert len(data['routes'][0]['condition_comparisons'])==len(value['conditions'])
+
+
+@pytest.mark.parametrize('count',[0,6])
+def test_out_of_bounds_selection_never_calls_model(count):
+    value=sized_route_input(min(count,5))
+    if count==6:
+        value['selected_ids'].append('CN105835965A')
+        value['excluded']=[dict(publication_number='CN105835965A',title='第六件材料',availability='missing_comparison',reasons=['尚未生成'])]
+    def forbidden(request):raise AssertionError('Out-of-bounds selection must not call model')
+    with TestClient(create_app(Settings(api_key='synthetic-key'),transport=httpx.MockTransport(forbidden))) as client:
+        response=client.post('/api/patents/routes',json=value)
+    assert response.status_code==422,response.text
 
 
 @pytest.mark.parametrize('change',[lambda v:v.update(confirmed=False),lambda v:v.update(api_key='bad'),

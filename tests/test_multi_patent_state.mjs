@@ -27,14 +27,41 @@ function replaceConditions(ctx, pub, conditions, need) {
   if (need !== undefined) { state.draft.need_context = need; rev.confirmed_input.need_context = need; rev.result.need_context = need; }
 }
 
-test('selection_and_basis_bounds: requires 3–5 distinct eligible patents at build, without automatic calls', async () => {
+test('selection_and_basis_bounds: accepts 1–5 distinct eligible patents at build, without automatic calls', async () => {
   const ctx = await makeMultiFixture(6);
-  for (const count of [3,5]) assert.equal((await built(ctx, selected(ctx,ctx.visible_ids.slice(0,count)))).matrix.columns.length,count);
-  await assert.rejects(built(ctx,selected(ctx,ctx.visible_ids.slice(0,2))), /3|选择/);
+  for (const count of [1,2,3,5]) {
+    const state=await built(ctx, selected(ctx,ctx.visible_ids.slice(0,count)));
+    assert.equal(state.matrix.columns.length,count);
+    assert.deepEqual(state.matrix.assembly_usage,{api_calls:0});
+  }
+  await assert.rejects(built(ctx,api.createMultiPatentState()), /1|选择/);
   assert.throws(()=>selected(ctx,ctx.visible_ids),/5|选择/);
   assert.throws(()=>selected(ctx,[ctx.visible_ids[0],ctx.visible_ids[0],ctx.visible_ids[1]]),/重复/);
   const p = ctx.visible_ids[0]; ctx.smart_state.record.evidence_cards[p].run.schema_version = 'patent-evidence-card/1.0';
   assert.throws(()=>selected(ctx,ctx.visible_ids.slice(0,3)),/1.1|证据卡/);
+});
+
+test('small evidence exports describe actual ready coverage and preserve exclusions',async()=>{
+  const ctx=await makeMultiFixture(2),p=ctx.visible_ids[1];
+  delete ctx.smart_state.record.condition_comparisons[p];
+  const state=await built(ctx),out=api.buildMultiMatrixExport(state,ctx,time);
+  assert.equal(out.columns[0].availability,'ready');
+  assert.equal(out.columns[1].availability,'missing_comparison');
+  assert.match(out.material_scope,/选择2件.*纳入1件/);
+  assert.match(out.material_scope,/阶段性/);assert.match(out.material_scope,/覆盖有限/);
+  assert.match(out.material_scope,/不构成跨材料对照/);
+  assert.equal(out.columns[0].cells.length,3);
+});
+
+test('material scope labels follow included evidence and reject invalid counts',()=>{
+  for(const [selectedCount,includedCount] of [[1,1],[2,1],[5,1]]){
+    const scope=api.describeMaterialScope(selectedCount,includedCount);
+    assert.match(scope,/阶段性/);assert.match(scope,/覆盖有限/);assert.match(scope,/不构成跨材料对照/);
+  }
+  const two=api.describeMaterialScope(5,2);
+  assert.match(two,/阶段性/);assert.match(two,/覆盖有限/);assert.doesNotMatch(two,/不构成跨材料对照/);
+  for(const count of [3,5])assert.match(api.describeMaterialScope(count,count),/仅.*本次/);
+  for(const counts of [[0,0],[6,1],[1,0],[1,2],[2,1.5],['2',1]])assert.throws(()=>api.describeMaterialScope(...counts),/数量|范围/);
 });
 test('a missing or ambiguous baseline blocks new assembly and condition count is 1–8', async () => {
   for (const count of [1,8,9]) {
