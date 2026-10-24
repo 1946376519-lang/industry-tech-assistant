@@ -104,7 +104,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   try {
    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:active.signal});
    let body;try{body=await response.json();}catch{throw Error('本地服务返回了无法读取的数据。');}
-   if(!response.ok)throw Error(body.error?.message||'请求失败，请稍后主动重试。');return body;
+   if(!response.ok)throw Object.assign(Error(body.error?.message||'请求失败，请稍后主动重试。'),{code:body.error?.code});return body;
   }catch(error){if(stopped)throw Error('用户停止');if(active.signal.aborted)throw Error('请求超时，请稍后主动重试');throw error;}
   finally{clearTimeout(timer);if(controller===active)controller=null;}
  }
@@ -200,10 +200,14 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
  }
  async function generateEvidence(id){
   if(locked||isBusy())return;
-  const requestID=++evidenceRunID;evidenceConfirmed.delete(id);start('evidence');message(`正在核对 ${id} 正文并调用一次 DeepSeek 生成证据卡……`);
+  const requestID=++evidenceRunID;evidenceConfirmed.delete(id);start('evidence');message(`正在核对 ${id} 的官方来源与正文；通过后才调用一次DeepSeek……`);
   try{state=await beginEvidence(state,id,requestID);const payload=evidencePayload(state);render();const response=await request('/api/patents/evidence',payload,120000);state=await acceptEvidence(state,requestID,response);message(state.record?.evidence_cards?.[id]?.pending_run?'新证据卡草稿已生成，请比较后选择采用或保留现有版本。':'证据卡已生成。引用文字与位置已核对，内容及适用性待人工核对。','success');}
-  catch(error){state=failEvidence(state,requestID,error.message);if(!state.evidence_errors?.[id])state={...state,evidence_errors:{...state.evidence_errors,[id]:error.message}};message(`证据卡生成失败：${error.message}。已有证据卡和人工备注保留。`,'error');}
+  catch(error){const detail=sourceFailureMessage(error);state=failEvidence(state,requestID,detail);if(!state.evidence_errors?.[id])state={...state,evidence_errors:{...state.evidence_errors,[id]:detail}};message(`证据卡生成失败：${detail} 已有证据卡和人工备注保留。`,'error');}
   finally{render();end();}
+ }
+ function sourceFailureMessage(error){
+  const beforeModel=['cnipa_identity_mismatch','evidence_source_changed','evidence_source_invalid','evidence_source_unavailable','evidence_input_limit','cnipa_timeout','cnipa_unavailable','cnipa_invalid_response'];
+  return beforeModel.includes(error.code)?`${error.message.replace(/[。]+$/,'')}。本次未调用DeepSeek。请先重新读取中文全文；若仍提示位置无法核对，请重新检索后选择该专利。`:error.message;
  }
  async function generateComparison(id){
   if(locked||isBusy())return;

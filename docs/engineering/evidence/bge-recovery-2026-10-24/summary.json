@@ -1,0 +1,99 @@
+{
+  "date": "2026-10-24",
+  "timezone": "Asia/Shanghai",
+  "input_category": "Existing local development example; public OpenAlex and CNIPA records. Raw demand and complete exports remain local only.",
+  "cause": "Application on port 8000 was healthy while local BGE service on port 8765 was absent.",
+  "model": {
+    "name": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "runtime": "local CUDA FP16; PyTorch 2.10.0+cu128, Transformers 4.57.6",
+    "max_length": 512,
+    "query_max_tokens": 192,
+    "batch_size": 3
+  },
+  "paid_model_calls_this_repair": 0,
+  "model_api_cost_rmb": 0,
+  "scoring_rule_changed": false,
+  "cnipa_identity_guard_changed": false,
+  "snapshots": {
+    "paper-before": {
+      "sha256": "24632fd193b3f1d603a66a9672b6ff99ac752138d4113b3c5f51582119d1bf07",
+      "bytes": 7632932,
+      "valid": 3171,
+      "scored": 0,
+      "unscored": 3171,
+      "recommended": 0,
+      "supplementary": 0,
+      "below_display_threshold": 0,
+      "unscored_reasons": {
+        "timeout": 3073,
+        "missing": 96,
+        "invalid_index": 2
+      },
+      "reported_total": 3200,
+      "upstream_count": 3200,
+      "invalid_count": 18,
+      "duplicate_count": 11,
+      "rerank_status": "failed"
+    },
+    "paper-after": {
+      "sha256": "1f83975d27ec0b3b291ebfef3ec7f1cc52c9eefc765a3206276c7c29b48a699b",
+      "bytes": 26743885,
+      "valid": 3171,
+      "scored": 3073,
+      "unscored": 98,
+      "recommended": 11,
+      "supplementary": 33,
+      "below_display_threshold": 3029,
+      "unscored_reasons": {
+        "missing": 96,
+        "invalid_index": 2
+      },
+      "reported_total": 3200,
+      "upstream_count": 3200,
+      "invalid_count": 18,
+      "duplicate_count": 11,
+      "rerank_status": "succeeded",
+      "bge_batches": 103,
+      "bge_duration_ms": 73526.24070015736,
+      "operation_duration_ms": 183641.00000000326
+    },
+    "patent-before": {
+      "sha256": "814854e11cac532a9c41c5fbd1b9d677c4beb917163d34983c8c39591442fbc0",
+      "bytes": 159202,
+      "valid": 40,
+      "scored": 0,
+      "unscored": 40,
+      "recommended": 0,
+      "supplementary": 0,
+      "below_display_threshold": 0,
+      "unscored_reasons": {
+        "timeout": 38,
+        "missing_abstract": 2
+      }
+    },
+    "patent-after": {
+      "sha256": "104888764db54d1223d4a09aef765297c6d3731f7e2345253b2ddcf60a3a3cbd",
+      "bytes": 307991,
+      "valid": 40,
+      "scored": 38,
+      "unscored": 2,
+      "recommended": 0,
+      "supplementary": 2,
+      "below_display_threshold": 36,
+      "unscored_reasons": {
+        "missing_abstract": 2
+      },
+      "successful_recovery_batches": 2,
+      "bge_duration_ms": 1247.315900051035
+    }
+  },
+  "source_read_recheck": {
+    "publication_number": "CN115773334A",
+    "result": "same original position/publication now verified; fulltext read HTTP 200",
+    "claims_paragraphs": 10,
+    "description_paragraphs": 51,
+    "historical_failure_cause": "not established; no fallback and no identity rule relaxation",
+    "deepseek_calls": 0
+  }
+}

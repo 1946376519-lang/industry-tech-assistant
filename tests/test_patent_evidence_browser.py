@@ -130,6 +130,18 @@ def test_invalid_regeneration_preserves_original_card_and_human_notes(page,app_s
         assert after['review_notes']==before['review_notes']
 
 
+@pytest.mark.parametrize('code,unbilled',[('cnipa_identity_mismatch',True),('evidence_source_changed',True),('timeout',False)])
+def test_source_failure_clearly_reports_no_model_call_without_claiming_that_for_timeout(page,app_server,code,unbilled):
+    with app_server(key=False) as (url,_):
+        install(page,[]);page.goto(url);card=prepare(page)
+        page.route('**/api/patents/evidence',lambda route:route.fulfill(status=409 if unbilled else 504,
+            json={'error':{'code':code,'message':'来源核对失败。' if unbilled else '模型请求超时。'}}))
+        card.get_by_role('button',name='生成专利证据卡',exact=True).click()
+        error=card.locator('.patent-evidence-error')
+        if unbilled:expect(error).to_contain_text('本次未调用DeepSeek')
+        else:expect(error).not_to_contain_text('本次未调用DeepSeek')
+
+
 def test_valid_new_draft_waits_for_adoption_and_retains_old_run_history(page,app_server):
     with app_server(key=False) as (url,_):
         install(page,['valid','new'])
