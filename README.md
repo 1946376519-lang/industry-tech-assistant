@@ -104,6 +104,7 @@ BGE 重排使用官方 `BAAI/bge-reranker-v2-m3` 开源权重，以 PyTorch/Tran
 - [最新项目框架 2026-10-24](docs/project-framework-2026-10-24.md)：项目定位、完整业务链、实现状态、技术归属、交付成果、创新论证及后续计划。
 - [当前技术交接说明 2026-10-20](docs/engineering/technical-handoff-2026-10-20.md)：已实现功能、模型与论文采用关系、流程、验证边界及可供项目书采用的文字。
 - [持续开发日志](docs/engineering/development-log.md)：按批准范围记录后续改动、验证与证据；历史条目标注追溯补录。
+- [企业用户角色试用反馈 2026-10-24](docs/engineering/user-trial-2026-10-24.md)：真实网页操作、流程阻塞、简报信息丢失与决策支持问题；不代表工程效果评价。
 - [第三方来源与实际采用方式](docs/engineering/third-party-sources.md)：明确开源权重、官方示例适配、库调用与论文思想。
 - [论文检索验证记录](docs/verification/paper-search.md)
 - [中国专利检索验证记录](docs/verification/patent-search.md)

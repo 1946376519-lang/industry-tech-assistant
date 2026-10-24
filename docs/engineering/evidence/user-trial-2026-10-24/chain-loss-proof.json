@@ -1,0 +1,50 @@
+{
+  "publication_number": "CN122830835A",
+  "raw_source_paragraphs": [
+    {
+      "id": "p0046",
+      "number": "0040",
+      "text": "如上所述，每个冷却管道19至少部分地在相应的翼型件23下方延伸，并且每个翼型件23在纵向上布置成比相应的冷却管道19的入口开口20更靠后。另外，每个翼型件23的前缘与冷却管道19的入口开口20的后缘相距纵向距离D1（即，沿着纵向方向X测量的距离），使得纵向距离D1与弦长C的总和与分界面板26的纵向长度S（即，沿着纵向方向X测量的长度）之间的差在从零到弦长C的范围内。换句话说，由以下等式限定的纵向距离D2（即，沿着纵向方向X测量的距离）在从零到弦长C的范围内："
+    },
+    {
+      "id": "p0047",
+      "number": "0041",
+      "text": "D2=（D1+C）-S"
+    }
+  ],
+  "formula_in_stored_source": true,
+  "formula_in_route_prompt": false,
+  "registered_paragraphs": [
+    "cl0001",
+    "cl0001",
+    "cl0001",
+    "cl0001",
+    "cl0002",
+    "cl0003",
+    "cl0004",
+    "cl0005",
+    "cl0006",
+    "cl0007",
+    "cl0008",
+    "cl0009",
+    "cl0011",
+    "p0004",
+    "p0006",
+    "p0006",
+    "p0007",
+    "p0012",
+    "p0029",
+    "p0029",
+    "p0029",
+    "p0030",
+    "p0036",
+    "p0056",
+    "p0056",
+    "p0056",
+    "p0057",
+    "p0060",
+    "p0060"
+  ],
+  "final_route_gap": "翼型件与冷却管道入口的纵向距离、弦长等关系式的完整数值范围未列出。",
+  "interpretation": "Relative relation/range already in acquired source was omitted from route prompt. Does not prove absolute dimensions or full engineering conditions known."
+}

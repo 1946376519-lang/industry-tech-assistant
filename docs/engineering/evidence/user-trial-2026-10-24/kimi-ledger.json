@@ -1,0 +1,21 @@
+{
+  "schema": "kimi-trial-ledger/1",
+  "status": "incomplete",
+  "at": "2026-10-24T14:34:02.860799+00:00",
+  "endpoint": "https://api.moonshot.cn/v1/chat/completions",
+  "model_requested": "kimi-k3",
+  "full_request_utf8_bytes": 6984,
+  "request_sha256": "71475ef3b3f93d55bfa4285a881e4c77284573302568d945b9adcf22b949f892",
+  "max_http_attempts": 1,
+  "http_attempts_consumed": 1,
+  "automatic_retries": 0,
+  "redirects": 0,
+  "reserved_upper_cny": 0.7296,
+  "pricing_cny_per_million": {
+    "input_including_cache_write_upper": 40,
+    "output_including_reasoning": 100
+  },
+  "bound_basis": "Full request <=8000 UTF-8 bytes; reserve 8000 input tokens and 4096 completion tokens including reasoning. Input20 + cache-write20 upper; output100. Parent owns total round ledger.",
+  "completed_at": "2026-10-24T14:34:02.936649+00:00",
+  "reason": "transport_error:URLError"
+}
