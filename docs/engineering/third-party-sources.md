@@ -147,3 +147,5 @@ D030复用现有自编预算客户端，调用[DeepSeek官方API](https://api-do
 每次新增第三方调用或采用关系，先在[开发日志](development-log.md)记录：**工作流编号 → 调用顺序 → 自编／官方示例适配／第三方库／API → 版本与来源 → 输入类别与数量 → 实际输出与检查 → 未验证边界**。本表同步登记可长期引用的来源与许可状态。
 
 来源表初稿整理未调用模型或文献接口；后续本轮产品接入的真实调用另记开发日志D010与检索验证记录，未重新下载权重。来源链接供回查；未记录或未核验的许可与版本明确保留空缺，不补猜。
+
+2026-10-24，D039多份专利对照实现：新`multi-patent-source/state/view`及页面接线均为自编工程代码，复用已有证据/条件对照严格检查、原生Web Crypto SHA-256、structuredClone和DOM。按共同条件汇集现有采用结果，没有调用新的模型、CNIPA/OpenAlex接口或BGE推理，没有新增第三方包。Node原生测试及pytest/Playwright只运行合成/模拟材料；原模型用量字段保真另列，本次assembly_usage.api_calls=0。Sci2Pol仍仅方法参考，不能把此矩阵称其代码/模型迁移成果；BGE/FlagEmbedding/AnchorCite的原有采用范围不变。

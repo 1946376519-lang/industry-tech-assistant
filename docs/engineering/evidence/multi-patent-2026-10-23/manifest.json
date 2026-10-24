@@ -1,0 +1,18 @@
+{
+  "kind": "synthetic-software-demonstration",
+  "recorded_on": "2026-10-24",
+  "data_note": "虚构标题/正文/身份与synthetic-model；固定时间和token字段是模拟值，非实际模型/企业效果。",
+  "assembly_api_calls": 0,
+  "files": [
+    {
+      "name": "synthetic-matrix.json",
+      "bytes": 59262,
+      "sha256": "75558a01c78297a0e77955f7150d3e5402cc5aa48141a96d6e31d9bd60f8203b"
+    },
+    {
+      "name": "code-review.md",
+      "bytes": 1496,
+      "sha256": "0a677da32bc72d66b7f38f0c9376d69777fcd79554315f6ea9568d1a9fce99ba"
+    }
+  ]
+}

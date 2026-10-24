@@ -1,6 +1,6 @@
 # 多份专利证据对照 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** 将3—5件已有专利按同一组已确认企业条件整理成可回查原文、可独立下载的证据对照表，整理阶段不新增API调用。
 
@@ -65,7 +65,7 @@
 - `verifyMultiPatentBundle(context:MultiContext, publicationNumber:string):Promise<VerifiedBundle>`：在multi-patent-source导出；调用上述只读入口，核对正文与现存采用稿的同件来源及单元；无条件对照仍可返回null供任务2分类。错误抛出，不访问网络或改变原状态。
 - `makeMultiFixture(count=3):Promise<MultiContext>`：测试专用，生成独立公开号、重复局部ID、中文/emoji及可追踪来源；使用正常协议构造有效稿。
 
-- [ ] **Step 1: 写失败用例**，fixture先含3件可用材料，并扩展5件、partial及重复句子。用例`source_identity_and_unicode`断言：
+- [x] **Step 1: 写失败用例**，fixture先含3件可用材料，并扩展5件、partial及重复句子。用例`source_identity_and_unicode`断言：
 
 ```javascript
 assert.equal(bundle.evidence_entry.run.schema_version, 'patent-evidence-card/1.1');
@@ -77,10 +77,10 @@ await assert.rejects(verifyMultiPatentBundle(tamperedContext, selectedPub));
 ```
 
 篡改表逐项覆盖pub、provider/URL、来源query/field/page/position、hash、单元清单/码点/quote、model_selection与复制结果不符、父身份/confirmed_input不符；不能由matched字段遮盖。partial的missing_sections/warnings须保真；自洽旧稿与当前来源不同断言kind=stale，伪造引文断言kind=invalid_source，无对照断言comparison_revision=null。
-- [ ] **Step 2: RED**，运行`node --test tests/test_multi_patent_source.mjs`，确认因新入口未定义失败；记录真正失败原因，不为语法错误凑RED。
-- [ ] **Step 3: 实现上述三个只读入口**。最大复用原验证器，必要提取不改变旧入参/接收语义；规范化复制引文的位置来自重新生成的unit，绝不搜索第一个相同字符串来定位。
-- [ ] **Step 4: GREEN及兼容检查**，运行`node --test tests/test_multi_patent_source.mjs tests/test_patent_evidence_state.mjs tests/test_patent_comparison_state.mjs`，所有用例通过，旧1.0卡原有操作仍通过；测试仅合成材料。
-- [ ] **Step 5: 提交此任务指定文件**，提交信息`feat: verify adopted patent evidence for local reuse`；不使用`git add .`。
+- [x] **Step 2: RED**，运行`node --test tests/test_multi_patent_source.mjs`，确认因新入口未定义失败；记录真正失败原因，不为语法错误凑RED。
+- [x] **Step 3: 实现上述三个只读入口**。最大复用原验证器，必要提取不改变旧入参/接收语义；规范化复制引文的位置来自重新生成的unit，绝不搜索第一个相同字符串来定位。
+- [x] **Step 4: GREEN及兼容检查**，运行`node --test tests/test_multi_patent_source.mjs tests/test_patent_evidence_state.mjs tests/test_patent_comparison_state.mjs`，所有用例通过，旧1.0卡原有操作仍通过；测试仅合成材料。
+- [x] **Step 5: 提交此任务指定文件**，提交信息`feat: verify adopted patent evidence for local reuse`；不使用`git add .`。
 
 ### Task 2: 精确条件对齐、冻结矩阵及独立导出
 
@@ -94,7 +94,7 @@ await assert.rejects(verifyMultiPatentBundle(tamperedContext, selectedPub));
 - `multiMatrixIsStale(state,context):{stale:boolean,reasons:string[]}`：无matrix返回false/空原因；仅比对原选中材料及对应快照，不因无关候选变化误报。
 - `buildMultiMatrixExport(state,context,nowISO):object`：深复制matrix，添加exported_at与stale/reasons，不重新组装或更改input_snapshot。
 
-- [ ] **Step 1: 写失败测试**，`selection_and_basis_bounds`覆盖2/3/5/6件、重复pub、旧卡、无效基准和1/8/9条条件。`exact_basis_mapping`覆盖同ID不同文、同文不同ID/顺序、近义句、空格差异、类别/要求不同、缺少/额外条件和重复三元组；背景必须逐字相同。
+- [x] **Step 1: 写失败测试**，`selection_and_basis_bounds`覆盖2/3/5/6件、重复pub、旧卡、无效基准和1/8/9条条件。`exact_basis_mapping`覆盖同ID不同文、同文不同ID/顺序、近义句、空格差异、类别/要求不同、缺少/额外条件和重复三元组；背景必须逐字相同。
 
 ```javascript
 assert.equal(matrix.columns[1].availability, 'ready'); // 同三元组、ID/顺序不同
@@ -106,9 +106,9 @@ assert.deepEqual(readyCell.explanation, oldComparison.explanation);
 ```
 
 另写`availability_and_safe_export`：六种可用性均能分别出现；comparison.pending/pending_revision标需处理新稿，parent.pending_run禁止选择/新整理；模型insufficient只存在ready格。invalid_source列仅safe身份/原因，导出无疑似bundle/cells；其他列仍ready。结构/引用损坏优先invalid_source；其余按pending→stale→missing→different_basis→ready判断，任务1的stale错误与现有stale检查共同构成已过期状态，基准任一不可用阻止新表。
-- [ ] **Step 2: RED**，运行`node --test tests/test_multi_patent_state.mjs`，确认新模块/接口缺失引起失败。
-- [ ] **Step 3: 实现状态接口**。三元组键用`JSON.stringify([text,category,requirement])`避免分隔符碰撞，先检测重复，再按集合匹配并按基准顺序映射。签名覆盖现有stale检查及正文/metadata、当前采用稿、pending、备注，不依赖局部ID或生成时间单独判断版本。除当前采用结果外不混入pending/history。
-- [ ] **Step 4: 加写`late_assembly_rejected`及`frozen_stale_export`失败用例再补实现**：用可控WebCrypto digest延迟，在await间改变需求、查询、会话、基准、选择、正文或采用稿，均不采用迟到表。整理后修改当前输入/父稿/备注，旧matrix及原状态不被改写；新导出stale=true，仍保留旧输入/来源/原备注；恢复相同上下文可重新主动整理。导出断言如下：
+- [x] **Step 2: RED**，运行`node --test tests/test_multi_patent_state.mjs`，确认新模块/接口缺失引起失败。
+- [x] **Step 3: 实现状态接口**。三元组键用`JSON.stringify([text,category,requirement])`避免分隔符碰撞，先检测重复，再按集合匹配并按基准顺序映射。签名覆盖现有stale检查及正文/metadata、当前采用稿、pending、备注，不依赖局部ID或生成时间单独判断版本。除当前采用结果外不混入pending/history。
+- [x] **Step 4: 加写`late_assembly_rejected`及`frozen_stale_export`失败用例再补实现**：用可控WebCrypto digest延迟，在await间改变需求、查询、会话、基准、选择、正文或采用稿，均不采用迟到表。整理后修改当前输入/父稿/备注，旧matrix及原状态不被改写；新导出stale=true，仍保留旧输入/来源/原备注；恢复相同上下文可重新主动整理。导出断言如下：
 
 ```javascript
 assert.equal(exported.schema_version, 'multi-patent-evidence-comparison/1.0');
@@ -118,8 +118,8 @@ assert.deepEqual(exported.input_snapshot, original.input_snapshot);
 assert.deepEqual(exported.columns[0].bundle.evidence_entry.run.usage, originalUsage);
 ```
 
-- [ ] **Step 5: GREEN**，运行`node --test tests/test_multi_patent_source.mjs tests/test_multi_patent_state.mjs`，覆盖上述命名用例与真实计数；对旧smart导出断言不新增condition_comparisons或本矩阵字段。
-- [ ] **Step 6: 提交此任务指定文件**，`feat: assemble frozen multi-patent condition matrices`。
+- [x] **Step 5: GREEN**，运行`node --test tests/test_multi_patent_source.mjs tests/test_multi_patent_state.mjs`，覆盖上述命名用例与真实计数；对旧smart导出断言不新增condition_comparisons或本矩阵字段。
+- [x] **Step 6: 提交此任务指定文件**，`feat: assemble frozen multi-patent condition matrices`。
 
 ### Task 3: 页面接入、原文展开及零调用流程验收
 
@@ -127,12 +127,12 @@ assert.deepEqual(exported.columns[0].bundle.evidence_entry.run.usage, originalUs
 
 **Interfaces:** `createMultiPatentPanel({state,context,locked,onSelect,onBasis,onConfirm,onBuild,onDownload}):HTMLElement`，回调分别传ids/pub/checked或无参数。复用任务2接口；`patent-smart.mjs`构造实时MultiContext及readCurrent，将既有全局忙闲传入；异步返回还须核对捕获的multiState身份/本次requestId再采用。
 
-- [ ] **Step 1: 写模拟浏览器失败用例**`test_multi_patent_confirm_compare_sources_and_download`：通过现有检索/正文/证据/条件功能的route模拟准备3件材料；选件→基准→核对→整理→展开→下载。断言新面板、三列/共同条件、原状态/解释、技术点/条件/局限/AI推断/备注分开、来源范围/时间、复合引用身份正确。记录准备结束请求计数，之后所有动作模型/CNIPA请求增量均为0；导出满足任务2协议。
-- [ ] **Step 2: RED**，运行`.venv\Scripts\python.exe -m pytest -q tests/test_multi_patent_browser.py -k confirm_compare_sources_and_download`，确认新面板缺失导致失败。
-- [ ] **Step 3: 实现view及最小接线**。在`#patent-smart-results`中摘要/快照之后、分组列表之前挂载独立`#multi-patent-panel`。选择区直接列当前可展示且符合资格的材料，不改原排序/阈值；无材料给操作说明，已有旧表继续显示。按钮分别为“整理多份证据对照”“下载多份证据对照”；严格区分程序可用性和模型判断，输出Global Constraints中的固定说明。文字用textContent/DOM节点，引用使用冻结来源及`createEvidenceCitation`，不读取之后变化的正文；view不引入fetch。
-- [ ] **Step 4: 补失败用例再修复**`test_multi_patent_unavailable_columns_and_late_result`与`test_multi_patent_editor_and_download_regression`：覆盖不同条件/待处理/无对照列、基准失效、重复点击及SHA中改变上游；旧表stale下载；现有单件中文IME、条件编辑、采用/保留/下载及锁定继续正常。1440px/390px截图目视核对，整页无横向溢出；宽矩阵仅容器滚动或小屏分列，引用可读、键盘label/焦点有效。
-- [ ] **Step 5: GREEN**，运行`.venv\Scripts\python.exe -m pytest -q tests/test_multi_patent_browser.py tests/test_patent_comparison_browser.py tests/test_patent_evidence_browser.py`及`node --test tests/*.mjs`，全部通过；没有请求打到真实模型或源站。记录实际数量，不沿用旧922/93数字。
-- [ ] **Step 6: 提交此任务指定文件**，`feat: show traceable multi-patent evidence comparisons`。
+- [x] **Step 1: 写模拟浏览器失败用例**`test_multi_patent_confirm_compare_sources_and_download`：通过现有检索/正文/证据/条件功能的route模拟准备3件材料；选件→基准→核对→整理→展开→下载。断言新面板、三列/共同条件、原状态/解释、技术点/条件/局限/AI推断/备注分开、来源范围/时间、复合引用身份正确。记录准备结束请求计数，之后所有动作模型/CNIPA请求增量均为0；导出满足任务2协议。
+- [x] **Step 2: RED**，运行`.venv\Scripts\python.exe -m pytest -q tests/test_multi_patent_browser.py -k confirm_compare_sources_and_download`，确认新面板缺失导致失败。
+- [x] **Step 3: 实现view及最小接线**。在`#patent-smart-results`中摘要/快照之后、分组列表之前挂载独立`#multi-patent-panel`。选择区直接列当前可展示且符合资格的材料，不改原排序/阈值；无材料给操作说明，已有旧表继续显示。按钮分别为“整理多份证据对照”“下载多份证据对照”；严格区分程序可用性和模型判断，输出Global Constraints中的固定说明。文字用textContent/DOM节点，引用使用冻结来源及`createEvidenceCitation`，不读取之后变化的正文；view不引入fetch。
+- [x] **Step 4: 补失败用例再修复**`test_multi_patent_unavailable_columns_and_late_result`与`test_multi_patent_editor_and_download_regression`：覆盖不同条件/待处理/无对照列、基准失效、重复点击及SHA中改变上游；旧表stale下载；现有单件中文IME、条件编辑、采用/保留/下载及锁定继续正常。1440px/390px截图目视核对，整页无横向溢出；宽矩阵仅容器滚动或小屏分列，引用可读、键盘label/焦点有效。
+- [x] **Step 5: GREEN**，运行`.venv\Scripts\python.exe -m pytest -q tests/test_multi_patent_browser.py tests/test_patent_comparison_browser.py tests/test_patent_evidence_browser.py`及`node --test tests/*.mjs`，全部通过；没有请求打到真实模型或源站。记录实际数量，不沿用旧922/93数字。
+- [x] **Step 6: 提交此任务指定文件**，`feat: show traceable multi-patent evidence comparisons`。
 
 ### Task 4: 完整回归、独立审查及团队交接
 
@@ -140,11 +140,11 @@ assert.deepEqual(exported.columns[0].bundle.evidence_entry.run.usage, originalUs
 
 **Interfaces:** 使用任务1—3的生产入口及测试；不新增付费执行器。沿用用户已选“当前会话连续开发，最后独立代码审查”。
 
-- [ ] **Step 1: 全量验收**，运行`.venv\Scripts\python.exe -m pytest -q`、`node --test tests/*.mjs`及`git diff --check`，记录各自实际通过/失败、耗时和既有提示；集合/子集不重复相加。检查0新增网络/模型调用的浏览器证据，保存合成演示与导出样例，不覆盖用户当前页面/草稿或历史实验原件。
-- [ ] **Step 2: 独立代码审查**，一位新上下文审阅者核对批准spec、全部实现diff、Review Focus及实际测试。收到可复现问题先写失败回归再修复，重跑受影响测试；重大修复后再跑完整回归。不因审查另调用收费模型API，不调整既有评测答案。
-- [ ] **Step 3: 更新日志与来源采用表**，清楚写实际工作流：现有稿→来源/ID核对→共同条件映射→状态矩阵→冻结/过期→JSON。列自编代码、原生Web Crypto、原有DeepSeek/BGE角色和Sci2Pol仅思想参考；分清模拟验收、未测真实语义与产业效果。给成员稿控制在几段，详细命令/缺陷保留工程日志。新验证说明链接按仓库实际文件位置核对。
-- [ ] **Step 4: 文档与最终状态检查**，运行`.venv\Scripts\python.exe outputs/comparison-dev/check_documents.py`、`git diff --check`，检查链接、敏感信息、截图及可分享导出。仅提交本轮指定文件，提交信息`docs: record multi-patent comparison validation`；不提交无关用户改动，不推送/合并/部署。最终交付本地入口、功能/验证结果、零API说明及仍未实现的下一阶段。
+- [x] **Step 1: 全量验收**，运行`.venv\Scripts\python.exe -m pytest -q`、`node --test tests/*.mjs`及`git diff --check`，记录各自实际通过/失败、耗时和既有提示；集合/子集不重复相加。检查0新增网络/模型调用的浏览器证据，保存合成演示与导出样例，不覆盖用户当前页面/草稿或历史实验原件。
+- [x] **Step 2: 独立代码审查**，一位新上下文审阅者核对批准spec、全部实现diff、Review Focus及实际测试。收到可复现问题先写失败回归再修复，重跑受影响测试；重大修复后再跑完整回归。不因审查另调用收费模型API，不调整既有评测答案。
+- [x] **Step 3: 更新日志与来源采用表**，清楚写实际工作流：现有稿→来源/ID核对→共同条件映射→状态矩阵→冻结/过期→JSON。列自编代码、原生Web Crypto、原有DeepSeek/BGE角色和Sci2Pol仅思想参考；分清模拟验收、未测真实语义与产业效果。给成员稿控制在几段，详细命令/缺陷保留工程日志。新验证说明链接按仓库实际文件位置核对。
+- [x] **Step 4: 文档与最终状态检查**，运行`.venv\Scripts\python.exe outputs/comparison-dev/check_documents.py`、`git diff --check`，检查链接、敏感信息、截图及可分享导出。仅提交本轮指定文件，提交信息`docs: record multi-patent comparison validation`；不提交无关用户改动，不推送/合并/部署。最终交付本地入口、功能/验证结果、零API说明及仍未实现的下一阶段。
 
 ## 计划自查与执行状态
 
-已按批准设计逐节核对：范围/操作对应任务2—3，条件规则与状态对应任务2，来源保真对应任务1，异步/过期/独立导出对应任务2—3，验收及采用记录对应任务4；五项Review Focus均有具名测试负责。接口及返回字段前后一致，未将后续路线/简报生成塞入本阶段。当前仅实施计划已写，产品代码及上述测试尚未实施/运行；待使用者核对计划后，沿用已选的连续开发与最终独立审查方式。
+已按批准设计逐节核对：范围/操作对应任务2—3，条件规则与状态对应任务2，来源保真对应任务1，异步/过期/独立导出对应任务2—3，验收及采用记录对应任务4；五项Review Focus均有具名测试负责。接口及返回字段前后一致，未将后续路线/简报生成塞入本阶段。使用者已确认计划，按连续开发方式完成任务1—3；完整Python925项及Node128项通过，独立只读代码审查无需修复项，审阅者独立复跑Node128项通过；完整软件验收、合成样例及文档核对已完成，详见开发日志D039。
