@@ -1,0 +1,81 @@
+{
+  "verified_at": "2026-10-24T13:52:51.674146Z",
+  "offline_guard_checks": 12,
+  "exact_full_source_requests": [
+    {
+      "publication_number": "CN121849250A",
+      "title": "具有设置有偏转器的下压力翼部的道路车辆",
+      "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+      "source_retrieved_at": "2026-10-21T09:26:13.571065+00:00",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "query": "下压力",
+      "field": "title",
+      "page": 1,
+      "position": 5,
+      "paragraphs": 60,
+      "text_characters": 3950,
+      "source_units": 72,
+      "evidence_request": {
+        "bytes": 23417,
+        "sha256": "eb4765802615d44aa19d8d74b54d7c7dcdbabb83ce0ca13b6cf4bf993f09b4a7",
+        "message_characters": 13398
+      },
+      "comparison_request": {
+        "bytes": 24017,
+        "sha256": "2d6f96cbf3b9d959cd2c681a42dfd840796228f448251e882a3311082c6d6aaf",
+        "message_characters": 13660
+      }
+    },
+    {
+      "publication_number": "CN112693530A",
+      "title": "下压力自适应调节装置、下压力自适应调节方法及汽车",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+      "source_retrieved_at": "2026-10-21T09:26:22.892464+00:00",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "query": "下压力",
+      "field": "title",
+      "page": 2,
+      "position": 5,
+      "paragraphs": 51,
+      "text_characters": 5320,
+      "source_units": 76,
+      "evidence_request": {
+        "bytes": 27432,
+        "sha256": "001162cd626d0a1842df2304307e3b50c30c50718429039c812c40cec4c686e3",
+        "message_characters": 15283
+      },
+      "comparison_request": {
+        "bytes": 28032,
+        "sha256": "99cf434c20bb2d2eb138159ea4848dab23047d76d94ad1ee5c00333ace9fe3e9",
+        "message_characters": 15545
+      }
+    },
+    {
+      "publication_number": "CN122830835A",
+      "title": "空气动力学载荷增加的汽车",
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+      "source_retrieved_at": "2026-10-21T09:27:59.858634+00:00",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "query": "空气动力学",
+      "field": "abstract",
+      "page": 2,
+      "position": 9,
+      "paragraphs": 104,
+      "text_characters": 8135,
+      "source_units": 162,
+      "evidence_request": {
+        "bytes": 46943,
+        "sha256": "d317ff4fc0a512b5f0eaee0a01b4cf6c5e43e9d8c578b4978c29899737d85098",
+        "message_characters": 27577
+      },
+      "comparison_request": {
+        "bytes": 47543,
+        "sha256": "9118ac8483ee36f913117f95322d983779a22f3e4970088490584dc5ec3fe0c1",
+        "message_characters": 27839
+      }
+    }
+  ],
+  "route_request": "Computed only from real generated prerequisites; guard checks final exact JSON bytes before reserving/sending.",
+  "sources_are_frozen_real": true,
+  "paid_calls_in_preflight": 0
+}

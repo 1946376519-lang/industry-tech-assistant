@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-24",
+  "public_data_only": true,
+  "notes": "Original bytes copied; runtime scripts, credentials, headers and machine paths excluded. Constructed demand and software-test adoption; no semantic accuracy claim.",
+  "files": [
+    {
+      "name": "summary.json",
+      "bytes": 957,
+      "sha256": "fe35d66a214f51d4bd756b7a2ea15ead0b1b9822de6570daa89ebcf227eff81f"
+    },
+    {
+      "name": "provenance.json",
+      "bytes": 4917,
+      "sha256": "f9d549b19b563801790a66f0b34b5ff1ff765f20e9f3c0b3d3786987d6d05d61"
+    },
+    {
+      "name": "budget-ledger.json",
+      "bytes": 6202,
+      "sha256": "7a291961bd4558dbe7dd25b9a954544a32d8a5277e6fd2e596bc154d12844b12"
+    },
+    {
+      "name": "preflight.json",
+      "bytes": 3011,
+      "sha256": "3c8df9addb144bd4d7e40dd201598e51ac23690663e6b3419dc598c6e4bec227"
+    },
+    {
+      "name": "artifact-verification.json",
+      "bytes": 5291,
+      "sha256": "66e4ab854010bb20772014bb26a66d587dd54507271d63866b5b4b8ed1d479ea"
+    },
+    {
+      "name": "real-brief.json",
+      "bytes": 249173,
+      "sha256": "7c9291d66449c73e714927fdfe97931711312424bbaa9eedeeaa0efc3b00dd18"
+    },
+    {
+      "name": "real-brief.html",
+      "bytes": 53433,
+      "sha256": "a6574e00bc291f013adf171219a27f047749f2370105811708e1591f07dd98bf"
+    },
+    {
+      "name": "routes-input.json",
+      "bytes": 137321,
+      "sha256": "a9455d19aa1ba2abf858dba7de1041c2e84328132cefc69e66ca93c534accafa"
+    },
+    {
+      "name": "routes-response.json",
+      "bytes": 232812,
+      "sha256": "ad4744cae18de4ad51ade59e5d2f703cb900dacce0bda7e9dfe208f39839c45b"
+    }
+  ],
+  "pdf_delivery": {
+    "filename": "产业技术简报_公开专利流程测试.pdf",
+    "bytes": 499912,
+    "sha256": "6240d1f5ed40763cab4950b474d2fbf993fb5a35f9e0ffbd9e43b1cdceafbdf0",
+    "pages": 26,
+    "browser_print_scale": 0.95
+  }
+}

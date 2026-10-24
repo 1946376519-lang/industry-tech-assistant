@@ -144,6 +144,8 @@ function checkedResponse(result,payload){
  else{fields(result.usage,['prompt_tokens','completion_tokens','total_tokens']);if(result.usage_status!=='reported'||Object.values(result.usage).some(n=>!Number.isSafeInteger(n)||n<0)||result.usage.total_tokens!==result.usage.prompt_tokens+result.usage.completion_tokens)fail('模型用量无效。');}
  return freeze(clone(result));
 }
+// Reuse the accepted-route contract when creating derived, local-only documents.
+export function verifyRoutesResult(result){return checkedResponse(result,result.input_snapshot);}
 export async function acceptRoutes(state,context,requestId,result){
  if(state.pending?.request_id!==requestId)return state;
  const pending=state.pending;if(!current(pending.identity,context))fail('生成期间输入、会话或矩阵已变化，本次响应未采用。');

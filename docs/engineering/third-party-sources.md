@@ -157,3 +157,5 @@ D030复用现有自编预算客户端，调用[DeepSeek官方API](https://api-do
 来源表初稿整理未调用模型或文献接口；后续本轮产品接入的真实调用另记开发日志D010与检索验证记录，未重新下载权重。来源链接供回查；未记录或未核验的许可与版本明确保留空缺，不补猜。
 
 2026-10-24，D039多份专利对照实现：新`multi-patent-source/state/view`及页面接线均为自编工程代码，复用已有证据/条件对照严格检查、原生Web Crypto SHA-256、structuredClone和DOM。按共同条件汇集现有采用结果，没有调用新的模型、CNIPA/OpenAlex接口或BGE推理，没有新增第三方包。Node原生测试及pytest/Playwright只运行合成/模拟材料；原模型用量字段保真另列，本次assembly_usage.api_calls=0。Sci2Pol仍仅方法参考，不能把此矩阵称其代码/模型迁移成果；BGE/FlagEmbedding/AnchorCite的原有采用范围不变。
+
+2026-10-24，D045产业简报：自编`industry-brief`纯函数/HTML模板、sandbox预览及状态接线，复用既有路线结果验证器。借鉴Sci2Pol读者导向与依据/启示分层思想，未集成其代码、权重、训练数据或评分器；模板整理新增模型调用0。另用已冻结CNIPA公开真实文字和构造汽车气动研发场景，按生产证据/条件/路线流程进行7次官方DeepSeek Flash调用，返回服务别名、底层修订未知；未微调。按[当日官方高峰价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)输入2/输出8元每百万估算0.174488元（非账单），3件材料生成3条单源路线，都有信息缺口；没有源站刷新、企业硬约束或跨专利组合验证。未新增BGE、AnchorCite、Kimi或ProofRAG调用，后者仍未集成。浏览器原生打印/Poppler/Python PDF工具仅用于本次样例QA，不是新增产品依赖。[真实记录与边界](../verification/industry-brief.md)。

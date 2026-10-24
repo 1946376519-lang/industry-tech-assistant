@@ -9,6 +9,8 @@ import {createMultiPatentState,selectMultiPatents,chooseMultiBasis,confirmMultiB
 import {createMultiPatentPanel} from './multi-patent.mjs';
 import {createRoutesState,confirmRoutes,beginRoutes,routesPayload,acceptRoutes,failRoutes,adoptRoutes,keepRoutes,setRoutesNotes,buildRoutesExport} from './candidate-routes-state.mjs';
 import {createCandidateRoutesPanel} from './candidate-routes.mjs';
+import {buildIndustryBrief,buildBriefExport,renderBriefHTML} from './industry-brief.mjs';
+import {createIndustryBriefPanel} from './industry-brief-panel.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const fieldName=field=>field==='abstract'?'摘要':'名称';
@@ -17,6 +19,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
  let state=createSmartState(getDraft()),locked=false,action=null,controller=null,stopped=false,evidenceRunID=0,comparisonRunID=0,comparisonSession=0;
  let multiState=createMultiPatentState(),multiRunID=0,activeMultiRequest=null;
  let routeState=createRoutesState(),routesRunID=0,activeRoutesRequest=null;
+ let brief=null,briefError=null;
  const evidenceConfirmed=new Set();
  const comparisonReload=new Set();
  const shown={recommended:10,supplementary:10,unscored:10};
@@ -34,6 +37,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   for(const control of $('patent-smart-results').querySelectorAll('[data-comparison-control]'))control.disabled=value||control.dataset.comparisonBlocked==='true';
   for(const control of $('patent-smart-results').querySelectorAll('[data-multi-control]'))control.disabled=value||control.dataset.multiBlocked==='true';
   for(const control of $('patent-smart-results').querySelectorAll('[data-routes-control]'))control.disabled=value||control.dataset.routesBlocked==='true';
+  for(const control of $('patent-smart-results').querySelectorAll('[data-brief-control]'))control.disabled=value||control.dataset.briefBlocked==='true';
  }
  function renderIdentity(){$('patent-smart-stale').hidden=!isSmartStale(state);renderMulti();}
  function inputsFromState(){
@@ -68,10 +72,26 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   host.replaceChildren(createCandidateRoutesPanel({state:routeState,context:routesContext(),locked,
    onConfirm:checked=>changeRoutes((s,ctx)=>confirmRoutes(s,ctx,checked)),onGenerate:generateRoutes,
    onAdopt:()=>changeRoutes(adoptRoutes),onKeep:()=>changeRoutes(keepRoutes),
-   onNotes:notes=>{try{routeState=setRoutesNotes(routeState,notes);}catch(error){message(error.message,'error');}},
+   onNotes:notes=>{try{routeState=setRoutesNotes(routeState,notes);renderBrief();}catch(error){message(error.message,'error');}},
    onDownload:()=>{try{const now=new Date();downloadJSON(buildRoutesExport(routeState,routesContext(),now.toISOString()),`candidate-routes-${now.toISOString().replace(/[:.]/g,'-')}.json`);}catch(error){routeState={...routeState,error:error.message};renderRoutes();}}}));
   for(const el of host.querySelectorAll('details[data-routes-key]'))if(open.has(el.dataset.routesKey))el.open=open.get(el.dataset.routesKey);
   if(focused)Array.from(host.querySelectorAll('[data-routes-control]')).find(el=>el.dataset.routesKey===focused)?.focus({preventScroll:true});
+  renderBrief();
+ }
+ function changeBrief(callback){if(locked||isBusy())return;try{callback();briefError=null;}catch(error){briefError=error.message;}renderBrief();}
+ function renderBrief(){
+  const host=$('industry-brief-panel');if(!host)return;
+  const exportBrief=()=>buildBriefExport(brief,routeState,routesContext(),new Date().toISOString());
+  const filename=ext=>`industry-brief-${new Date().toISOString().replace(/[:.]/g,'-')}.${ext}`;
+  host.replaceChildren(createIndustryBriefPanel({brief,routeState,context:routesContext(),locked,error:briefError,
+   onBuild:()=>changeBrief(()=>{brief=buildIndustryBrief(routeState,routesContext(),new Date().toISOString());}),
+   onDownloadHTML:()=>changeBrief(()=>downloadText(renderBriefHTML(exportBrief()),filename('html'),'text/html;charset=utf-8')),
+   onDownloadJSON:()=>changeBrief(()=>downloadJSON(exportBrief(),filename('json'))),
+   onPrint:()=>{
+    if(locked||isBusy())return;
+    try{exportBrief();const frame=$('industry-brief-preview');if(!frame?.contentWindow||frame.contentDocument?.readyState!=='complete')throw Error('简报预览仍在加载，请稍后再打印。');frame.contentWindow.focus();frame.contentWindow.print();}
+    catch(error){briefError=error.message;renderBrief();}
+   }}));
  }
  async function generateRoutes(){
   if(locked||isBusy())return;
@@ -223,7 +243,8 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   }catch(error){storeComparison(id,failComparison(comparisonState(id),requestID,error.message));message(`条件对照未完成：${error.message}。此前结果和人工备注保留。`,'error');}
   finally{render();end();}
  }
- function downloadJSON(data,filename){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));const link=node('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ function downloadText(text,filename,type){const url=URL.createObjectURL(new Blob([text],{type}));const link=node('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ function downloadJSON(data,filename){downloadText(JSON.stringify(data,null,2),filename,'application/json;charset=utf-8');}
  for(const [id,field]of [['patent-smart-need','need'],['patent-smart-ranking','ranking_query']])$(id).addEventListener('input',()=>{state=editSmartInput(state,field,$(id).value);renderIdentity();});
  for(let i=1;i<=4;i++)for(const id of [`patent-smart-query-${i}`,`patent-smart-field-${i}`])$(id).addEventListener(id.includes('field')?'change':'input',()=>{state=editSmartInput(state,'queries',Array.from({length:4},(_,j)=>({query:$(`patent-smart-query-${j+1}`).value,field:$(`patent-smart-field-${j+1}`).value})).filter(q=>q.query.trim()));renderIdentity();});
  $('patent-smart-plan').addEventListener('click',generatePlan);$('patent-smart-search').addEventListener('click',()=>search());$('patent-smart-more').addEventListener('click',()=>search(true));

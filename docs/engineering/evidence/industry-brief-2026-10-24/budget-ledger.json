@@ -1,0 +1,183 @@
+{
+  "schema_version": "real-route-acceptance-budget/1.0",
+  "created_at": "2026-10-24T13:52:51.675650Z",
+  "max_calls": 7,
+  "budget_microcny": 2000000,
+  "calls": 7,
+  "records": [
+    {
+      "stage": "evidence-CN121849250A",
+      "attempt": 1,
+      "created_at": "2026-10-24T13:52:51.680522Z",
+      "request": {
+        "bytes": 23417,
+        "sha256": "eb4765802615d44aa19d8d74b54d7c7dcdbabb83ce0ca13b6cf4bf993f09b4a7",
+        "message_characters": 13398
+      },
+      "reserved_microcny": 152768,
+      "status": "http_response_received",
+      "usage": {
+        "prompt_tokens": 6040,
+        "completion_tokens": 989,
+        "total_tokens": 7029
+      },
+      "charged_upper_microcny": 19992,
+      "http_status": 200,
+      "response_bytes": 4712,
+      "response_sha256": "a06d4ea3efdd707faef3f96620f526cefb1106785d21abb4c66f3291b526f125",
+      "provider_response_model": "deepseek-flash",
+      "finished_at": "2026-10-24T13:52:57.192214Z"
+    },
+    {
+      "stage": "evidence-CN112693530A",
+      "attempt": 2,
+      "created_at": "2026-10-24T13:52:57.207860Z",
+      "request": {
+        "bytes": 27432,
+        "sha256": "001162cd626d0a1842df2304307e3b50c30c50718429039c812c40cec4c686e3",
+        "message_characters": 15283
+      },
+      "reserved_microcny": 152768,
+      "status": "http_response_received",
+      "usage": {
+        "prompt_tokens": 7114,
+        "completion_tokens": 943,
+        "total_tokens": 8057
+      },
+      "charged_upper_microcny": 21772,
+      "http_status": 200,
+      "response_bytes": 4468,
+      "response_sha256": "fb2b8967461757de5d7f4051471c16b62c199de69dadf8e90646038304447798",
+      "provider_response_model": "deepseek-flash",
+      "finished_at": "2026-10-24T13:53:02.566578Z"
+    },
+    {
+      "stage": "evidence-CN122830835A",
+      "attempt": 3,
+      "created_at": "2026-10-24T13:53:02.581015Z",
+      "request": {
+        "bytes": 46943,
+        "sha256": "d317ff4fc0a512b5f0eaee0a01b4cf6c5e43e9d8c578b4978c29899737d85098",
+        "message_characters": 27577
+      },
+      "reserved_microcny": 152768,
+      "status": "http_response_received",
+      "usage": {
+        "prompt_tokens": 12370,
+        "completion_tokens": 1016,
+        "total_tokens": 13386
+      },
+      "charged_upper_microcny": 32868,
+      "http_status": 200,
+      "response_bytes": 5057,
+      "response_sha256": "d3e3c73c77e9a6b522386d6038f6b66872aacb62b65708d98b238557a23c431f",
+      "provider_response_model": "deepseek-flash",
+      "finished_at": "2026-10-24T13:53:09.766120Z"
+    },
+    {
+      "stage": "comparison-CN121849250A",
+      "attempt": 4,
+      "created_at": "2026-10-24T13:53:09.898908Z",
+      "request": {
+        "bytes": 24017,
+        "sha256": "2d6f96cbf3b9d959cd2c681a42dfd840796228f448251e882a3311082c6d6aaf",
+        "message_characters": 13660
+      },
+      "reserved_microcny": 152768,
+      "status": "http_response_received",
+      "usage": {
+        "prompt_tokens": 6167,
+        "completion_tokens": 147,
+        "total_tokens": 6314
+      },
+      "charged_upper_microcny": 13510,
+      "http_status": 200,
+      "response_bytes": 1109,
+      "response_sha256": "8227e1a2e77c057800a726364e7319445f85f0293da9fe31e7f9c844fd941c12",
+      "provider_response_model": "deepseek-flash",
+      "finished_at": "2026-10-24T13:53:11.260221Z"
+    },
+    {
+      "stage": "comparison-CN112693530A",
+      "attempt": 5,
+      "created_at": "2026-10-24T13:53:11.271773Z",
+      "request": {
+        "bytes": 28032,
+        "sha256": "99cf434c20bb2d2eb138159ea4848dab23047d76d94ad1ee5c00333ace9fe3e9",
+        "message_characters": 15545
+      },
+      "reserved_microcny": 152768,
+      "status": "http_response_received",
+      "usage": {
+        "prompt_tokens": 7241,
+        "completion_tokens": 146,
+        "total_tokens": 7387
+      },
+      "charged_upper_microcny": 15650,
+      "http_status": 200,
+      "response_bytes": 1122,
+      "response_sha256": "7621ff63ecd81d1331a33a3e5347f65619b97732484aed0f5049803fafe0a209",
+      "provider_response_model": "deepseek-flash",
+      "finished_at": "2026-10-24T13:53:12.828576Z"
+    },
+    {
+      "stage": "comparison-CN122830835A",
+      "attempt": 6,
+      "created_at": "2026-10-24T13:53:12.833609Z",
+      "request": {
+        "bytes": 47543,
+        "sha256": "9118ac8483ee36f913117f95322d983779a22f3e4970088490584dc5ec3fe0c1",
+        "message_characters": 27839
+      },
+      "reserved_microcny": 152768,
+      "status": "http_response_received",
+      "usage": {
+        "prompt_tokens": 12496,
+        "completion_tokens": 166,
+        "total_tokens": 12662
+      },
+      "charged_upper_microcny": 26320,
+      "http_status": 200,
+      "response_bytes": 1185,
+      "response_sha256": "f49aee4a081920847783e321c16a8e849f7dc72a493f36c73eea900ce06ed58e",
+      "provider_response_model": "deepseek-flash",
+      "finished_at": "2026-10-24T13:53:14.907911Z"
+    },
+    {
+      "stage": "routes",
+      "attempt": 7,
+      "created_at": "2026-10-24T13:53:15.098122Z",
+      "request": {
+        "bytes": 52415,
+        "sha256": "216f882d4a7e5cb6d023da5985268b19c0d1391787a96798b35ebd4a194d2afa",
+        "message_characters": 30586
+      },
+      "reserved_microcny": 152768,
+      "status": "http_response_received",
+      "usage": {
+        "prompt_tokens": 13320,
+        "completion_tokens": 2217,
+        "total_tokens": 15537
+      },
+      "charged_upper_microcny": 44376,
+      "http_status": 200,
+      "response_bytes": 10310,
+      "response_sha256": "d08121f716c4e538daf6048510d3b800d26a28fd0e80907236215f1319236372",
+      "provider_response_model": "deepseek-flash",
+      "finished_at": "2026-10-24T13:53:30.422019Z"
+    }
+  ],
+  "reserved_upper_microcny": 1069376,
+  "settled_upper_microcny": 174488,
+  "rates": {
+    "input_cny_per_million": 2,
+    "output_cny_per_million": 8,
+    "basis": "user-approved conservative peak rates; not provider invoice"
+  },
+  "per_call_reservation_microcny": 152768,
+  "request_body_limit_utf8_bytes": 60000,
+  "max_output_tokens": 4096,
+  "automatic_retries": 0,
+  "input_token_allowance_basis": "60000 complete JSON request bytes as conservative token allowance",
+  "updated_at": "2026-10-24T13:53:30.422019Z"
+}

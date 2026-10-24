@@ -38,6 +38,11 @@
 /* Frozen, local-only comparison of adopted patent evidence. */
 #multi-patent-panel{margin:24px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
 #candidate-routes-panel{margin:24px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#industry-brief-panel{margin:24px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.industry-brief-content{padding:20px;border:1px solid #c5d9ca;border-radius:12px;background:#fbfdf9;min-width:0}
+.industry-brief-content h4{margin-top:0}.industry-brief-content button{max-width:100%;white-space:normal}
+#industry-brief-preview{display:block;width:100%;height:720px;margin-top:18px;background:#fff;border:1px solid #d2dfd7;border-radius:8px}
+@media(max-width:600px){.industry-brief-content{padding:12px}#industry-brief-preview{height:640px}}
 .candidate-routes-content{padding:20px;border:1px solid #c5d9ca;border-radius:12px;background:#fbfdf9;min-width:0}
 .candidate-routes-content h4{margin-top:0}.candidate-routes-content h5{font-size:1.05rem}.candidate-routes-content h6{font-size:1rem;margin:14px 0 8px}
 .candidate-route,.routes-pending,.routes-current{padding:16px;margin:16px 0;border:1px solid #d9e3dc;border-radius:10px;background:#fff}
