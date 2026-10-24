@@ -62,3 +62,13 @@ def test_request_body_limit_applies_before_provider_call():
     with TestClient(create_app(Settings(api_key='synthetic-key'),transport=httpx.MockTransport(forbidden))) as client:
         response=client.post('/api/patents/routes',content=b' '* (2*1024*1024+1),headers={'Content-Type':'application/json'})
     assert response.status_code==413 and response.json()['error']['code']=='route_input_limit'
+
+
+@pytest.mark.parametrize('choice',[None,'bad-choice',7])
+def test_malformed_choice_becomes_safe_invalid_response_after_one_call(choice):
+    calls=[]
+    def model(request):calls.append(1);return httpx.Response(200,json={'choices':[choice]})
+    with TestClient(create_app(Settings(api_key='synthetic-key'),transport=httpx.MockTransport(model))) as client:
+        response=client.post('/api/patents/routes',json=route_input())
+    assert response.json()['error']['code']=='invalid_routes_response'
+    assert '请求已发生' in response.json()['error']['message'] and len(calls)==1

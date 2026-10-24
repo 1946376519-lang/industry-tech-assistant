@@ -85,3 +85,11 @@ test('Python golden response independently matches browser registry and expansio
  assert.deepEqual(R.routesRegistry(response.input_snapshot),response.reference_registry);
  assert.deepEqual(R.expandRouteSelection(response.model_selection,response.input_snapshot,response.reference_registry),response.routes);
 });
+test('overlong notes remain editable across redraws and block export/adoption until corrected',async()=>{
+ const ctx=await setup();let s=await R.beginRoutes(R.confirmRoutes(R.createRoutesState(),ctx,true),ctx,'a');
+ s=await R.acceptRoutes(s,ctx,'a',reply(R.routesPayload(s)));
+ s=R.setRoutesNotes(s,'长'.repeat(4001));assert.equal(s.notes.length,4001);assert.match(s.notes_error,/4000/);
+ assert.throws(()=>R.buildRoutesExport(s,ctx,'now'),/4000/);assert.throws(()=>R.adoptRoutes(s,ctx),/4000/);
+ s=R.setRoutesNotes(s,'😀'.repeat(4000));assert.equal(s.notes_error,null);
+ s=R.adoptRoutes(s,ctx);assert.equal(Array.from(R.buildRoutesExport(s,ctx,'now').review_notes).length,4000);
+});

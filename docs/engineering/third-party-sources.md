@@ -2,6 +2,14 @@
 
 整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
 
+### D043 候选技术路线采用补记（2026-10-24）
+
+WF13为本项目自编工程实现：已确认矩阵→可用证据投影/排除原因→冻结来源与完整条件核对→跨专利原文编号表→主动单次DeepSeek→程序复制引文及旧条件结果→前端独立核对→待采用/当前/历史与独立JSON。使用现有Python/FastAPI/Pydantic/httpx和原生JavaScript/Web Crypto，无新依赖、权重、数据源或训练。运行时继续请求现有DeepSeek配置，候选路线超时90秒、输出4096 tokens、不自动重试；旧需求/证据等入口原限额不变。实际底层模型版本缺失时记录未知，不能据别名推断为某组开源权重。
+
+Sci2Pol v2 §2.3.3—2.3.5、§2.4及附录H.7提供面向读者转译、发现/方法/启示分层、章节与整篇质量分开、依据核验的**方法参考**。[原论文](https://arxiv.org/html/2509.21493v2)、[作者项目](https://github.com/WeiminWu2000/Sci2Pol)。未采用其代码、语料、微调权重或评分器，未复现其指标；产业条件复制、跨源引用、路线状态与版本机制是本项目新增工程设计，不能称Sci2Pol已验证的产业模型。
+
+BGE仍实际使用既有官方开源重排权重及配对推理适配，AnchorCite仍是0.1.0独立离线词法诊断；候选路线不调用这两者，也不新增Kimi产品调用。冻结快照核对不是源站最新核对或真实性认证。本轮使用合成数据和模拟HTTP，真实模型/源站/BGE调用均0，不能写成真实方案效果。[验证记录](../verification/candidate-routes.md)、[合成证据清单](evidence/candidate-routes-2026-10-24/manifest.json)。
+
 ### D029 AnchorCite轻量核心实际采用（2026-10-22）
 
 用户选择“先完成基础适配与中文验证”。实际安装并导入**AnchorCite 0.1.0官方Python包代码**，许可MIT，Copyright 2026 Ali Abdulla；不是仅引用思想，也不是接入一个新基础模型。固定tag commit `a45371ebe7b7854981e5dab0af5530212b77d6d8`，wheel SHA256 `d6bad02df4d72490bc8c17084effb8b4b7fe38d5d553917a63e5ab608d9938b3`，12个源码/标记文件与tag比较一致。[PyPI](https://pypi.org/project/anchorcite/)、[固定源码](https://github.com/ali1051/anchorcite/tree/a45371ebe7b7854981e5dab0af5530212b77d6d8)、[MIT许可](https://github.com/ali1051/anchorcite/blob/a45371ebe7b7854981e5dab0af5530212b77d6d8/LICENSE)。

@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-24",
+  "timezone": "Asia/Shanghai",
+  "input_category": "synthetic",
+  "live_api_calls": 0,
+  "scope": "Software contract and mocked browser demonstration; no semantic accuracy or industrial outcome claim.",
+  "files": {
+    "synthetic-routes.json": {
+      "bytes": 30310,
+      "sha256": "bed19545514e7ff99d8a015e7b4e0ee27d4bb04ad5854f4cc165f9445bdffecd"
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "fastapi": "0.148.0",
+    "pydantic": "2.14.1",
+    "httpx": "0.28.1",
+    "pytest": "9.1.1",
+    "playwright": "1.64.0"
+  },
+  "verification": {
+    "python_tests": 959,
+    "javascript_tests": 138,
+    "browser_tests_included_in_python": 3,
+    "live_api_calls": 0,
+    "independent_review_findings_fixed": 2
+  }
+}

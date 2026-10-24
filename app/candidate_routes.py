@@ -191,7 +191,9 @@ async def generate_candidate_routes(body,settings,transport=None):
     try:
         if len(response.content)>MAX_BODY: raise ValueError('Model output too large')
         envelope=json.loads(response.content,object_pairs_hook=strict_json_object)
+        if not isinstance(envelope,dict): raise ValueError('Invalid model envelope')
         choice=envelope['choices'][0]
+        if not isinstance(choice,dict): raise ValueError('Invalid model choice')
         if choice.get('finish_reason')!='stop': raise ValueError('Incomplete output')
         selection=json.loads(choice['message']['content'],object_pairs_hook=strict_json_object)
         checked=CandidateRoutesSelection.model_validate(selection)

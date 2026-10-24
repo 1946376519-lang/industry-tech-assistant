@@ -37,6 +37,14 @@
 
 /* Frozen, local-only comparison of adopted patent evidence. */
 #multi-patent-panel{margin:24px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#candidate-routes-panel{margin:24px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.candidate-routes-content{padding:20px;border:1px solid #c5d9ca;border-radius:12px;background:#fbfdf9;min-width:0}
+.candidate-routes-content h4{margin-top:0}.candidate-routes-content h5{font-size:1.05rem}.candidate-routes-content h6{font-size:1rem;margin:14px 0 8px}
+.candidate-route,.routes-pending,.routes-current{padding:16px;margin:16px 0;border:1px solid #d9e3dc;border-radius:10px;background:#fff}
+.routes-confirm{display:flex;align-items:flex-start;gap:10px;margin:16px 0}.routes-confirm input{width:auto;flex:none;margin-top:5px}
+.route-conditions{padding:12px;background:#f4f7f2}.route-condition{border-top:1px solid #d8e2da;padding:10px 0}
+.candidate-routes-content button{max-width:100%;white-space:normal}.candidate-routes-content textarea{width:100%;box-sizing:border-box}
+@media(max-width:600px){.candidate-routes-content,.candidate-route,.routes-pending,.routes-current{padding:12px}}
 .multi-patent-content{padding:20px;border:1px solid #c5d9ca;border-radius:12px;background:#fbfdf9;min-width:0}
 .multi-patent-content h4{margin:0 0 10px}.multi-picker>summary{font-weight:600;cursor:pointer}
 .multi-checkbox{display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-weight:400}

@@ -7,6 +7,8 @@ import {createComparisonState,loadComparisonConditions,editComparison,confirmCom
 import {createComparisonPanel} from './patent-comparison.mjs';
 import {createMultiPatentState,selectMultiPatents,chooseMultiBasis,confirmMultiBasis,buildMultiPatentMatrix,buildMultiMatrixExport} from './multi-patent-state.mjs';
 import {createMultiPatentPanel} from './multi-patent.mjs';
+import {createRoutesState,confirmRoutes,beginRoutes,routesPayload,acceptRoutes,failRoutes,adoptRoutes,keepRoutes,setRoutesNotes,buildRoutesExport} from './candidate-routes-state.mjs';
+import {createCandidateRoutesPanel} from './candidate-routes.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const fieldName=field=>field==='abstract'?'摘要':'名称';
@@ -14,6 +16,7 @@ const statusName=status=>({available:'中文全文可用',partial:'中文全文�
 export function initPatentSmart({getDraft,isBusy,setBusy}) {
  let state=createSmartState(getDraft()),locked=false,action=null,controller=null,stopped=false,evidenceRunID=0,comparisonRunID=0,comparisonSession=0;
  let multiState=createMultiPatentState(),multiRunID=0,activeMultiRequest=null;
+ let routeState=createRoutesState(),routesRunID=0,activeRoutesRequest=null;
  const evidenceConfirmed=new Set();
  const comparisonReload=new Set();
  const shown={recommended:10,supplementary:10,unscored:10};
@@ -30,6 +33,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   for(const textarea of $('patent-smart-results').querySelectorAll('.patent-evidence-notes'))textarea.disabled=value;
   for(const control of $('patent-smart-results').querySelectorAll('[data-comparison-control]'))control.disabled=value||control.dataset.comparisonBlocked==='true';
   for(const control of $('patent-smart-results').querySelectorAll('[data-multi-control]'))control.disabled=value||control.dataset.multiBlocked==='true';
+  for(const control of $('patent-smart-results').querySelectorAll('[data-routes-control]'))control.disabled=value||control.dataset.routesBlocked==='true';
  }
  function renderIdentity(){$('patent-smart-stale').hidden=!isSmartStale(state);renderMulti();}
  function inputsFromState(){
@@ -53,6 +57,36 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
    onDownload:()=>{try{const now=new Date();downloadJSON(buildMultiMatrixExport(multiState,multiContext(),now.toISOString()),`multi-patent-evidence-${now.toISOString().replace(/[:.]/g,'-')}.json`);}catch(error){multiState={...multiState,error:error.message};renderMulti();}}}));
   for(const el of host.querySelectorAll('details[data-multi-key]'))if(open.has(el.dataset.multiKey))el.open=open.get(el.dataset.multiKey);
   if(focused)Array.from(host.querySelectorAll('[data-multi-control]')).find(el=>el.dataset.multiKey===focused)?.focus({preventScroll:true});
+  renderRoutes();
+ }
+ function routesContext(){return {multi_state:multiState,multi_context:multiContext()};}
+ function changeRoutes(transform){if(locked||isBusy())return;try{routeState=transform(routeState,routesContext());}catch(error){routeState={...routeState,error:error.message};}renderRoutes();}
+ function renderRoutes(){
+  const host=$('candidate-routes-panel');if(!host)return;
+  const open=new Map(Array.from(host.querySelectorAll('details[data-routes-key]')).map(el=>[el.dataset.routesKey,el.open]));
+  const focused=host.contains(document.activeElement)?document.activeElement.dataset.routesKey:null;
+  host.replaceChildren(createCandidateRoutesPanel({state:routeState,context:routesContext(),locked,
+   onConfirm:checked=>changeRoutes((s,ctx)=>confirmRoutes(s,ctx,checked)),onGenerate:generateRoutes,
+   onAdopt:()=>changeRoutes(adoptRoutes),onKeep:()=>changeRoutes(keepRoutes),
+   onNotes:notes=>{try{routeState=setRoutesNotes(routeState,notes);}catch(error){message(error.message,'error');}},
+   onDownload:()=>{try{const now=new Date();downloadJSON(buildRoutesExport(routeState,routesContext(),now.toISOString()),`candidate-routes-${now.toISOString().replace(/[:.]/g,'-')}.json`);}catch(error){routeState={...routeState,error:error.message};renderRoutes();}}}));
+  for(const el of host.querySelectorAll('details[data-routes-key]'))if(open.has(el.dataset.routesKey))el.open=open.get(el.dataset.routesKey);
+  if(focused)Array.from(host.querySelectorAll('[data-routes-control]')).find(el=>el.dataset.routesKey===focused)?.focus({preventScroll:true});
+ }
+ async function generateRoutes(){
+  if(locked||isBusy())return;
+  const initial=routeState,requestID=`routes-${++routesRunID}`;activeRoutesRequest=requestID;start('routes');renderRoutes();
+  message('正在核对冻结证据；通过后将调用一次DeepSeek生成候选路线……');
+  try{
+   const pending=await beginRoutes(initial,routesContext,requestID);
+   if(routeState!==initial||activeRoutesRequest!==requestID)throw Error('准备期间输入已变化，请重新核对。');
+   routeState=pending;renderRoutes();const response=await request('/api/patents/routes',routesPayload(pending),110000);
+   if(routeState!==pending||activeRoutesRequest!==requestID)throw Error('本次请求已被替换，响应未采用。');
+   const accepted=await acceptRoutes(pending,routesContext,requestID,response);
+   if(routeState!==pending||activeRoutesRequest!==requestID)throw Error('核对期间路线状态已变化。');
+   routeState=accepted;message('路线草稿已生成，请回看依据并选择采用或保留现有稿。','success');
+  }catch(error){if(activeRoutesRequest===requestID){routeState=routeState.pending?.request_id===requestID?failRoutes(routeState,requestID,error.message):{...routeState,error:error.message};message(`路线未完成：${error.message}。原有稿件保留。`,'error');}}
+  finally{if(activeRoutesRequest===requestID){activeRoutesRequest=null;end();renderRoutes();}}
  }
  async function assembleMulti(){
   if(locked||isBusy())return;

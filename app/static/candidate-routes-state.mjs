@@ -29,7 +29,12 @@ function current(identity,context){
  try{const next=capture(context);return identity.matrix===next.matrix&&identity.guard===next.guard;}
  catch{return false;}
 }
-export function createRoutesState(){return {confirmation:null,pending:null,pending_revision:null,entry:null,history:[],notes:'',notes_need_review:false,error:null};}
+export function createRoutesState(){return {confirmation:null,pending:null,pending_revision:null,entry:null,history:[],notes:'',notes_error:null,notes_need_review:false,error:null};}
+export function routesReadiness(state,context){
+ try{const identity=capture(context);return {available:true,confirmed:Boolean(state.confirmation)&&current(state.confirmation,context),
+  included:identity.matrix.columns.filter(c=>c.availability==='ready'),excluded:identity.matrix.columns.filter(c=>c.availability!=='ready'),reason:null};}
+ catch(error){return {available:false,confirmed:false,included:[],excluded:[],reason:error.message};}
+}
 export function confirmRoutes(state,context,checked){
  if(state.pending)fail('路线生成中，请稍后操作。');
  return {...state,confirmation:checked?capture(context):null,error:null};
@@ -152,14 +157,20 @@ export function routesIsStale(revision,context){
  return {stale,reasons:stale?['需求、查询、选件、证据版本或矩阵已变化；保留本稿原快照。']:[]};
 }
 export function adoptRoutes(state,context){
+ if(state.notes_error)fail(state.notes_error);
  if(state.pending||!state.pending_revision)fail('没有可采用的完整路线稿。');
  if(routesIsStale(state.pending_revision,context).stale)fail('待采用稿已过期，请重新生成。');
  const history=state.entry?[...state.history,{...state.entry,notes_snapshot:state.notes}]:state.history;
  return {...state,entry:state.pending_revision,pending_revision:null,history,notes_need_review:Boolean(state.notes),error:null};
 }
 export function keepRoutes(state){if(state.pending)fail('请等待本次生成结束。');return {...state,pending_revision:null,error:null};}
-export function setRoutesNotes(state,notes){if(typeof notes!=='string'||size(notes)>4000)fail('备注最多4000字符。');return {...state,notes,notes_need_review:false};}
+export function setRoutesNotes(state,notes){
+ if(typeof notes!=='string')fail('备注须为文字。');
+ const error=size(notes)>4000?'备注超过4000字符；内容仍保留，请缩短后再下载或采用新稿。':null;
+ return {...state,notes,notes_error:error,notes_need_review:false,error:state.error===state.notes_error?null:state.error};
+}
 export function buildRoutesExport(state,context,nowISO){
+ if(state.notes_error)fail(state.notes_error);
  if(!state.entry&&!state.pending_revision)fail('尚无完整路线稿可下载。');
  const record=revision=>revision?{result:clone(revision.result),...routesIsStale(revision,context),
   ...(revision.notes_snapshot!==undefined?{notes_snapshot:revision.notes_snapshot}:{})}:null;
