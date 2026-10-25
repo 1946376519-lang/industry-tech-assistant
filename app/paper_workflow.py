@@ -46,7 +46,7 @@ def rank_scored(record):
         paper['rerank_rank'] = rank
 
 
-async def search_events(body, settings, openalex_transport=None, reranker_transport=None):
+async def search_events(body, settings, openalex_transport=None, reranker_transport=None, *, page_fetcher=None):
     started = time.monotonic()
     deadline = started + MAX_SECONDS
     record = dict(provider='OpenAlex', retrieved_at=now(), query=body.query, ranking_query=body.ranking_query,
@@ -66,6 +66,9 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
     seen_ids, seen_dois, page_signatures, observed_ids = set(), set(), set(), set()
     page_number = 1
     fetch_error = None
+    total_duration = 0
+    batches = 0
+    score_failure = None
     while True:
         if record['upstream_count'] + PAGE_SIZE > MAX_RECORDS:
             c['stop_reason'] = 'record_limit'
@@ -78,21 +81,28 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise TimeoutError()
-            payload, size = await asyncio.wait_for(
-                fetch_work_page(body.query, page_number, openalex_transport, remaining_bytes,
-                                api_key=getattr(settings, 'openalex_api_key', None)), timeout=remaining)
+            request = (page_fetcher(body.query, page_number, byte_limit=remaining_bytes)
+                       if page_fetcher is not None else
+                       fetch_work_page(body.query, page_number, openalex_transport, remaining_bytes,
+                                       api_key=getattr(settings, 'openalex_api_key', None)))
+            payload, size = await asyncio.wait_for(request, timeout=remaining)
         except TimeoutError:
             c['stop_reason'] = 'time_limit'
             break
         except RetrievalError as error:
             if not c['pages_fetched']:
                 record['source_acquisition']['status'] = 'failed'
-                yield {'type': 'error', 'error': {'code': error.code, 'message': error.message, 'status_code': error.status_code},
+                detail = {'code': error.code, 'message': error.message, 'status_code': error.status_code}
+                if error.diagnostics is not None:
+                    detail['diagnostics'] = copy.deepcopy(error.diagnostics)
+                yield {'type': 'error', 'error': detail,
                        'source_acquisition': copy.deepcopy(record['source_acquisition'])}
                 return
             c['stop_reason'] = ('byte_limit' if error.code == 'response_too_large' and remaining_bytes < MAX_RESPONSE_BYTES
                                 else error.code)
             fetch_error = {'code': error.code, 'message': error.message}
+            if error.diagnostics is not None:
+                fetch_error['diagnostics'] = copy.deepcopy(error.diagnostics)
             break
         record['source_acquisition']['pages'].append({'page': page_number, 'acquired_at': now()})
         # A repeated DOI may describe separate records; a repeated source ID
@@ -115,7 +125,12 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
         c['pages_fetched'] += 1
         for name in ('upstream_count', 'invalid_count', 'duplicate_count'):
             record[name] += normalized[name]
-        record['papers'].extend(normalized['papers'])
+        page_papers = normalized['papers']
+        if score_failure:
+            for paper in page_papers:
+                if paper['abstract_status'] == 'available':
+                    paper['unscored_reason'] = score_failure
+        record['papers'].extend(page_papers)
         fingerprint = hashlib.sha256(json.dumps([p.get('id') if isinstance(p, dict) else None
                                                  for p in payload['results']], ensure_ascii=False).encode()).digest()
         repeated = bool(payload['results']) and fingerprint in page_signatures
@@ -132,15 +147,62 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
         if c['stop_reason']:
             record['source_acquisition']['status'] = ('partial' if c['stop_reason'] != 'exhausted' else
                                                      'no_results' if count == 0 else 'succeeded')
-        yield {'type': 'page', 'papers': normalized['papers'], 'coverage': refresh_coverage(record),
+        yield {'type': 'page', 'papers': copy.deepcopy(page_papers), 'coverage': refresh_coverage(record),
                'source_acquisition': copy.deepcopy(record['source_acquisition']),
                'totals': {key: record[key] for key in ('reported_total', 'upstream_count', 'invalid_count', 'duplicate_count')}}
+        # Make each acquired page useful before waiting for the next page.
+        # A failed local scoring attempt is not automatically retried on later
+        # pages; retrieval continues and those candidates remain unscored.
+        eligible = [p for p in page_papers if p['abstract_status'] == 'available']
+        if eligible and score_failure is None:
+            c['stage'] = 'scoring'
+            for start in range(0, len(eligible), LOCAL_REQUEST_SIZE):
+                batch = eligible[start:start + LOCAL_REQUEST_SIZE]
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    outcome = {'status': 'failed', 'error': {'code': 'time_limit',
+                               'message': '达到本次运行时限，已获取记录和评分保留。'}, 'metadata': None}
+                else:
+                    try:
+                        outcome = await asyncio.wait_for(
+                            rerank_papers(batch, body.ranking_query, settings, reranker_transport),
+                            timeout=remaining)
+                    except TimeoutError:
+                        outcome = {'status': 'failed', 'error': {'code': 'time_limit',
+                                   'message': '达到本次运行时限，已获取记录和评分保留。'}, 'metadata': None}
+                if outcome['status'] == 'succeeded':
+                    batches += 1
+                    total_duration += outcome['metadata']['duration_ms']
+                    record['rerank'] = outcome | {'batches_completed': batches,
+                                                 'metadata': outcome['metadata'] | {'duration_ms': total_duration}}
+                    yield {'type': 'scores',
+                           'papers': [{key: p[key] for key in SCORE_FIELDS} for p in batch],
+                           'rerank': copy.deepcopy(record['rerank']), 'coverage': refresh_coverage(record),
+                           'source_acquisition': copy.deepcopy(record['source_acquisition'])}
+                else:
+                    previous_meta = record['rerank']['metadata']
+                    record['rerank'] = outcome | {'status': 'partial' if batches else outcome['status'],
+                                                 'batches_completed': batches, 'metadata': previous_meta}
+                    score_failure = (outcome.get('error') or {}).get('code', 'not_run')
+                    for paper in eligible[start:]:
+                        paper['unscored_reason'] = score_failure
+                    # Publish failure immediately using the existing checkpoint
+                    # contract; no score value is fabricated or overwritten.
+                    yield {'type': 'scores', 'papers': [],
+                           'rerank': copy.deepcopy(record['rerank']), 'coverage': refresh_coverage(record),
+                           'source_acquisition': copy.deepcopy(record['source_acquisition'])}
+                    break
         if c['stop_reason']:
             break
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            c['stop_reason'] = 'time_limit'
+            break
+        c['stage'] = 'fetching'
         page_number += 1
-        # Documented keyless basic paging; keep complex Boolean requests below
-        # the anonymous 1 request/second limit as well as the normal limit.
-        await asyncio.sleep(1.05)
+        # Keep public keyless paging within its request-rate allowance while
+        # never sleeping beyond the total acquisition/scoring deadline.
+        await asyncio.sleep(min(1.05, remaining))
 
     if not c['pages_fetched']:
         record['source_acquisition']['status'] = 'failed'
@@ -152,38 +214,8 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
                                              'no_results' if record['reported_total'] == 0 else 'succeeded')
     if fetch_error:
         c['error'] = fetch_error
-    c['stage'] = 'scoring'
-    eligible = [p for p in record['papers'] if p['abstract_status'] == 'available']
-    if not eligible:
+    if not any(p['abstract_status'] == 'available' for p in record['papers']):
         record['rerank']['reason'] = 'no_candidates' if not record['papers'] else 'no_abstracts'
-    total_duration = 0
-    batches = 0
-    for start in range(0, len(eligible), LOCAL_REQUEST_SIZE):
-        batch = eligible[start:start + LOCAL_REQUEST_SIZE]
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            outcome = {'status': 'failed', 'error': {'code': 'time_limit', 'message': '达到本次运行时限，已获取记录和评分保留。'}, 'metadata': None}
-        else:
-            try:
-                outcome = await asyncio.wait_for(rerank_papers(batch, body.ranking_query, settings, reranker_transport), timeout=remaining)
-            except TimeoutError:
-                outcome = {'status': 'failed', 'error': {'code': 'time_limit', 'message': '达到本次运行时限，已获取记录和评分保留。'}, 'metadata': None}
-        if outcome['status'] == 'succeeded':
-            batches += 1
-            total_duration += outcome['metadata']['duration_ms']
-            record['rerank'] = outcome | {'batches_completed': batches,
-                                         'metadata': outcome['metadata'] | {'duration_ms': total_duration}}
-            yield {'type': 'scores', 'papers': [{key: p[key] for key in SCORE_FIELDS} for p in batch],
-                   'rerank': copy.deepcopy(record['rerank']), 'coverage': refresh_coverage(record),
-                   'source_acquisition': copy.deepcopy(record['source_acquisition'])}
-        else:
-            previous_meta = record['rerank']['metadata']
-            record['rerank'] = outcome | {'status': 'partial' if batches else outcome['status'],
-                                         'batches_completed': batches, 'metadata': previous_meta}
-            code = outcome.get('error', {}).get('code', 'not_run')
-            for paper in eligible[start:]:
-                paper['unscored_reason'] = code
-            break
     rank_scored(record)
     c.update(stage='done', operation_complete=True, finished_at=now(), duration_ms=(time.monotonic() - started) * 1000)
     refresh_coverage(record)

@@ -21,7 +21,7 @@ export function defaultRankingQuery(draft) {
 }
 
 export function createRetrievalState(draft) {
-  return {query: '', ranking_query: defaultRankingQuery(draft), query_origin: 'manual', ranking_query_origin: 'default',
+  return {query: '', ranking_query: '', query_origin: 'manual', ranking_query_origin: 'default',
     demand: copy(draft), demand_key: fingerprint(draft), ranking_basis: fingerprint(draft), plan_basis: null,
     original_search_plan: null, ranking_review_needed: false, plan_review_needed: false,
     request_id: 0, pending: null, record: null, error: null};
@@ -31,7 +31,6 @@ export function syncDemand(state, draft) {
   const key = fingerprint(draft);
   if (key === state.demand_key) return state;
   return {...state, demand: copy(draft), demand_key: key,
-    ranking_query: state.ranking_query_origin === 'default' ? defaultRankingQuery(draft) : state.ranking_query,
     ranking_review_needed: state.ranking_query_origin === 'manual' && state.ranking_basis !== key,
     plan_review_needed: Boolean(state.original_search_plan && state.plan_basis !== key)};
 }
@@ -39,6 +38,7 @@ export function syncDemand(state, draft) {
 export function editInput(state, field, text) {
   if (!['query', 'ranking_query'].includes(field)) throw new Error('未知检索字段');
   const next = {...state, [field]: text, [`${field}_origin`]: 'manual'};
+  if (field === 'query' && state.ranking_query_origin === 'default') next.ranking_query = text.trim();
   if (field === 'ranking_query') {
     next.ranking_basis = state.demand_key;
     next.ranking_review_needed = false;
@@ -48,7 +48,13 @@ export function editInput(state, field, text) {
 
 export function applySearchPlan(state, plan) {
   return {...state, query: plan.query, query_origin: 'model_assisted', original_search_plan: copy(plan),
+    ranking_query: state.ranking_query_origin === 'default' ? plan.query.trim() : state.ranking_query,
     plan_basis: state.demand_key, plan_review_needed: false};
+}
+
+export function useSearchTopic(state) {
+  return {...state, ranking_query: state.query.trim(), ranking_query_origin: 'default',
+    ranking_basis: state.demand_key, ranking_review_needed: false};
 }
 
 export function validateInputs(state) {

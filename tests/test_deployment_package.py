@@ -22,8 +22,10 @@ def load(name):
 def source_fixture(tmp_path):
     source = tmp_path / 'source'
     shutil.copytree(ROOT / 'deploy', source / 'deploy')
-    for name in ('app/main.py', 'app/config.py', 'app/runtime_model_protection.py',
+    for name in ('app/main.py', 'app/config.py', 'app/runtime_model_protection.py', 'app/patent_source_cache.py',
+                 'app/openalex_access.py', 'app/paper_rerank.py', 'app/static/paper-recovery.mjs',
                  'app/static/index.html', 'app/static/team-projects.mjs', 'app/static/project-export.mjs',
+                 'app/static/workbench.mjs', 'app/static/uipro.css', 'app/static/workbench-summary.mjs',
                  'bge_service/main.py', 'bge_service/engine.py',
                  'requirements.txt', 'requirements-reranker.txt'):
         path = source / name
@@ -55,7 +57,9 @@ def test_bundle_allowlist_excludes_local_secrets_results_weights_and_private_exp
                     'outputs/export.json', 'output/result.json', 'weights/model.safetensors',
                     'private/export.html', 'app/static/private-export.html',
                     'app/static/project-export.json', 'deploy/auth.env',
-                    'deploy/private/app.env', 'app/__pycache__/main.pyc')
+                    'deploy/private/app.env', 'app/__pycache__/main.pyc',
+                    'demo/fixture.mjs', 'tests/fixtures/project.json',
+                    'app/static/demo/fixture.mjs', 'app/static/workbench.css')
     for name in secret_names:
         path = source / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -65,11 +69,52 @@ def test_bundle_allowlist_excludes_local_secrets_results_weights_and_private_exp
     with zipfile.ZipFile(output) as archive:
         assert 'app/static/team-projects.mjs' in archive.namelist()
         assert 'app/static/project-export.mjs' in archive.namelist()
+        manifest = json.loads(archive.read('BUNDLE-MANIFEST.json'))
+        manifest_paths = {row['path'] for row in manifest['files']}
+        assert {'app/static/workbench.mjs', 'app/static/uipro.css',
+                'app/static/workbench-summary.mjs'} <= manifest_paths
         assert 'deploy/compose.yaml' in archive.namelist()
         assert all(name not in archive.namelist() for name in secret_names)
         assert all(b'PRIVATE_EXPORT_SENTINEL' not in archive.read(name) for name in archive.namelist())
     assert result['sha256'] == hashlib.sha256(output.read_bytes()).hexdigest()
     assert package.verify_bundle(output)['file_count'] > 10
+
+
+@pytest.mark.parametrize('name', [
+    'app/openalex_access.py', 'app/paper_rerank.py', 'app/static/paper-recovery.mjs',
+    'app/patent_source_cache.py',
+    'app/static/workbench.mjs', 'app/static/uipro.css', 'app/static/workbench-summary.mjs',
+])
+def test_bundle_refuses_missing_workbench_runtime_before_writing_output(tmp_path, name):
+    package = load('package')
+    source = source_fixture(tmp_path)
+    (source / name).unlink()
+    output = tmp_path / 'release.zip'
+    with pytest.raises(ValueError, match='required source files missing'):
+        package.build_bundle(source, output)
+    assert not output.exists()
+    assert not output.with_suffix('.zip.sha256').exists()
+
+
+@pytest.mark.parametrize('name', [
+    'app/openalex_access.py', 'app/paper_rerank.py', 'app/static/paper-recovery.mjs',
+    'app/patent_source_cache.py',
+    'app/static/workbench.mjs', 'app/static/uipro.css', 'app/static/workbench-summary.mjs',
+])
+def test_bundle_verify_refuses_missing_workbench_runtime_even_with_matching_manifest(tmp_path, name):
+    package = load('package')
+    output = tmp_path / 'release.zip'
+    package.build_bundle(source_fixture(tmp_path), output)
+    with zipfile.ZipFile(output) as archive:
+        entries = {entry: archive.read(entry) for entry in archive.namelist() if entry != name}
+    manifest = json.loads(entries['BUNDLE-MANIFEST.json'])
+    manifest['files'] = [row for row in manifest['files'] if row['path'] != name]
+    entries['BUNDLE-MANIFEST.json'] = json.dumps(manifest).encode('utf-8')
+    with zipfile.ZipFile(output, 'w') as archive:
+        for entry, raw in entries.items():
+            archive.writestr(entry, raw)
+    with pytest.raises(ValueError, match='integrity'):
+        package.verify_bundle(output)
 
 
 def test_bundle_detects_modified_member_and_refuses_overwrite(tmp_path):

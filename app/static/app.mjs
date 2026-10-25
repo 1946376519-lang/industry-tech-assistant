@@ -6,6 +6,8 @@ import {initTechnicalWorkspace} from './technical-workspace.mjs';
 import {initProjectPersistence} from './project-storage.mjs';
 import {validateDemand,projectObject,projectText} from './project-validation.mjs';
 import {initRuntimeStatus} from './runtime-status.mjs';
+import {initWorkbench} from './workbench.mjs';
+import {deriveWorkbenchSummary} from './workbench-summary.mjs';
 
 const $ = id => document.getElementById(id);
 let state = createState();
@@ -16,6 +18,8 @@ let patents = null;
 let patentSmart = null;
 let technicalWorkspace = null;
 let projectPersistence = null;
+let workbench = null;
+let lastWorkbenchSummary = null;
 const runtimeStatus=initRuntimeStatus();
 const groups = [
   ['goals', '目标', '希望改善的指标或结果'], ['contexts', '应用场景', '对象、环境和用途'],
@@ -36,6 +40,7 @@ function refreshCardStatus() {
   patents?.updateDemand(state.current_draft);
   patentSmart?.updateDemand(state.current_draft);
   technicalWorkspace?.updateDemand(state.current_draft);
+  workbench?.refresh();
 }
 
 function setBusy(value) {
@@ -50,6 +55,7 @@ function setBusy(value) {
   patentSmart?.setLocked(busy);
   technicalWorkspace?.setLocked(busy);
   projectPersistence?.setLocked(busy);
+  workbench?.refresh();
   if(wasBusy&&!busy){projectPersistence?.schedule();runtimeStatus.refresh();}
 }
 
@@ -181,7 +187,27 @@ const cardController={captureProject(){if(busy)throw Error('请等待当前操�
     $('char-count').textContent=`${Array.from(state.input_text).length.toLocaleString()} / 6,000 字符`;renderLists();$('replace-confirm').hidden=true;
     $('source-details').hidden=!state.model_run;$('source-snapshot').textContent=state.model_run?.source_text||'';
   }};
-projectPersistence=initProjectPersistence({controllers:{card:cardController,retrieval,patents,patentSmart,technical:technicalWorkspace},isBusy:()=>busy,onRestored:refreshCardStatus,onRestoring:setBusy});
+projectPersistence=initProjectPersistence({controllers:{card:cardController,retrieval,patents,patentSmart,technical:technicalWorkspace},host:$('workbench-project-host')||document.querySelector('main'),isBusy:()=>busy,onRestored:refreshCardStatus,onRestoring:setBusy});
+function readWorkbenchSummary(){
+  if(!busy){
+    try{lastWorkbenchSummary=deriveWorkbenchSummary({projectName:$('project-name')?.value,draft:state.current_draft,retrieval:retrieval.captureProject(),patents:patents.captureProject(),patentSmart:patentSmart.captureProject(),technical:technicalWorkspace.getOverviewState()});}
+    catch{
+      // A failed read cannot preserve an earlier claim that evidence or a brief is current.
+      lastWorkbenchSummary={...deriveWorkbenchSummary({projectName:$('project-name')?.value,draft:state.current_draft}),materialCount:'—',paperCount:'—',patentCount:'—',readingCount:'—',pendingCount:'—',staleCount:'—',routeCount:'—',briefStatus:'暂无法核对',nextStep:'请等待当前操作结束，或修正草稿后核对项目状态。',nextPage:'analysis'};
+    }
+  }
+  const base=lastWorkbenchSummary||deriveWorkbenchSummary({projectName:$('project-name')?.value,draft:state.current_draft});
+  const view={...base,projectName:base.projectName.trim()?base.projectName:'未命名项目',problem:base.problem.trim()?base.problem:'先定义需要解决的企业技术问题。'};
+  return busy?{...view,nextStep:'当前操作正在进行，切换页面不会中断任务。'}:view;
+}
+workbench=initWorkbench({getSummary:readWorkbenchSummary});
+const projectStatus=$('project-status'),saveStatus=$('workbench-save-status');
+if(projectStatus&&saveStatus){
+  const syncSaveStatus=()=>{saveStatus.textContent=projectStatus.textContent;saveStatus.title=projectStatus.textContent;saveStatus.classList.toggle('is-error',projectStatus.classList.contains('error'));};
+  new MutationObserver(syncSaveStatus).observe(projectStatus,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});syncSaveStatus();
+}
+$('project-name')?.addEventListener('input',()=>workbench.refresh());
+projectPersistence.ready?.then(()=>workbench.refresh()).catch(()=>workbench.refresh());
 fetch('/api/config-status').then(response => {
   if (!response.ok) throw new Error();
   return response.json();

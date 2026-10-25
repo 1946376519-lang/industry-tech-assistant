@@ -27,6 +27,7 @@ coverage/
 data/private/
 data/raw/
 outputs/
+output/
 tmp/
 *.sqlite
 *.sqlite3

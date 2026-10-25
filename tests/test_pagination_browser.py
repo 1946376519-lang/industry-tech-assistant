@@ -44,7 +44,8 @@ def streaming_server():
         time.sleep(.02)
     try:
         if not server.started: raise RuntimeError('Test server did not start')
-        yield f'http://127.0.0.1:{sock.getsockname()[1]}', calls
+        # This regression deliberately exercises the public continuous workspace.
+        yield f'http://127.0.0.1:{sock.getsockname()[1]}/#all', calls
     finally:
         server.should_exit = True; thread.join(timeout=5); sock.close()
 
@@ -55,6 +56,7 @@ def test_real_stream_progress_can_stop_and_export_received_page(page):
         fill_search(page)
         page.get_by_role('button', name='检索并排序', exact=True).click()
         expect(page.locator('#retrieval-progress')).to_contain_text('100 条')
+        expect(page.locator('#retrieval-progress')).to_contain_text('已评分 100 篇', timeout=10000)
         expect(page.get_by_label('检索词', exact=True)).to_be_disabled()
         page.get_by_role('button', name='停止并保留已获取结果', exact=True).click()
         expect(page.locator('#coverage-summary')).to_contain_text('用户主动停止')
@@ -62,8 +64,10 @@ def test_real_stream_progress_can_stop_and_export_received_page(page):
         expect(page.get_by_label('检索词', exact=True)).to_be_enabled()
         exported = download_search(page)
         assert len(exported['papers']) == 100 and exported['coverage']['status'] == 'partial'
-        assert exported['coverage']['scored_count'] == 0
-        assert not calls['reranker']
+        assert exported['coverage']['scored_count'] == 100
+        assert len(calls['reranker']) == 4
+        assert [len(json.loads(call.content)['papers']) for call in calls['reranker']] == [30, 30, 30, 10]
+        assert all(item['raw_score'] is not None for item in exported['papers'])
 
 
 def test_coverage_and_partial_scoring_are_visible_and_exported(page, app_server):

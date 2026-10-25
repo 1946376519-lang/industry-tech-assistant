@@ -1,4 +1,4 @@
-"""Compare confirmed conditions with freshly checked public patent source units.
+"""Compare confirmed conditions with server-verified public patent source units.
 
 The server copies exact source units. This verifies quotation provenance, not
 the model's interpretation, enterprise facts, or industrial feasibility.
@@ -159,7 +159,7 @@ async def call_model(body, snapshot, units, settings, transport):
     return selection, comparisons, count, usage_values(envelope), response_model
 
 
-async def generate_patent_comparison(body, settings, transport=None, cnipa_transport=None):
+async def generate_patent_comparison(body, settings, transport=None, cnipa_transport=None, *, source_resolver=None):
     if not settings.configured:
         raise RetrievalError('not_configured', '请在本地配置DeepSeek密钥后重启服务，再生成条件对照。', 503)
     try:
@@ -167,7 +167,10 @@ async def generate_patent_comparison(body, settings, transport=None, cnipa_trans
             source_body = PatentFulltextInput.model_validate(body.model_dump(include={
                 'query', 'field', 'page', 'position', 'publication_number'}))
             try:
-                snapshot = check_source(await fetch_patent_fulltext(source_body, transport=cnipa_transport), body)
+                source = (await fetch_patent_fulltext(source_body, transport=cnipa_transport)
+                          if source_resolver is None else
+                          await source_resolver(source_body, expected_hash=body.expected_source_hash))
+                snapshot = check_source(source, body)
             except RetrievalError as error:
                 if error.code == 'evidence_input_limit':
                     raise RetrievalError('comparison_input_limit',

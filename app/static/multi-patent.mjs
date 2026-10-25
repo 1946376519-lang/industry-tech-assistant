@@ -54,14 +54,20 @@ function columnView(column,conditions) {
 /** Local-only view. Callbacks own state changes; this module has no request path. */
 export function createMultiPatentPanel({state,context,locked,onSelect,onBasis,onConfirm,onBuild,onDownload}) {
   const panel=node('section',undefined,'multi-patent-content');
-  panel.append(node('h4','多份专利证据对照'),node('p','选1—5件已有1.1证据卡的专利，至少1件须有有效条件对照，以同一组已确认条件整理；本次整理不调用AI。','help'));
+  panel.append(node('h4','多份专利证据对照'),node('p','选择1—5件已准备好证据卡的专利，至少1件已完成条件对照，再按同一组企业条件整理。整理本身不调用AI。','help'));
   const record=context.smart_state.record;
   const picker=node('details',undefined,'multi-picker');picker.open=true;picker.dataset.multiKey='picker';
   picker.append(node('summary',`选择专利与共同条件（已选${state.selected_ids.length}/5）`));
   const rows=(record?.records||[]).filter(row=>context.visible_ids.includes(row.publication_number)
     && record.evidence_cards?.[row.publication_number]?.run?.schema_version==='patent-evidence-card/1.1'
     && ['available','partial'].includes(record.fulltexts_loaded?.[row.publication_number]?.status));
-  if(!rows.length)picker.append(node('p','先在下方候选中读取中文正文、生成1.1证据卡和条件对照，再回来选择。','help'));
+  if(!rows.length){
+    const empty=node('div',undefined,'notice multi-empty-guide');
+    empty.append(node('strong','目前还没有可对照的专利证据'),node('p',record?.records?.length
+      ? '已有专利候选。请先展开候选、读取中文正文，生成证据卡并完成条件对照，再回来选择。'
+      : '请先完成中国专利检索。取得候选后，读取正文、生成证据卡并完成条件对照，才能在这里整理。','help'));
+    const entry=node('a','前往中国专利检索 →','workbench-text-link');entry.href='#patents';empty.append(entry);panel.append(empty);
+  }
   for(const row of rows) {
     const id=row.publication_number,selected=state.selected_ids.includes(id),pending=Boolean(record.evidence_cards[id].pending_run);
     const label=node('label',undefined,'multi-checkbox');

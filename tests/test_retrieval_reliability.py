@@ -127,7 +127,7 @@ def test_page_checkpoint_preserves_actual_acquisition_time_before_completion(mon
     assert start['record']['source_acquisition']['pages'] == []
 
 
-def test_scoring_checkpoint_preserves_partial_acquisition_after_later_rate_limit(monkeypatch):
+def test_scoring_checkpoint_precedes_later_rate_limit_and_preserves_acquisition(monkeypatch):
     times = iter(['2026-10-25T01:00:00+00:00', '2026-10-25T01:00:04+00:00',
                   '2026-10-25T01:00:09+00:00'])
     monkeypatch.setattr('app.paper_workflow.now', lambda: next(times))
@@ -159,10 +159,15 @@ def test_scoring_checkpoint_preserves_partial_acquisition_after_later_rate_limit
     scores = [event for event in events if event['type'] == 'scores']
     assert len(scores) == 4
     assert scores[0].get('source_acquisition') == {
-        'status': 'partial', 'cache_status': 'not_used',
+        'status': 'fetching', 'cache_status': 'not_used',
         'pages': [{'page': 1, 'acquired_at': '2026-10-25T01:00:04+00:00'}]}
     assert events[1].get('source_acquisition', {}).get('status') == 'fetching'
-    assert scores[-1].get('source_acquisition') == events[-1]['record']['source_acquisition']
+    assert all(event['source_acquisition'] == scores[0]['source_acquisition'] for event in scores)
+    assert events[-1]['record']['source_acquisition'] == {
+        'status': 'partial', 'cache_status': 'not_used',
+        'pages': [{'page': 1, 'acquired_at': '2026-10-25T01:00:04+00:00'}]}
+    assert events[-1]['record']['coverage']['scored_count'] == 100
+    assert events[-1]['record']['coverage']['stop_reason'] == 'openalex_rate_limited'
     assert KEY not in json.dumps(events)
 
 

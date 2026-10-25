@@ -15,6 +15,17 @@ import test_patent_comparison as comparison
 import test_patent_evidence as evidence
 
 
+@pytest.mark.parametrize('field', ['selection_format', 'unit_id_1', 'unit_id_2', 'unit_id_3',
+    'point_1', 'point_2', 'point_3', 'item_1', 'item_2',
+    'question_1', 'question_2', 'question_3', 'question_4'])
+def test_fixed_slot_paths_remain_readable_without_disclosing_unknown_model_fields(field):
+    from app.model_rejections import ModelRejection
+    known = ModelRejection('schema_validation', [(('technical_points', 0, field), 'missing')])
+    assert known.diagnostics['issues'][0]['path'] == f'technical_points[0].{field}'
+    unknown = ModelRejection('schema_validation', [(('private_provider_generated_text',), 'extra_forbidden')])
+    assert unknown.diagnostics['issues'][0]['path'] == '<extra_field>'
+
+
 def model_call(kind, response=None, payload=None):
     fixture = evidence if kind == 'evidence' else comparison
     module = importlib.import_module(f'app.patent_{kind}')
@@ -165,6 +176,7 @@ def test_api_preserves_error_code_and_returns_only_sanitized_structural_diagnost
     async def source(*args, **kwargs):
         return deepcopy(fixture.source())
     monkeypatch.setattr(module, 'fetch_patent_fulltext', source)
+    monkeypatch.setattr(importlib.import_module('app.patent_source_cache'), 'fetch_patent_fulltext', source)
     payload = fixture.selection()
     payload['PRIVATE_FIELD'] = {'private': 'PRIVATE_BODY'}
     response = evidence.model_response(payload) if kind == 'evidence' else comparison.envelope(payload)

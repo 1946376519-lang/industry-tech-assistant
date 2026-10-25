@@ -79,13 +79,17 @@ def test_api_comparison_rechecks_source_then_returns_exact_selected_quote(source
         observed.clear()
         if source_changes:
             detail = detail.replace('散热片', '冷却片')
+            refreshed = client.post('/api/patents/fulltext', json=location)
+            assert refreshed.status_code == 200
+            observed.clear()
         response = client.post('/api/patents/comparison', json=comparison_input(expected_source_hash=source_hash))
-    assert observed[:3] == ['/chinaip/index.html', '/search!doOverviewSearch4Index.action', '/search!doDetailSearch.action']
     if source_changes:
+        assert observed[:3] == ['/chinaip/index.html', '/search!doOverviewSearch4Index.action', '/search!doDetailSearch.action']
         assert response.status_code == 409
         assert response.json()['error']['code'] == 'comparison_source_changed'
         assert model_requests == [] and len(observed) == 3
     else:
+        assert observed == ['model']
         assert response.status_code == 200, response.text
         result = response.json()
         assert len(model_requests) == 1 and observed[-1] == 'model'

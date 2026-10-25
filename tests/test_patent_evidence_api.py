@@ -82,6 +82,9 @@ def test_api_evidence_binds_source_units_to_fresh_snapshot_before_model_request(
                                                 separators=(',', ':')).encode()).hexdigest()
         if source_changes:
             detail = detail.replace('散热片', '冷却片')
+            # An explicit official refresh replaces the app-held verified snapshot.
+            refreshed = client.post('/api/patents/fulltext', json=source_body)
+            assert refreshed.status_code == 200
         response = client.post('/api/patents/evidence',
                                json=evidence_input(query='电机散热', expected_source_hash=source_hash))
     if source_changes:

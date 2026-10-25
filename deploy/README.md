@@ -25,7 +25,9 @@ python deploy/package.py verify outputs/team-deployment/source-bundle.zip
 
 输出 ZIP、同名 `.sha256`，以及 ZIP 内的 `BUNDLE-MANIFEST.json`（逐文件大小和 SHA-256）。已有输出不会覆盖。可在另一台管理机用 `sha256sum -c source-bundle.zip.sha256` 核对传输，再运行包内校验脚本。校验只说明文件与清单一致，不构成来源认证或语义准确率证明。
 
-打包采用运行源码白名单：app/BGE 顶层 Python、公开静态资源、两份依赖说明和列明的 deploy 文件。它不递归复制仓库；拒绝符号链接/目录联接的运行文件，并排除 `.env`、`.git`、`.venv`、outputs/output、模型、私有导出和本机配置。Dockerfile 各自还有默认拒绝的构建上下文白名单。源码内主动写入的秘密或放入公开静态目录的资料仍需要开发者负责；本工具不声称能识别任意正文中的秘密。
+打包采用运行源码白名单：app/BGE 顶层 Python、公开静态资源、两份依赖说明和列明的 deploy 文件。它不递归复制仓库；拒绝符号链接/目录联接的运行文件，并排除 `.env`、`.git`、`.venv`、outputs/output、演示材料与测试夹具目录、模型、私有导出和本机配置。Dockerfile 各自还有默认拒绝的构建上下文白名单。源码内主动写入的秘密或放入公开静态目录的资料仍需要开发者负责；本工具不声称能识别任意正文中的秘密。
+
+最终UI采用已确认的 UI/UX Pro Max 工作台。本地样式和完整 ES Modules 模块图统一从 `/assets/20261025-paper-recovery/` 加载（包含流式评分、来源状态诊断和已有论文本地重排）；不依赖外部字体或 CDN。上一版 `/assets/20261025-workbench/` 已撤下，旧 `workbench.css` 不进入新交付包。保留 `/assets/20261025-uipro-live/`、`/assets/20261025-uipro/`、`/assets/20261025-complete-demo/`、`/assets/20261025-team-trial/` 和 `/static/` 作为兼容入口。升级时应整体替换页面和静态资源，并重启 app，不能只覆盖首页或单独替换一个模块。`app/static/workbench.mjs` 和 `app/static/workbench-summary.mjs` 继续承担导航与真实状态投影；`app/static/uipro.css` 与 `app/static/paper-recovery.mjs` 均为必需资源，构建或清单校验发现缺失时会拒绝交付包。服务器验收需同时确认新版 `app.mjs`、`workbench.mjs`、`workbench-summary.mjs`、`paper-recovery.mjs` 和 `uipro.css` 返回200且类型正确，旧模块缓存不应影响新版入口。独立预览的 `app.js` 与合成材料不进入正式程序或部署包。
 
 ## 管理员配置（选定服务器后）
 
@@ -65,13 +67,16 @@ docker compose --env-file /实际私有目录/compose.env -f deploy/compose.yaml
 
 - 不带凭据访问 HTTPS 的 `/`、任意静态模块、`/healthz`、`/api/config-status`、`/api/model-usage`、`/openapi.json` 和任意 API 均应401；错误凭据也应401。服务器的8000/8765端口必须无法外部连接。
 - 五个账号各自通过浏览器的 HTTPS 证书检查及认证；确认 `window.isSecureContext` 和 `Boolean(crypto.subtle)` 为真。页面所有 API 使用同一源，不增加跨域直连或跳过 TLS。
-- 读取 `/healthz`、`/api/retrieval-status`、`/api/model-usage`：这些 GET 不调用付费模型。确认 BGE 显示固定模型/修订、CUDA/FP16；费用保护启用、并发1、每日预算2元、初始调用0。空密钥时 AI 操作应报告未配置；不要通过真实模型请求做连通性探测。
+- 读取 `/healthz`、`/api/retrieval-status`、`/api/model-usage`、`/api/paper-source-status` 和 `/api/patent-source-status`：这些 GET 不调用付费模型；两个来源状态接口也不访问上游。确认 BGE 显示固定模型/修订、CUDA/FP16；费用保护启用、并发1、每日预算2元；新账本初始调用0，升级应延续已有记录。空密钥时 AI 操作应报告未配置；不要通过真实模型请求做连通性探测。
+- 用已有公开论文记录验证“使用当前检索主题→仅重排已有论文”：即使数据库额度耗尽，仍应可在本地BGE就绪时重排，逐批显示真实分数并保留缺摘要原因；不调用OpenAlex或DeepSeek，不改变原获取时间、查询与覆盖范围。停止或失败须保留已完成批次，不混入旧分数。
 - 完成五人分别新建/保存/刷新恢复/导出/导入的浏览器检查。认证账号不能隔离同一浏览器源下的本机存档，公共电脑须使用不同浏览器配置文件。
 - 用授权的检索材料验收 NDJSON 事件逐行到达；Caddy 已设置 `flush_interval -1`、不设置 `response_buffers`、关闭压缩，不能再加会聚合 NDJSON 的 CDN/代理。客户端断开时此低延迟模式可能让后端继续完成请求；不要把关页等同于取消外部用量。
 
 ## 费用与数据保留
 
 五个用户**共用**一个北京时间每日2元的保守费用保护、每日100次上限、有界等待队列和单并发；不是每人2元，也不是平台实账。发送前预留，超时/取消/未知结果保留预留，无自动重试。预算路径固定 `/runtime/model-runtime/ledger.sqlite3`，落在持久卷 `industry-tech-assistant-runtime`。只允许一个app实例，不能扩worker/replica或启动另一套保护账本来绕开限制。
+
+论文源站的额度/限流冷却状态和专利官方正文快照保存在单个app进程内。来源状态为未知或冷却到期，只表示尚未取得新的上游结果，不表示数据库已经恢复。重启会清空这些进程内状态和正文缓存，但不会重置供应商当天额度或持久化模型预算；不能靠重启恢复额度。
 
 重启保留该卷及 Caddy `/data` 证书卷。不要执行 `docker compose down -v`、删除/替换账本或在同日复制空卷；这会破坏连续预算。管理员备份运行元数据也须私下保存。停机维护先停止入口并让活动请求结束，再停止服务、备份卷；恢复时继续同一份账本。更新 app 时同时重建 app/BGE 容器，使 BGE 重新加入 app 的网络命名空间，并保留现有命名卷。凭据撤销/轮换后需重建 Caddy 容器；管理员 API已关闭，不提供公开配置页面。
 

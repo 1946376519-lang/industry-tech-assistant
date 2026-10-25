@@ -1,4 +1,4 @@
-"""One explicit generation after fresh CNIPA identity, hash and citation checks.
+"""One explicit generation after server-verified CNIPA identity, hash and citation checks.
 
 Canonical source matching verifies provenance only. It does not verify whether a
 generated statement follows from its quotation or whether a design is feasible.
@@ -15,7 +15,8 @@ from app.cnipa import fetch_patent_fulltext
 from app.evidence_units import build_source_units
 from app.model_rejections import ModelRejection, read_model_response, schema_rejection, strict_json_object
 from app.paper_models import RetrievalError
-from app.patent_evidence_models import PatentEvidenceDraft, PatentEvidenceSelection
+from app.patent_evidence_models import (PatentEvidenceDraft, PatentEvidenceSelection,
+    FixedPatentEvidenceSelection, FixedPatentEvidenceSelectionV2)
 from app.patent_models import PatentFulltextInput
 
 SOURCE_FIELDS = ('provider', 'source_url', 'retrieved_at', 'query', 'field', 'page', 'position',
@@ -31,23 +32,32 @@ SYSTEM_PROMPT = '''你是企业技术文献阅读助手。任务是提取中文�
 将仍需确认的内容写成 open_questions 问题，不能把未找到信息写成已证明不存在。
 limitations只记录原文明确陈述的本专利技术限制或适用边界，必须有对应单元支持；
 背景技术中既有方案的问题、摘要或正文未提及某项资料，不能自动视为本专利方案的局限。
-未提取到明示局限时保留空数组；适配疑问归open_questions，推断归inferences。
+未提取到明示局限时将limitations的两个固定槽均填JSON null；适配疑问归open_questions，推断归inferences。
 source_snapshot 的 status 及系统的 missing_sections、warnings 是获取范围，不是专利原文明示的局限；
 不得将未获取附图、PDF、法律状态等系统说明写入 limitations，也不得用专利结尾的通用范围声明支持这些说明。
 technical_points、conditions、limitations 只能写原文明示的内容；根据原文作出的推断必须单独放在
 inferences 中，明确属于模型推断、非原文明示，不能当作已有性能事实或工程验证结果。
-每项 technical_points、conditions、limitations、inferences 都必须选择1至3个 source_units 中的 unit_id。
-unit_ids 内不能重复；只选给定ID，不能编造ID、使用段落ID、输出quote、citations或其他引用字段。
+每项text只写一个主张，保持短小；不要把多个模块、机制、动作与效果串成一个复合结论。
+本项所选单元必须支持本项全部主张；其他位置存在内容不能代替本项引用。需要超过3个单元才能支持时，
+缩小主张或拆为短小要点，并继续遵守总项数上限；优先保留最相关且有直接出处的内容。
+每项使用固定三个引用槽unit_id_1、unit_id_2、unit_id_3，必须全部输出；第一个为给定ID，后二个为给定ID或JSON null。
+优先只用1至2个最直接单元，最多3个且不能重复；禁止第四槽、unit_ids数组、编造ID、段落ID、quote、citations或其他引用字段。
 引用原文由服务器按所选单元完整复制；不允许模型改写、拼接、缩短或修复引文。
-relevance 只能表达基于当前需求与原文的初步关联：direct或indirect必须引用至少一处；不足以判断选unclear。
+relevance只能表达初步关联：direct或indirect的unit_id_1必须为给定ID；不足以判断选unclear，此时三个槽可全为null。
 BGE排序不代表置信度或技术成功概率；你没有BGE分数输入，不得输出此类判断。
 若 status 为 partial，明确限于已取得正文；始终记住没有附图、PDF或法律状态。
-只返回一个JSON对象，不用Markdown。严格使用以下结构，所有字段必填，不增加字段：
-{"technical_points":[{"text":"1至500字","unit_ids":["u000001"]}],"conditions":[],"limitations":[],"inferences":[],
-"relevance":{"level":"direct或indirect或unclear","text":"1至600字","unit_ids":[]},
-"open_questions":["待验证问题"]}
-technical_points为1至5项，conditions、limitations和inferences各0至5项；relevance选择0至3个单元；
-open_questions为0至6项，每项1至300字。不要为了填充数量而重复或推测。'''
+只返回一个完整JSON对象，不用Markdown。所有类别本身也使用固定槽对象，严禁输出数组；严格使用以下完整结构，所有字段和槽必填，不增加字段：
+{"selection_format":"fixed-unit-selection/2.0","technical_points":{"point_1":{"text":"单一原文要点","unit_id_1":"u000001","unit_id_2":null,"unit_id_3":null},"point_2":null,"point_3":null},
+"conditions":{"item_1":null,"item_2":null},"limitations":{"item_1":null,"item_2":null},"inferences":{"item_1":null,"item_2":null},
+"relevance":{"level":"unclear","text":"当前关联仍需核对","unit_id_1":null,"unit_id_2":null,"unit_id_3":null},
+"open_questions":{"question_1":"待验证问题","question_2":null,"question_3":null,"question_4":null}}
+technical_points只能有point_1、point_2、point_3三个槽，point_1必须为一个要点对象；point_2和point_3为要点对象或null，禁止point_4。
+conditions、limitations、inferences各只能有item_1和item_2，未使用的槽填null；使用时填包含text和三个引用槽的完整要点对象。
+open_questions只能有question_1至question_4四个槽，各为一个非空问题字符串或null；没有问题则四槽都填null。
+各要点text为1至500码点，relevance.text为1至600码点；各问题为1至300码点。任何类别都不能改为列表或在槽外追加条目。
+全部自由文字合计不超过1800码点，建议每项简短。不要为了填充数量而重复或推测。
+输出前逐项自查：所有类别与问题固定槽齐全且没有额外槽、每项只含一个主张、文字长度、三个引用槽齐全、ID属于给定原文且不重复、null不是字符串、JSON完整。
+任意多槽、缺槽、超限、错误编号或坏JSON会整稿拒收；程序不会截短、修补或自动追加模型调用。'''
 
 
 def patent_source_hash(fulltext):
@@ -146,7 +156,12 @@ def generation_payload(body, snapshot):
 def selected_draft(payload, snapshot):
     """Expand validated model selections into server-copied canonical references."""
     try:
-        selected = PatentEvidenceSelection.model_validate(payload)
+        # A declared protocol selects its strict DTO; failures never fall back to legacy parsing.
+        if isinstance(payload, dict) and 'selection_format' in payload:
+            schema = FixedPatentEvidenceSelectionV2 if payload['selection_format'] == 'fixed-unit-selection/2.0' else FixedPatentEvidenceSelection
+            selected = schema.model_validate(payload).to_selection()
+        else:
+            selected = PatentEvidenceSelection.model_validate(payload)
     except ValidationError as error:
         raise schema_rejection(error) from None
     units = {unit['unit_id']: unit for unit in build_source_units(snapshot)}
@@ -212,7 +227,7 @@ async def call_model(body, snapshot, settings, transport):
     return draft, count, usage_values(envelope), response_model
 
 
-async def generate_patent_evidence(body, settings, transport=None, cnipa_transport=None):
+async def generate_patent_evidence(body, settings, transport=None, cnipa_transport=None, *, source_resolver=None):
     if not settings.configured:
         raise RetrievalError('not_configured', '请在本地配置DeepSeek密钥后重启服务，再生成专利证据卡。', 503)
     try:
@@ -220,7 +235,10 @@ async def generate_patent_evidence(body, settings, transport=None, cnipa_transpo
             # Never accept client-supplied source paragraphs or send extended input fields to CNIPA.
             source_body = PatentFulltextInput.model_validate(body.model_dump(include={
                 'query', 'field', 'page', 'position', 'publication_number'}))
-            snapshot = check_source(await fetch_patent_fulltext(source_body, transport=cnipa_transport), body)
+            resolved = (await source_resolver(source_body, expected_hash=body.expected_source_hash)
+                        if source_resolver is not None
+                        else await fetch_patent_fulltext(source_body, transport=cnipa_transport))
+            snapshot = check_source(resolved, body)
             source_hash = patent_source_hash(snapshot)
             if source_hash != body.expected_source_hash:
                 raise RetrievalError('evidence_source_changed', '专利正文已与当前页面快照不同，未调用模型。请重新读取正文后再生成。', 409)

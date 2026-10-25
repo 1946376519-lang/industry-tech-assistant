@@ -2,6 +2,10 @@
 
 整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
 
+### D056 工作台UI参考与实际实现 2026年10月25日
+
+只读调研Tabler、daisyUI、Flowbite、shadcn/ui与Ant Design的官方GitHub仓库及文档，核对核心代码MIT许可证与框架要求，区分官网付费设计资源。用户确认本项目独立原型后，以[Tabler官方工作台](https://github.com/tabler/tabler)及[示例布局](https://preview.tabler.io/)为信息布局参考。正式导航、CSS、SVG线条图标、只读概览投影与新模块图入口均由项目自编，没有复制Tabler组件代码或引入其依赖；不将布局参考写成第三方模型或代码集成。现有FastAPI/IndexedDB/原生ES Modules继续使用，本轮无新增模型、权重、论文算法或字体/CDN依赖。[本轮说明](workbench-ui-2026-10-25.md)。
+
 ### D054 报告技术内容与采用关系复核 2026年10月25日
 
 本次只重写报告并核对代码、现有研究工件和引用来源，采用关系保持原记录：BGE官方开源权重与Transformers配对推理适配，AnchorCite官方MIT词法代码用于独立研究工具，Sci2Pol与Ai2 ScholarQA分别提供产业转译和出处组织的方法参考；历史开发期的Kimi API承担独立模型辅助评议。新技术报告按这些实际角色展开模型、代码、方法和研究行动，项目书交接则只保留已完成成果及其故事和创新方法。没有新增提供方调用、权重或第三方安装。
@@ -191,3 +195,25 @@ D030复用现有自编预算客户端，调用[DeepSeek官方API](https://api-do
 2026-10-24，D039多份专利对照实现：新`multi-patent-source/state/view`及页面接线均为自编工程代码，复用已有证据/条件对照严格检查、原生Web Crypto SHA-256、structuredClone和DOM。按共同条件汇集现有采用结果，没有调用新的模型、CNIPA/OpenAlex接口或BGE推理，没有新增第三方包。Node原生测试及pytest/Playwright只运行合成/模拟材料；原模型用量字段保真另列，本次assembly_usage.api_calls=0。Sci2Pol仍仅方法参考，不能把此矩阵称其代码/模型迁移成果；BGE/FlagEmbedding/AnchorCite的原有采用范围不变。
 
 2026-10-24，D045产业简报：自编`industry-brief`纯函数/HTML模板、sandbox预览及状态接线，复用既有路线结果验证器。借鉴Sci2Pol读者导向与依据/启示分层思想，未集成其代码、权重、训练数据或评分器；模板整理新增模型调用0。另用已冻结CNIPA公开真实文字和构造汽车气动研发场景，按生产证据/条件/路线流程进行7次官方DeepSeek Flash调用，返回服务别名、底层修订未知；未微调。按[当日官方高峰价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)输入2/输出8元每百万估算0.174488元（非账单），3件材料生成3条单源路线，都有信息缺口；没有源站刷新、企业硬约束或跨专利组合验证。未新增BGE、AnchorCite、Kimi或ProofRAG调用，后者仍未集成。浏览器原生打印/Poppler/Python PDF工具仅用于本次样例QA，不是新增产品依赖。[真实记录与边界](../verification/industry-brief.md)。
+
+
+2026-10-25，D057独立界面预览：[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)，MIT。实际读取应用界面指南，并在独立原型复用assets/app.css、运行审读过的scripts/lib/app-draw.mjs和library/app.json生成framed-sheet设计表。自编五页交互、企业条件与原文联查、折叠列表及示例简报；保留中文系统字体，无远程字体。不是模型或组件框架安装，尚不改变正式产品采用表。本轮无模型或检索调用。源文件、许可和设计表见outputs/taste-ui-preview-2026-10-25；调用顺序、输入性质、检查及范围见开发日志D057。
+
+
+2026-10-25，D058独立界面模拟：[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)，MIT。按用户指定读取官方技能，实际运行其Python标准库BM25设计搜索和设计系统生成，复用4脚本及本地CSV获得SaaS浅色蓝色语义配色、Bento Box Grid和键盘焦点建议；产品五页HTML/CSS/JS与图标为自编。应用页覆盖了不适用的营销落地页结构；中文系统字体，无远程字体、Phosphor代码或框架迁移。原始源、许可、查询与设计表在outputs/uipro-preview-2026-10-25。属于待选的独立视觉原型，不增加正式产品依赖；本轮无模型API调用，D057 Taste已被用户否决。详见开发日志D058。
+
+
+2026-10-25，D059正式UI采用更新：用户已选定[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)方案，D056旧视觉发布撤回。官方MIT技能的本地BM25设计搜索/设计系统建议用于开发，实际产品uipro.css、壳层和导航为自编适配；不把预览app.js、合成材料、官方搜索脚本或数据当作产品运行依赖。独立简报只改CSS，业务正文/引用/协议不变；无新模型权重、微调、前端框架、外部字体/CDN或API调用。BGE/AnchorCite/Sci2Pol等既有采用范围不变，UI/UX设计检索不是本产品科研检索算法。当前版本化资源20261025-uipro，完整方法及验证见开发日志D059和交接v1.33。
+
+
+2026-10-25，D060检索可见性修复：继续采用[BAAI/bge-reranker-v2-m3官方权重](https://huggingface.co/BAAI/bge-reranker-v2-m3)及[FlagEmbedding官方项目](https://github.com/FlagOpen/FlagEmbedding)来源，Apache2固定revision与既有本地Transformers推理保持不变。实际使用其已下载权重对公开OpenAlex论文标题/摘要与需求作交叉编码；逐页调度、NDJSON预览、稳定全局名次、停止保存和分组入口均为自编工程代码。本轮没有引入新项目/依赖、训练或修改模型分值；真实案例与软件回归分别记录，生成式付费API调用0。详见开发日志D060及交接v1.34。
+
+
+2026-10-25，D061正式检索演示与召回输入修复：依据[OpenAlex官方搜索文档](https://help.openalex.org/api/searching/)核实裸词默认AND规则，实际读取返回200。自编检索词提示改为首次采用1—2核心技术概念，需求卡完整字段与原协议保留，不自动扩展/重搜。自编前端进一步区分来源零返回、有效零材料和低分分区；BGE失败通过已有NDJSON事件即时报告，刷新恢复复用终态状态。没有新第三方依赖、权重、训练或评分阈值改动。正式8000页面手动确认核心查询完成1404条公开OpenAlex记录获取及本地BGE处理，结果属于主题检索演示；未以新提示词调用生成模型，不能把软件检查当作LLM生成质量或产业效果。细节见开发日志D061。
+
+
+2026-10-25，D062操作演示：未采用新开源代码或模型。复用已保存CNIPA公开专利原文及2026-10-24真实模型结果恢复演示缓存，历史来源/文字/时间保持；本次用现有自编多专利模块本地组表，再使用正式DeepSeek Flash API生成2条新路线。总新增2次模型调用含1次格式拒收；2次官方复核超时发生于模型前。来源与方法采用范围不变，不能把本地组表称新模型推理或把历史结果称当前新生成。详见D062。
+
+2026-10-25，D063新检索闭环：继续从[CNIPA重点产业专利平台](https://chinaip.cnipa.gov.cn/chinaip/index.html)按本次实际查询取得两件公开中文权利要求及说明书，使用DeepSeek Flash API生成新证据卡、条件与路线。本轮官方正文短期route/hash缓存、固定条目与三引用槽DTO、严格程序复制、简报镜像均为自编代码，没有新增第三方项目、模型权重或微调。BGE仍使用既有BAAI官方固定权重及本地推理；AnchorCite中文基础适配和Sci2Pol面向读者组织信息的方法采用范围不变，不称本轮新调用其模型/代码。6次Flash含1次格式拒收，最终5次正常工作流接收；软件检查与原文出处自一致不替代解释及工程验证。完整步骤、来源时间、输入性质及限制见D063和[易读说明](fresh-patent-brief-2026-10-25.md)。
+
+2026-10-25，D066论文主动恢复：根据[OpenAlex官方认证](https://help.openalex.org/api/authentication/)、[错误响应](https://help.openalex.org/api/errors/)及D065实际响应适配额度/限流分类与恢复时间；共享等待、独立本地批次接口、主题默认状态、原因统计和新旧评分隔离为自编代码。继续实际复用[BAAI官方BGE权重](https://huggingface.co/BAAI/bge-reranker-v2-m3)及既有Transformers交叉编码，固定revision/FP16与原分值阈值不变，没有重训/新增项目。真实保存的公开OpenAlex候选用于本地恢复，不重新获取正文或冒称本次新来源；新增生成API调用0。AnchorCite和Sci2Pol既有采用角色不变。步骤、输入性质、版本、实际调用与局限见D066及[成员用法](paper-recovery-2026-10-25.md)。

@@ -5,6 +5,7 @@ export const STOP_REASONS = {
   repeated_page: '数据库返回重复页面', count_changed: '检索期间数据库报告数量发生变化', count_mismatch: '返回数量与数据库报告不一致',
   page_overlap: '分页出现重复来源 ID，无法确认取全',
   openalex_rate_limited: '文献库限流或额度暂不可用', openalex_timeout: '文献库请求超时',
+  openalex_budget_exhausted: '文献库预算已耗尽',
   openalex_network: '无法连接文献库', openalex_unavailable: '文献库暂不可用',
   openalex_invalid_response: '文献库返回格式异常', response_too_large: '文献库单页超过大小限制',
 };
@@ -12,9 +13,17 @@ export const stopText = code => STOP_REASONS[code] || '本次未完成，详情�
 
 export function createStreamState() { return {record: null, hasPage: false, done: false}; }
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const sourceError = error => Object.assign(new Error(error?.message || '检索未完成。'),
+  {code:error?.code,diagnostics:error?.diagnostics});
+function rankScoredPapers(record) {
+  const scored = record.papers.filter(paper => Number.isFinite(paper.raw_score))
+    .sort((a,b) => b.raw_score-a.raw_score || a.original_rank-b.original_rank);
+  scored.forEach((paper,index) => { paper.rerank_rank=index+1; });
+  return scored;
+}
 
 export function applyStreamEvent(state, event) {
-  if (event.type === 'error') throw new Error(event.error?.message || '检索未完成。');
+  if (event.type === 'error') throw sourceError(event.error);
   if (event.type === 'complete') {
     if (!Array.isArray(event.record?.papers)) throw new Error('检索记录格式异常。');
     state.record = event.record; state.done = true; return state;
@@ -59,6 +68,7 @@ export function applyStreamEvent(state, event) {
       const paper = byId.get(update.id);
       for (const key of fields) if (Object.hasOwn(update,key)) paper[key] = update[key];
     }
+    rankScoredPapers(record);
     record.rerank = event.rerank;
   } else throw new Error('检索事件格式异常。');
   record.coverage = event.coverage;
@@ -70,7 +80,12 @@ export function interruptedRecord(state, reason) {
   if (!state.hasPage || !state.record) return null;
   const record = structuredClone(state.record);
   const c = record.coverage;
-  const fetchingFinished = c.stage === 'scoring' || c.stage === 'done' || Boolean(c.stop_reason);
+  // Page-level scores may arrive before later database pages have been fetched.
+  // Prefer explicit acquisition state; old streams still carry a terminal stop reason.
+  const acquisitionStatus = record.source_acquisition?.status;
+  const fetchingFinished = acquisitionStatus
+    ? acquisitionStatus !== 'fetching'
+    : c.stage === 'done' || Boolean(c.stop_reason);
   if (!fetchingFinished) { c.status = 'partial'; c.stop_reason = reason; }
   else c.status = c.stop_reason === 'exhausted' ? 'complete' : 'partial';
   if (record.source_acquisition?.status==='fetching') {
@@ -81,17 +96,16 @@ export function interruptedRecord(state, reason) {
   }
   c.operation_stop_reason = reason; c.operation_complete = false; c.stage = 'done';
   c.finished_at = new Date().toISOString();
-  const scored = record.papers.filter(p => p.raw_score !== null && p.raw_score !== undefined)
-    .sort((a,b)=>b.raw_score-a.raw_score || a.original_rank-b.original_rank);
-  scored.forEach((paper,i)=>{paper.rerank_rank=i+1;});
-  for (const paper of record.papers) if (paper.abstract_status === 'available' && paper.raw_score === null) paper.unscored_reason = reason;
+  const scored = rankScoredPapers(record);
+  const scoringError = record.rerank?.error;
+  for (const paper of record.papers) if (paper.abstract_status === 'available' && paper.raw_score === null) paper.unscored_reason = scoringError?.code || reason;
   c.fetched_count = record.upstream_count;
   c.valid_count = record.papers.length; c.scored_count = scored.length;
   c.eligible_count = record.papers.filter(p=>p.abstract_status==='available').length;
   c.unscored_count = record.papers.length-scored.length;
   c.remaining_reported = c.page_overlap_count ? null : Math.max(0,(c.reported_total_max ?? record.reported_total ?? 0)-record.upstream_count);
   if (c.scored_count < c.eligible_count) record.rerank = {...record.rerank,
-    status:scored.length?'partial':'failed', error:{code:reason,message:`${stopText(reason)}，已获取记录和评分保留。`}};
+    status:scored.length?'partial':'failed', error:scoringError || {code:reason,message:`${stopText(reason)}，已获取记录和评分保留。`}};
   return record;
 }
 
@@ -99,7 +113,7 @@ export async function readSearchResponse(response, onEvent) {
   if (!response.ok || !response.headers.get('content-type')?.includes('application/x-ndjson')) {
     let record;
     try { record = await response.json(); } catch { throw new Error('本地服务返回了无法读取的结果。'); }
-    if (!response.ok) throw new Error(record.error?.message || '检索失败。');
+    if (!response.ok) throw sourceError(record.error);
     onEvent({type:'complete',record}); return record;
   }
   const reader = response.body.getReader();
@@ -108,7 +122,7 @@ export async function readSearchResponse(response, onEvent) {
   const consume = line => {
     let event;
     try { event = JSON.parse(line); } catch { throw new Error('检索连接中断或事件格式异常。'); }
-    if (event.type === 'error') throw new Error(event.error?.message || '检索未完成。');
+    if (event.type === 'error') throw sourceError(event.error);
     onEvent(event);
     return event.type === 'complete' ? event.record : null;
   };

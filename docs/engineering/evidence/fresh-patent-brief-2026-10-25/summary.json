@@ -1,0 +1,1376 @@
+{
+  "work_unit": "D063",
+  "date": "2026-10-25",
+  "project_name": "新检索验收｜汽车下压力技术简报",
+  "kind": "new_official_search_and_current_generation_not_historical_import",
+  "search": {
+    "title_query": "下压力",
+    "abstract_query": "增大下压力",
+    "ranking_query": "汽车空气动力学下压力",
+    "received_candidates": 20,
+    "recommended": 4,
+    "supplementary": 1,
+    "below_threshold": 15,
+    "unscored": 0,
+    "pagination_responses": 2,
+    "coverage": "only_requested_first_pages"
+  },
+  "patents": [
+    {
+      "publication_number": "CN110435778A",
+      "score": 0.7419,
+      "retrieved_at": "2026-10-25T09:21:58.521757+00:00",
+      "evidence_generated_at": "2026-10-25T09:22:24.983724Z",
+      "comparison_generated_at": "2026-10-25T09:23:03.732528Z"
+    },
+    {
+      "publication_number": "CN121849250A",
+      "score": 0.6932,
+      "retrieved_at": "2026-10-25T09:23:30.617487+00:00",
+      "evidence_generated_at": "2026-10-25T09:23:52.348105Z",
+      "comparison_generated_at": "2026-10-25T09:24:23.118243Z"
+    }
+  ],
+  "common_conditions": [
+    {
+      "text": "增大汽车下压力",
+      "requirement": "preference"
+    },
+    {
+      "text": "防止汽车打滑",
+      "requirement": "preference"
+    },
+    {
+      "text": "地面湿度过大时的汽车行驶",
+      "requirement": "context"
+    },
+    {
+      "text": "不降低车辆重量",
+      "requirement": "mandatory"
+    }
+  ],
+  "outputs": {
+    "evidence_cards": 2,
+    "condition_comparisons": 2,
+    "matrix_ready_columns": 2,
+    "adopted_routes": 2,
+    "routes_generated_at": "2026-10-25T09:25:48.394917Z",
+    "brief_generated_at": "2026-10-25T09:27:09.041Z",
+    "adopted_reference_units": 18
+  },
+  "paid_calls": {
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "provider_response_model": "deepseek-flash",
+    "before": 12,
+    "after": 18,
+    "total": 6,
+    "initial_v1_card_rejected": 1,
+    "final_v2_pipeline_accepted": 5,
+    "automatic_retries": 0,
+    "estimated_cny": 0.119598,
+    "final_v2_estimated_cny": 0.095248,
+    "pricing_basis": {
+      "input_microcny_per_token": 2,
+      "output_microcny_per_token": 8,
+      "checked_on": "2026-10-25",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "basis": "conservative_upper_estimate_not_invoice"
+    },
+    "request_elapsed_ms": 21471,
+    "prompt_tokens": 47043,
+    "completion_tokens": 3189,
+    "records": [
+      {
+        "request_id": "5b853aba51804aa19972a53ae92ceb84",
+        "day": "2026-10-25",
+        "body_sha256": "6be063d654f244d33a786426aa5a12a9a6316b28360da3a2e70acfd39db2b638",
+        "request_bytes": 38357,
+        "reserved_microcny": 111530,
+        "charge_microcny": 24350,
+        "created_at": "2026-10-25T17:13:55.159695+08:00",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 568,
+          "prompt_tokens": 9903,
+          "total_tokens": 10471
+        },
+        "http_status": 200,
+        "elapsed_ms": 2837
+      },
+      {
+        "request_id": "abbd3b3a0292490aaa7e838f6d126d89",
+        "day": "2026-10-25",
+        "body_sha256": "ee88f3583bac58a1b8f08ea2c9377ab0126f1569062687f27a2cf20d9f45c4eb",
+        "request_bytes": 39091,
+        "reserved_microcny": 112998,
+        "charge_microcny": 24100,
+        "created_at": "2026-10-25T17:22:21.69955+08:00",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 491,
+          "prompt_tokens": 10086,
+          "total_tokens": 10577
+        },
+        "http_status": 200,
+        "elapsed_ms": 3275
+      },
+      {
+        "request_id": "897db7b469fd4521897a1fbc9264807c",
+        "day": "2026-10-25",
+        "body_sha256": "1253592c62898f6b11293759d5a390da4721de0860735ff5fbb2c98612e57755",
+        "request_bytes": 38058,
+        "reserved_microcny": 110932,
+        "charge_microcny": 21992,
+        "created_at": "2026-10-25T17:23:01.129451+08:00",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 294,
+          "prompt_tokens": 9820,
+          "total_tokens": 10114
+        },
+        "http_status": 200,
+        "elapsed_ms": 2597
+      },
+      {
+        "request_id": "2ed7d7b373504a2893afd1e8628b55d0",
+        "day": "2026-10-25",
+        "body_sha256": "bc47e779a444c5bbc986d6a7698aa1ca578e79a63de759d2dcc09457d75a3cf4",
+        "request_bytes": 25523,
+        "reserved_microcny": 85862,
+        "charge_microcny": 16674,
+        "created_at": "2026-10-25T17:23:49.890061+08:00",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 448,
+          "prompt_tokens": 6545,
+          "total_tokens": 6993
+        },
+        "http_status": 200,
+        "elapsed_ms": 2449
+      },
+      {
+        "request_id": "08ddf42ac98b438e99d06f6a6f8b5882",
+        "day": "2026-10-25",
+        "body_sha256": "51a36c164cca898edca7d6b2332293a208a5ae3938f663e59f48ccccadc9d51d",
+        "request_bytes": 24490,
+        "reserved_microcny": 83796,
+        "charge_microcny": 14926,
+        "created_at": "2026-10-25T17:24:20.571517+08:00",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 296,
+          "prompt_tokens": 6279,
+          "total_tokens": 6575
+        },
+        "http_status": 200,
+        "elapsed_ms": 2542
+      },
+      {
+        "request_id": "4c6d822bb3e34b2e8367a5c77961bd44",
+        "day": "2026-10-25",
+        "body_sha256": "9736ebac7d16e2348b5284ddc650439bdd6913fcd177341c6ccf6b31390740a8",
+        "request_bytes": 17737,
+        "reserved_microcny": 70290,
+        "charge_microcny": 17556,
+        "created_at": "2026-10-25T17:25:40.615694+08:00",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 1092,
+          "prompt_tokens": 4410,
+          "total_tokens": 5502
+        },
+        "http_status": 200,
+        "elapsed_ms": 7771
+      }
+    ]
+  },
+  "official_source_reads": {
+    "final_process": {
+      "official_reads_started": 2,
+      "official_reads_succeeded": 2,
+      "official_reads_failed": 0,
+      "cache_hits": 4,
+      "cache_misses": 0,
+      "refresh_requests": 2,
+      "cache_invalidations": 0,
+      "cache_expirations": 0,
+      "cache_evictions": 0,
+      "cache_skipped_oversized": 0,
+      "cache_skipped_unavailable": 0,
+      "singleflight_joins": 0,
+      "busy_rejections": 0,
+      "waiter_cancellations": 0,
+      "fetch_cancellations": 0
+    },
+    "earlier_before_wire_v2_restart": {
+      "official_reads_succeeded": 1,
+      "cache_hits": 1,
+      "official_reads_failed": 0
+    },
+    "count_unit": "logical_official_fulltext_reads",
+    "initial_live_source_time": "2026-10-25T09:13:09.848353+00:00"
+  },
+  "checks": {
+    "python": {
+      "passed": 1347,
+      "skipped": 1,
+      "elapsed_seconds": 196.11
+    },
+    "node": {
+      "passed": 227,
+      "elapsed_ms": 1285.9334
+    },
+    "browser_save_reload_restored": true,
+    "same_srcdoc_and_sandbox": true,
+    "first_citation_clicked_and_original_expanded": true,
+    "all_exported_anchor_targets_exist": true,
+    "duplicate_html_ids": 0,
+    "brief_matches_original_ui_source_bytes": true
+  },
+  "reading_issues": [
+    "CN121849250A comparison labels absence of weight-reduction discussion as consistent; absence alone is not positive support. Original retained and human review note copied into brief.",
+    "Non-reduction of weight must not be silently narrowed to unchanged weight; allowance for added weight needs confirmation.",
+    "Two separately sourced candidate routes are not an experimentally validated combined solution; wet-road effects and control conditions remain to be tested."
+  ],
+  "scope": "Only this new two-patent flow; no expert gold-standard scoring or industrial effect claim.",
+  "brief_sha256": "df3acc959ed088fd450f1ca93a4c6ca95cc180e5881a0a0c9639672c659a3cfc",
+  "bundle": {
+    "verified_at": "2026-10-25T09:22:07.526968+00:00",
+    "schema_version": "source-bundle-source-comparison/1.0",
+    "archive": "source-bundle-reviewed.zip",
+    "archive_bytes": 292980,
+    "archive_sha256": "2c4f50c4c482eb40660e2c1088632604b5d63f0c96c5a0d6df8f8980da2d2526",
+    "source_file_count": 91,
+    "archive_entry_count": 92,
+    "manifest_count": 1,
+    "all_files_match_current_source": true,
+    "required_current_files_present": true,
+    "cache_module_included": true,
+    "relative_js_import_count": 89,
+    "js_module_count": 37,
+    "relative_js_import_closure_complete": true,
+    "entry_assets_complete": true,
+    "withdrawn_workbench_css_excluded": true,
+    "forbidden_path_count": 0,
+    "credential_pattern_hit_count": 0,
+    "environment_examples_only": true,
+    "environment_example_files": [
+      "deploy/examples/app.env.example",
+      "deploy/examples/auth.env.example",
+      "deploy/examples/compose.env.example"
+    ],
+    "limitations": "Source-only package verification. No container build, deployed environment or public accessibility was exercised.",
+    "external_requests": 0,
+    "model_requests": 0,
+    "service_operations": 0,
+    "files": [
+      {
+        "path": "app/__init__.py",
+        "bytes": 51,
+        "sha256": "f6f8ef423fcf1c46f7cc369be7f63bdede3f6501cc70a5cc22ce2f6873ffb716",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/anchorcite_adapter.py",
+        "bytes": 11305,
+        "sha256": "5bc9f54b75bb5755173d76335dd47d0f7cab7070503e929b5416796d6ace07fb",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/candidate_routes.py",
+        "bytes": 16587,
+        "sha256": "b4bfcacc6a2bda424e4501a7c56b4aa314f5bd0457fba511f7fa315af1d8777c",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/candidate_routes_models.py",
+        "bytes": 4348,
+        "sha256": "a75d1bb1f0801e26689a48e4eb43897e672ff956d3a36a6ebbef8e9b296f3d3f",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/cnipa.py",
+        "bytes": 15711,
+        "sha256": "2b8f4604bae7aa976acb291ba9bf59a715b45dd321f7a37d01cb4f1957a05533",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/config.py",
+        "bytes": 1950,
+        "sha256": "a700da6152bd77d090fc58cc6e5ed4685be133990b0fd45136a5d3660e12f83f",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/deepseek.py",
+        "bytes": 3120,
+        "sha256": "f640182de4e5d3fe82242b1e34e4c849a293373a5af99cfc71635b2db42360ed",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/evidence_units.py",
+        "bytes": 1059,
+        "sha256": "8ca4495303f87077a89aa3202980f7a702a18fd28e524cc60ca70a861baa118a",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/main.py",
+        "bytes": 9994,
+        "sha256": "d6e29d1901f241838fc9c6ce42dbb030e5d357301e446d539b1c7e7ecb20130c",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/model_rejections.py",
+        "bytes": 7249,
+        "sha256": "13267ba6ec285977ae73c4a2f21096035eaecd5494b1c3151a1aeced14345f4f",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/models.py",
+        "bytes": 1462,
+        "sha256": "8689ec1114e6efc49ac22bbb257137c6ca090ea7a9117dfe71ac4f6a23621c38",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/openalex.py",
+        "bytes": 7673,
+        "sha256": "dd2cde1571bd1d89080cfa8de369f76238de9741f37d68c00a82405bf53d52f7",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/paper_models.py",
+        "bytes": 2000,
+        "sha256": "26202d41ae59fa89110141d8c85fe07f9bc0fa4f4b70449840d54036c3ebf606",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/paper_workflow.py",
+        "bytes": 12684,
+        "sha256": "bb2b9c3f50ed6274dcc364d1e5a95daa5737f9cb9801ea0bd7c1da2b549627fe",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_comparison.py",
+        "bytes": 13863,
+        "sha256": "73e95e908bb76f923f57ea946b0b16f787ebc33763007487dea23ec134290170",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_comparison_models.py",
+        "bytes": 3813,
+        "sha256": "88788ccf561a1aad5dbfcf3e5ed465dedc4b199fbfd918b019a51b317e638ecc",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_evidence.py",
+        "bytes": 17917,
+        "sha256": "b62569d8c3e90e1956756db5ffd508017067817314646407cb4491896aefa94f",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_evidence_models.py",
+        "bytes": 10548,
+        "sha256": "d9f94f9858a01d229571950e2abcc9634321871d19a5b5815f2eee501a901e28",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_intelligence.py",
+        "bytes": 6043,
+        "sha256": "4af971c7fce4053f99fb9f28d4128feb882f7ba1126fdfd42da4a157afff1648",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_intelligence_models.py",
+        "bytes": 2396,
+        "sha256": "a25f0cd9016f258273757b4daaa401335c8d9b7e9bf9fc1a0dd71e3e8501b03e",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_models.py",
+        "bytes": 1128,
+        "sha256": "96d05f164bc020fec450c41efcc4138362fc96596391e2dbba7d68ef79ee3202",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/patent_source_cache.py",
+        "bytes": 11809,
+        "sha256": "d5d8583e9e7415d921330347851632c8cfb570725b9804497127a805b3d82fec",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/prompts.py",
+        "bytes": 1537,
+        "sha256": "9914f3df96228b62b8378faba9d5ca5aaf5da1aa06eb305065b29f36cd466c89",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/retrieval.py",
+        "bytes": 8342,
+        "sha256": "825cda8580ef37f39868244ab89c069a647a26c4ccb4714f0fb9a5e638b9c8f5",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/runtime_model_protection.py",
+        "bytes": 21576,
+        "sha256": "d96a2236d26b4827fb5d8ae6263dc8a3d2f2426fc125f75e5673c230a57edda0",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/search_plans.py",
+        "bytes": 4194,
+        "sha256": "f23238d6c2c5dba1149880e16ab95162de6b2f4cd8ceb01a23ad3aa7c8954e01",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/app.mjs",
+        "bytes": 13521,
+        "sha256": "825ea91f93df94fcf20fe96ee176967556061081f3372b7043ba2f702ff0bf69",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/brief-reading-aids-view.mjs",
+        "bytes": 3713,
+        "sha256": "05f5a227bc3033891458a2e53e292bad35b49d2a24b1dabf1850a43a186863ea",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/brief-reading-aids.mjs",
+        "bytes": 8490,
+        "sha256": "481ea30e722b5bba6f2facead2f44067f7a676ecd85d6115550dade2bed42ae4",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/candidate-routes-state.mjs",
+        "bytes": 15274,
+        "sha256": "ce31e99429b216d728af93bc9d2e0f088be9dc2bc62c3a9ba1093ffe4a817e3d",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/candidate-routes.mjs",
+        "bytes": 10953,
+        "sha256": "4ba9484040bed70456f486daf9c553c92fcc5644f8d914cd538ecb5c1433a3bb",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/card-state.mjs",
+        "bytes": 2535,
+        "sha256": "d845cfab33efcf3f8d3c6f27e11bf13e813ad1235fd949e7ae2e94d4f28b04d9",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/evidence-units.mjs",
+        "bytes": 1056,
+        "sha256": "a5392fa50c6666f6008e04faa8b556fb7bd6aeb36c08946a87a58136a3340e8f",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/index.html",
+        "bytes": 33450,
+        "sha256": "17378b0a874fdf45b37d6fa9a25d59023fce21894490034f2d591c8e22df2873",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/industry-brief-panel.mjs",
+        "bytes": 2829,
+        "sha256": "a5801d78e697210645e97acbef0eef242f5e695ce6559f4774ebdb14b8581c65",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/industry-brief.mjs",
+        "bytes": 12589,
+        "sha256": "697bd03746bccf50333de80da4872922893b836e810ac4557b4dafd680a5fae5",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/multi-patent-source.mjs",
+        "bytes": 2748,
+        "sha256": "c35c6586e64071d568a0ae4d42a18b7bd7d71184a6c5afd9dc9e1d9675e30d83",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/multi-patent-state.mjs",
+        "bytes": 12023,
+        "sha256": "0ef16c654f87647412c1c677b4c50986ece6e2eaff017bf5ff2d905cbdfe635d",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/multi-patent.mjs",
+        "bytes": 9678,
+        "sha256": "88242bd6660a80971aeb9ced6fa133a2cef8026a258dcad3b6b2741c6548054e",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patent-comparison-state.mjs",
+        "bytes": 25048,
+        "sha256": "ca183423697e06bb727aa84c36dda36bbabe9e1548eab7f6d0fab6ed777bbe18",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patent-comparison.mjs",
+        "bytes": 9918,
+        "sha256": "f6141c9c5b5bcea617ee2cd85d2e177eb9f6bcad420b391034c49268ddbe153f",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patent-evidence-state.mjs",
+        "bytes": 15293,
+        "sha256": "3f7b43a402f29e7075c901651b2db1541ce9f164ca070d6e786dbe0d106feff1",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patent-evidence.mjs",
+        "bytes": 8916,
+        "sha256": "152fa1a1e6e097bcb85523d23d11506591422ba2eb614b93786dd2a9ab21a004",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patent-smart-state.mjs",
+        "bytes": 16907,
+        "sha256": "f3e209f3aeae270aef7cc5ec23dad203f24da1747e907da79df394ffc773cc9d",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patent-smart.mjs",
+        "bytes": 37415,
+        "sha256": "9d5ebcecbdf4b5432b0a5e03f2c3d91f1f31f834e85790b7dc894312c0ff46c8",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patent-state.mjs",
+        "bytes": 13655,
+        "sha256": "eb3172d9407a93efb3da2e86967cf494329b2778efbbb5fdf53a98474231dbb5",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/patents.mjs",
+        "bytes": 16572,
+        "sha256": "1c5d02f849182c62b2c25ff2c627dbf10f0e3daa23a7a39299428e960467ab22",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/project-cache-validation.mjs",
+        "bytes": 9968,
+        "sha256": "82b7d47930a7c1b3c5e360f85d7c514714aa471b6d97d39cbba98e5bbd5323b3",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/project-registry.mjs",
+        "bytes": 5564,
+        "sha256": "2ca34adb1341cf3c06c90b75436073e3b602ac95e957e27d1bf7ac372443a085",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/project-sources.mjs",
+        "bytes": 971,
+        "sha256": "22340c9c51e77f336bfdddf44bf489e1f406fff6b31f8ddeb282f1dacc16d6fe",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/project-state.mjs",
+        "bytes": 7047,
+        "sha256": "0aebd38f99227967350aa4c0ad2c146961344e083c640fed6509ddc1a962694d",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/project-storage.mjs",
+        "bytes": 11626,
+        "sha256": "f56e718302a88acfbeb2913b2d40f1b69a96596380f952b0bc304581fa7c79e6",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/project-validation.mjs",
+        "bytes": 2566,
+        "sha256": "7ec8c7caf5bb41bb40deec1a76cb2efea7841a2ba39d0e35aafefb367ec0c1d9",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/project.css",
+        "bytes": 962,
+        "sha256": "498f2b39bbffeae39ad7eaeddbadd494001fa2cdaffd4bcebe6fac093d83fdd6",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/result-disclosure.mjs",
+        "bytes": 1540,
+        "sha256": "960c0adb451de9deb1bad926d24219d22c955d52134f2ff82c1045bebb281565",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/retrieval-state.mjs",
+        "bytes": 4906,
+        "sha256": "c4a77abbb3d86edb60b0290800802f87bfdeea3eb6573525e8a6df349c4415e2",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/retrieval-stream.mjs",
+        "bytes": 8406,
+        "sha256": "5fdf439a873a049790e57f564ef9a7379a1ca8ecf6544ea1860ab9febd2bdc67",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/retrieval.mjs",
+        "bytes": 30796,
+        "sha256": "d42bf6a509e4ea8787172828c93ef51dd397024f2c4c8422f34abfda419d8fbb",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/runtime-status.mjs",
+        "bytes": 1696,
+        "sha256": "e7b14a564f7eb0fb9ec00796d76d108570b4615cdd7ad905be8143d389bc276e",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/styles.css",
+        "bytes": 24051,
+        "sha256": "58e747cadbbf93b5f9b5c50e3e4b8959d075703bd5150e2b46681f513bf49995",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/technical-brief.mjs",
+        "bytes": 16992,
+        "sha256": "3675e650a9367ad8e94e7e56abe626d77317d88c0504b041c9cf3f23d7aa6de0",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/technical-quality.mjs",
+        "bytes": 5345,
+        "sha256": "ddfab52a3d7f33bcce8cc78a237daca870a07401412521c4afa7118e0431acbc",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/technical-workspace-state.mjs",
+        "bytes": 20854,
+        "sha256": "2923f3c9e65cbc788fc5446b269fc16052477007c874013169a7dcf427966bcc",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/technical-workspace.css",
+        "bytes": 2335,
+        "sha256": "d175b6cc3492d2e11d06ed3a63283b35c2b9230f63719afef90ff2c0a5264aa8",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/technical-workspace.mjs",
+        "bytes": 30361,
+        "sha256": "a319c70f41f5e8d8392a6e84df11f461cab6d59525475451ceed85e82db35d7d",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/uipro.css",
+        "bytes": 75587,
+        "sha256": "a3bbfbb145e148ba18fcc5cd4e4cb82e5d00a65681f15ca3476143dc2dc13d31",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/workbench-summary.mjs",
+        "bytes": 3669,
+        "sha256": "267140d96e79a6a20d84ee8e3806f542acd6ecf9c70c71d23e9d026e0c51368f",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/static/workbench.mjs",
+        "bytes": 9775,
+        "sha256": "aaf8cfcc417a1d15118b674b0b1ede2fd2096a4a5eb1dadd97e3102eaf05356e",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/technical_analysis.py",
+        "bytes": 15713,
+        "sha256": "601b2e5a76e005f6a91a6528dc256ada2cd4e73a372d3061e8f0ed9020943172",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/technical_routes.py",
+        "bytes": 13065,
+        "sha256": "a6de33c559fbb3c0872b94b7d2d1a3f91173af048f17630b8ff5b124c1329910",
+        "matches_current_source": true
+      },
+      {
+        "path": "app/technical_sources.py",
+        "bytes": 2584,
+        "sha256": "b17a5d4da440a1c29dd06e3daee306d6d24b76639139d0bc9d1957bca8269c4b",
+        "matches_current_source": true
+      },
+      {
+        "path": "bge_service/__init__.py",
+        "bytes": 55,
+        "sha256": "75ff53f11448c48b9b38ce8124e38c39a7fab02f749bb4b81342a3aae2ea536d",
+        "matches_current_source": true
+      },
+      {
+        "path": "bge_service/engine.py",
+        "bytes": 7243,
+        "sha256": "89988ec077c2829e249357719587eba39288e13b93c073bbff7c2a13b24b960f",
+        "matches_current_source": true
+      },
+      {
+        "path": "bge_service/main.py",
+        "bytes": 10953,
+        "sha256": "3cde38fedafe2486d35b63e1597d614b145d501c0a6663e2d59062140fe6d5e5",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/Caddyfile",
+        "bytes": 847,
+        "sha256": "d9b71492adf9d35368f032c42b4282c8b3dd774ebc164af321fd46e1616fbb77",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/Dockerfile.app",
+        "bytes": 410,
+        "sha256": "c09c2314c71c3ed468ef58eb3dd5b9040d67eb41012352e230735a7dcdf39cfe",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/Dockerfile.app.dockerignore",
+        "bytes": 351,
+        "sha256": "549ea8aeb3ac4119eb3634e87123e5e032f608228e9c8b573d02697f7832e569",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/Dockerfile.bge",
+        "bytes": 568,
+        "sha256": "a25e9ffcc216fe69bac3fcc92dc8b287229de2b8f8c76b3e3006db942448ff1f",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/Dockerfile.bge.dockerignore",
+        "bytes": 183,
+        "sha256": "7052c624f2ee7e9c9db44a8ee8fea8a1771d95533002b32eadf79084ab361c19",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/PLAN.md",
+        "bytes": 2995,
+        "sha256": "8f7eac4fa2664eae813b8579724a8643100667ca8348732300ba3816af284aca",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/README.md",
+        "bytes": 12411,
+        "sha256": "8766b3f97247a51bca80332233a4055375d78ddd45850c6b646842991ff0bdfe",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/check_config.py",
+        "bytes": 3352,
+        "sha256": "6d9dd69c74c25173db42bae02bba2113dd8ccfd0dbcb39388677de476236dfaa",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/compose.yaml",
+        "bytes": 4903,
+        "sha256": "600a21cd04b7641d85940de081e68a682e5ff864d9f1de953f1847c8644c738e",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/examples/app.env.example",
+        "bytes": 172,
+        "sha256": "1a69a52a4184fde85263080b59dfcfb91748e68e654db1e41af41fdaa8482b40",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/examples/auth.env.example",
+        "bytes": 373,
+        "sha256": "1e366bb9450d37d4b11ecfa19dddc8a5b50df6df68b5cc0ff2e3e66da95bd173",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/examples/compose.env.example",
+        "bytes": 223,
+        "sha256": "3d1111a8f4aff781a0edee3d3f537508e56b73782e542ce7e289d1f8e198b4a4",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/package.py",
+        "bytes": 7103,
+        "sha256": "5eea9e359592a6e9efdb1370b6524d171eeaa73fe72ca5cc2bd7bcc0844ab262",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/requirements-app.lock",
+        "bytes": 251,
+        "sha256": "46ceec5bff5b5ce14385ef6cabfd3434f4dbe4223f03072a313502490128f081",
+        "matches_current_source": true
+      },
+      {
+        "path": "deploy/requirements-bge.lock",
+        "bytes": 218,
+        "sha256": "341935b6eb4885e2c93185ce647cd6a8ff5df5ec803d02c2b0200f24a5180e69",
+        "matches_current_source": true
+      },
+      {
+        "path": "requirements-reranker.txt",
+        "bytes": 439,
+        "sha256": "fddb4d27a1e955ff21e63cc4c301fb9d9d9c11f106a926db6e46329cf1a2bc9f",
+        "matches_current_source": true
+      },
+      {
+        "path": "requirements.txt",
+        "bytes": 88,
+        "sha256": "ee3cb8a86b69bab7faf90c4e20ae6f4217a2b3c5408763e6c8ac5c31a70b33ea",
+        "matches_current_source": true
+      }
+    ],
+    "relative_js_imports": [
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./card-state.mjs",
+        "target": "app/static/card-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./retrieval.mjs",
+        "target": "app/static/retrieval.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./patents.mjs",
+        "target": "app/static/patents.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./patent-smart.mjs",
+        "target": "app/static/patent-smart.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./technical-workspace.mjs",
+        "target": "app/static/technical-workspace.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./project-storage.mjs",
+        "target": "app/static/project-storage.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./project-validation.mjs",
+        "target": "app/static/project-validation.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./runtime-status.mjs",
+        "target": "app/static/runtime-status.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./workbench.mjs",
+        "target": "app/static/workbench.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/app.mjs",
+        "specifier": "./workbench-summary.mjs",
+        "target": "app/static/workbench-summary.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/brief-reading-aids.mjs",
+        "specifier": "./evidence-units.mjs",
+        "target": "app/static/evidence-units.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/brief-reading-aids.mjs",
+        "specifier": "./multi-patent-state.mjs",
+        "target": "app/static/multi-patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/candidate-routes-state.mjs",
+        "specifier": "./multi-patent-state.mjs",
+        "target": "app/static/multi-patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/candidate-routes-state.mjs",
+        "specifier": "./multi-patent-source.mjs",
+        "target": "app/static/multi-patent-source.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/candidate-routes-state.mjs",
+        "specifier": "./evidence-units.mjs",
+        "target": "app/static/evidence-units.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/candidate-routes.mjs",
+        "specifier": "./candidate-routes-state.mjs",
+        "target": "app/static/candidate-routes-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/candidate-routes.mjs",
+        "specifier": "./patent-evidence.mjs",
+        "target": "app/static/patent-evidence.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/candidate-routes.mjs",
+        "specifier": "./evidence-units.mjs",
+        "target": "app/static/evidence-units.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/candidate-routes.mjs",
+        "specifier": "./multi-patent-state.mjs",
+        "target": "app/static/multi-patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/industry-brief-panel.mjs",
+        "specifier": "./industry-brief.mjs",
+        "target": "app/static/industry-brief.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/industry-brief.mjs",
+        "specifier": "./candidate-routes-state.mjs",
+        "target": "app/static/candidate-routes-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/industry-brief.mjs",
+        "specifier": "./brief-reading-aids.mjs",
+        "target": "app/static/brief-reading-aids.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/industry-brief.mjs",
+        "specifier": "./brief-reading-aids-view.mjs",
+        "target": "app/static/brief-reading-aids-view.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent-source.mjs",
+        "specifier": "./patent-evidence-state.mjs",
+        "target": "app/static/patent-evidence-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent-source.mjs",
+        "specifier": "./patent-comparison-state.mjs",
+        "target": "app/static/patent-comparison-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent-state.mjs",
+        "specifier": "./patent-evidence-state.mjs",
+        "target": "app/static/patent-evidence-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent-state.mjs",
+        "specifier": "./patent-comparison-state.mjs",
+        "target": "app/static/patent-comparison-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent-state.mjs",
+        "specifier": "./patent-smart-state.mjs",
+        "target": "app/static/patent-smart-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent-state.mjs",
+        "specifier": "./multi-patent-source.mjs",
+        "target": "app/static/multi-patent-source.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent.mjs",
+        "specifier": "./multi-patent-state.mjs",
+        "target": "app/static/multi-patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/multi-patent.mjs",
+        "specifier": "./patent-evidence.mjs",
+        "target": "app/static/patent-evidence.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-comparison-state.mjs",
+        "specifier": "./patent-state.mjs",
+        "target": "app/static/patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-comparison-state.mjs",
+        "specifier": "./patent-evidence-state.mjs",
+        "target": "app/static/patent-evidence-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-comparison-state.mjs",
+        "specifier": "./evidence-units.mjs",
+        "target": "app/static/evidence-units.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-comparison.mjs",
+        "specifier": "./patent-comparison-state.mjs",
+        "target": "app/static/patent-comparison-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-comparison.mjs",
+        "specifier": "./patent-evidence.mjs",
+        "target": "app/static/patent-evidence.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-evidence-state.mjs",
+        "specifier": "./patent-state.mjs",
+        "target": "app/static/patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-evidence-state.mjs",
+        "specifier": "./evidence-units.mjs",
+        "target": "app/static/evidence-units.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-evidence.mjs",
+        "specifier": "./patent-evidence-state.mjs",
+        "target": "app/static/patent-evidence-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart-state.mjs",
+        "specifier": "./patent-evidence-state.mjs",
+        "target": "app/static/patent-evidence-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart-state.mjs",
+        "specifier": "./retrieval-state.mjs",
+        "target": "app/static/retrieval-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart-state.mjs",
+        "specifier": "./patent-state.mjs",
+        "target": "app/static/patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./patent-smart-state.mjs",
+        "target": "app/static/patent-smart-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./patent-state.mjs",
+        "target": "app/static/patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./patent-evidence-state.mjs",
+        "target": "app/static/patent-evidence-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./patent-evidence.mjs",
+        "target": "app/static/patent-evidence.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./patent-comparison-state.mjs",
+        "target": "app/static/patent-comparison-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./patent-comparison.mjs",
+        "target": "app/static/patent-comparison.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./multi-patent-state.mjs",
+        "target": "app/static/multi-patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./multi-patent.mjs",
+        "target": "app/static/multi-patent.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./candidate-routes-state.mjs",
+        "target": "app/static/candidate-routes-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./candidate-routes.mjs",
+        "target": "app/static/candidate-routes.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./industry-brief.mjs",
+        "target": "app/static/industry-brief.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./industry-brief-panel.mjs",
+        "target": "app/static/industry-brief-panel.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./result-disclosure.mjs",
+        "target": "app/static/result-disclosure.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./project-validation.mjs",
+        "target": "app/static/project-validation.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./project-sources.mjs",
+        "target": "app/static/project-sources.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./candidate-routes-state.mjs",
+        "target": "app/static/candidate-routes-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patent-smart.mjs",
+        "specifier": "./project-cache-validation.mjs",
+        "target": "app/static/project-cache-validation.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patents.mjs",
+        "specifier": "./patent-state.mjs",
+        "target": "app/static/patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patents.mjs",
+        "specifier": "./result-disclosure.mjs",
+        "target": "app/static/result-disclosure.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patents.mjs",
+        "specifier": "./project-validation.mjs",
+        "target": "app/static/project-validation.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patents.mjs",
+        "specifier": "./project-sources.mjs",
+        "target": "app/static/project-sources.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/patents.mjs",
+        "specifier": "./project-cache-validation.mjs",
+        "target": "app/static/project-cache-validation.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./patent-evidence-state.mjs",
+        "target": "app/static/patent-evidence-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./patent-comparison-state.mjs",
+        "target": "app/static/patent-comparison-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./multi-patent-source.mjs",
+        "target": "app/static/multi-patent-source.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./candidate-routes-state.mjs",
+        "target": "app/static/candidate-routes-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./multi-patent-state.mjs",
+        "target": "app/static/multi-patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./industry-brief.mjs",
+        "target": "app/static/industry-brief.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./brief-reading-aids.mjs",
+        "target": "app/static/brief-reading-aids.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./patent-state.mjs",
+        "target": "app/static/patent-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-cache-validation.mjs",
+        "specifier": "./evidence-units.mjs",
+        "target": "app/static/evidence-units.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-storage.mjs",
+        "specifier": "./project-state.mjs",
+        "target": "app/static/project-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-storage.mjs",
+        "specifier": "./project-registry.mjs",
+        "target": "app/static/project-registry.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-storage.mjs",
+        "specifier": "./project-registry.mjs",
+        "target": "app/static/project-registry.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/project-validation.mjs",
+        "specifier": "./project-state.mjs",
+        "target": "app/static/project-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/retrieval.mjs",
+        "specifier": "./retrieval-state.mjs",
+        "target": "app/static/retrieval-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/retrieval.mjs",
+        "specifier": "./retrieval-stream.mjs",
+        "target": "app/static/retrieval-stream.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/retrieval.mjs",
+        "specifier": "./result-disclosure.mjs",
+        "target": "app/static/result-disclosure.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/retrieval.mjs",
+        "specifier": "./project-validation.mjs",
+        "target": "app/static/project-validation.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/technical-brief.mjs",
+        "specifier": "./technical-workspace-state.mjs",
+        "target": "app/static/technical-workspace-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/technical-brief.mjs",
+        "specifier": "./technical-quality.mjs",
+        "target": "app/static/technical-quality.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/technical-quality.mjs",
+        "specifier": "./technical-workspace-state.mjs",
+        "target": "app/static/technical-workspace-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/technical-workspace-state.mjs",
+        "specifier": "./evidence-units.mjs",
+        "target": "app/static/evidence-units.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/technical-workspace.mjs",
+        "specifier": "./technical-workspace-state.mjs",
+        "target": "app/static/technical-workspace-state.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/technical-workspace.mjs",
+        "specifier": "./technical-brief.mjs",
+        "target": "app/static/technical-brief.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/technical-workspace.mjs",
+        "specifier": "./technical-quality.mjs",
+        "target": "app/static/technical-quality.mjs",
+        "included": true
+      },
+      {
+        "source": "app/static/workbench-summary.mjs",
+        "specifier": "./technical-workspace-state.mjs",
+        "target": "app/static/technical-workspace-state.mjs",
+        "included": true
+      }
+    ],
+    "entry_assets": [
+      {
+        "reference": "/assets/20261025-uipro-live/styles.css",
+        "target": "app/static/styles.css",
+        "included": true
+      },
+      {
+        "reference": "/assets/20261025-uipro-live/uipro.css",
+        "target": "app/static/uipro.css",
+        "included": true
+      },
+      {
+        "reference": "/assets/20261025-uipro-live/app.mjs",
+        "target": "app/static/app.mjs",
+        "included": true
+      }
+    ],
+    "failures": []
+  }
+}

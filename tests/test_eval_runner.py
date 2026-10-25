@@ -4,6 +4,7 @@ from copy import deepcopy
 import importlib
 import json
 import time
+from types import SimpleNamespace
 
 import pytest
 
@@ -98,15 +99,32 @@ def test_review_auth_failure_stops_further_paid_attempts(tmp_path):
     assert result['stop_reason']=='provider_auth'
 
 
-def test_round_deadline_interrupts_active_call_and_does_not_start_judge(tmp_path):
+def test_round_deadline_interrupts_active_call_and_does_not_start_judge(tmp_path,monkeypatch):
+    subject=runner()
+    # Isolate the active-call timeout from checkpoint filesystem latency. Only
+    # the runner's startup clock is fixed; asyncio.wait_for still uses real time.
+    monkeypatch.setattr(subject,'time',SimpleNamespace(monotonic=lambda:0.0))
     class Slow(FakeClient):
         async def call(self,messages,*,task_id,stage):
             self.calls.append((task_id,stage))
-            await asyncio.sleep(1)
+            try:await asyncio.sleep(1)
+            except asyncio.CancelledError:
+                self.cancelled=True
+                raise
             return {'ok':False,'error':'unexpected'}
     client=Slow()
     started=time.monotonic()
-    result=asyncio.run(runner().run_batch([case()],client,tmp_path,time_limit=.01))
+    result=asyncio.run(subject.run_batch([case()],client,tmp_path,time_limit=.01))
     assert time.monotonic()-started<.2
     assert len(client.calls)==1
+    assert client.cancelled is True
+    assert result['stop_reason']=='time_limit'
+
+
+def test_round_deadline_before_start_never_calls_provider(tmp_path,monkeypatch):
+    subject=runner();ticks=iter([0.0,0.02])
+    monkeypatch.setattr(subject,'time',SimpleNamespace(monotonic=lambda:next(ticks)))
+    client=FakeClient()
+    result=asyncio.run(subject.run_batch([case()],client,tmp_path,time_limit=.01))
+    assert not client.calls
     assert result['stop_reason']=='time_limit'

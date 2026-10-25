@@ -5,17 +5,20 @@ import * as retrieval from '../app/static/retrieval-state.mjs';
 const draft = () => ({problem: '降低风机噪声', goals: [{text: '低于60分贝', source_quote: null, origin: 'manual'}], contexts: [{text: '室内'}], existing_conditions: [{text: '保留主机'}], constraints: [{text: '每台200元'}], open_questions: ['转速待确认']});
 const response = (papers = []) => ({provider: 'OpenAlex', retrieved_at: '2026-10-20T01:00:00Z', query: 'fan noise', ranking_query: '降低风机噪声', reported_total: 100, upstream_count: papers.length, invalid_count: 0, duplicate_count: 0, papers, rerank: {status: 'succeeded', metadata: {model: 'BAAI/bge-reranker-v2-m3', revision: 'fixed'}}, score_transform: 'tanh_half_logit_v1', thresholds: {recommended: {lower: 0, upper: 1}}});
 
-test('topical ranking uses the core problem while demand snapshots retain all known conditions', () => {
+test('paper ranking follows the query while demand snapshots retain all known conditions', () => {
   assert.equal(typeof retrieval.createRetrievalState, 'function');
   assert.deepEqual(retrieval.knownDemand(draft()), {problem: '降低风机噪声', goals: ['低于60分贝'], contexts: ['室内'], existing_conditions: ['保留主机'], constraints: ['每台200元']});
   assert.equal(retrieval.defaultRankingQuery(draft()), '降低风机噪声');
-  const pending = retrieval.beginSearch({...retrieval.createRetrievalState(draft()), query: 'fan noise'}).pending;
-  assert.equal(pending.ranking_query, '降低风机噪声');
+  const pending = retrieval.beginSearch(retrieval.editInput(retrieval.createRetrievalState(draft()), 'query', 'fan noise')).pending;
+  assert.equal(pending.ranking_query, 'fan noise');
   assert.equal(pending.demand_snapshot.constraints[0].text, '每台200元');
   assert.equal(pending.demand_snapshot.goals[0].text, '低于60分贝');
   const long = draft(); long.problem = '长'.repeat(700);
-  const state = retrieval.createRetrievalState(long);
-  assert.ok(state.ranking_query.includes('长'.repeat(700)));
+  let state = retrieval.createRetrievalState(long);
+  assert.equal(state.ranking_query, '');
+  assert.equal(state.demand.problem, '长'.repeat(700));
+  state = retrieval.editInput(state, 'ranking_query', long.problem);
+  assert.equal(state.ranking_query, '长'.repeat(700));
   assert.match(retrieval.validateInputs({...state, query: 'fan'}), /600/);
 });
 
@@ -24,11 +27,11 @@ test('core problem whitespace is trimmed without silently clipping a long proble
   assert.equal(retrieval.defaultRankingQuery({...draft(), problem: '长'.repeat(700)}), '长'.repeat(700));
 });
 
-test('default ranking follows card changes while manually edited ranking and model query need review', () => {
-  let state = retrieval.createRetrievalState(draft());
+test('paper default topic survives card changes while manual ranking and model query need review', () => {
+  let state = retrieval.editInput(retrieval.createRetrievalState(draft()), 'query', 'fan noise');
   const changed = draft(); changed.problem = '减少振动';
   state = retrieval.syncDemand(state, changed);
-  assert.match(state.ranking_query, /减少振动/);
+  assert.equal(state.ranking_query, 'fan noise');
   state = retrieval.editInput(state, 'ranking_query', '人工匹配需求');
   state = retrieval.applySearchPlan(state, {query: 'vibration', explanation_zh: '按对象检索', terms: [{zh: '振动', en: 'vibration'}], model: 'deepseek', generated_at: '2026-10-20'});
   const next = retrieval.syncDemand(state, draft());

@@ -154,7 +154,9 @@ def test_five_isolated_clients_keep_independent_local_projects(browser,app_serve
             ids=[p.locator('#project-select').input_value() for p in pages];assert len(set(ids))==5
             for i,p in enumerate(pages):
                 p.reload();expect(p.locator('#problem')).to_have_value(f'成员{i+1}独立需求')
-                assert p.locator('#project-select option').count()==1
+                # Controllers restore before the asynchronous catalog refresh completes.
+                expect(p.locator('#project-select option')).to_have_count(1)
+                expect(p.locator('#project-select')).to_be_enabled()
             assert not calls
         finally:
             for c in contexts:c.close()
@@ -187,7 +189,7 @@ def test_input_during_saved_catalog_refresh_aborts_switch_without_losing_new_edi
           const {createProjectStore,initProjectPersistence}=await import('/static/project-storage.mjs');
           let value={text:'空白'},pause=false,release,started;const gate=new Promise(r=>{release=r});window.registryPauseStarted=new Promise(r=>{started=r});
           const base=createProjectStore({open:(_n,v)=>indexedDB.open('switch-race-regression',v)});
-          const host=document.createElement('div');host.id='switch-race';document.body.append(host);
+          const host=document.createElement('div');host.id='switch-race';document.querySelector('main').append(host);
           const store={...base,list:async()=>{if(pause){started();await gate;}return base.list()}};
           const manager=initProjectPersistence({controllers:{workspace:{captureProject:()=>value,validateProject:()=>{},restoreProject:s=>{value=s}}},isBusy:()=>false,host,store});
           await manager.ready;value={text:'当前项目'};await manager.flush();pause=true;
@@ -208,7 +210,7 @@ def test_input_during_copy_encoding_cannot_be_overwritten_by_older_snapshot(page
         page.evaluate("""async()=>{
           const {createProjectStore,initProjectPersistence}=await import('/static/project-storage.mjs');
           let value={text:'captured-before-copy'};
-          const host=document.createElement('div');host.id='copy-race';document.body.append(host);
+          const host=document.createElement('div');host.id='copy-race';document.querySelector('main').append(host);
           const store=createProjectStore({open:(_n,v)=>indexedDB.open('copy-race-regression',v)});
           const manager=initProjectPersistence({controllers:{workspace:{captureProject:()=>value,validateProject:()=>{},restoreProject:s=>{value=s}}},isBusy:()=>false,host,store});
           await manager.ready;await manager.flush();

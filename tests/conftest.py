@@ -49,7 +49,10 @@ def page(browser):
 @pytest.fixture
 def app_server():
     @contextmanager
-    def serve(key=True, behavior="success", delay=0):
+    def serve(key=True, behavior="success", delay=0, view="all"):
+        """Legacy flows use the public continuous view; view=None exercises production defaults."""
+        if view not in (None, "all"):
+            raise ValueError("Browser server view must be None or the public 'all' view")
         calls = []
 
         async def handler(request):
@@ -77,7 +80,7 @@ def app_server():
                     time.sleep(0.02)
                 if not server.started:
                     raise RuntimeError("Local test server did not start")
-                yield f"http://127.0.0.1:{port}", calls
+                yield f"http://127.0.0.1:{port}" + ("/#all" if view == "all" else ""), calls
             finally:
                 server.should_exit = True
                 thread.join(timeout=5)

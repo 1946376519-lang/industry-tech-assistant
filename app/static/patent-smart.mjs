@@ -99,6 +99,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
     try{exportBrief();const frame=$('industry-brief-preview');if(!frame?.contentWindow||frame.contentDocument?.readyState!=='complete')throw Error('简报预览仍在加载，请稍后再打印。');frame.contentWindow.focus();frame.contentWindow.print();}
     catch(error){briefError=error.message;renderBrief();}
    }}));
+  document.dispatchEvent(new CustomEvent('patent-brief-updated'));
  }
  async function generateRoutes(){
   if(locked||isBusy())return;

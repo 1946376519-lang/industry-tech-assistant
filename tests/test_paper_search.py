@@ -223,7 +223,8 @@ def test_upstream_faults_do_not_leak_or_retry(mode, expected, monkeypatch):
         if mode == 'network': raise httpx.ConnectError('secret internal details')
         return httpx.Response(200, content=b'not json' if mode == 'malformed' else b'x' * 33)
     if mode == 'oversized': monkeypatch.setattr(openalex, 'MAX_RESPONSE_BYTES', 32)
-    client = TestClient(create_app(openalex_transport=httpx.MockTransport(handler)))
+    # Upstream error isolation must not open the live application's budget ledger.
+    client = TestClient(create_app(Settings(), openalex_transport=httpx.MockTransport(handler)))
     response = search(client)
     assert response.status_code in (502, 504) and response.json()['error']['code'] == expected
     assert len(calls) == 1 and 'secret' not in response.text

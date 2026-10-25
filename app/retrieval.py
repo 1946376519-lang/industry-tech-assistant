@@ -146,13 +146,15 @@ async def rerank_papers(papers, ranking_query, settings, transport=None):
             'error': {'code': code, 'message': MESSAGES[code]}, 'metadata': None}
 
 
-async def search_papers(body, settings, openalex_transport=None, reranker_transport=None):
+async def search_papers(body, settings, openalex_transport=None, reranker_transport=None, *, page_fetcher=None):
     # Import at the boundary so the workflow can reuse the independently tested
     # local batch adapter without a module initialization cycle.
     from app.paper_workflow import search_events
-    async for event in search_events(body, settings, openalex_transport, reranker_transport):
+    async for event in search_events(body, settings, openalex_transport, reranker_transport,
+                                    page_fetcher=page_fetcher):
         if event['type'] == 'error':
             error = event['error']
-            raise RetrievalError(error['code'], error['message'], error['status_code'])
+            raise RetrievalError(error['code'], error['message'], error['status_code'],
+                                 diagnostics=error.get('diagnostics'))
         if event['type'] == 'complete':
             return event['record']

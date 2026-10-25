@@ -55,7 +55,7 @@ def test_pages_deduplicate_globally_and_rank_across_multiple_local_batches():
     assert data['duplicate_count'] == 1 and data['papers'][-2]['original_rank'] == 134
     assert [r.url.params['page'] for r in calls['openalex']] == ['1', '2']
     assert all(r.url.params['per_page'] == '100' and 'sample' not in r.url.params for r in calls['openalex'])
-    assert [len(json.loads(r.content)['papers']) for r in calls['reranker']] == [30, 30, 30, 30, 13]
+    assert [len(json.loads(r.content)['papers']) for r in calls['reranker']] == [30, 30, 30, 10, 30, 3]
     assert data['papers'][-2]['rerank_rank'] == 1 and data['papers'][0]['rerank_rank'] == 133
     assert data['coverage']['status'] == 'partial' and data['coverage']['stop_reason'] == 'page_overlap'
     assert data['coverage']['fetched_count'] == 135 and data['coverage']['remaining_reported'] is None

@@ -18,7 +18,33 @@ test('stopping after a received page retains candidates with explicit incomplete
   assert.equal(record.coverage.remaining_reported,1);
   assert.equal(record.coverage.unscored_count,2);
   assert.ok(record.papers.every(p=>p.unscored_reason==='user_stopped'));
+  assert.equal(record.rerank.error.code,'user_stopped');
   assert.equal('source_acquisition' in record,false);
+});
+
+for(const hadScores of [false,true])test(`stopping after a BGE failure checkpoint preserves its error and ${hadScores?'earlier scores':'unscored candidates'}`,()=>{
+  const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
+  stream.applyStreamEvent(state,page());
+  const acquisition={status:'fetching',cache_status:'not_used',pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]};
+  if(hadScores)stream.applyStreamEvent(state,{type:'scores',papers:[{id:'W1',raw_score:2,score:Math.tanh(1),display_group:'recommended'}],
+    rerank:{status:'succeeded',metadata:{model:'fixed'},batches_completed:1},
+    coverage:{...page().coverage,stage:'scoring'},source_acquisition:acquisition});
+  const scoringError={code:'inference_failed',message:'本地模型评分失败，已校验的评分与候选保留。'};
+  stream.applyStreamEvent(state,{type:'scores',papers:[],
+    rerank:{status:hadScores?'partial':'failed',error:scoringError,metadata:hadScores?{model:'fixed'}:null,batches_completed:hadScores?1:0},
+    coverage:{...page().coverage,stage:'scoring'},source_acquisition:acquisition});
+  const before=structuredClone(state.record),record=stream.interruptedRecord(state,'user_stopped');
+  assert.deepEqual(record.rerank.error,scoringError);
+  assert.equal(record.rerank.status,hadScores?'partial':'failed');
+  assert.equal(record.coverage.operation_stop_reason,'user_stopped');
+  assert.equal(record.coverage.operation_complete,false);
+  assert.equal(record.coverage.status,'partial');
+  assert.deepEqual(record.source_acquisition,{...acquisition,status:'partial'});
+  assert.equal(record.papers.length,2);
+  assert.equal(record.coverage.scored_count,hadScores?1:0);
+  assert.equal(record.papers[0].score,hadScores?Math.tanh(1):null);
+  assert.ok(record.papers.filter(p=>p.raw_score===null).every(p=>p.unscored_reason==='inference_failed'));
+  assert.deepEqual(state.record,before);
 });
 
 test('interruption retains backend acquisition timestamps and finalizes an unfinished fetch as partial',()=>{
@@ -51,6 +77,39 @@ test('score checkpoints preserve completed or limited acquisition independently 
   }
 });
 
+test('interleaved scoring is not evidence that fetching finished, including legacy streams',()=>{
+  for(const withAcquisition of [true,false]){
+    const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
+    stream.applyStreamEvent(state,page());
+    const scoreEvent={type:'scores',papers:[{id:'W1',raw_score:2,score:Math.tanh(1),display_group:'recommended'}],
+      rerank:{status:'partial',metadata:null},coverage:{...page().coverage,stage:'scoring',stop_reason:null}};
+    if(withAcquisition)scoreEvent.source_acquisition={status:'fetching',cache_status:'not_used',pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]};
+    stream.applyStreamEvent(state,scoreEvent);
+    const before=structuredClone(state.record),record=stream.interruptedRecord(state,'user_stopped');
+    assert.equal(record.coverage.status,'partial');
+    assert.equal(record.coverage.stop_reason,'user_stopped');
+    assert.equal(record.coverage.operation_stop_reason,'user_stopped');
+    assert.equal(record.coverage.scored_count,1);
+    assert.equal(record.coverage.remaining_reported,1);
+    assert.equal(record.papers[0].score,Math.tanh(1));
+    assert.deepEqual(state.record,before);
+    if(withAcquisition)assert.equal(record.source_acquisition.status,'partial');
+  }
+});
+
+test('unfinished acquisition cannot inherit a contradictory exhausted flag from a score checkpoint',()=>{
+  const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
+  stream.applyStreamEvent(state,page());
+  stream.applyStreamEvent(state,{type:'scores',papers:[{id:'W1',raw_score:2,score:Math.tanh(1),display_group:'recommended'}],
+    rerank:{status:'partial',metadata:null},coverage:{...page().coverage,stage:'scoring',stop_reason:'exhausted'},
+    source_acquisition:{status:'fetching',cache_status:'not_used',pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]}});
+  const record=stream.interruptedRecord(state,'connection_lost');
+  assert.equal(record.coverage.status,'partial');
+  assert.equal(record.coverage.stop_reason,'connection_lost');
+  assert.equal(record.source_acquisition.status,'partial');
+  assert.equal(record.coverage.remaining_reported,1);
+});
+
 test('exhausted empty page keeps no-results acquisition when the completion event is lost',()=>{
   const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
   stream.applyStreamEvent(state,{...page(),papers:[],totals:{reported_total:0,upstream_count:0,invalid_count:0,duplicate_count:0},
@@ -81,6 +140,28 @@ test('validated batch updates survive interruption and ranks span all received b
   assert.equal(record.coverage.status,'complete');
   assert.equal(record.coverage.operation_stop_reason,'connection_lost');
   assert.equal(record.coverage.scored_count,1);
+});
+
+test('live ranks span score batches with original-rank ties while source order and values stay intact',()=>{
+  const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
+  const originals=[paper(1),paper(2),paper(3),paper(4)].map(p=>({...p,source_url:`https://openalex.org/${p.id}`}));
+  stream.applyStreamEvent(state,{...page(),papers:originals,
+    totals:{upstream_count:4,invalid_count:0,duplicate_count:0,reported_total:4},
+    coverage:{...page().coverage,reported_total_max:4,fetched_count:4}});
+  const apply=papers=>stream.applyStreamEvent(state,{type:'scores',papers,rerank:{status:'partial',metadata:null},
+    coverage:{...page().coverage,stage:'scoring',reported_total_max:4,fetched_count:4}});
+  apply([{id:'W1',raw_score:1,score:Math.tanh(.5),display_group:'recommended',rerank_rank:1}]);
+  assert.deepEqual(state.record.papers.map(p=>p.rerank_rank),[1,null,null,null]);
+  apply([{id:'W2',raw_score:2,score:Math.tanh(1),display_group:'recommended',rerank_rank:1},
+    {id:'W3',raw_score:2,score:Math.tanh(1),display_group:'recommended',rerank_rank:2}]);
+  assert.deepEqual(state.record.papers.map(p=>p.rerank_rank),[3,1,2,null]);
+  assert.deepEqual(state.record.papers.map(p=>[p.id,p.original_rank,p.title,p.source_url]),
+    originals.map(p=>[p.id,p.original_rank,p.title,p.source_url]));
+  assert.deepEqual(state.record.papers.map(p=>[p.raw_score,p.score]),
+    [[1,Math.tanh(.5)],[2,Math.tanh(1)],[2,Math.tanh(1)],[null,null]]);
+  const interrupted=stream.interruptedRecord(state,'user_stopped');
+  assert.deepEqual(interrupted.papers.map(p=>p.rerank_rank),[3,1,2,null]);
+  assert.deepEqual(interrupted.papers.map(p=>p.id),['W1','W2','W3','W4']);
 });
 
 test('an interruption before a valid page cannot replace a previous result with an empty checkpoint', () => {

@@ -10,7 +10,9 @@ _FIELDS = frozenset(('technical_points', 'conditions', 'limitations', 'inference
     'explanation', 'follow_up_question', 'citations', 'unit_id', 'section', 'paragraph_id',
     'quote', 'choices', 'message', 'content', 'finish_reason', 'routes', 'route_id',
     'title', 'target_problem', 'proposal', 'technical_basis', 'reference_ids',
-    'assumptions', 'gaps', 'verification_steps', 'no_route_reason'))
+    'assumptions', 'gaps', 'verification_steps', 'no_route_reason', 'selection_format',
+    'unit_id_1', 'unit_id_2', 'unit_id_3', 'point_1', 'point_2', 'point_3', 'item_1', 'item_2',
+    'question_1', 'question_2', 'question_3', 'question_4'))
 _RULES = {
     'http_status': '模型服务未返回成功响应', 'invalid_envelope': '模型响应结构不完整',
     'output_token_limit': '模型输出达到长度上限', 'non_stop_finish': '模型未正常完成输出',

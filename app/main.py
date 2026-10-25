@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings, load_settings
-from app.cnipa import fetch_patent_fulltext, search_patents
+from app.cnipa import search_patents
 from app.deepseek import GenerationError, generate_card
 from app.models import DemandInput, ModelRun
 from app.paper_models import PaperSearchInput, SearchNeed, RetrievalError
@@ -28,6 +28,9 @@ from app.search_plans import generate_search_plan
 from app.technical_analysis import TechnicalAnalysisRequest, analyze_technical_source
 from app.technical_routes import TechnicalRoutesRequest, build_technical_routes
 from app.runtime_model_protection import create_runtime_protection, RuntimeProtectionError
+from app.patent_source_cache import OfficialPatentSnapshots
+from app.paper_rerank import PaperRerankInput, PaperRerankBodyLimitMiddleware, rerank_paper_batch
+from app.openalex_access import OpenAlexAccess
 
 STATIC = Path(__file__).resolve().parent / "static"
 mimetypes.add_type("text/javascript", ".mjs")
@@ -44,19 +47,31 @@ def create_app(
     runtime = create_runtime_protection(settings, transport=transport) if getattr(settings, 'runtime_protection_enabled', False) else None
     if runtime is not None:
         transport = runtime
+    patent_sources = OfficialPatentSnapshots(transport=cnipa_transport)
+    paper_source = OpenAlexAccess(transport=openalex_transport,
+                                 api_key=getattr(settings, 'openalex_api_key', None))
 
     @asynccontextmanager
     async def lifespan(application):
         try:
             yield
         finally:
-            if runtime is not None:
-                await runtime.close()
+            try:
+                await patent_sources.aclose()
+            finally:
+                if runtime is not None:
+                    await runtime.close()
 
     app = FastAPI(title="企业技术需求助手", docs_url=None, redoc_url=None, lifespan=lifespan)
+    app.state.patent_source_snapshots = patent_sources
+    app.state.paper_source_access = paper_source
     app.add_middleware(RouteBodyLimitMiddleware)
+    app.add_middleware(PaperRerankBodyLimitMiddleware)
     # Version the whole relative ES-module graph, including cached controllers.
-    app.mount("/assets/20261025-complete-demo", StaticFiles(directory=STATIC), name="release-assets")
+    app.mount("/assets/20261025-paper-recovery", StaticFiles(directory=STATIC), name="release-assets")
+    app.mount("/assets/20261025-uipro-live", StaticFiles(directory=STATIC), name="uipro-live-assets")
+    app.mount("/assets/20261025-uipro", StaticFiles(directory=STATIC), name="uipro-initial-assets")
+    app.mount("/assets/20261025-complete-demo", StaticFiles(directory=STATIC), name="complete-demo-assets")
     app.mount("/assets/20261025-team-trial", StaticFiles(directory=STATIC), name="team-trial-assets")
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
@@ -76,6 +91,14 @@ def create_app(
     async def model_usage():
         return {'enabled': False} if runtime is None else {'enabled': True, **await runtime.snapshot()}
 
+    @app.get('/api/patent-source-status')
+    async def patent_source_status():
+        return patent_sources.diagnostics()
+
+    @app.get('/api/paper-source-status')
+    async def paper_source_status():
+        return paper_source.snapshot()
+
     @app.exception_handler(RuntimeProtectionError)
     async def runtime_protection_error(request, error):
         return JSONResponse(status_code=error.status_code, content={'error': {'code': error.code, 'message': error.message}})
@@ -84,6 +107,7 @@ def create_app(
     async def validation_error(request, error):
         messages = {
             '/api/papers/search': '检索词须为1至200字符，匹配需求须为1至600字符，且不含额外字段。',
+            '/api/papers/rerank': '技术主题须为1至600字符，每批1至30篇已有论文、编号唯一；标题最多2000字符、摘要最多30000字符，不含额外字段。未重新检索来源或调用生成模型。',
             '/api/search-plans': '技术问题须为1至2000字符；其余每类最多20条、每条1至500字符，合计不超过10000字符。',
             '/api/patents/search': '专利检索词须为1至100字符的普通关键词，字段限名称或摘要，页码为1至500；请勿输入检索表达式或额外字段。',
             '/api/patents/fulltext': '请提供有效的原检索词、字段、页码、候选位置与中国专利公开号。',
@@ -122,16 +146,22 @@ def create_app(
     async def search_plan(body: SearchNeed):
         return await generate_search_plan(body, settings, transport)
 
+    @app.post('/api/papers/rerank')
+    async def papers_rerank(body: PaperRerankInput):
+        return await rerank_paper_batch(body, settings, reranker_transport)
+
     @app.post('/api/papers/search')
     async def papers_search(body: PaperSearchInput, request: Request):
         if 'application/x-ndjson' in request.headers.get('accept', ''):
             from app.paper_workflow import search_events
             async def lines():
-                async for event in search_events(body, settings, openalex_transport, reranker_transport):
+                async for event in search_events(body, settings, openalex_transport, reranker_transport,
+                                               page_fetcher=paper_source.fetch_page):
                     yield json.dumps(event, ensure_ascii=False, allow_nan=False) + '\n'
             return StreamingResponse(lines(), media_type='application/x-ndjson',
                                      headers={'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no'})
-        return await search_papers(body, settings, openalex_transport, reranker_transport)
+        return await search_papers(body, settings, openalex_transport, reranker_transport,
+                                   page_fetcher=paper_source.fetch_page)
 
     @app.post('/api/patents/search')
     async def patents_search(body: PatentSearchInput):
@@ -139,7 +169,7 @@ def create_app(
 
     @app.post('/api/patents/fulltext')
     async def patents_fulltext(body: PatentFulltextInput):
-        return await fetch_patent_fulltext(body, cnipa_transport)
+        return await patent_sources.refresh(body)
 
     @app.post('/api/patents/plan')
     async def patents_plan(body: PatentPlanInput):
@@ -151,11 +181,13 @@ def create_app(
 
     @app.post('/api/patents/evidence')
     async def patents_evidence(body: PatentEvidenceInput):
-        return await generate_patent_evidence(body, settings, transport, cnipa_transport)
+        return await generate_patent_evidence(body, settings, transport, cnipa_transport,
+                                             source_resolver=patent_sources.resolve)
 
     @app.post('/api/patents/comparison')
     async def patents_comparison(body: PatentComparisonInput):
-        return await generate_patent_comparison(body, settings, transport, cnipa_transport)
+        return await generate_patent_comparison(body, settings, transport, cnipa_transport,
+                                               source_resolver=patent_sources.resolve)
 
     @app.post('/api/patents/routes')
     async def candidate_routes(body: CandidateRoutesInput):

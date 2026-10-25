@@ -18,8 +18,11 @@ DEPLOY_FILES = (
     'deploy/examples/auth.env.example',
 )
 ROOT_FILES = ('requirements.txt', 'requirements-reranker.txt')
-REQUIRED_RUNTIME = ('app/main.py', 'app/config.py', 'app/runtime_model_protection.py',
-                    'app/static/index.html', 'bge_service/main.py', 'bge_service/engine.py')
+REQUIRED_RUNTIME = ('app/main.py', 'app/config.py', 'app/runtime_model_protection.py', 'app/patent_source_cache.py',
+                    'app/openalex_access.py', 'app/paper_rerank.py', 'app/static/paper-recovery.mjs',
+                    'app/static/index.html', 'app/static/workbench.mjs', 'app/static/uipro.css',
+                    'app/static/workbench-summary.mjs',
+                    'bge_service/main.py', 'bge_service/engine.py')
 PUBLIC_SUFFIXES = {'.html', '.css', '.js', '.mjs', '.svg', '.png', '.ico', '.webp', '.woff2'}
 DENIED_PARTS = {'.git', '.venv', 'venv', 'node_modules', '__pycache__', 'outputs', 'output',
                 'weights', 'private', 'exports', 'data', '.aws', '.codex', '.agents'}
@@ -30,6 +33,10 @@ def _allowed(name):
     if relative.is_absolute() or '\\' in name or any(p in ('', '.', '..') for p in relative.parts):
         return False
     if any(p.casefold() in DENIED_PARTS for p in relative.parts):
+        return False
+    # The previous visual rollout is withdrawn. Never package its obsolete skin,
+    # even if a source directory still contains a leftover copy during upgrade.
+    if name == 'app/static/workbench.css':
         return False
     if name in DEPLOY_FILES or name in ROOT_FILES:
         return True
