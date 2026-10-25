@@ -2,6 +2,10 @@
 
 整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
 
+### D054 报告技术内容与采用关系复核 2026年10月25日
+
+本次只重写报告并核对代码、现有研究工件和引用来源，采用关系保持原记录：BGE官方开源权重与Transformers配对推理适配，AnchorCite官方MIT词法代码用于独立研究工具，Sci2Pol与Ai2 ScholarQA分别提供产业转译和出处组织的方法参考；历史开发期的Kimi API承担独立模型辅助评议。新技术报告按这些实际角色展开模型、代码、方法和研究行动，项目书交接则只保留已完成成果及其故事和创新方法。没有新增提供方调用、权重或第三方安装。
+
 ### D053 界面与部署源码包 2026年10月25日
 
 多项目目录、UUID／IndexedDB事务与修订CAS、覆盖保护、原协议导入、四步导航和共享费用状态为自编实现；费用状态GET不调用模型。部署采用[Docker Compose官方配置](https://docs.docker.com/reference/compose-file/services/)和[Caddy官方认证](https://caddyserver.com/docs/caddyfile/directives/basic_auth)、[反向代理](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)、[自动HTTPS](https://caddyserver.com/docs/automatic-https)文档设计，准备Caddy2.11.7-alpine镜像引用、五份包外哈希凭据、无缓冲／无重试及私有转发头设置。这里只编写和本机检查配置，没有安装镜像、运行服务器GPU/TLS或完成真实大陆跨网络试用，不称已集成运行。

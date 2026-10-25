@@ -71,7 +71,7 @@ def build(report,dest):
     d.styles['Normal'].font.size=Pt(11)
     for name,size in [('Title',21),('Heading 1',16),('Heading 2',12)]:
         d.styles[name].font.size=Pt(size);d.styles[name].paragraph_format.space_before=Pt(10);d.styles[name].paragraph_format.space_after=Pt(10)
-    header=s.header.paragraphs[0];font(header.add_run('产业技术需求助手    阶段交接    2026年10月25日'),8.5)
+    header=s.header.paragraphs[0];font(header.add_run(report.get('running_header','产业技术需求助手    阶段交接    2026年10月25日')),8.5)
     footer=s.footer.paragraphs[0];footer.alignment=WD_ALIGN_PARAGRAPH.RIGHT;font(footer.add_run('第 '),9)
     field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field);font(footer.add_run(' 页'),9)
     title=d.add_paragraph(style='Title');font(title.add_run(report['title']),21,True)
@@ -80,6 +80,8 @@ def build(report,dest):
         p=d.add_paragraph(style='Heading 1');font(p.add_run(page['heading']),16,True)
         for block in page['blocks']:
             if block['type']=='table':table(d,block)
+            elif block['type']=='heading':
+                p=d.add_paragraph(style='Heading 2');font(p.add_run(block['text']),12,True)
             elif block['type']=='bullet':
                 for text in block['items']:para(d,text,'List Bullet')
             else:para(d,block['text'])
@@ -88,7 +90,7 @@ def build(report,dest):
             for n,source in enumerate(report['sources'],1):
                 p=d.add_paragraph();p.paragraph_format.space_after=Pt(3)
                 font(p.add_run(f'{n}  '),9.5);hyperlink(p,source['title'],source['url'])
-    d.core_properties.title=report['title'];d.core_properties.author='产业技术需求助手项目组';d.core_properties.subject='程序事实与研究方法阶段交接'
+    d.core_properties.title=report['title'];d.core_properties.author='产业技术需求助手项目组';d.core_properties.subject=report.get('subject','程序事实与研究方法阶段交接')
     # The bundled base template contains a blue Title paragraph border.
     for root in (d.styles.element,d._element):
         for border in list(root.iter(qn('w:pBdr'))):border.getparent().remove(border)
