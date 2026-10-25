@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Frozen relevance regression</title><style>body{font:16px/1.6 system-ui;max-width:1150px;margin:30px auto;padding:0 20px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #bbb;padding:6px;text-align:left}section{margin:25px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}.notice{background:#fff3d5;padding:16px}</style><h1>Frozen relevance regression</h1><p class="notice">This is a known-problem topical contrast regression, not general accuracy, corpus recall, calibration, or industrial feasibility.</p><p>Strict pairs passed 26/26; ties 0; misordered 0; unscored 0. Topic-hit occurrences below the current display threshold: 1.</p><p>Scoring pairs attempted 32; paid API calls 0; automatic retries 0. <a href="report-annotated.json">Complete JSON</a> · <a href="fixture.json">Frozen inputs</a></p><ul><li>This is a known-problem topical contrast regression, not general accuracy, corpus recall, calibration, or industrial feasibility.</li><li>The eight records, three topics, and query variants share sources; pair assertions are not independent documents.</li><li>All predeclared queries and strict pairs are reported. Ties fail. No best-language selection or threshold tuning is performed.</li><li>Threshold visibility is separate from raw-score ordering. A negative score does not negate the fixture topic label.</li><li>Only saved public title/abstract text is scored; no source freshness or full-paper/patent engineering claim is verified.</li></ul><h2>Topic, language, and kind denominators</h2><pre>{
+  &quot;topic&quot;: {
+    &quot;industrial_ethernet_redundancy&quot;: {
+      &quot;cases&quot;: 4,
+      &quot;expected_pairs&quot;: 12,
+      &quot;pair_passes&quot;: 12,
+      &quot;ties&quot;: 0,
+      &quot;misorders&quot;: 0,
+      &quot;unscored&quot;: 0,
+      &quot;topic_hit_occurrences&quot;: 4,
+      &quot;topic_hits_below_threshold&quot;: 0
+    },
+    &quot;ventilation_noise&quot;: {
+      &quot;cases&quot;: 2,
+      &quot;expected_pairs&quot;: 8,
+      &quot;pair_passes&quot;: 8,
+      &quot;ties&quot;: 0,
+      &quot;misorders&quot;: 0,
+      &quot;unscored&quot;: 0,
+      &quot;topic_hit_occurrences&quot;: 4,
+      &quot;topic_hits_below_threshold&quot;: 0
+    },
+    &quot;automotive_downforce&quot;: {
+      &quot;cases&quot;: 2,
+      &quot;expected_pairs&quot;: 6,
+      &quot;pair_passes&quot;: 6,
+      &quot;ties&quot;: 0,
+      &quot;misorders&quot;: 0,
+      &quot;unscored&quot;: 0,
+      &quot;topic_hit_occurrences&quot;: 2,
+      &quot;topic_hits_below_threshold&quot;: 1
+    }
+  },
+  &quot;query_language&quot;: {
+    &quot;zh&quot;: {
+      &quot;cases&quot;: 4,
+      &quot;expected_pairs&quot;: 13,
+      &quot;pair_passes&quot;: 13,
+      &quot;ties&quot;: 0,
+      &quot;misorders&quot;: 0,
+      &quot;unscored&quot;: 0,
+      &quot;topic_hit_occurrences&quot;: 5,
+      &quot;topic_hits_below_threshold&quot;: 0
+    },
+    &quot;en&quot;: {
+      &quot;cases&quot;: 4,
+      &quot;expected_pairs&quot;: 13,
+      &quot;pair_passes&quot;: 13,
+      &quot;ties&quot;: 0,
+      &quot;misorders&quot;: 0,
+      &quot;unscored&quot;: 0,
+      &quot;topic_hit_occurrences&quot;: 5,
+      &quot;topic_hits_below_threshold&quot;: 1
+    }
+  },
+  &quot;kind&quot;: {
+    &quot;paper&quot;: {
+      &quot;cases&quot;: 4,
+      &quot;expected_pairs&quot;: 14,
+      &quot;pair_passes&quot;: 14,
+      &quot;ties&quot;: 0,
+      &quot;misorders&quot;: 0,
+      &quot;unscored&quot;: 0,
+      &quot;topic_hit_occurrences&quot;: 6,
+      &quot;topic_hits_below_threshold&quot;: 0
+    },
+    &quot;patent&quot;: {
+      &quot;cases&quot;: 4,
+      &quot;expected_pairs&quot;: 12,
+      &quot;pair_passes&quot;: 12,
+      &quot;ties&quot;: 0,
+      &quot;misorders&quot;: 0,
+      &quot;unscored&quot;: 0,
+      &quot;topic_hit_occurrences&quot;: 4,
+      &quot;topic_hits_below_threshold&quot;: 1
+    }
+  }
+}</pre><section><h2>network-papers-zh</h2><p>工业以太网网络故障恢复和冗余</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>RPE: A Seamless Redundancy Protocol for Ethernet Networks<br>https://openalex.org/W2554953808 / hit</td><td>2.529296875</td><td>0.852341 / recommended</td><td>407 → 407 / False</td></tr><tr><td>2</td><td>Active Noise Reduction in Ventilation Ducts<br>https://openalex.org/W4235979289 / contrast</td><td>-10.9453125</td><td>-0.999965 / below_threshold</td><td>241 → 241 / False</td></tr><tr><td>3</td><td>102 Noise reduction of a ceiling mounted ventilation fan using acoustic transparent wall<br>https://openalex.org/W380096166 / contrast</td><td>-11.015625</td><td>-0.999967 / below_threshold</td><td>187 → 187 / False</td></tr><tr><td>4</td><td>Roundtable on Fermilab III, The Great Computer Debate and Technology for the Nineties<br>https://openalex.org/W2610790980 / contrast</td><td>-11.03125</td><td>-0.999968 / below_threshold</td><td>117 → 117 / False</td></tr></table><ul><li>https://openalex.org/W2554953808 &gt; https://openalex.org/W2610790980: pass; margin 13.560546875</li><li>https://openalex.org/W2554953808 &gt; https://openalex.org/W380096166: pass; margin 13.544921875</li><li>https://openalex.org/W2554953808 &gt; https://openalex.org/W4235979289: pass; margin 13.474609375</li></ul></section><section><h2>network-patents-zh</h2><p>工业以太网网络故障恢复和冗余</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>一种工业以太网环形冗余通信系统和方法<br>CN121508753A / hit</td><td>1.1494140625</td><td>0.518808 / recommended</td><td>233 → 233 / False</td></tr><tr><td>2</td><td>X线机的运动保护及故障恢复装置<br>CN1561915A / contrast</td><td>-2.98046875</td><td>-0.903368 / below_threshold</td><td>261 → 261 / False</td></tr><tr><td>3</td><td>一种自动调节下压力的海绵连续发泡压顶装置<br>CN117428986A / contrast</td><td>-9.890625</td><td>-0.999899 / below_threshold</td><td>260 → 260 / False</td></tr><tr><td>4</td><td>下压力自适应调节装置、下压力自适应调节方法及汽车<br>CN112693530A / contrast</td><td>-10.921875</td><td>-0.999964 / below_threshold</td><td>250 → 250 / False</td></tr></table><ul><li>CN121508753A &gt; CN1561915A: pass; margin 4.1298828125</li><li>CN121508753A &gt; CN112693530A: pass; margin 12.0712890625</li><li>CN121508753A &gt; CN117428986A: pass; margin 11.0400390625</li></ul></section><section><h2>network-papers-en</h2><p>industrial ethernet network fault recovery redundancy</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>RPE: A Seamless Redundancy Protocol for Ethernet Networks<br>https://openalex.org/W2554953808 / hit</td><td>4.015625</td><td>0.964575 / recommended</td><td>406 → 406 / False</td></tr><tr><td>2</td><td>Active Noise Reduction in Ventilation Ducts<br>https://openalex.org/W4235979289 / contrast</td><td>-10.0859375</td><td>-0.999917 / below_threshold</td><td>240 → 240 / False</td></tr><tr><td>3</td><td>Roundtable on Fermilab III, The Great Computer Debate and Technology for the Nineties<br>https://openalex.org/W2610790980 / contrast</td><td>-10.640625</td><td>-0.999952 / below_threshold</td><td>116 → 116 / False</td></tr><tr><td>4</td><td>102 Noise reduction of a ceiling mounted ventilation fan using acoustic transparent wall<br>https://openalex.org/W380096166 / contrast</td><td>-10.765625</td><td>-0.999958 / below_threshold</td><td>186 → 186 / False</td></tr></table><ul><li>https://openalex.org/W2554953808 &gt; https://openalex.org/W2610790980: pass; margin 14.65625</li><li>https://openalex.org/W2554953808 &gt; https://openalex.org/W380096166: pass; margin 14.78125</li><li>https://openalex.org/W2554953808 &gt; https://openalex.org/W4235979289: pass; margin 14.1015625</li></ul></section><section><h2>network-patents-en</h2><p>industrial ethernet network fault recovery redundancy</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>一种工业以太网环形冗余通信系统和方法<br>CN121508753A / hit</td><td>-0.397705078125</td><td>-0.196272 / supplementary</td><td>232 → 232 / False</td></tr><tr><td>2</td><td>X线机的运动保护及故障恢复装置<br>CN1561915A / contrast</td><td>-5.1640625</td><td>-0.988628 / below_threshold</td><td>260 → 260 / False</td></tr><tr><td>3</td><td>一种自动调节下压力的海绵连续发泡压顶装置<br>CN117428986A / contrast</td><td>-10.3125</td><td>-0.999934 / below_threshold</td><td>259 → 259 / False</td></tr><tr><td>4</td><td>下压力自适应调节装置、下压力自适应调节方法及汽车<br>CN112693530A / contrast</td><td>-10.984375</td><td>-0.999966 / below_threshold</td><td>249 → 249 / False</td></tr></table><ul><li>CN121508753A &gt; CN1561915A: pass; margin 4.766357421875</li><li>CN121508753A &gt; CN112693530A: pass; margin 10.586669921875</li><li>CN121508753A &gt; CN117428986A: pass; margin 9.914794921875</li></ul></section><section><h2>ventilation-papers-zh</h2><p>通风管道和风机的噪声降低</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>Active Noise Reduction in Ventilation Ducts<br>https://openalex.org/W4235979289 / hit</td><td>1.591796875</td><td>0.661738 / recommended</td><td>241 → 241 / False</td></tr><tr><td>2</td><td>102 Noise reduction of a ceiling mounted ventilation fan using acoustic transparent wall<br>https://openalex.org/W380096166 / hit</td><td>1.1923828125</td><td>0.534334 / recommended</td><td>187 → 187 / False</td></tr><tr><td>3</td><td>RPE: A Seamless Redundancy Protocol for Ethernet Networks<br>https://openalex.org/W2554953808 / contrast</td><td>-9.46875</td><td>-0.999846 / below_threshold</td><td>407 → 407 / False</td></tr><tr><td>4</td><td>Roundtable on Fermilab III, The Great Computer Debate and Technology for the Nineties<br>https://openalex.org/W2610790980 / contrast</td><td>-11.03125</td><td>-0.999968 / below_threshold</td><td>117 → 117 / False</td></tr></table><ul><li>https://openalex.org/W380096166 &gt; https://openalex.org/W2554953808: pass; margin 10.6611328125</li><li>https://openalex.org/W380096166 &gt; https://openalex.org/W2610790980: pass; margin 12.2236328125</li><li>https://openalex.org/W4235979289 &gt; https://openalex.org/W2554953808: pass; margin 11.060546875</li><li>https://openalex.org/W4235979289 &gt; https://openalex.org/W2610790980: pass; margin 12.623046875</li></ul></section><section><h2>ventilation-papers-en</h2><p>noise reduction in ventilation ducts and fans</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>Active Noise Reduction in Ventilation Ducts<br>https://openalex.org/W4235979289 / hit</td><td>2.42578125</td><td>0.837544 / recommended</td><td>241 → 241 / False</td></tr><tr><td>2</td><td>102 Noise reduction of a ceiling mounted ventilation fan using acoustic transparent wall<br>https://openalex.org/W380096166 / hit</td><td>2.201171875</td><td>0.800709 / recommended</td><td>187 → 187 / False</td></tr><tr><td>3</td><td>RPE: A Seamless Redundancy Protocol for Ethernet Networks<br>https://openalex.org/W2554953808 / contrast</td><td>-10.8203125</td><td>-0.99996 / below_threshold</td><td>407 → 407 / False</td></tr><tr><td>4</td><td>Roundtable on Fermilab III, The Great Computer Debate and Technology for the Nineties<br>https://openalex.org/W2610790980 / contrast</td><td>-10.9453125</td><td>-0.999965 / below_threshold</td><td>117 → 117 / False</td></tr></table><ul><li>https://openalex.org/W380096166 &gt; https://openalex.org/W2554953808: pass; margin 13.021484375</li><li>https://openalex.org/W380096166 &gt; https://openalex.org/W2610790980: pass; margin 13.146484375</li><li>https://openalex.org/W4235979289 &gt; https://openalex.org/W2554953808: pass; margin 13.24609375</li><li>https://openalex.org/W4235979289 &gt; https://openalex.org/W2610790980: pass; margin 13.37109375</li></ul></section><section><h2>automotive-patents-zh</h2><p>通过可调节导流鳍增加汽车下压力</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>下压力自适应调节装置、下压力自适应调节方法及汽车<br>CN112693530A / hit</td><td>4.76953125</td><td>0.983174 / recommended</td><td>250 → 250 / False</td></tr><tr><td>2</td><td>一种自动调节下压力的海绵连续发泡压顶装置<br>CN117428986A / contrast</td><td>-3.337890625</td><td>-0.931412 / below_threshold</td><td>260 → 260 / False</td></tr><tr><td>3</td><td>X线机的运动保护及故障恢复装置<br>CN1561915A / contrast</td><td>-9.515625</td><td>-0.999853 / below_threshold</td><td>261 → 261 / False</td></tr><tr><td>4</td><td>一种工业以太网环形冗余通信系统和方法<br>CN121508753A / contrast</td><td>-10.7578125</td><td>-0.999957 / below_threshold</td><td>233 → 233 / False</td></tr></table><ul><li>CN112693530A &gt; CN117428986A: pass; margin 8.107421875</li><li>CN112693530A &gt; CN121508753A: pass; margin 15.52734375</li><li>CN112693530A &gt; CN1561915A: pass; margin 14.28515625</li></ul></section><section><h2>automotive-patents-en</h2><p>adjustable guide fins to increase automotive downforce</p><table><tr><th>Rank</th><th>Record / frozen label</th><th>Raw score</th><th>Display score/group</th><th>Tokens/truncation</th></tr><tr><td>1</td><td>下压力自适应调节装置、下压力自适应调节方法及汽车<br>CN112693530A / hit</td><td>-1.4189453125</td><td>-0.610346 / below_threshold</td><td>250 → 250 / False</td></tr><tr><td>2</td><td>一种自动调节下压力的海绵连续发泡压顶装置<br>CN117428986A / contrast</td><td>-6.33203125</td><td>-0.996449 / below_threshold</td><td>260 → 260 / False</td></tr><tr><td>3</td><td>X线机的运动保护及故障恢复装置<br>CN1561915A / contrast</td><td>-10.8828125</td><td>-0.999962 / below_threshold</td><td>261 → 261 / False</td></tr><tr><td>4</td><td>一种工业以太网环形冗余通信系统和方法<br>CN121508753A / contrast</td><td>-11.0</td><td>-0.999967 / below_threshold</td><td>233 → 233 / False</td></tr></table><ul><li>CN112693530A &gt; CN117428986A: pass; margin 4.9130859375</li><li>CN112693530A &gt; CN121508753A: pass; margin 9.5810546875</li><li>CN112693530A &gt; CN1561915A: pass; margin 9.4638671875</li></ul></section><h2>Language variant deltas</h2><pre>[
+  {
+    &quot;topic&quot;: &quot;industrial_ethernet_redundancy&quot;,
+    &quot;kind&quot;: &quot;paper&quot;,
+    &quot;variants&quot;: {
+      &quot;zh&quot;: {
+        &quot;case_id&quot;: &quot;network-papers-zh&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;https://openalex.org/W2554953808&quot;: 1
+        },
+        &quot;pair_margins&quot;: {
+          &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W2610790980&quot;: 13.560546875,
+          &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W380096166&quot;: 13.544921875,
+          &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W4235979289&quot;: 13.474609375
+        }
+      },
+      &quot;en&quot;: {
+        &quot;case_id&quot;: &quot;network-papers-en&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;https://openalex.org/W2554953808&quot;: 1
+        },
+        &quot;pair_margins&quot;: {
+          &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W2610790980&quot;: 14.65625,
+          &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W380096166&quot;: 14.78125,
+          &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W4235979289&quot;: 14.1015625
+        }
+      }
+    },
+    &quot;en_minus_zh&quot;: {
+      &quot;hit_rank_deltas&quot;: {
+        &quot;https://openalex.org/W2554953808&quot;: 0
+      },
+      &quot;pair_margin_deltas&quot;: {
+        &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W2610790980&quot;: 1.095703125,
+        &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W380096166&quot;: 1.236328125,
+        &quot;https://openalex.org/W2554953808 &gt; https://openalex.org/W4235979289&quot;: 0.626953125
+      }
+    }
+  },
+  {
+    &quot;topic&quot;: &quot;industrial_ethernet_redundancy&quot;,
+    &quot;kind&quot;: &quot;patent&quot;,
+    &quot;variants&quot;: {
+      &quot;zh&quot;: {
+        &quot;case_id&quot;: &quot;network-patents-zh&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;CN121508753A&quot;: 1
+        },
+        &quot;pair_margins&quot;: {
+          &quot;CN121508753A &gt; CN1561915A&quot;: 4.1298828125,
+          &quot;CN121508753A &gt; CN112693530A&quot;: 12.0712890625,
+          &quot;CN121508753A &gt; CN117428986A&quot;: 11.0400390625
+        }
+      },
+      &quot;en&quot;: {
+        &quot;case_id&quot;: &quot;network-patents-en&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;CN121508753A&quot;: 1
+        },
+        &quot;pair_margins&quot;: {
+          &quot;CN121508753A &gt; CN1561915A&quot;: 4.766357421875,
+          &quot;CN121508753A &gt; CN112693530A&quot;: 10.586669921875,
+          &quot;CN121508753A &gt; CN117428986A&quot;: 9.914794921875
+        }
+      }
+    },
+    &quot;en_minus_zh&quot;: {
+      &quot;hit_rank_deltas&quot;: {
+        &quot;CN121508753A&quot;: 0
+      },
+      &quot;pair_margin_deltas&quot;: {
+        &quot;CN121508753A &gt; CN1561915A&quot;: 0.636474609375,
+        &quot;CN121508753A &gt; CN112693530A&quot;: -1.484619140625,
+        &quot;CN121508753A &gt; CN117428986A&quot;: -1.125244140625
+      }
+    }
+  },
+  {
+    &quot;topic&quot;: &quot;ventilation_noise&quot;,
+    &quot;kind&quot;: &quot;paper&quot;,
+    &quot;variants&quot;: {
+      &quot;zh&quot;: {
+        &quot;case_id&quot;: &quot;ventilation-papers-zh&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;https://openalex.org/W4235979289&quot;: 1,
+          &quot;https://openalex.org/W380096166&quot;: 2
+        },
+        &quot;pair_margins&quot;: {
+          &quot;https://openalex.org/W380096166 &gt; https://openalex.org/W2554953808&quot;: 10.6611328125,
+          &quot;https://openalex.org/W380096166 &gt; https://openalex.org/W2610790980&quot;: 12.2236328125,
+          &quot;https://openalex.org/W4235979289 &gt; https://openalex.org/W2554953808&quot;: 11.060546875,
+          &quot;https://openalex.org/W4235979289 &gt; https://openalex.org/W2610790980&quot;: 12.623046875
+        }
+      },
+      &quot;en&quot;: {
+        &quot;case_id&quot;: &quot;ventilation-papers-en&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;https://openalex.org/W4235979289&quot;: 1,
+          &quot;https://openalex.org/W380096166&quot;: 2
+        },
+        &quot;pair_margins&quot;: {
+          &quot;https://openalex.org/W380096166 &gt; https://openalex.org/W2554953808&quot;: 13.021484375,
+          &quot;https://openalex.org/W380096166 &gt; https://openalex.org/W2610790980&quot;: 13.146484375,
+          &quot;https://openalex.org/W4235979289 &gt; https://openalex.org/W2554953808&quot;: 13.24609375,
+          &quot;https://openalex.org/W4235979289 &gt; https://openalex.org/W2610790980&quot;: 13.37109375
+        }
+      }
+    },
+    &quot;en_minus_zh&quot;: {
+      &quot;hit_rank_deltas&quot;: {
+        &quot;https://openalex.org/W4235979289&quot;: 0,
+        &quot;https://openalex.org/W380096166&quot;: 0
+      },
+      &quot;pair_margin_deltas&quot;: {
+        &quot;https://openalex.org/W380096166 &gt; https://openalex.org/W2554953808&quot;: 2.3603515625,
+        &quot;https://openalex.org/W380096166 &gt; https://openalex.org/W2610790980&quot;: 0.9228515625,
+        &quot;https://openalex.org/W4235979289 &gt; https://openalex.org/W2554953808&quot;: 2.185546875,
+        &quot;https://openalex.org/W4235979289 &gt; https://openalex.org/W2610790980&quot;: 0.748046875
+      }
+    }
+  },
+  {
+    &quot;topic&quot;: &quot;automotive_downforce&quot;,
+    &quot;kind&quot;: &quot;patent&quot;,
+    &quot;variants&quot;: {
+      &quot;zh&quot;: {
+        &quot;case_id&quot;: &quot;automotive-patents-zh&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;CN112693530A&quot;: 1
+        },
+        &quot;pair_margins&quot;: {
+          &quot;CN112693530A &gt; CN117428986A&quot;: 8.107421875,
+          &quot;CN112693530A &gt; CN121508753A&quot;: 15.52734375,
+          &quot;CN112693530A &gt; CN1561915A&quot;: 14.28515625
+        }
+      },
+      &quot;en&quot;: {
+        &quot;case_id&quot;: &quot;automotive-patents-en&quot;,
+        &quot;hit_ranks&quot;: {
+          &quot;CN112693530A&quot;: 1
+        },
+        &quot;pair_margins&quot;: {
+          &quot;CN112693530A &gt; CN117428986A&quot;: 4.9130859375,
+          &quot;CN112693530A &gt; CN121508753A&quot;: 9.5810546875,
+          &quot;CN112693530A &gt; CN1561915A&quot;: 9.4638671875
+        }
+      }
+    },
+    &quot;en_minus_zh&quot;: {
+      &quot;hit_rank_deltas&quot;: {
+        &quot;CN112693530A&quot;: 0
+      },
+      &quot;pair_margin_deltas&quot;: {
+        &quot;CN112693530A &gt; CN117428986A&quot;: -3.1943359375,
+        &quot;CN112693530A &gt; CN121508753A&quot;: -5.9462890625,
+        &quot;CN112693530A &gt; CN1561915A&quot;: -4.8212890625
+      }
+    }
+  }
+]</pre></html>

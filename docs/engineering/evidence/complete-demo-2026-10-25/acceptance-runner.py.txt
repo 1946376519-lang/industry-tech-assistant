@@ -1,0 +1,66 @@
+"""Dedicated acceptance server. Default is an inert, credential-free offline check.
+
+Only an explicit --serve loads local settings and binds 127.0.0.1:8001. The same
+production UI/application factory is used with a guarded provider transport.
+"""
+import argparse
+from contextlib import asynccontextmanager
+import json
+from pathlib import Path
+import sys
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
+from evals.live_acceptance_guard import GuardedFlashTransport,GuardRefusal,URL,MAX_REQUEST,MAX_RESPONSE
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--serve',action='store_true')
+    mode.add_argument('--offline-check',action='store_true')
+    args=parser.parse_args(argv)
+    if not args.serve:
+        print(json.dumps(dict(mode='offline_check',settings_loaded=False,server_started=False,provider_calls=0,
+            endpoint=URL,model='deepseek-flash',max_attempts=7,budget_microcny=2_000_000,
+            max_request_bytes=MAX_REQUEST,max_response_bytes=MAX_RESPONSE,automatic_retries=0)))
+        return 0
+    import uvicorn
+    from fastapi.responses import JSONResponse
+    from app.config import load_settings
+    from app.main import create_app
+    guard=GuardedFlashTransport(Path(__file__).resolve().parent/'paid-ledger')
+    try:
+        app=create_app(settings=load_settings(),transport=guard)
+        @app.exception_handler(GuardRefusal)
+        async def guard_refusal(request,error):
+            return JSONResponse(status_code=422,content={'error':{'code':error.code,'message':error.message}})
+        original_lifespan=app.router.lifespan_context
+        @asynccontextmanager
+        async def lifespan(application):
+            try:
+                async with original_lifespan(application): yield
+            finally: await guard.close()
+        app.router.lifespan_context=lifespan
+        import asyncio
+        async def serve():
+            server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=8001,workers=1,reload=False,access_log=False,log_level='warning'))
+            stop_file=Path(__file__).resolve().parent/'stop.request'
+            if stop_file.exists(): raise RuntimeError('Remove the previous stop request before explicitly starting a new session.')
+            async def watch_stop():
+                while not server.should_exit:
+                    if stop_file.exists(): server.should_exit=True;return
+                    await asyncio.sleep(0.25)
+            task=asyncio.create_task(watch_stop())
+            try: await server.serve()
+            finally:
+                task.cancel()
+                try: await task
+                except asyncio.CancelledError: pass
+        asyncio.run(serve())
+    finally:
+        if not guard._closed:
+            import asyncio
+            asyncio.run(guard.close())
+    return 0
+
+if __name__=='__main__': raise SystemExit(main())

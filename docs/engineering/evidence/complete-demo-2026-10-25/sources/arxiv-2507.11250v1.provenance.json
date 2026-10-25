@@ -1,0 +1,80 @@
+{
+  "schema_version": "public-paper-acquisition/1.0",
+  "paper_id": "https://openalex.org/W4414945560",
+  "arxiv_id": "2507.11250v1",
+  "doi": "https://doi.org/10.48550/arXiv.2507.11250",
+  "acquisition_date": "2026-10-25",
+  "paid_api_calls": 0,
+  "authentication_used": false,
+  "requests": [
+    {
+      "url": "https://arxiv.org/abs/2507.11250v1",
+      "status": 200,
+      "retrieved_at": "2026-10-24T16:09:49.361014+00:00",
+      "sha256": "4cf6ff2c0e184ccbf966d904a18ea6dd96abade9013ef6870619de3b9ec220d9",
+      "bytes": 41710,
+      "file": "arxiv-2507.11250v1.abs.html",
+      "metadata": {
+        "citation_title": [
+          "Resilient Time-Sensitive Networking for Industrial IoT: Configuration and Fault-Tolerance Evaluation"
+        ],
+        "citation_author": [
+          "Seliem, Mohamed",
+          "Pesch, Dirk",
+          "Roedig, Utz",
+          "Sreenan, Cormac"
+        ],
+        "citation_date": [
+          "2025/07/15"
+        ],
+        "citation_online_date": [
+          "2025/07/15"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2507.11250"
+        ],
+        "citation_arxiv_id": [
+          "2507.11250"
+        ],
+        "citation_abstract": [
+          "Time-Sensitive Networking (TSN) is increasingly adopted in industrial systems to meet strict latency, jitter, and reliability requirements. However, evaluating TSN's fault tolerance under realistic failure conditions remains challenging. This paper presents IN2C, a modular OMNeT++/INET-based simulation framework that models two synchronized production cells connected to centralized infrastructure. IN2C integrates core TSN features, including time synchronization, traffic shaping, per-stream filtering, and Frame Replication and Elimination for Redundancy (FRER), alongside XML-driven fault injection for link and node failures. Four fault scenarios are evaluated to compare TSN performance with and without redundancy. Results show that FRER eliminates packet loss and achieves submillisecond recovery, though with 2-3x higher link utilization. These findings offer practical guidance for deploying TSN in bandwidth-constrained industrial environments."
+        ]
+      },
+      "license_links": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2507.11250v1",
+      "status": 200,
+      "retrieved_at": "2026-10-24T16:09:49.682944+00:00",
+      "sha256": "bae44f48cb4461fd4d3e07b8aa13f69180ad1b9de243aecedb5627f17d547f2c",
+      "bytes": 133424,
+      "file": "arxiv-2507.11250v1.html.html",
+      "extraction": {
+        "method": "stdlib HTMLParser(convert_charrefs=True); nonblank article text nodes stripped at boundaries and joined by LF; script/style excluded",
+        "scope": "full HTML article text, including title/authors/abstract/body/captions/tables/conclusion/references; figure pixels and PDF not fetched; formula conversion unverified",
+        "file": "arxiv-2507.11250v1.full-article.txt",
+        "sha256": "527f8d10385be322ff4ba53daefb8e60b027d23ffb58e15b94fbb9d6168dcbb1",
+        "bytes": 35612,
+        "codepoints": 35218,
+        "headings": [
+          "Resilient Time-Sensitive Networking for Industrial IoT: Configuration and Fault-Tolerance Evaluation Thanks: This publication has emanated from research conducted with the financial\nsupport of Research Ireland under Grant number 13/RC/2077 P2.\nFor the purpose of Open Access, the author has applied a CC-BY public\ncopyright license to any Author Accepted Manuscript version arising from\nthis submission",
+          "I Introduction",
+          "II Background and Related Work",
+          "III System Model and Design Considerations",
+          "III-A Industrial Network Architecture and Configuration",
+          "III-B Traffic Characterization and Fault Resilience",
+          "IV Framework Architecture and Workflow",
+          "V Resilience Evaluation under Network Failures",
+          "V-A Experimental Setup",
+          "V-B Latency and Jitter Under Failure",
+          "V-C Packet Loss and Recovery Analysis",
+          "V-D Key Observations",
+          "VI Conclusion and Future Work",
+          "References"
+        ]
+      }
+    }
+  ]
+}

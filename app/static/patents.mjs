@@ -2,6 +2,9 @@ import {PATENT_SOURCE, createPatentState, editPatentInput, syncPatentDemand, val
   beginPatentNextPage, patentSearchPayload, acceptPatentPage, failPatentSearch, viewPatentPage, isPatentRecordStale,
   beginPatentFulltext, patentFulltextPayload, acceptPatentFulltext, failPatentFulltext, buildPatentExport} from './patent-state.mjs';
 import {createResultDisclosures} from './result-disclosure.mjs';
+import {validateStateFields, validatePatentRecord, projectObject} from './project-validation.mjs';
+import {patentTechnicalSource, appendTechnicalSourceButton} from './project-sources.mjs';
+import {validateCachedPatentArtifacts} from './project-cache-validation.mjs';
 
 const $ = id => document.getElementById(id);
 const fieldName = field => field === 'abstract' ? '摘要' : '名称';
@@ -104,6 +107,7 @@ export function initPatents({getDraft, isBusy, setBusy}) {
       if (fulltext.missing_sections.length) content.append(node('p', `未取得的部分：${fulltext.missing_sections.map(section => ({claims: '权利要求', description: '说明书'}[section] || section)).join('、')}。`, 'patent-warning'));
       for (const warning of fulltext.warnings) content.append(node('p', warning, 'patent-warning'));
       content.append(fulltextSection('权利要求', fulltext.claims), fulltextSection('说明书', fulltext.description)); article.append(content);
+      appendTechnicalSourceButton(article,()=>patentTechnicalSource(record,fulltext),()=>locked||isBusy());
     }
     return disclosures.wrap(article, {key: record.publication_number, identity: `公开号：${record.publication_number}`});
   }
@@ -219,5 +223,8 @@ export function initPatents({getDraft, isBusy, setBusy}) {
   });
 
   renderIdentity(); setLocked(false);
-  return {updateDemand, setLocked};
+  async function validateProject(snapshot){projectObject(snapshot);validateStateFields(snapshot.state,createPatentState(getDraft()));if(snapshot.state.record)validatePatentRecord(snapshot.state.record);await validateCachedPatentArtifacts(snapshot);}
+  function captureProject(){if(action)throw Error('请等待专利操作结束再保存。');return {state};}
+  async function restoreProject(snapshot){await validateProject(snapshot);state=snapshot.state;operationId++;action=null;disclosures.reset();$('patent-query').value=state.query;$('patent-field').value=state.field;renderResults();}
+  return {updateDemand, setLocked,captureProject,validateProject,restoreProject};
 }

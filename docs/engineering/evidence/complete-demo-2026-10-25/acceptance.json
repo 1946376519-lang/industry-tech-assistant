@@ -1,0 +1,60 @@
+{
+  "schema_version": "complete-demo-acceptance/1.0",
+  "date": "2026-10-25",
+  "constructed_scenario": true,
+  "paid_requests": 6,
+  "accepted_model_results": 3,
+  "rejected_model_results": 3,
+  "automatic_retries": 0,
+  "budget_cny": 2,
+  "conservative_cost_cny": 0.26524,
+  "provider_seconds": 35.602477,
+  "prompt_tokens": 109244,
+  "completion_tokens": 5844,
+  "brief": {
+    "paper_count": 1,
+    "patent_count": 1,
+    "route_count": 1,
+    "excluded_count": 0,
+    "condition_count": 7,
+    "reference_count": 32
+  },
+  "exact_reference_checks": 32,
+  "mandatory_conditions_proven_satisfied": 0,
+  "route_basis_kinds": [
+    "paper"
+  ],
+  "cross_source_route_generated": false,
+  "project_import_restored_on_port_8000": true,
+  "restored_brief_bytes_identical": true,
+  "new_calls_during_restore": 0,
+  "openalex_fresh_retrieval": "failed_rate_limit_or_quota",
+  "semantic_accuracy": "not_measured; interpretation issues retained",
+  "industrial_effect": "not_validated",
+  "software_verification": {
+    "python": {
+      "command": ".venv/Scripts/python.exe -m pytest -q",
+      "passed": 1075,
+      "failed": 0,
+      "seconds": 97.41,
+      "warnings": [
+        "Existing Starlette/httpx deprecation"
+      ]
+    },
+    "javascript": {
+      "command": "node --test tests/*.mjs",
+      "passed": 189,
+      "failed": 0,
+      "seconds": 1.1701931
+    },
+    "independent_review": {
+      "first_findings": 3,
+      "resolved": 3,
+      "remaining_critical_important": 0,
+      "focused_node_passed": 25
+    },
+    "classification": "software verification, not semantic or industrial accuracy"
+  },
+  "browser_automation_wait_reported_seconds": 33565.9566,
+  "browser_wait_is_not_inference_benchmark": true
+}

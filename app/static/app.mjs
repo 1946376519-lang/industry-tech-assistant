@@ -2,6 +2,9 @@ import {createState, setInputText, editCard, buildExport, hasCardContent, applyM
 import {initRetrieval} from './retrieval.mjs';
 import {initPatents} from './patents.mjs';
 import {initPatentSmart} from './patent-smart.mjs';
+import {initTechnicalWorkspace} from './technical-workspace.mjs';
+import {initProjectPersistence} from './project-storage.mjs';
+import {validateDemand,projectObject,projectText} from './project-validation.mjs';
 
 const $ = id => document.getElementById(id);
 let state = createState();
@@ -10,6 +13,8 @@ let busy = false;
 let retrieval = null;
 let patents = null;
 let patentSmart = null;
+let technicalWorkspace = null;
+let projectPersistence = null;
 const groups = [
   ['goals', '目标', '希望改善的指标或结果'], ['contexts', '应用场景', '对象、环境和用途'],
   ['existing_conditions', '已有条件', '已有方法、数据或设备'], ['constraints', '限制条件', '成本、资源、时延等要求'],
@@ -28,9 +33,11 @@ function refreshCardStatus() {
   retrieval?.updateDemand(state.current_draft);
   patents?.updateDemand(state.current_draft);
   patentSmart?.updateDemand(state.current_draft);
+  technicalWorkspace?.updateDemand(state.current_draft);
 }
 
 function setBusy(value) {
+  const wasBusy=busy;
   busy = value;
   $('card-fields').disabled = busy;
   for (const id of ['input-text', 'example', 'confirm-generate', 'cancel-generate']) $(id).disabled = busy;
@@ -39,6 +46,9 @@ function setBusy(value) {
   retrieval?.setLocked(busy);
   patents?.setLocked(busy);
   patentSmart?.setLocked(busy);
+  technicalWorkspace?.setLocked(busy);
+  projectPersistence?.setLocked(busy);
+  if(wasBusy&&!busy)projectPersistence?.schedule();
 }
 
 async function generate(confirmed = false) {
@@ -159,6 +169,13 @@ renderLists();
 retrieval = initRetrieval({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
 patents = initPatents({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
 patentSmart = initPatentSmart({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
+technicalWorkspace = initTechnicalWorkspace({getDraft:()=>state.current_draft,isBusy:()=>busy,setBusy});
+const cardController={captureProject(){if(busy)throw Error('请等待当前操作结束再保存项目。');return state;},validateProject(snapshot){projectObject(snapshot);projectText(snapshot.input_text);validateDemand(snapshot.current_draft);if(typeof snapshot.edited_by_user!=='boolean'||!Object.hasOwn(snapshot,'model_run'))throw Error('需求卡项目字段无效。');if(snapshot.model_run!==null){projectObject(snapshot.model_run);projectText(snapshot.model_run.source_text);validateDemand(snapshot.model_run.model_draft);}},
+  restoreProject(snapshot){cardController.validateProject(snapshot);state=snapshot;$('input-text').value=state.input_text;$('problem').value=state.current_draft.problem;
+    $('char-count').textContent=`${Array.from(state.input_text).length.toLocaleString()} / 6,000 字符`;renderLists();$('replace-confirm').hidden=true;
+    $('source-details').hidden=!state.model_run;$('source-snapshot').textContent=state.model_run?.source_text||'';
+  }};
+projectPersistence=initProjectPersistence({controllers:{card:cardController,retrieval,patents,patentSmart,technical:technicalWorkspace},isBusy:()=>busy,onRestored:refreshCardStatus,onRestoring:setBusy});
 fetch('/api/config-status').then(response => {
   if (!response.ok) throw new Error();
   return response.json();

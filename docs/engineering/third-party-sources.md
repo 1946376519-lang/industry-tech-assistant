@@ -2,6 +2,14 @@
 
 整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
 
+### D051 联合分析、项目恢复与真实简报（2026-10-25）
+
+通用来源/分析/路线协议、IndexedDB引用图保存、严格缓存与版本校验、预算守卫及简报模板均为本项目自编；复用既有FastAPI/Pydantic/httpx、ES Modules/DOM、Unicode和SHA-256，没有新增依赖、训练、向量库或知识图谱。Sci2Pol仍仅参考[论文](https://arxiv.org/html/2509.21493v2)中面向使用者转译、依据/启示分层和结构化简报的思想，没有采用其代码/模型/微调权重/评分器。既有AnchorCite0.1.0官方MIT代码用于独立离线词法诊断，本次联合主链未调用；ProofRAG仍未接入，Kimi本轮未调用。
+
+BGE实际采用关系不变：官方Apache-2.0 `BAAI/bge-reranker-v2-m3`、revision `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`，PyTorch2.10.0+cu128/Transformers4.57.6、CUDA FP16。8组查询/32对本地真实评分、26相对次序通过但保留1个相关项低阈值，不称总体准确率。DeepSeek Flash真实6请求（3拒收、3接受），响应模型名记录deepseek-flash，未推断内部权重版本；按[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)高峰2/8元每百万tokens估算0.265240元，不是账单。
+
+公开数据：[arXiv:2507.11250v1官方HTML](https://arxiv.org/html/2507.11250v1)及[摘要页](https://arxiv.org/abs/2507.11250)，摘要页核对CC BY4.0，正文文字空白按块规范化，4,983个非空白词元顺序一致，无删减，原件保留；没有取得图像像素/PDF或核验公式排版。另用既有CNIPA公开专利CN121603458A权利要求/说明书快照，不是新抓取/法律状态确认。企业需求是构造场景。记录及各自SHA见[清单](evidence/complete-demo-2026-10-25/manifest.json)，使用开源资产不等于本仓库或第三方数据已重新公开授权。
+
 ### D048 试用后补齐（2026-10-24）
 
 数量/阶段提示、安全模型拒收诊断、路线横表、取证工作表及原文回查均为项目自编；使用既有Pydantic、JSON解析、原生ES Modules/DOM、Unicode码点和SHA256，不增加第三方包或新模型。回查是同路线冻结全文上的词片匹配及共享符号的相邻公式导航，未调用AnchorCite或神经语义检查，也不是新验证依据。Sci2Pol仍仅参考读者导向/依据与启示分层思想，不用其模型、代码或语料；ProofRAG仍未接入。

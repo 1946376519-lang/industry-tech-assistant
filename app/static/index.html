@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>企业技术需求助手 · 需求、论文与专利检索</title>
   <link rel="stylesheet" href="/static/styles.css">
-  <script type="module" src="/static/app.mjs"></script>
+  <script type="module" src="/assets/20261025-complete-demo/app.mjs"></script>
 </head>
 <body>
   <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">研</span>企业技术需求助手</a><span class="version">本地工作台 · v0.1</span></header>
   <main>
     <div class="intro"><p class="eyebrow">从产业需求出发</p><h1>先把技术问题，说清楚。</h1><p>整理目标、场景与约束，为后续寻找科研成果建立明确的需求。</p></div>
-    <nav class="steps" aria-label="项目流程"><a class="active" href="#card-heading"><b>01</b> 明确需求</a><a class="active" href="#retrieval-heading"><b>02</b> 论文与专利检索</a><span><b>03</b> 技术简报 <small>后续</small></span></nav>
+    <nav class="steps" aria-label="项目流程"><a class="active" href="#card-heading"><b>01</b> 明确需求</a><a class="active" href="#retrieval-heading"><b>02</b> 论文与专利检索</a><a class="active" href="#technical-workspace-panel"><b>03</b> 联合分析与简报</a></nav>
     <div class="workspace">
       <section class="panel input-panel" aria-labelledby="input-heading">
         <div class="section-head"><div><p class="eyebrow">可选辅助</p><h2 id="input-heading">描述你的技术需求</h2></div><span id="config-badge" class="badge">检查配置中</span></div>
@@ -81,6 +81,7 @@
         </section>
         <details id="supplementary-section" class="paper-group supplementary-group"><summary id="supplementary-count">补充候选（0）</summary><p class="help">仅包含展示分 [−0.5, 0) 的候选。切换顺序会比较同一组论文；此分区只表示本次阅读顺序。</p><label class="order-control">补充区顺序<select id="supplementary-order" aria-label="补充区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label><div id="supplementary-list" class="paper-list"></div><button id="more-supplementary" class="secondary expand-button" type="button" hidden>显示更多补充候选</button></details>
         <section id="unscored-section" class="paper-group" aria-labelledby="unscored-heading" hidden><h3 id="unscored-heading">信息不足的候选</h3><p class="help">缺少可用摘要或本次未完成重排，按数据库原序保存；未评分不代表不相关。</p><div id="unscored-list" class="paper-list"></div><button id="more-unscored" class="secondary expand-button" type="button" hidden>显示更多未评分候选</button></section>
+        <details id="below-threshold-section" class="paper-group" hidden><summary id="below-threshold-count">低分候选（0）</summary><p class="help">展示分低于−0.5的保留项。低分不等于没有关联，可展开核对标题和原文；分数与分区标准不变。</p><div id="below-threshold-list" class="paper-list"></div><button id="more-below-threshold" class="secondary expand-button" type="button" hidden>显示更多低分候选</button></details>
       </div>
       <p id="retrieval-download-status" class="status" role="status" aria-live="polite"></p>
     </section>
@@ -118,6 +119,7 @@
           <section class="paper-group"><h3>优先阅读 · 推荐区</h3><p class="help">展示分 [0, 1]，默认显示前 10 条，可继续展开。</p><div id="patent-smart-list" class="patent-list"></div><button id="patent-smart-expand" class="secondary" type="button" hidden>展开更多推荐</button></section>
           <details id="patent-smart-supplementary" class="paper-group"><summary id="patent-smart-supplementary-count">补充候选（0）</summary><p class="help">展示分 [−0.5, 0)，用于补充阅读。</p><div id="patent-smart-supplementary-list" class="patent-list"></div><button id="patent-smart-supplementary-more" class="secondary" type="button" hidden>显示更多补充候选</button></details>
           <section id="patent-smart-unscored" class="paper-group" hidden><h3>未评分候选</h3><p class="help">缺少摘要或评分未完成，未评分不代表不相关。</p><div id="patent-smart-unscored-list" class="patent-list"></div><button id="patent-smart-unscored-more" class="secondary" type="button" hidden>显示更多未评分候选</button></section>
+          <details id="patent-smart-below" class="paper-group" hidden><summary id="patent-smart-below-count">低分候选（0）</summary><p class="help">展示分低于−0.5的保留项，低分不代表没有技术关联；可展开核对并按需读取原文。</p><div id="patent-smart-below-list" class="patent-list"></div><button id="patent-smart-below-more" class="secondary" type="button" hidden>显示更多低分候选</button></details>
           <div class="search-action"><button id="patent-smart-more" class="secondary" type="button" disabled>继续获取各路下一页</button><button id="patent-smart-rerank" class="secondary" type="button" disabled>重试未完成评分</button></div>
         </div>
       </section>
@@ -143,7 +145,8 @@
       </div>
       <p id="patent-download-status" class="status" role="status" aria-live="polite"></p>
     </section>
-    <footer>当前内容仅保留在本页面，刷新或关闭前请下载保存。<span>论文与专利为候选阅读材料；工况、成本和适用性仍需依据原文核查。技术简报为后续功能。</span></footer>
+    <section id="technical-workspace-panel" class="panel retrieval-panel" aria-label="论文与专利联合技术分析"></section>
+    <footer>项目可保存于本机，并导出文件用于恢复；请留意保存状态。<span>论文与专利为候选材料，技术路线和简报均需核对适用条件与原文，并开展后续验证。</span></footer>
   </main>
 </body>
 </html>

@@ -1,0 +1,48 @@
+{
+  "schema_version": "manual-ui-source-descriptors/1.0",
+  "created_on": "2026-10-25",
+  "network_requests_this_preparation": 0,
+  "paid_calls": 0,
+  "descriptors": [
+    {
+      "source_id": "arxiv:2507.11250v1",
+      "kind": "paper",
+      "title": "Resilient Time-Sensitive Networking for Industrial IoT: Configuration and Fault-Tolerance Evaluation",
+      "origin_url": "https://arxiv.org/html/2507.11250v1",
+      "provider": "arXiv",
+      "retrieved_at": "2026-10-24T16:09:49.682944+00:00",
+      "coverage": "full_text",
+      "text_file": "sources/arxiv-2507.11250v1.full-article-blocks.txt",
+      "payload_file": "sources/arxiv-2507.11250v1.blocks-source-payload.json",
+      "text_sha256": "0ac77ee241d8c22d21fdd43a119d4d2297f8b32e40487d97b9083c063092c919",
+      "text_bytes": 35607,
+      "text_codepoints": 35217,
+      "generic_source_hash": "04b4c82ba5ba95134b520f4c8fd673f8c498fdf1a42eb25592ca8084b6f50682",
+      "source_unit_count": 230,
+      "actual_scope_note": "Complete official HTML article text, block-only whitespace extraction; all original nonwhitespace tokens retained in order. See blocks-provenance.json. No PDF/figure pixels/formula rendering verification. Original extraction immutable."
+    },
+    {
+      "source_id": "CN121603458A",
+      "kind": "patent",
+      "title": "基于工业以太网的自适应连接器通信系统",
+      "origin_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "provider": "CNIPA重点产业专利信息服务平台",
+      "retrieved_at": "2026-10-24T14:21:52.535775+00:00",
+      "coverage": "full_text",
+      "text_file": "sources/CN121603458A.frozen-claims-description.txt",
+      "payload_file": "sources/CN121603458A.source-payload.json",
+      "text_sha256": "94816e33ff6160313923b6a4b714a70a2d4eefd68c5df7868b6702e3b2f71973",
+      "text_bytes": 50655,
+      "text_codepoints": 17389,
+      "generic_source_hash": "79ca130fa47f59f58c3ae9cf2f1eb6e4eb25aac394f73906034543760d640b24",
+      "source_unit_count": 359,
+      "actual_scope_note": "Historical frozen CNIPA adapter-returned 10claims+84description paragraphs, no fresh source authentication. Joined in exact original order using two LF separators without rewriting paragraph text. No PDF/figures/legal-state verification."
+    }
+  ],
+  "original_patent_export": {
+    "path": "outputs/user-trial-2026-10-24/patents-after-model.json",
+    "sha256": "43b62894c58c687fc8b1fb47e95a37345a5a333d47a8110ef9aaf96f14362fdc"
+  },
+  "ui_steps": "New pasted material; copy descriptor metadata; choose kind and full_text; import exact UTF-8 TXT; apply material text and scope. Confirm all7 original conditions with 60s mandatory before any analysis.",
+  "paper_original_descriptor_preserved_in": "sources/arxiv-2507.11250v1.source-payload.json"
+}

@@ -2,6 +2,7 @@ import {createRetrievalState, syncDemand, knownDemand, editInput, applySearchPla
   beginSearch, acceptSearch, failSearch, cancelSearch, isRecordStale, papersForGroup, buildRetrievalExport} from './retrieval-state.mjs';
 import {createStreamState, applyStreamEvent, interruptedRecord, readSearchResponse, stopText} from './retrieval-stream.mjs';
 import {createResultDisclosures} from './result-disclosure.mjs';
+import {validateStateFields, projectObject, projectArray, projectText} from './project-validation.mjs';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text, className) => {
@@ -34,7 +35,7 @@ function sourceLinks(paper) {
   return links;
 }
 
-function paperCard(paper, record) {
+function paperCard(paper, record, locked=false) {
   const article = node('article', undefined, 'paper-card');
   article.dataset.paperId = paper.id;
   const head = node('div', undefined, 'paper-heading');
@@ -66,6 +67,11 @@ function paperCard(paper, record) {
   scoring.append(node('p', lines.join('\n'), 'score-metadata'));
   if (paper.passage_used) scoring.append(node('p', '评分采用片段', 'detail-label'), node('p', paper.passage_used, 'paper-abstract'));
   article.append(scoring);
+  const select=node('button',paper.abstract?'加入联合分析（仅摘要）':'加入联合分析并补充正文','secondary');select.type='button';select.dataset.technicalSource='paper';
+  select.disabled=locked;
+  select.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('technical-source-selected',{detail:{kind:'paper',source_id:paper.id,title:paper.title,
+    origin_url:sourceLinks(paper)[0]?.[1]||'',provider:record.provider,retrieved_at:record.retrieved_at,coverage:'abstract',paragraphs:paper.abstract?[{id:'abstract',text:paper.abstract}]:[]}})));
+  article.append(node('p','技术分析当前仅采用来源摘要；可选择后补充原文，不能视作已读全文。','help'),select);
   return article;
 }
 
@@ -86,6 +92,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
   let recommendedLimit = 10;
   let supplementaryLimit = 50;
   let unscoredLimit = 50;
+  let belowThresholdLimit = 50;
   let activeSearch = null;
   let shownRecord = null;
   const resultDisclosures=createResultDisclosures();
@@ -104,6 +111,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     $('download-retrieval').disabled = !state.record;
     $('stop-search').hidden = action !== 'search';
     $('stop-search').disabled = action !== 'search';
+    for(const button of $('retrieval-results').querySelectorAll('[data-technical-source]'))button.disabled=value;
   }
 
   function renderInputs() {
@@ -143,7 +151,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
   function renderGroup(group, orderId, listId, limit = null) {
     let papers = papersForGroup(state.record.papers, group, orderId ? $(orderId).value : 'original');
     if (limit !== null) papers = papers.slice(0, limit);
-    $(listId).replaceChildren(...papers.map(paper => resultDisclosures.wrap(paperCard(paper, state.record),
+    $(listId).replaceChildren(...papers.map(paper => resultDisclosures.wrap(paperCard(paper, state.record,locked||isBusy()),
       {key:paper.id,identity:`${paper.year||'年份未提供'} · 点击标题展开／收起详情`})));
     if (!papers.length) $(listId).append(node('p', group === 'recommended' ? '本批候选中暂无推荐区论文。可以核对检索词与匹配需求后再次检索。' : '本组暂无候选。', 'empty-result'));
   }
@@ -155,16 +163,17 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     $('download-retrieval').disabled = !record;
     if (!record) return;
     if (shownRecord !== record) {
-      recommendedLimit = 10; supplementaryLimit = 50; unscoredLimit = 50; shownRecord = record;
+      recommendedLimit = 10; supplementaryLimit = 50; unscoredLimit = 50; belowThresholdLimit=50; shownRecord = record;
       $('recommended-order').value = 'bge'; $('supplementary-order').value = 'bge';
       $('supplementary-section').open = false;
       $('rerank-runtime-details').open = false;
+      if($('below-threshold-section'))$('below-threshold-section').open=false;
     }
     const papers = record.papers;
     const count = group => papers.filter(paper => paper.display_group === group).length;
     const withAbstract = papers.filter(paper => paper.abstract_status === 'available' && paper.abstract).length;
     $('retrieval-summary').textContent = papers.length
-      ? `本次获得 ${papers.length} 篇有效候选（数据库报告命中 ${record.reported_total ?? '未知'} 条）；${withAbstract} 篇有可用摘要，${papers.length - withAbstract} 篇缺少可用摘要。推荐 ${count('recommended')} 篇，补充 ${count('supplementary')} 篇，未评分 ${count('unscored')} 篇；低于展示阈值 ${count('below_threshold')} 篇仅保留在完整下载中。上游 ${record.upstream_count} 条，无效 ${record.invalid_count} 条，重复 ${record.duplicate_count} 条。`
+      ? `本次获得 ${papers.length} 篇有效候选（数据库报告命中 ${record.reported_total ?? '未知'} 条）；${withAbstract} 篇有可用摘要，${papers.length - withAbstract} 篇缺少可用摘要。推荐 ${count('recommended')} 篇，补充 ${count('supplementary')} 篇，未评分 ${count('unscored')} 篇；低于展示阈值 ${count('below_threshold')} 篇另列低分折叠区并保留下载。上游 ${record.upstream_count} 条，无效 ${record.invalid_count} 条，重复 ${record.duplicate_count} 条。`
       : '本次没有有效候选。可以修改检索词后再次检索；这次空记录仍可下载。';
     const rerank = record.rerank;
     const meta = rerank.metadata;
@@ -193,6 +202,10 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     renderGroup('recommended', 'recommended-order', 'recommended-list', recommendedLimit);
     renderGroup('supplementary', 'supplementary-order', 'supplementary-list', supplementaryLimit);
     renderGroup('unscored', null, 'unscored-list', unscoredLimit);
+    if($('below-threshold-section')){
+      $('below-threshold-section').hidden=count('below_threshold')===0;$('below-threshold-count').textContent=`低分候选（${count('below_threshold')}）`;
+      $('more-below-threshold').hidden=belowThresholdLimit>=count('below_threshold');renderGroup('below_threshold',null,'below-threshold-list',belowThresholdLimit);
+    }
     renderResultIdentity();
   }
 
@@ -304,6 +317,7 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
   $('expand-recommended').addEventListener('click', () => { recommendedLimit = recommendedLimit >= papersForGroup(state.record.papers,'recommended').length ? 10 : recommendedLimit+50; renderResults(); });
   $('more-supplementary').addEventListener('click',()=>{supplementaryLimit+=50;renderResults();});
   $('more-unscored').addEventListener('click',()=>{unscoredLimit+=50;renderResults();});
+  $('more-below-threshold')?.addEventListener('click',()=>{belowThresholdLimit+=50;renderResults();});
   $('stop-search').addEventListener('click',()=>{activeSearch?.abort('user_stopped');});
   $('download-retrieval').addEventListener('click', () => {
     try {
@@ -335,7 +349,21 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     $('bge-note').textContent = '无法检查本地 BGE 状态，仍可手动检索。';
   });
 
-  return {updateDemand, setLocked, setConfigured(value) {
+  function validateProject(snapshot){
+    projectObject(snapshot);validateStateFields(snapshot.state,createRetrievalState(getDraft()));
+    if(snapshot.state.record){const record=snapshot.state.record;projectArray(record.papers);projectObject(record.rerank);for(const row of record.papers){projectText(row.id);projectText(row.title);}for(const key of ['provider','retrieved_at','query','ranking_query'])projectText(record[key]);}
+    for(const key of ['recommendedLimit','supplementaryLimit','unscoredLimit'])if(!Number.isSafeInteger(snapshot[key])||snapshot[key]<1||snapshot[key]>10000)throw Error('项目论文展示范围无效。');
+    if(snapshot.belowThresholdLimit!==undefined&&(!Number.isSafeInteger(snapshot.belowThresholdLimit)||snapshot.belowThresholdLimit<1||snapshot.belowThresholdLimit>10000))throw Error('项目低分论文展示范围无效。');
+    for(const key of ['recommendedOrder','supplementaryOrder'])if(!['bge','original'].includes(snapshot[key]))throw Error('项目论文排序无效。');
+  }
+  function captureProject(){if(action||activeSearch)throw Error('请等待论文检索操作结束再保存。');return {state,recommendedLimit,supplementaryLimit,unscoredLimit,belowThresholdLimit,recommendedOrder:$('recommended-order').value,supplementaryOrder:$('supplementary-order').value};}
+  function restoreProject(snapshot){validateProject(snapshot);state=snapshot.state;shownRecord=state.record;operationId++;action=null;activeSearch=null;
+    recommendedLimit=snapshot.recommendedLimit;supplementaryLimit=snapshot.supplementaryLimit;unscoredLimit=snapshot.unscoredLimit;
+    belowThresholdLimit=snapshot.belowThresholdLimit??50;
+    $('recommended-order').value=snapshot.recommendedOrder;$('supplementary-order').value=snapshot.supplementaryOrder;resultDisclosures.reset();
+    renderInputs();renderPlan();renderResults();setLocked(locked);
+  }
+  return {updateDemand, setLocked, captureProject,validateProject,restoreProject,setConfigured(value) {
     configured = value;
     $('search-plan-config').textContent = configured ? '每次主动生成会调用一次已配置的 DeepSeek。' : '未配置 DeepSeek，可直接手动填写检索词。';
     setLocked(locked);

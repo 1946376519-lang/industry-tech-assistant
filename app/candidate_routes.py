@@ -212,7 +212,7 @@ class RouteBodyLimitMiddleware:
     def __init__(self,app):self.app=app
 
     async def __call__(self,scope,receive,send):
-        if scope['type']!='http' or scope.get('path')!='/api/patents/routes':
+        if scope['type']!='http' or scope.get('path') not in {'/api/patents/routes','/api/technical/analyze','/api/technical/routes'}:
             return await self.app(scope,receive,send)
         chunks=[];size=0
         while True:

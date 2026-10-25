@@ -1,0 +1,57 @@
+"""Two unauthenticated requests to official arXiv; no redirects or retries."""
+import hashlib
+import json
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+import httpx
+
+class Extract(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.article = self.skip = 0
+        self.text, self.headings, self.license_links = [], [], []
+        self.metadata, self.heading = {}, None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'article': self.article += 1
+        if self.article and tag in ('script','style'): self.skip += 1
+        if tag == 'meta' and attrs.get('name','').startswith('citation_'):
+            self.metadata.setdefault(attrs['name'],[]).append(attrs.get('content'))
+        if tag == 'a' and 'creativecommons.org' in attrs.get('href',''):
+            self.license_links.append(attrs['href'])
+        if self.article and tag in ('h1','h2','h3','h4'): self.heading = []
+    def handle_endtag(self, tag):
+        if self.article and tag in ('h1','h2','h3','h4') and self.heading is not None:
+            self.headings.append(' '.join(self.heading)); self.heading = None
+        if self.article and tag in ('script','style'): self.skip -= 1
+        if tag == 'article': self.article -= 1
+    def handle_data(self, data):
+        if self.article and not self.skip and data.strip():
+            self.text.append(data.strip())
+            if self.heading is not None: self.heading.append(data.strip())
+
+out = Path(__file__).resolve().parent
+manifest = []
+for key, url in [('abs','https://arxiv.org/abs/2507.11250v1'),('html','https://arxiv.org/html/2507.11250v1')]:
+    response = httpx.get(url, follow_redirects=False, timeout=35)
+    print(key,response.status_code,len(response.content),flush=True)
+    if response.status_code != 200: raise SystemExit('Public source unavailable; no bypass')
+    target = out/f'arxiv-2507.11250v1.{key}.html'
+    target.write_bytes(response.content)
+    parser = Extract(); parser.feed(response.content.decode('utf8'))
+    item = dict(url=url,status=response.status_code,retrieved_at=datetime.now(timezone.utc).isoformat(),
+        sha256=hashlib.sha256(response.content).hexdigest(),bytes=len(response.content),file=target.name)
+    if key == 'abs': item.update(metadata=parser.metadata,license_links=parser.license_links)
+    else:
+        if not parser.text: raise SystemExit('Expected article not found')
+        text = '\n'.join(parser.text); raw = text.encode('utf8')
+        target = out/'arxiv-2507.11250v1.full-article.txt'; target.write_bytes(raw)
+        item['extraction'] = dict(method='stdlib HTMLParser(convert_charrefs=True); nonblank article text nodes stripped at boundaries and joined by LF; script/style excluded',
+            scope='full HTML article text, including title/authors/abstract/body/captions/tables/conclusion/references; figure pixels and PDF not fetched; formula conversion unverified',
+            file=target.name,sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),codepoints=len(text),headings=parser.headings)
+    manifest.append(item)
+(out/'arxiv-2507.11250v1.provenance.json').write_text(json.dumps(dict(schema_version='public-paper-acquisition/1.0',
+    paper_id='https://openalex.org/W4414945560',arxiv_id='2507.11250v1',doi='https://doi.org/10.48550/arXiv.2507.11250',
+    acquisition_date='2026-10-25',paid_api_calls=0,authentication_used=False,requests=manifest),ensure_ascii=False,indent=2),encoding='utf8')
+print(json.dumps(manifest,ensure_ascii=False))

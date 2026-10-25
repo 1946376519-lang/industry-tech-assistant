@@ -12,6 +12,10 @@ import {createCandidateRoutesPanel} from './candidate-routes.mjs';
 import {buildIndustryBrief,buildBriefExport,renderBriefHTML} from './industry-brief.mjs';
 import {createIndustryBriefPanel} from './industry-brief-panel.mjs';
 import {createResultDisclosures} from './result-disclosure.mjs';
+import {validateStateFields,validatePatentRecord,projectObject,projectArray,projectText} from './project-validation.mjs';
+import {patentTechnicalSource,appendTechnicalSourceButton} from './project-sources.mjs';
+import {verifyRoutesResult} from './candidate-routes-state.mjs';
+import {validateCachedPatentArtifacts} from './project-cache-validation.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 const fieldName=field=>field==='abstract'?'摘要':'名称';
@@ -24,7 +28,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
  let brief=null,briefError=null;
  const evidenceConfirmed=new Set();
  const comparisonReload=new Set();
- const shown={recommended:10,supplementary:10,unscored:10};
+ const shown={recommended:10,supplementary:10,unscored:10,below_threshold:10};
  function message(text,kind=''){$('patent-smart-status').textContent=text;$('patent-smart-status').className=`status ${kind}`;}
  function setLocked(value) {
   locked=value;$('patent-smart-fields').disabled=value;
@@ -34,6 +38,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   $('patent-smart-rerank').disabled=value||!record?.records.some(r=>r.score===null&&r.abstract);
   $('patent-smart-download').disabled=!record;
   for(const button of $('patent-smart-results').querySelectorAll('button[data-fulltext]'))button.disabled=value;
+  for(const button of $('patent-smart-results').querySelectorAll('[data-technical-source]'))button.disabled=value;
   for(const button of $('patent-smart-results').querySelectorAll('button[data-evidence-action]'))button.disabled=value||button.dataset.evidenceBlocked==='true';
   for(const textarea of $('patent-smart-results').querySelectorAll('.patent-evidence-notes'))textarea.disabled=value;
   for(const control of $('patent-smart-results').querySelectorAll('[data-comparison-control]'))control.disabled=value||control.dataset.comparisonBlocked==='true';
@@ -50,7 +55,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
  function comparisonState(id){return state.record?.condition_comparisons?.[id]||createComparisonState();}
  function storeComparison(id,value){if(state.record)state={...state,record:{...state.record,condition_comparisons:{...state.record.condition_comparisons,[id]:value}}};}
  function comparisonContext(id){const record=state.record;return {demand:getDraft(),record_identity:JSON.stringify({session:comparisonSession,need:record?.need_snapshot,ranking:record?.ranking_query,queries:record?.query_snapshot,demand:record?.demand_snapshot}),parent_run:record?.evidence_cards?.[id]?.run,parent_pending:Boolean(record?.evidence_cards?.[id]?.pending_run),fulltext:record?.fulltexts_loaded?.[id]};}
- function multiContext(){const groups=state.record?smartGroups(state):{recommended:[],supplementary:[],unscored:[]};return {smart_state:state,record_identity:comparisonContext('').record_identity,comparison_contexts:Object.fromEntries((state.record?.records||[]).map(row=>[row.publication_number,comparisonContext(row.publication_number)])),visible_ids:[...groups.recommended,...groups.supplementary,...groups.unscored].map(row=>row.publication_number)};}
+ function multiContext(){const groups=state.record?smartGroups(state):{recommended:[],supplementary:[],unscored:[],below_threshold:[]};return {smart_state:state,record_identity:comparisonContext('').record_identity,comparison_contexts:Object.fromEntries((state.record?.records||[]).map(row=>[row.publication_number,comparisonContext(row.publication_number)])),visible_ids:[...groups.recommended,...groups.supplementary,...groups.unscored,...groups.below_threshold].map(row=>row.publication_number)};}
  function changeMulti(transform){if(locked||isBusy())return;try{multiState=transform(multiState,multiContext());}catch(error){multiState={...multiState,error:error.message};}renderMulti();}
  function renderMulti(){
   const host=$('multi-patent-panel');if(!host)return;
@@ -150,6 +155,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   const actions=node('div',undefined,'patent-card-actions');const load=node('button','读取中文全文','secondary');load.type='button';load.dataset.fulltext=row.publication_number;load.addEventListener('click',()=>loadFulltext(row.publication_number));actions.append(load,node('span',statusName(row.fulltext_status),'help'));article.append(actions);
   if(state.fulltext_errors[row.publication_number])article.append(node('p',`读取失败：${state.fulltext_errors[row.publication_number]}。此前取得的正文仍保留。`,'status error'));
   const fulltext=state.record.fulltexts_loaded[row.publication_number];if(fulltext){const text=node('div',undefined,'patent-fulltext');text.append(node('p',`${statusName(fulltext.status)} · ${fulltext.retrieved_at}`,'patent-meta'));for(const warning of fulltext.warnings)text.append(node('p',warning,'patent-warning'));if(fulltext.missing_sections.length)text.append(node('p',`未取得：${fulltext.missing_sections.map(s=>({claims:'权利要求',description:'说明书'}[s]||s)).join('、')}`,'patent-warning'));text.append(section('权利要求',fulltext.claims),section('说明书',fulltext.description));article.append(text);}
+  if(fulltext)appendTechnicalSourceButton(article,()=>patentTechnicalSource(row,fulltext),()=>locked||isBusy());
   const id=row.publication_number,entry=state.record.evidence_cards?.[id];
   article.append(createEvidencePanel({id,fulltext,entry,error:state.evidence_errors?.[id],confirmed:evidenceConfirmed.has(id),locked,
    onGenerate:()=>generateEvidence(id),onConfirm:()=>{if(locked||isBusy())return;evidenceConfirmed.add(id);render();},onCancelConfirm:()=>{evidenceConfirmed.delete(id);render();},
@@ -172,18 +178,20 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   const focused=document.activeElement,focusPanel=focused?.closest('.patent-comparison-panel'),focus=focusPanel?{id:focusPanel.dataset.publication,key:focused.dataset.comparisonKey,start:focused.selectionStart,end:focused.selectionEnd}:null;
   renderIdentity();const record=state.record;$('patent-smart-results').hidden=!record;if(!record){setLocked(locked);return;}
   const groups=smartGroups(state),limits=smartLimits(record);
-  $('patent-smart-summary').textContent=`已接收去重候选 ${record.records.length} 条：推荐 ${groups.recommended.length} 条、补充 ${groups.supplementary.length} 条、未评分 ${groups.unscored.length} 条；低于展示阈值 ${groups.below_threshold.length} 条仅保存在下载中。分页响应 ${limits.pages} 次、累计上游 ${limits.raw} 条。`;
+  $('patent-smart-summary').textContent=`已接收去重候选 ${record.records.length} 条：推荐 ${groups.recommended.length} 条、补充 ${groups.supplementary.length} 条、未评分 ${groups.unscored.length} 条；低于展示阈值 ${groups.below_threshold.length} 条另列低分折叠区并保留下载。分页响应 ${limits.pages} 次、累计上游 ${limits.raw} 条。`;
   const coverage=[node('p','各路报告命中可能重叠，不相加为唯一专利总量；仅审阅已主动获取的页面，不能证明覆盖全部相关专利。')];
   for(const route of record.routes){const received=route.search_state?.record;const zero=received?.reported_total_latest===0&&received.upstream_count===0;coverage.push(node('p',`${fieldName(route.field)}：${route.query} · ${zero?'已完成查询，来源报告 0 条，未取得专利记录':`已取得 ${received?.received_pages.length||0} 页、${received?.records.length||0} 条；来源首次／最新报告 ${received?.reported_total_initial??'未知'}／${received?.reported_total_latest??'未知'} 条`}${received?.count_changed?'（数量已变化）':''}${route.error?` · 获取失败：${route.error}`:''}`));}
   for(const reason of record.partial_reasons)coverage.push(node('p',reason));
   for(const error of record.errors)coverage.push(node('p',error));$('patent-smart-coverage').replaceChildren(...coverage);
   $('patent-smart-snapshot').textContent=JSON.stringify({need:record.need_snapshot,ranking_query:record.ranking_query,queries:record.query_snapshot,demand:record.demand_snapshot,plan:record.plan_snapshot},null,2);
   $('patent-smart-models').textContent=JSON.stringify(record.score_batches,null,2);
-  for(const [group,id,button]of [['recommended','patent-smart-list','patent-smart-expand'],['supplementary','patent-smart-supplementary-list','patent-smart-supplementary-more'],['unscored','patent-smart-unscored-list','patent-smart-unscored-more']]){
+  for(const [group,id,button]of [['recommended','patent-smart-list','patent-smart-expand'],['supplementary','patent-smart-supplementary-list','patent-smart-supplementary-more'],['unscored','patent-smart-unscored-list','patent-smart-unscored-more'],['below_threshold','patent-smart-below-list','patent-smart-below-more']]){
+   if(!$(id)||!$(button))continue;
    $(id).replaceChildren(...groups[group].slice(0,shown[group]).map(card));$(button).hidden=groups[group].length<=shown[group];
   }
   if(!groups.recommended.length)$('patent-smart-list').append(node('p','本批已接收候选中暂无推荐区专利。可查看补充、未评分记录，或审核查询后继续检索。','empty-result'));
   $('patent-smart-supplementary-count').textContent=`补充候选（${groups.supplementary.length}）`;$('patent-smart-unscored').hidden=!groups.unscored.length;
+  if($('patent-smart-below')){$('patent-smart-below').hidden=!groups.below_threshold.length;$('patent-smart-below-count').textContent=`低分候选（${groups.below_threshold.length}）`;}
   for(const panel of $('patent-smart-results').querySelectorAll('.patent-comparison-panel')){panel.open=openPanels.has(panel.dataset.publication);if(focus?.id===panel.dataset.publication){const target=Array.from(panel.querySelectorAll('[data-comparison-key]')).find(el=>el.dataset.comparisonKey===focus.key);if(target&&!target.disabled){target.focus({preventScroll:true});if(typeof focus.start==='number'&&target.tagName==='TEXTAREA')target.setSelectionRange(focus.start,focus.end);}}}renderMulti();setLocked(locked);
  }
  async function rankUnscored() {
@@ -201,7 +209,7 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
   start('search');
   try {
    while(!stopped){const route=nextSmartRoute(state);if(!route)break;message(`正在获取${fieldName(route.field)}“${route.query}”第 ${route.page} 页……`);
-    try{const response=await request('/api/patents/search',{query:route.query,field:route.field,page:route.page},65000);if(stopped)break;const newSearch=!state.pending.committed;state=acceptSmartPage(state,response);if(newSearch)disclosures.reset();render();}
+    try{const response=await request('/api/patents/search',{query:route.query,field:route.field,page:route.page},65000);if(stopped)break;const newSearch=!state.pending.committed;state=acceptSmartPage(state,response);if(newSearch){disclosures.reset();if($('patent-smart-below'))$('patent-smart-below').open=false;}render();}
     catch(error){if(stopped)break;state=failSmartRoute(state,error.message);render();}
    }
    const committed=state.pending?.committed;state=finishSmartRound(state,stopped?'用户停止多路检索，已接收候选和此前评分保留。':null);render();
@@ -264,7 +272,23 @@ export function initPatentSmart({getDraft,isBusy,setBusy}) {
  $('patent-smart-plan').addEventListener('click',generatePlan);$('patent-smart-search').addEventListener('click',()=>search());$('patent-smart-more').addEventListener('click',()=>search(true));
  $('patent-smart-stop').addEventListener('click',()=>{stopped=true;controller?.abort();$('patent-smart-stop').disabled=true;message('正在停止，保留已接收的数据……');});
  $('patent-smart-rerank').addEventListener('click',async()=>{if(locked||isBusy()||!state.record)return;start('ranking');try{await rankUnscored();if(stopped)state=failSmartScores(state,'用户停止评分，候选和此前评分保留。');message(stopped?'已停止评分，候选保留。':'本轮评分处理完成。');render();}finally{end();}});
- for(const [id,group]of [['patent-smart-expand','recommended'],['patent-smart-supplementary-more','supplementary'],['patent-smart-unscored-more','unscored']])$(id).addEventListener('click',()=>{shown[group]+=20;render();});
+ for(const [id,group]of [['patent-smart-expand','recommended'],['patent-smart-supplementary-more','supplementary'],['patent-smart-unscored-more','unscored'],['patent-smart-below-more','below_threshold']])$(id)?.addEventListener('click',()=>{shown[group]+=20;render();});
  $('patent-smart-download').addEventListener('click',()=>{try{const now=new Date(),data=buildSmartExport(state,now.toISOString());const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));const link=node('a');link.href=url;link.download=`cnipa-patent-matching-${now.toISOString().replace(/[:.]/g,'-')}.json`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){message(error.message,'error');}});
- inputsFromState();render();return {updateDemand,setLocked};
+ async function validateProject(snapshot){
+  projectObject(snapshot);validateStateFields(snapshot.state,createSmartState(getDraft()));if(snapshot.state.record)validatePatentRecord(snapshot.state.record,{smart:true});
+  for(const field of ['multiState','routeState','shown'])projectObject(snapshot[field]);
+  projectArray(snapshot.multiState.selected_ids);projectArray(snapshot.routeState.history);projectText(snapshot.routeState.notes);
+  for(const key of ['evidenceConfirmed','comparisonReload'])for(const id of projectArray(snapshot[key]))projectText(id);
+  for(const key of ['evidenceRunID','comparisonRunID','comparisonSession','multiRunID','routesRunID'])if(!Number.isSafeInteger(snapshot[key])||snapshot[key]<0)throw Error('项目会话标识无效。');
+  for(const count of Object.values(snapshot.shown))if(!Number.isSafeInteger(count)||count<1||count>10000)throw Error('项目展示数量无效。');
+  for(const revision of [snapshot.routeState.entry,snapshot.routeState.pending_revision,...snapshot.routeState.history])if(revision)verifyRoutesResult(revision.result);
+  if(snapshot.brief){projectObject(snapshot.brief.identity);projectObject(snapshot.brief.document);verifyRoutesResult(snapshot.brief.document.route_result);}
+  await validateCachedPatentArtifacts(snapshot);
+ }
+ function captureProject(){if(action||controller||activeMultiRequest||activeRoutesRequest)throw Error('请等待技术分析操作结束再保存。');return {state,multiState,routeState,brief,briefError,shown:{...shown},evidenceConfirmed:[...evidenceConfirmed],comparisonReload:[...comparisonReload],evidenceRunID,comparisonRunID,comparisonSession,multiRunID,routesRunID};}
+ async function restoreProject(snapshot){await validateProject(snapshot);state=snapshot.state;multiState=snapshot.multiState;routeState=snapshot.routeState;brief=snapshot.brief;briefError=snapshot.briefError;
+  ({evidenceRunID,comparisonRunID,comparisonSession,multiRunID,routesRunID}=snapshot);Object.assign(shown,snapshot.shown);evidenceConfirmed.clear();snapshot.evidenceConfirmed.forEach(id=>evidenceConfirmed.add(id));comparisonReload.clear();snapshot.comparisonReload.forEach(id=>comparisonReload.add(id));
+  controller=null;action=null;activeMultiRequest=null;activeRoutesRequest=null;stopped=false;disclosures.reset();inputsFromState();render();
+ }
+ inputsFromState();render();return {updateDemand,setLocked,captureProject,validateProject,restoreProject};
 }

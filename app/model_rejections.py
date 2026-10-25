@@ -8,7 +8,9 @@ from pydantic import ValidationError
 _FIELDS = frozenset(('technical_points', 'conditions', 'limitations', 'inferences', 'relevance',
     'open_questions', 'text', 'unit_ids', 'level', 'comparisons', 'condition_id', 'status',
     'explanation', 'follow_up_question', 'citations', 'unit_id', 'section', 'paragraph_id',
-    'quote', 'choices', 'message', 'content', 'finish_reason'))
+    'quote', 'choices', 'message', 'content', 'finish_reason', 'routes', 'route_id',
+    'title', 'target_problem', 'proposal', 'technical_basis', 'reference_ids',
+    'assumptions', 'gaps', 'verification_steps', 'no_route_reason'))
 _RULES = {
     'http_status': '模型服务未返回成功响应', 'invalid_envelope': '模型响应结构不完整',
     'output_token_limit': '模型输出达到长度上限', 'non_stop_finish': '模型未正常完成输出',

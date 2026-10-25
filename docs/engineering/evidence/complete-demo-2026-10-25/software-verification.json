@@ -1,0 +1,24 @@
+{
+  "python": {
+    "command": ".venv/Scripts/python.exe -m pytest -q",
+    "passed": 1075,
+    "failed": 0,
+    "seconds": 97.41,
+    "warnings": [
+      "Existing Starlette/httpx deprecation"
+    ]
+  },
+  "javascript": {
+    "command": "node --test tests/*.mjs",
+    "passed": 189,
+    "failed": 0,
+    "seconds": 1.1701931
+  },
+  "independent_review": {
+    "first_findings": 3,
+    "resolved": 3,
+    "remaining_critical_important": 0,
+    "focused_node_passed": 25
+  },
+  "classification": "software verification, not semantic or industrial accuracy"
+}

@@ -24,6 +24,8 @@ from app.candidate_routes import generate_candidate_routes, RouteBodyLimitMiddle
 from app.candidate_routes_models import CandidateRoutesInput
 from app.retrieval import retrieval_status, search_papers
 from app.search_plans import generate_search_plan
+from app.technical_analysis import TechnicalAnalysisRequest, analyze_technical_source
+from app.technical_routes import TechnicalRoutesRequest, build_technical_routes
 
 STATIC = Path(__file__).resolve().parent / "static"
 mimetypes.add_type("text/javascript", ".mjs")
@@ -39,6 +41,8 @@ def create_app(
     settings = settings if settings is not None else load_settings()
     app = FastAPI(title="企业技术需求助手", docs_url=None, redoc_url=None)
     app.add_middleware(RouteBodyLimitMiddleware)
+    # Version the whole relative ES-module graph, including cached controllers.
+    app.mount("/assets/20261025-complete-demo", StaticFiles(directory=STATIC), name="release-assets")
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     @app.get("/", include_in_schema=False)
@@ -65,6 +69,8 @@ def create_app(
             '/api/patents/evidence': '请提供有效的专利来源位置、正文校验值和1至600字符的匹配需求，不含额外字段。',
             '/api/patents/comparison': '请提供有效的专利来源位置、正文校验值、1至2000码点需求背景和1至8条已确认条件；每条条件1至300码点、编号唯一且不含额外字段。',
             '/api/patents/routes': '请核对当前证据矩阵、1至8条共同条件及本次纳入和排除材料，不含额外字段。未调用模型。',
+            '/api/technical/analyze': '请确认论文或专利原文、取得范围、需求背景及1至8条完整条件；不含额外字段。未调用模型。',
+            '/api/technical/routes': '请核对已采用材料、相同需求及完整条件后生成联合路线。未调用模型。',
         }
         return JSONResponse(status_code=422, content={"error": {
             "code": "invalid_input", "message": messages.get(request.url.path, "请输入非空需求描述，最多 6,000 字符。")}})
@@ -131,5 +137,13 @@ def create_app(
     @app.post('/api/patents/routes')
     async def candidate_routes(body: CandidateRoutesInput):
         return await generate_candidate_routes(body, settings, transport)
+
+    @app.post('/api/technical/analyze')
+    async def technical_analysis(body: TechnicalAnalysisRequest):
+        return await analyze_technical_source(body, settings, transport)
+
+    @app.post('/api/technical/routes')
+    async def technical_routes(body: TechnicalRoutesRequest):
+        return await build_technical_routes(body, settings, transport)
 
     return app
