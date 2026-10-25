@@ -879,3 +879,7 @@
 - **发布状态**：本条记录写入时远端推送、PR和草稿尚待执行，完成后补入可验证链接及正式包摘要。没有将本机运行、源码包或草稿称为大陆跨网络团队网站。
 
 - **提交前补审**：54个未推送提交、471个触及路径、777个唯一文本版本约30.49MB，未命中真实密钥/私钥/JWT常见模式，未发现实际.env/权重/虚拟环境或原始机器日志；4个配置模板与10个历史图片/PDF未纳入该文本扫描。旧需求卡计划保留两处工具安装路径，仅为计划记录，不是机器环境日志；不为本轮发布改写历史。沿用既有.gitattributes保留证据原字节，对真实生成HTML的3条空白行增加局部空白检查例外，不改原文；7件暂存证据的字节数/SHA-256与各manifest全部一致，git diff --cached --check通过。
+
+- **远端完成与正式附件**：运行代码提交68b64e7cc46dc8f80b3a0d4e8b86c9169996b2a9已普通推送origin/feat/paper-search。PR#2创建为draft、base main、远端MERGEABLE，并已附加到当前任务。v0.1.0-rc.1为draft/prerelease，target固定该提交，链接https://github.com/1946376519-lang/industry-tech-assistant/releases/tag/untagged-d008312c29685d5c23f2；两件附件状态uploaded。未发布正式tag，不合并main；远端main仍为567249cffe33ea4d99f7f9b52d560cc9058488e8，仓库仍PRIVATE。
+- **逐字节核对与过程问题**：首次git archive沿用core.autocrlf=true，94件运行文件仅因换行与Git blob不同，核对未通过；该初步包未上传。改用本次命令级core.autocrlf=false导出，不改全局Git设置，再由提交内同一打包器生成正式包。94/94运行文件与Git blob逐字节相等，305785bytes，SHA256 92a9d5e0626cfcf577b4622d9cfd7e6a7e908391d99ed81684f75fb621561cd9。GitHub返回相同digest，CLI下载ZIP/sha256后再次核对哈希与94项manifest通过。记录为outputs/release-candidate-2026-10-25/release-verification.json，正式附件源在release-final，下载在remote-verification；这些本机目录均保持忽略。
+- **完成边界与后续**：本轮没有新增依赖、CI、GPU运行或模型调用。正式网站和BGE仍保留现有本机服务。完成用户要求的私有源码推送、可审阅PR和候选版草稿/部署附件；大陆不同网络的五人HTTPS使用验收待实际服务器与域名落实后进行。本条与README/版本说明的交付结果将另作仅文档提交，不改变已验证的运行附件。

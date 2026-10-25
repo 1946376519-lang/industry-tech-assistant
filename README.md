@@ -4,7 +4,7 @@
 
 ## 候选发布版
 
-当前准备版本为 **v0.1.0-rc.1**，汇集最终工作台UI、论文与中国专利检索、本地BGE排序、证据与条件分析、候选路线、产业技术简报和项目保存恢复。[版本说明](docs/releases/v0.1.0-rc.1.md) · [服务器部署说明](deploy/README.md)。
+已推送最新版并准备 **v0.1.0-rc.1** 草稿，汇集最终工作台UI、论文与中国专利检索、本地BGE排序、证据与条件分析、候选路线、产业技术简报和项目保存恢复。[版本说明](docs/releases/v0.1.0-rc.1.md) · [拉取请求](https://github.com/1946376519-lang/industry-tech-assistant/pull/2) · [发布草稿与附件](https://github.com/1946376519-lang/industry-tech-assistant/releases/tag/untagged-d008312c29685d5c23f2) · [服务器部署说明](deploy/README.md)。
 
 仓库与发布包用于保存代码及交付部署；团队公网访问需要另行配置服务器和域名。下方“当前进度”保留各阶段实测与历史记录，以最新条目为准。
 
