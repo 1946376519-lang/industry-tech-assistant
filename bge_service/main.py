@@ -5,8 +5,10 @@ argument). No request can select a model, runtime, precision or filesystem path.
 """
 
 import asyncio
+from collections import deque
 from contextlib import asynccontextmanager
 import os
+import math
 import threading
 import time
 from typing import Annotated
@@ -31,6 +33,7 @@ def error_response(code, status):
         "invalid_input": "输入无效：匹配需求最多600字符，1至30篇论文，标题最多2000字符，摘要最多30000字符。",
         "query_too_long": "匹配需求超过192 tokens，请缩短后重试。",
         "busy": "本地重排服务忙碌，请稍后重试。",
+        "queue_timeout": "等待本地重排超时，请稍后主动重试。",
         "not_ready": "本地重排服务未就绪。",
         "out_of_memory": "本地重排显存不足。",
         "inference_failed": "本地重排未成功。",
@@ -136,12 +139,33 @@ class ScoreOutput(StrictModel):
         return self
 
 
-def create_app(engine=None, model_path=None):
+def create_app(engine=None, model_path=None, *, max_waiting=5, queue_wait_seconds=20.0):
+    if type(max_waiting) is not int or not 0 <= max_waiting <= 5:
+        raise ValueError('max_waiting must be an integer from 0 to 5')
+    if (type(queue_wait_seconds) not in (int, float) or not math.isfinite(queue_wait_seconds)
+            or not 0 < queue_wait_seconds <= 30):
+        raise ValueError('queue_wait_seconds must be finite and between 0 and 30')
     busy = threading.Lock()
     active_tasks = set()
+    waiting = deque()
+    closing = False
+
+    def wake_next():
+        # Run only on the event loop. New arrivals cannot jump these waiters.
+        while waiting:
+            waiter = waiting[0]
+            if waiter.done():
+                waiting.popleft()
+            elif busy.acquire(blocking=False):
+                waiting.popleft()
+                waiter.set_result(True)
+                return
+            else:
+                return
 
     @asynccontextmanager
     async def lifespan(app):
+        nonlocal closing
         app.state.engine = engine
         path = model_path if model_path is not None else os.environ.get("BGE_MODEL_PATH")
         if app.state.engine is None and path:
@@ -149,9 +173,16 @@ def create_app(engine=None, model_path=None):
                 app.state.engine = await asyncio.to_thread(LocalBGEEngine.load, path)
             except Exception:
                 app.state.engine = None
-        yield
-        if active_tasks:
-            await asyncio.gather(*active_tasks, return_exceptions=True)
+        try:
+            yield
+        finally:
+            closing = True
+            while waiting:
+                waiter = waiting.popleft()
+                if not waiter.done():
+                    waiter.set_result(False)
+            if active_tasks:
+                await asyncio.gather(*active_tasks, return_exceptions=True)
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.engine = engine
@@ -171,7 +202,7 @@ def create_app(engine=None, model_path=None):
     async def healthz():
         return {"status": "ready" if app.state.engine is not None else "unavailable", **METADATA}
 
-    def run(payload):
+    def run(payload, loop):
         started = time.perf_counter()
         try:
             papers = [paper.model_dump() for paper in payload.papers]
@@ -194,14 +225,34 @@ def create_app(engine=None, model_path=None):
             # This runs in the worker after inference, even if its HTTP caller
             # has been cancelled. An asyncio finally here would release early.
             busy.release()
+            loop.call_soon_threadsafe(wake_next)
 
     @app.post("/rerank")
     async def rerank(payload: RerankInput):
-        if app.state.engine is None:
+        if app.state.engine is None or closing:
             return error_response("not_ready", 503)
-        if not busy.acquire(blocking=False):
-            return error_response("busy", 503)
-        task = asyncio.create_task(asyncio.to_thread(run, payload))
+        if waiting or not busy.acquire(blocking=False):
+            if len(waiting) >= max_waiting:
+                return error_response("busy", 503)
+            waiter = asyncio.get_running_loop().create_future()
+            waiting.append(waiter)
+            try:
+                if not await asyncio.wait_for(waiter, queue_wait_seconds):
+                    return error_response("not_ready", 503)
+            except (TimeoutError, asyncio.CancelledError) as error:
+                # Cancellation can arrive just after promotion. Return its
+                # reserved slot here only if no inference worker was started.
+                if waiter.done() and not waiter.cancelled() and waiter.result():
+                    busy.release()
+                    wake_next()
+                else:
+                    waiter.cancel()
+                    if waiter in waiting:
+                        waiting.remove(waiter)
+                if isinstance(error, asyncio.CancelledError):
+                    raise
+                return error_response("queue_timeout", 503)
+        task = asyncio.create_task(asyncio.to_thread(run, payload, asyncio.get_running_loop()))
         active_tasks.add(task)
         task.add_done_callback(active_tasks.discard)
         return await asyncio.shield(task)

@@ -1,6 +1,7 @@
 import json
 import mimetypes
 from pathlib import Path
+from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI, Request
@@ -26,6 +27,7 @@ from app.retrieval import retrieval_status, search_papers
 from app.search_plans import generate_search_plan
 from app.technical_analysis import TechnicalAnalysisRequest, analyze_technical_source
 from app.technical_routes import TechnicalRoutesRequest, build_technical_routes
+from app.runtime_model_protection import create_runtime_protection, RuntimeProtectionError
 
 STATIC = Path(__file__).resolve().parent / "static"
 mimetypes.add_type("text/javascript", ".mjs")
@@ -39,10 +41,23 @@ def create_app(
     cnipa_transport: httpx.AsyncBaseTransport | None = None,
 ) -> FastAPI:
     settings = settings if settings is not None else load_settings()
-    app = FastAPI(title="企业技术需求助手", docs_url=None, redoc_url=None)
+    runtime = create_runtime_protection(settings, transport=transport) if getattr(settings, 'runtime_protection_enabled', False) else None
+    if runtime is not None:
+        transport = runtime
+
+    @asynccontextmanager
+    async def lifespan(application):
+        try:
+            yield
+        finally:
+            if runtime is not None:
+                await runtime.close()
+
+    app = FastAPI(title="企业技术需求助手", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.add_middleware(RouteBodyLimitMiddleware)
     # Version the whole relative ES-module graph, including cached controllers.
     app.mount("/assets/20261025-complete-demo", StaticFiles(directory=STATIC), name="release-assets")
+    app.mount("/assets/20261025-team-trial", StaticFiles(directory=STATIC), name="team-trial-assets")
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     @app.get("/", include_in_schema=False)
@@ -56,6 +71,14 @@ def create_app(
     @app.get("/api/config-status")
     def config_status():
         return {"configured": settings.configured, "model": settings.model}
+
+    @app.get('/api/model-usage')
+    async def model_usage():
+        return {'enabled': False} if runtime is None else {'enabled': True, **await runtime.snapshot()}
+
+    @app.exception_handler(RuntimeProtectionError)
+    async def runtime_protection_error(request, error):
+        return JSONResponse(status_code=error.status_code, content={'error': {'code': error.code, 'message': error.message}})
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, error):

@@ -1,0 +1,31 @@
+{
+    admin off
+}
+
+{$SITE_DOMAIN} {
+    # There are no unauthenticated health, docs, API, static-file or status branches.
+    route {
+        basic_auth bcrypt {
+            member1 {env.BASIC_AUTH_HASH_1}
+            member2 {env.BASIC_AUTH_HASH_2}
+            member3 {env.BASIC_AUTH_HASH_3}
+            member4 {env.BASIC_AUTH_HASH_4}
+            member5 {env.BASIC_AUTH_HASH_5}
+        }
+        header {
+            X-Content-Type-Options nosniff
+            X-Frame-Options DENY
+            Referrer-Policy no-referrer
+            Cache-Control "no-store"
+            Strict-Transport-Security "max-age=31536000"
+        }
+        reverse_proxy app:8000 {
+            header_up -Authorization
+            lb_retries 0
+            flush_interval -1
+            transport http {
+                compression off
+            }
+        }
+    }
+}

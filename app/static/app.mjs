@@ -5,6 +5,7 @@ import {initPatentSmart} from './patent-smart.mjs';
 import {initTechnicalWorkspace} from './technical-workspace.mjs';
 import {initProjectPersistence} from './project-storage.mjs';
 import {validateDemand,projectObject,projectText} from './project-validation.mjs';
+import {initRuntimeStatus} from './runtime-status.mjs';
 
 const $ = id => document.getElementById(id);
 let state = createState();
@@ -15,6 +16,7 @@ let patents = null;
 let patentSmart = null;
 let technicalWorkspace = null;
 let projectPersistence = null;
+const runtimeStatus=initRuntimeStatus();
 const groups = [
   ['goals', '目标', '希望改善的指标或结果'], ['contexts', '应用场景', '对象、环境和用途'],
   ['existing_conditions', '已有条件', '已有方法、数据或设备'], ['constraints', '限制条件', '成本、资源、时延等要求'],
@@ -48,7 +50,7 @@ function setBusy(value) {
   patentSmart?.setLocked(busy);
   technicalWorkspace?.setLocked(busy);
   projectPersistence?.setLocked(busy);
-  if(wasBusy&&!busy)projectPersistence?.schedule();
+  if(wasBusy&&!busy){projectPersistence?.schedule();runtimeStatus.refresh();}
 }
 
 async function generate(confirmed = false) {
@@ -85,7 +87,7 @@ async function generate(confirmed = false) {
     status('download-status', '');
     status('generation-status', '已整理为需求卡。请核对原文、数字与条件，再修改或下载。', 'success');
   } catch (error) {
-    status('generation-status', error.name === 'AbortError' ? '请求超时，原有内容已保留。请稍后再试。' : '无法完成整理，请检查本地服务与网络。原有内容已保留。', 'error');
+    status('generation-status', error.name === 'AbortError' ? '请求超时，原有内容已保留。请稍后再试。' : '无法完成整理，请检查服务连接与网络。原有内容已保留。', 'error');
   } finally {
     clearTimeout(timeout);
     setBusy(false);
@@ -170,6 +172,10 @@ retrieval = initRetrieval({getDraft: () => state.current_draft, isBusy: () => bu
 patents = initPatents({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
 patentSmart = initPatentSmart({getDraft: () => state.current_draft, isBusy: () => busy, setBusy});
 technicalWorkspace = initTechnicalWorkspace({getDraft:()=>state.current_draft,isBusy:()=>busy,setBusy});
+document.addEventListener('technical-source-selected',()=>requestAnimationFrame(()=>{
+  $('technical-workspace-panel')?.scrollIntoView({block:'start',behavior:'smooth'});
+  $('technical-workspace-panel')?.focus({preventScroll:true});
+}));
 const cardController={captureProject(){if(busy)throw Error('请等待当前操作结束再保存项目。');return state;},validateProject(snapshot){projectObject(snapshot);projectText(snapshot.input_text);validateDemand(snapshot.current_draft);if(typeof snapshot.edited_by_user!=='boolean'||!Object.hasOwn(snapshot,'model_run'))throw Error('需求卡项目字段无效。');if(snapshot.model_run!==null){projectObject(snapshot.model_run);projectText(snapshot.model_run.source_text);validateDemand(snapshot.model_run.model_draft);}},
   restoreProject(snapshot){cardController.validateProject(snapshot);state=snapshot;$('input-text').value=state.input_text;$('problem').value=state.current_draft.problem;
     $('char-count').textContent=`${Array.from(state.input_text).length.toLocaleString()} / 6,000 字符`;renderLists();$('replace-confirm').hidden=true;
@@ -183,7 +189,7 @@ fetch('/api/config-status').then(response => {
   configured = config.configured === true;
   retrieval.setConfigured(configured);
   $('config-badge').textContent = config.configured ? '模型已配置' : '未配置模型';
-  $('config-note').textContent = config.configured ? `模型 ${config.model} 已配置。每次整理会调用一次模型，请核对后再使用结果。` : '手动填写和下载可直接使用。如需 AI 整理，请在本地 .env 配置 DeepSeek 密钥后重启服务。';
+  $('config-note').textContent = config.configured ? `模型 ${config.model} 已配置。每次整理会调用一次模型，请核对后再使用结果。` : '手动填写和下载可直接使用。如需 AI 整理，请由维护者配置服务端 DeepSeek。';
   setBusy(busy);
 }).catch(() => {
   $('config-badge').textContent = '配置检查失败'; $('config-note').textContent = '无法读取模型配置，手动填写和下载仍然可用。';

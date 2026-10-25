@@ -2,6 +2,20 @@
 
 整理日期：2026-10-21。此表区分权重、代码／API、论文思想和数据，以本机代码、保存的模型卡及实验记录为依据。新增或改变采用关系时补录日期、版本、许可来源、调用方式和证据。
 
+### D053 界面与部署源码包 2026年10月25日
+
+多项目目录、UUID／IndexedDB事务与修订CAS、覆盖保护、原协议导入、四步导航和共享费用状态为自编实现；费用状态GET不调用模型。部署采用[Docker Compose官方配置](https://docs.docker.com/reference/compose-file/services/)和[Caddy官方认证](https://caddyserver.com/docs/caddyfile/directives/basic_auth)、[反向代理](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)、[自动HTTPS](https://caddyserver.com/docs/automatic-https)文档设计，准备Caddy2.11.7-alpine镜像引用、五份包外哈希凭据、无缓冲／无重试及私有转发头设置。这里只编写和本机检查配置，没有安装镜像、运行服务器GPU/TLS或完成真实大陆跨网络试用，不称已集成运行。
+
+打包器为自编Python标准库zipfile／hashlib白名单及逐文件清单；只打包运行源代码、依赖说明和空配置模板，不含原有研究输出、模型权重、私有导出或凭据。PyTorch／Transformers和BGE固定版本不变，没有新的模型调用、训练、开源包安装或来源数据抓取；AnchorCite、Sci2Pol和ProofRAG采用关系与D052相同。[部署方法及全部官方来源](../../deploy/README.md)。
+
+### D052 核心优化与同源评价 2026年10月25日
+
+新增质量提示、必须条件统计、严格平铺路线DTO、SQLite持久费用保护、BGE有界队列和检索取得时间检查均为项目自编，没有训练、向量库或知识图谱。简报1.1增加可重算派生信息，原1.0阅读/路线和旧简报字节保留。DeepSeek Flash本轮5次真实请求，按[官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)核对的保守高峰2／8元每百万tokens估算0.201358元；响应别名不是内部权重版本。剩余1次不用、不自动重试，账本与原响应另存于[本轮清单](evidence/core-optimization-2026-10-25/manifest.json)。
+
+[OpenAlex认证](https://help.openalex.org/api/authentication/)、[错误](https://help.openalex.org/api/errors/)和[价格](https://help.openalex.org/access/pricing/)官方文档用于后端Bearer配置与错误分类；本轮适配模拟响应，不宣称新的在线召回通过，也未实现页面缓存。BGE固定权重、Apache-2.0许可、PyTorch2.10.0+cu128／Transformers4.57.6及评分转换不变，本轮只做队列软件验证，不算新语义排序实测。
+
+AnchorCite0.1.0仍是实际使用过的独立离线MIT代码，联合主链未调用；Sci2Pol仍只借鉴[原论文](https://arxiv.org/html/2509.21493v2)面向读者和依据／启示分层思想，没有其代码或权重。[Ai2 ScholarQA作者项目](https://github.com/allenai/ai2-scholarqa-lib)及[原始RAG论文](https://arxiv.org/abs/2005.11401)仅作证据组织、先取资料再据资料作答的思想背景，未复现其训练、索引、库或指标。ProofRAG未集成，Kimi本轮0次。两份报告保留这些采用区别，不把使用开源资产称为项目本身已开源。
+
 ### D051 联合分析、项目恢复与真实简报（2026-10-25）
 
 通用来源/分析/路线协议、IndexedDB引用图保存、严格缓存与版本校验、预算守卫及简报模板均为本项目自编；复用既有FastAPI/Pydantic/httpx、ES Modules/DOM、Unicode和SHA-256，没有新增依赖、训练、向量库或知识图谱。Sci2Pol仍仅参考[论文](https://arxiv.org/html/2509.21493v2)中面向使用者转译、依据/启示分层和结构化简报的思想，没有采用其代码/模型/微调权重/评分器。既有AnchorCite0.1.0官方MIT代码用于独立离线词法诊断，本次联合主链未调用；ProofRAG仍未接入，Kimi本轮未调用。

@@ -177,7 +177,7 @@ def test_busy_is_immediate_and_cancellation_does_not_release_running_gpu_task():
             return super().rerank(ranking_query, papers)
 
     async def scenario():
-        app = main.create_app(engine=BlockingEngine())
+        app = main.create_app(engine=BlockingEngine(), max_waiting=0)
         async with app.router.lifespan_context(app):
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://local") as api:
                 first = asyncio.create_task(api.post("/rerank", json=REQUEST))

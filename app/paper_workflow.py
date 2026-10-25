@@ -50,6 +50,7 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
     started = time.monotonic()
     deadline = started + MAX_SECONDS
     record = dict(provider='OpenAlex', retrieved_at=now(), query=body.query, ranking_query=body.ranking_query,
+                  source_acquisition={'status': 'fetching', 'cache_status': 'not_used', 'pages': []},
                   reported_total=None, upstream_count=0, invalid_count=0, duplicate_count=0, papers=[],
                   score_transform=TRANSFORM, thresholds=copy.deepcopy(THRESHOLDS),
                   rerank={'status': 'not_applicable', 'reason': 'not_run', 'error': None, 'metadata': None,
@@ -78,18 +79,22 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
             if remaining <= 0:
                 raise TimeoutError()
             payload, size = await asyncio.wait_for(
-                fetch_work_page(body.query, page_number, openalex_transport, remaining_bytes), timeout=remaining)
+                fetch_work_page(body.query, page_number, openalex_transport, remaining_bytes,
+                                api_key=getattr(settings, 'openalex_api_key', None)), timeout=remaining)
         except TimeoutError:
             c['stop_reason'] = 'time_limit'
             break
         except RetrievalError as error:
             if not c['pages_fetched']:
-                yield {'type': 'error', 'error': {'code': error.code, 'message': error.message, 'status_code': error.status_code}}
+                record['source_acquisition']['status'] = 'failed'
+                yield {'type': 'error', 'error': {'code': error.code, 'message': error.message, 'status_code': error.status_code},
+                       'source_acquisition': copy.deepcopy(record['source_acquisition'])}
                 return
             c['stop_reason'] = ('byte_limit' if error.code == 'response_too_large' and remaining_bytes < MAX_RESPONSE_BYTES
                                 else error.code)
             fetch_error = {'code': error.code, 'message': error.message}
             break
+        record['source_acquisition']['pages'].append({'page': page_number, 'acquired_at': now()})
         # A repeated DOI may describe separate records; a repeated source ID
         # means basic paging no longer establishes unique coverage. Track raw
         # IDs even for records rejected by metadata validation.
@@ -124,7 +129,11 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
                                 'page_overlap' if c['page_overlap_count'] else
                                 'exhausted' if record['upstream_count'] == count else 'count_mismatch')
             c['completion_basis'] = 'short_page' if short else 'reported_count'
+        if c['stop_reason']:
+            record['source_acquisition']['status'] = ('partial' if c['stop_reason'] != 'exhausted' else
+                                                     'no_results' if count == 0 else 'succeeded')
         yield {'type': 'page', 'papers': normalized['papers'], 'coverage': refresh_coverage(record),
+               'source_acquisition': copy.deepcopy(record['source_acquisition']),
                'totals': {key: record[key] for key in ('reported_total', 'upstream_count', 'invalid_count', 'duplicate_count')}}
         if c['stop_reason']:
             break
@@ -134,9 +143,13 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
         await asyncio.sleep(1.05)
 
     if not c['pages_fetched']:
-        yield {'type': 'error', 'error': {'code': c['stop_reason'], 'message': '本次运行已达处理上限，尚未取得新页面，原有结果保留。', 'status_code': 504}}
+        record['source_acquisition']['status'] = 'failed'
+        yield {'type': 'error', 'error': {'code': c['stop_reason'], 'message': '本次运行已达处理上限，尚未取得新页面，原有结果保留。', 'status_code': 504},
+               'source_acquisition': copy.deepcopy(record['source_acquisition'])}
         return
     c['status'] = 'complete' if c['stop_reason'] == 'exhausted' else 'partial'
+    record['source_acquisition']['status'] = ('partial' if c['status'] == 'partial' else
+                                             'no_results' if record['reported_total'] == 0 else 'succeeded')
     if fetch_error:
         c['error'] = fetch_error
     c['stage'] = 'scoring'
@@ -161,7 +174,8 @@ async def search_events(body, settings, openalex_transport=None, reranker_transp
             record['rerank'] = outcome | {'batches_completed': batches,
                                          'metadata': outcome['metadata'] | {'duration_ms': total_duration}}
             yield {'type': 'scores', 'papers': [{key: p[key] for key in SCORE_FIELDS} for p in batch],
-                   'rerank': copy.deepcopy(record['rerank']), 'coverage': refresh_coverage(record)}
+                   'rerank': copy.deepcopy(record['rerank']), 'coverage': refresh_coverage(record),
+                   'source_acquisition': copy.deepcopy(record['source_acquisition'])}
         else:
             previous_meta = record['rerank']['metadata']
             record['rerank'] = outcome | {'status': 'partial' if batches else outcome['status'],

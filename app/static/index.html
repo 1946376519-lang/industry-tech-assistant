@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>企业技术需求助手 · 需求、论文与专利检索</title>
-  <link rel="stylesheet" href="/static/styles.css">
-  <script type="module" src="/assets/20261025-complete-demo/app.mjs"></script>
+  <title>产业技术需求助手 · 证据与技术方向</title>
+  <link rel="stylesheet" href="/assets/20261025-team-trial/styles.css">
+  <script type="module" src="/assets/20261025-team-trial/app.mjs"></script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">研</span>企业技术需求助手</a><span class="version">本地工作台 · v0.1</span></header>
+  <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">研</span>产业技术需求助手</a><span class="version">项目工作台 · 试用版</span></header>
   <main>
-    <div class="intro"><p class="eyebrow">从产业需求出发</p><h1>先把技术问题，说清楚。</h1><p>整理目标、场景与约束，为后续寻找科研成果建立明确的需求。</p></div>
-    <nav class="steps" aria-label="项目流程"><a class="active" href="#card-heading"><b>01</b> 明确需求</a><a class="active" href="#retrieval-heading"><b>02</b> 论文与专利检索</a><a class="active" href="#technical-workspace-panel"><b>03</b> 联合分析与简报</a></nav>
+    <div class="intro"><div><p class="eyebrow">从企业问题到技术方向</p><h1>让科研资料，回应实际需求。</h1><p>寻找论文与专利，对照企业条件，把研究依据组织成可回查的候选路线与技术简报。</p></div><div class="intro-note"><strong>先确认条件，再判断适用性</strong><p>相关分数决定阅读顺序；原文、应用推断和待补信息分别保留。</p></div></div>
+    <div class="service-strip"><p id="service-status" role="status" aria-live="polite">正在读取共享费用状态……</p><button id="refresh-service-status" type="button" class="text-button">刷新状态</button></div>
+    <nav class="steps" aria-label="项目流程"><a class="active" href="#card-heading"><b>01</b> 明确需求</a><a class="active" href="#retrieval-heading"><b>02</b> 检索论文</a><a class="active" href="#patent-smart-heading"><b>03</b> 检索专利</a><a class="active" href="#technical-workspace-panel"><b>04</b> 分析与简报</a></nav>
     <div class="workspace">
       <section class="panel input-panel" aria-labelledby="input-heading">
         <div class="section-head"><div><p class="eyebrow">可选辅助</p><h2 id="input-heading">描述你的技术需求</h2></div><span id="config-badge" class="badge">检查配置中</span></div>
         <p class="help">可以写一段描述让 AI 整理，也可以直接填写右侧需求卡。</p>
         <label for="input-text">原始需求描述</label>
-        <textarea id="input-text" rows="10" placeholder="例如：我们的设备在室内运行时噪声较高，希望在不更换主机的情况下将噪声降至60分贝以下……"></textarea>
+        <textarea id="input-text" rows="6" placeholder="例如：我们的设备在室内运行时噪声较高，希望在不更换主机的情况下将噪声降至60分贝以下……"></textarea>
         <div class="input-meta"><button id="example" class="text-button" type="button">填入示例</button><span id="char-count">0 / 6,000 字符</span></div>
         <button id="generate" class="primary full" type="button" disabled>AI 整理需求</button>
         <p id="config-note" class="help">正在检查本地模型配置。手动填写与下载始终可用。</p>
@@ -145,7 +146,7 @@
       </div>
       <p id="patent-download-status" class="status" role="status" aria-live="polite"></p>
     </section>
-    <section id="technical-workspace-panel" class="panel retrieval-panel" aria-label="论文与专利联合技术分析"></section>
+    <section id="technical-workspace-panel" class="panel retrieval-panel" aria-label="论文与专利联合技术分析" tabindex="-1"></section>
     <footer>项目可保存于本机，并导出文件用于恢复；请留意保存状态。<span>论文与专利为候选材料，技术路线和简报均需核对适用条件与原文，并开展后续验证。</span></footer>
   </main>
 </body>

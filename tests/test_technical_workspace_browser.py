@@ -68,7 +68,7 @@ def test_mixed_brief_is_preserved_as_validated_json_on_zero_call_restore(page,ap
           window.testTechnical.restoreProject(snapshot);
           return {identity:window.testTechnical.captureProject()===snapshot,brief:snapshot.brief.schema_version,html:before===document.querySelector('.technical-brief-preview').srcdoc};
         }""")
-        assert result==dict(identity=True,brief='mixed-technical-brief/1.0',html=True) and not calls
+        assert result==dict(identity=True,brief='mixed-technical-brief/1.1',html=True) and not calls
 
 def test_source_without_abstract_opens_empty_editor_and_requires_valid_text_before_analysis(page,app_server):
     with app_server() as (url,calls):

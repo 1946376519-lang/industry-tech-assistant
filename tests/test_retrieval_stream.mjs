@@ -18,6 +18,55 @@ test('stopping after a received page retains candidates with explicit incomplete
   assert.equal(record.coverage.remaining_reported,1);
   assert.equal(record.coverage.unscored_count,2);
   assert.ok(record.papers.every(p=>p.unscored_reason==='user_stopped'));
+  assert.equal('source_acquisition' in record,false);
+});
+
+test('interruption retains backend acquisition timestamps and finalizes an unfinished fetch as partial',()=>{
+  const initial={...base(),source_acquisition:{status:'fetching',cache_status:'not_used',pages:[]}};
+  const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:initial});
+  const checkpoint={...page(),source_acquisition:{status:'fetching',cache_status:'not_used',
+    pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]}};
+  stream.applyStreamEvent(state,checkpoint);
+  const before=structuredClone(state.record);
+  const record=stream.interruptedRecord(state,'connection_lost');
+  assert.deepEqual(record.source_acquisition,{status:'partial',cache_status:'not_used',
+    pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]});
+  assert.deepEqual(state.record,before);
+  checkpoint.source_acquisition.pages[0].acquired_at='2026-10-25T01:00:59+00:00';
+  assert.equal(state.record.source_acquisition.pages[0].acquired_at,'2026-10-25T01:00:04+00:00');
+});
+
+test('score checkpoints preserve completed or limited acquisition independently of scoring interruption',()=>{
+  for(const [status,stop_reason]of [['succeeded','exhausted'],['partial','openalex_rate_limited']]){
+    const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
+    stream.applyStreamEvent(state,page());
+    stream.applyStreamEvent(state,{type:'scores',papers:[{id:'W1',raw_score:1,score:.46}],
+      rerank:{status:'succeeded',metadata:{model:'fixed'}},
+      source_acquisition:{status,cache_status:'not_used',pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]},
+      coverage:{...page().coverage,stage:'scoring',stop_reason}});
+    const record=stream.interruptedRecord(state,'user_stopped');
+    assert.deepEqual(record.source_acquisition,{status,cache_status:'not_used',
+      pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]});
+    assert.equal(record.coverage.operation_complete,false);
+  }
+});
+
+test('exhausted empty page keeps no-results acquisition when the completion event is lost',()=>{
+  const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
+  stream.applyStreamEvent(state,{...page(),papers:[],totals:{reported_total:0,upstream_count:0,invalid_count:0,duplicate_count:0},
+    coverage:{...page().coverage,reported_total_initial:0,reported_total_max:0,stop_reason:'exhausted'},
+    source_acquisition:{status:'no_results',cache_status:'not_used',pages:[{page:1,acquired_at:'2026-10-25T01:00:04+00:00'}]}});
+  const record=stream.interruptedRecord(state,'connection_lost');
+  assert.equal(record.source_acquisition?.status,'no_results');
+  assert.equal(record.source_acquisition.pages[0].acquired_at,'2026-10-25T01:00:04+00:00');
+});
+
+test('malformed optional acquisition metadata cannot destroy the last good checkpoint',()=>{
+  const state=stream.applyStreamEvent(stream.createStreamState(),{type:'start',record:base()});
+  const before=structuredClone(state.record);
+  assert.throws(()=>stream.applyStreamEvent(state,{...page(),source_acquisition:{status:'fetching',cache_status:'not_used',pages:null}}),/记录|格式/);
+  assert.deepEqual(state.record,before);
+  assert.equal(state.hasPage,false);
 });
 
 test('validated batch updates survive interruption and ranks span all received batches', () => {

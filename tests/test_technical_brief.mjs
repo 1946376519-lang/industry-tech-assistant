@@ -7,7 +7,7 @@ const input=f=>({need_context:f.routes.input_snapshot.need_context,conditions:f.
 const NOW='2026-10-25T01:00:00Z';
 test('mixed brief retains both source kinds, all conditions and exact adopted routes without another API',async()=>{
  const f=fixture(),before=JSON.stringify(f),brief=await buildTechnicalBrief(input(f),NOW);
- assert.equal(brief.schema_version,'mixed-technical-brief/1.0');assert.equal(brief.new_api_calls,0);
+ assert.equal(brief.schema_version,'mixed-technical-brief/1.1');assert.equal(brief.new_api_calls,0);
  assert.equal(brief.summary.paper_count,1);assert.equal(brief.summary.patent_count,1);
  assert.deepEqual(brief.routes_result,f.routes);assert.equal(JSON.stringify(f),before);assert.ok(Object.isFrozen(brief));
  const html=renderTechnicalBrief(brief);

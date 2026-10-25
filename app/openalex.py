@@ -1,6 +1,6 @@
 """Bounded OpenAlex page adapter. Only explicit search words leave the app.
 
-API reference: https://help.openalex.org/api/searching/ and works attributes.
+API reference: https://help.openalex.org/api/search/ and /api/authentication/.
 This is application adapter code, not an OpenAlex-hosted ranking model.
 """
 import asyncio
@@ -111,13 +111,18 @@ async def read_limited(response, limit):
     return bytes(data)
 
 
-async def fetch_work_page(query: str, page=1, transport=None, byte_limit=None):
+async def fetch_work_page(query: str, page=1, transport=None, byte_limit=None, *, api_key=None):
+    # The official API supports bearer auth. Keep the key out of URLs, source
+    # records and all error messages; never return an upstream error body.
+    headers = {'Authorization': f'Bearer {api_key.strip()}'} if api_key and api_key.strip() else {}
     try:
         async with asyncio.timeout(25):
             async with httpx.AsyncClient(timeout=25, transport=transport, follow_redirects=False) as client:
                 async with client.stream('GET', 'https://api.openalex.org/works', params={
                     'search': query, 'per_page': PAGE_SIZE, 'page': page, 'select': FIELDS,
-                }) as response:
+                }, headers=headers) as response:
+                    if response.status_code in (401, 403):
+                        raise RetrievalError('openalex_authentication', '文献库认证未通过，请检查后端 OpenAlex 配置；原有记录已保留。', 503)
                     if response.status_code == 429:
                         raise RetrievalError('openalex_rate_limited', '文献库限流或额度暂不可用，请稍后主动重试。', 429)
                     if response.status_code != 200:

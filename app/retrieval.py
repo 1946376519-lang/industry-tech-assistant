@@ -20,6 +20,7 @@ THRESHOLDS = {
     'below_threshold': dict(lower=-1, upper=-.5, lower_inclusive=True, upper_inclusive=False),
 }
 MESSAGES = {'not_ready': '本地 BGE 尚未就绪，候选已保留。', 'busy': '本地 BGE 正忙，候选已保留。',
+            'queue_timeout': '等待本地 BGE 超时，候选已保留，请稍后主动重试。',
             'query_too_long': '匹配需求超过192 tokens，请缩短后主动重试。候选已保留。',
             'out_of_memory': '本地模型显存不足，候选已保留。', 'timeout': '本地重排超时，候选已保留。',
             'invalid_response': '本地重排结果未通过完整性检查，候选已保留且未评分。'}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "public-case-interpretation-review/1.0",
+  "review_kind": "independent_agent_reading_not_domain_expert",
+  "provider_calls": 0,
+  "unique_references_checked": 35,
+  "snapshot_hash_and_character_slices_matching": 35,
+  "source_authenticity_or_engineering_validation": false,
+  "unresolved_mandatory_conditions": 5,
+  "residual_issues": [
+    {"path": "routes[0].technical_basis[0]", "issue": "劣化初期的时间限定没有被本项所选u000003/u000004覆盖，全文别处有相关文字不能代替所选引用。"},
+    {"path": "paper.technical_points[1]", "issue": "所选片段未完整支持该仿真框架包含FRER的全部说法。"},
+    {"path": "analyses.inferences[0]", "issue": "保留PLC或网关的设计设想缺少兼容性依据，应保持为假设；相应必须条件仍为信息不足。"},
+    {"path": "paper.limitations[0]", "issue": "所选原文说明仿真，但未直接说明未报告实物验证；模型仍把缺失推断混入明示局限。"}
+  ],
+  "improvements_observed_in_this_case_only": [
+    "旧版专利中的缺失信息局限已移除。",
+    "论文条件对照中旧版完全本地运行的无依据断言已移除。",
+    "新路线引用论文与专利，组合仍未验证。"
+  ],
+  "not_an_accuracy_benchmark": true
+}

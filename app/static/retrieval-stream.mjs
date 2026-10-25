@@ -25,6 +25,15 @@ export function applyStreamEvent(state, event) {
   }
   const record = state.record;
   if (!record || !Array.isArray(event.papers) || !object(event.coverage)) throw new Error('检索记录顺序或覆盖格式异常。');
+  let acquisition;
+  if (Object.hasOwn(event,'source_acquisition')) {
+    const value=event.source_acquisition;
+    if (!object(value) || !['fetching','succeeded','no_results','partial','failed'].includes(value.status) ||
+        typeof value.cache_status!=='string' || !value.cache_status || !Array.isArray(value.pages) ||
+        value.pages.some(p=>!object(p) || !Number.isSafeInteger(p.page) || p.page<1 ||
+          typeof p.acquired_at!=='string' || !Number.isFinite(Date.parse(p.acquired_at)))) throw new Error('检索来源取得记录格式异常。');
+    acquisition=structuredClone(value);
+  }
   if (event.type === 'page') {
     const totalFields = ['reported_total','upstream_count','invalid_count','duplicate_count'];
     if (!object(event.totals) || totalFields.some(key=>!Number.isSafeInteger(event.totals[key]) || event.totals[key]<0)) throw new Error('检索统计记录格式异常。');
@@ -53,6 +62,7 @@ export function applyStreamEvent(state, event) {
     record.rerank = event.rerank;
   } else throw new Error('检索事件格式异常。');
   record.coverage = event.coverage;
+  if (acquisition) record.source_acquisition=acquisition;
   return state;
 }
 
@@ -63,6 +73,12 @@ export function interruptedRecord(state, reason) {
   const fetchingFinished = c.stage === 'scoring' || c.stage === 'done' || Boolean(c.stop_reason);
   if (!fetchingFinished) { c.status = 'partial'; c.stop_reason = reason; }
   else c.status = c.stop_reason === 'exhausted' ? 'complete' : 'partial';
+  if (record.source_acquisition?.status==='fetching') {
+    // Keep backend acquisition times; stopping the browser is not a new fetch.
+    record.source_acquisition.status=c.status==='complete'
+      ? record.reported_total===0?'no_results':'succeeded'
+      : c.pages_fetched>0?'partial':'failed';
+  }
   c.operation_stop_reason = reason; c.operation_complete = false; c.stage = 'done';
   c.finished_at = new Date().toISOString();
   const scored = record.papers.filter(p => p.raw_score !== null && p.raw_score !== undefined)

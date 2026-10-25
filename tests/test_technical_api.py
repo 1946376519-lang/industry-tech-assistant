@@ -33,9 +33,9 @@ def test_release_asset_prefix_versions_the_complete_relative_module_graph():
     with TestClient(create_app(Settings())) as client:
         html=client.get('/').text
         path=re.search(r'type="module" src="([^"]+)"',html).group(1)
-        assert path=='/assets/20261025-complete-demo/app.mjs'
+        assert path=='/assets/20261025-team-trial/app.mjs'
         entry=client.get(path)
         assert entry.status_code==200 and entry.content==(STATIC/'app.mjs').read_bytes()
         for module in ['project-storage.mjs','patent-smart.mjs','retrieval.mjs','technical-workspace.mjs']:
-            response=client.get('/assets/20261025-complete-demo/'+module)
+            response=client.get('/assets/20261025-team-trial/'+module)
             assert response.status_code==200 and response.content==(STATIC/module).read_bytes()

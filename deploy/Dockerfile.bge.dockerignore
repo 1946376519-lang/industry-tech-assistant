@@ -1,0 +1,13 @@
+**
+!bge_service/
+bge_service/**
+!bge_service/*.py
+!deploy/
+deploy/**
+!deploy/requirements-bge.lock
+**/.env*
+**/*private*
+**/*secret*
+**/*credential*
+**/*export*.html
+**/*export*.json

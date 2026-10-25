@@ -1,0 +1,11 @@
+FROM python:3.12-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
+WORKDIR /srv/app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip install --no-cache-dir torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+COPY deploy/requirements-bge.lock /tmp/requirements-bge.lock
+RUN python -m pip install --no-cache-dir -r /tmp/requirements-bge.lock \
+    && useradd --uid 10001 --no-create-home app
+COPY bge_service/ /srv/app/bge_service/
+USER 10001:10001

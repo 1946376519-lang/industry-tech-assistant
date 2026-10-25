@@ -159,3 +159,25 @@ def test_route_prompt_lists_all_list_bounds_and_six_questions_are_not_repaired()
     with pytest.raises(ValidationError) as route_error:
         CandidateRoutesSelection.model_validate(dict(routes=[dict(route_id='r0001',title='合成路线',target_problem='合成问题',proposal='应用推断。',technical_basis=[dict(text='依据。',reference_ids=['e000001'])],assumptions=[],gaps=['缺口。']*6,verification_steps=['待验证。'])],no_route_reason=None,open_questions=[]))
     assert schema_rejection(route_error.value).diagnostics['issues'][0]['path']=='routes[0].gaps'
+
+def test_route_prompt_requires_one_complete_json_object_and_string_steps():
+    from app.technical_routes import SYSTEM_PROMPT
+    assert 'verification_steps必须是字符串数组' in SYSTEM_PROMPT
+    assert '只输出一个完整JSON对象' in SYSTEM_PROMPT
+
+
+@run_async
+async def test_sent_prompts_require_atomic_supported_claims_and_keep_missing_information_out_of_limitations():
+    sent=[]
+    def handler(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200,json=envelope(selection()))
+    await analyze_technical_source(TechnicalAnalysisRequest.model_validate(body()),Settings(api_key='test'),httpx.MockTransport(handler))
+    prompt=sent[0]['messages'][0]['content']
+    assert '一个短小的单一主张' in prompt
+    assert '所选片段必须覆盖本项全部主张' in prompt
+    assert '缺失信息放open_questions或insufficient' in prompt
+    assert '指标、单位、工况与仿真/实验范围' in prompt
+    from app.technical_routes import SYSTEM_PROMPT as route_prompt
+    assert '所选片段必须覆盖本项全部主张' in route_prompt
+    assert '零丢包、亚毫秒' in route_prompt
