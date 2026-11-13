@@ -4,6 +4,7 @@ import {beginPaperRecovery,acceptPaperRecoveryBatch,finishPaperRecovery,diagnose
 import {createStreamState, applyStreamEvent, interruptedRecord, readSearchResponse, stopText} from './retrieval-stream.mjs';
 import {createResultDisclosures} from './result-disclosure.mjs';
 import {validateStateFields, projectObject, projectArray, projectText} from './project-validation.mjs';
+import {diagnoseRankingLanguages} from './ranking-language.mjs';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text, className) => {
@@ -309,6 +310,15 @@ export function initRetrieval({getDraft, isBusy, setBusy}) {
     const meta = rerank.metadata;
     const c = record.coverage;
     const diagnostics=diagnosePaperRecord(record),local=record.local_rerank;
+    let languageWarning=$('paper-language-warning');
+    if(!languageWarning){
+      languageWarning=node('p',undefined,'review-note');languageWarning.id='paper-language-warning';
+      languageWarning.setAttribute('role','status');
+      $('paper-result-diagnostics').insertAdjacentElement('afterend',languageWarning);
+    }
+    // Diagnose the frozen score input, not the next topic being edited above.
+    const language=diagnoseRankingLanguages(record.ranking_query,papers);
+    languageWarning.textContent=language.message;languageWarning.hidden=!language.message;
     $('paper-result-diagnostics').textContent=`当前评分主题：${record.ranking_query}。缺少可用摘要 ${diagnostics.missing_abstract} 篇；评分失败或中断 ${diagnostics.failed} 篇。${diagnostics.scored&&diagnostics.negative===diagnostics.scored?'本轮已评分候选均低于推荐阈值；这表示主题评分偏低，不代表没有相关研究。':''}${Object.entries(diagnostics.unscored_reasons).map(([reason,count])=>`${reasonText(reason)} ${count} 篇`).join('；')}`;
     $('paper-recovery-summary').hidden=!local;
     $('paper-recovery-summary').textContent=local?`本轮本地重排：${local.status==='running'?'进行中':local.status==='succeeded'?'已完成':local.status==='stopped'?'已停止':'未完成'}；已评分 ${local.scored_count} 篇，可评分 ${local.eligible_count} 篇；开始 ${beijingTime(local.started_at)}，结束 ${local.finished_at?beijingTime(local.finished_at):'尚未结束'}。旧评分仅保留在历史摘要中，未完成项不混入旧分。`:'';

@@ -19,7 +19,7 @@ PLAN = {
 }
 
 
-def install(page, fail_source=False, stop_second=False, fail_ranking=False, zero_source=False):
+def install(page, fail_source=False, stop_second=False, fail_ranking=False, zero_source=False, all_low=False):
     calls = {'plan': [], 'search': [], 'rank': [], 'fulltext': [], 'pending': []}
     page.route('**/api/retrieval-status', lambda route: route.fulfill(json={'status': 'unavailable'}))
 
@@ -52,7 +52,7 @@ def install(page, fail_source=False, stop_second=False, fail_ranking=False, zero
         calls['rank'].append(body)
         rows = []
         for index, record in enumerate(body['records']):
-            raw = -3.0 if record['title'] == '井下压力计' else 2.0
+            raw = -3.0 if all_low or record['title'] == '井下压力计' else 2.0
             rows.append({'publication_number': record['publication_number'], 'raw_score': raw,
                          'score': math.tanh(raw / 2), 'display_group': 'below_threshold' if raw < 0 else 'recommended',
                          'rerank_rank': index + 1, 'unscored_reason': None, 'tokens_before': 3, 'tokens_after': 3,

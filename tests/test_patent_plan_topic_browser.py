@@ -72,3 +72,83 @@ def test_empty_topic_requires_explicit_input_without_automatically_adopting_mode
         page.get_by_role('button',name='多路检索并排序',exact=True).click()
         expect(page.locator('#patent-smart-status')).to_contain_text('完成')
         assert calls['rank'] and all(r['ranking_query']=='车辆气动下压力' for r in calls['rank'])
+
+
+def test_chinese_topic_adoption_requires_click_and_preserves_old_scoring_snapshot(page,app_server):
+    with app_server(key=False) as (url,_):
+        calls=install(page);page.goto(url)
+        topic=page.get_by_label('专利匹配需求',exact=True)
+        topic.fill('vehicle aerodynamic downforce')
+        page.get_by_label('专利技术需求',exact=True).fill('车辆下压力改进')
+        page.get_by_role('button',name='生成专利检索方案',exact=True).click()
+        expect(page.locator('#patent-smart-plan-ranking')).to_contain_text(PLAN['ranking_query'])
+        expect(topic).to_have_value('vehicle aerodynamic downforce')
+        page.get_by_role('button',name='多路检索并排序',exact=True).click()
+        expect(page.locator('#patent-smart-status')).to_contain_text('完成')
+        old=export_record(page)
+        expect(page.locator('#patent-smart-language-note')).to_contain_text('跨语种')
+        page.get_by_role('button',name='采用建议中文匹配主题',exact=True).click()
+        expect(topic).to_have_value(PLAN['ranking_query'])
+        expect(page.locator('#patent-smart-status')).to_contain_text('未重新评分')
+        retained=export_record(page)
+        assert {k:v for k,v in retained.items() if k!='exported_at'}=={k:v for k,v in old.items() if k!='exported_at'}
+        expect(page.locator('#patent-smart-language-note')).to_contain_text('跨语种')
+        page.get_by_role('button',name='多路检索并排序',exact=True).click()
+        expect(page.locator('#patent-smart-status')).to_contain_text('完成')
+        saved=export_record(page)
+        assert saved['ranking_query']==PLAN['ranking_query']
+        expect(page.locator('#patent-smart-language-note')).to_be_hidden()
+        assert len(calls['plan'])==1
+
+
+@pytest.mark.parametrize('change', ['need','demand'])
+def test_topic_adoption_rejects_a_plan_after_its_demand_changes(page,app_server,change):
+    with app_server(key=False) as (url,_):
+        calls=install(page);page.goto(url)
+        page.get_by_label('专利技术需求',exact=True).fill('车辆下压力改进')
+        page.get_by_label('专利匹配需求',exact=True).fill('manual topic')
+        page.get_by_role('button',name='生成专利检索方案',exact=True).click()
+        expect(page.locator('#patent-smart-plan-ranking')).to_contain_text(PLAN['ranking_query'])
+        if change=='need':
+            page.get_by_label('专利技术需求',exact=True).fill('另一项人工需求')
+        else:
+            page.locator('#problem').fill('另一项技术问题')
+        page.get_by_role('button',name='采用建议中文匹配主题',exact=True).click()
+        expect(page.locator('#patent-smart-status')).to_contain_text('重新生成')
+        expect(page.get_by_label('专利匹配需求',exact=True)).to_have_value('manual topic')
+        assert len(calls['plan'])==1 and calls['search']==[] and calls['rank']==[]
+
+
+def test_topic_adoption_rejects_an_english_only_proposal_without_extra_api_calls(page,app_server):
+    with app_server(key=False) as (url,_):
+        calls=install(page);proposal=deepcopy(PLAN);proposal['ranking_query']='vehicle downforce'
+        def model(route):
+            calls['plan'].append(route.request.post_data_json);route.fulfill(json=proposal)
+        page.route('**/api/patents/plan',model)
+        page.goto(url)
+        page.get_by_label('专利技术需求',exact=True).fill('车辆下压力改进')
+        page.get_by_label('专利匹配需求',exact=True).fill('已确认中文主题')
+        page.get_by_role('button',name='生成专利检索方案',exact=True).click()
+        expect(page.locator('#patent-smart-plan-ranking')).to_contain_text('vehicle downforce')
+        page.get_by_role('button',name='采用建议中文匹配主题',exact=True).click()
+        expect(page.locator('#patent-smart-status')).to_contain_text('中文')
+        expect(page.get_by_label('专利匹配需求',exact=True)).to_have_value('已确认中文主题')
+        assert len(calls['plan'])==1 and calls['search']==[] and calls['rank']==[]
+
+
+def test_topic_adoption_is_disabled_while_model_work_is_in_flight(page,app_server):
+    with app_server(key=False) as (url,_):
+        calls=install(page);page.goto(url)
+        page.get_by_label('专利技术需求',exact=True).fill('车辆下压力改进')
+        page.get_by_role('button',name='生成专利检索方案',exact=True).click()
+        adopt=page.get_by_role('button',name='采用建议中文匹配主题',exact=True)
+        expect(adopt).to_be_enabled()
+        pending=[]
+        page.route('**/api/patents/plan',lambda route:pending.append(route))
+        page.get_by_role('button',name='生成专利检索方案',exact=True).click()
+        expect(adopt).to_be_disabled()
+        expect(page.locator('#patent-smart-status')).to_contain_text('正在调用')
+        assert pending
+        pending[0].fulfill(json=PLAN)
+        expect(adopt).to_be_enabled()
+        assert calls['search']==[] and calls['rank']==[]

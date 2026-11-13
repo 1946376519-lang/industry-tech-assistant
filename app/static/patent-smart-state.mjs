@@ -33,7 +33,16 @@ export function applySmartPlan(state,plan) {
  if(!plan.ranking_query.trim()||Array.from(plan.ranking_query).length>600)throw Error('方案匹配需求必须为 1–600 字符。');
  const clean={...Object.fromEntries(['technical_concepts','application_contexts','expansion_terms','ranking_query','explanation_zh','model','generated_at'].map(field=>[field,copy(plan[field])])),queries:queries.map((q,i)=>({...q,rationale:typeof plan.queries[i].rationale==='string'?plan.queries[i].rationale:''}))};
  // Keep the model topic in its proposal; query generation never changes the actual topic or its origin.
- return {...state,plan:clean,queries};
+ return {...state,plan:{...clean,input_snapshot:{need:state.need,demand:copy(state.demand)}},queries};
+}
+export function useSmartPlanTopic(state) {
+ const plan=state.plan,topic=plan?.ranking_query?.trim();
+ if(!topic||Array.from(topic).length>600)throw Error('请先生成并核对专利检索方案，或手动填写中文匹配主题。');
+ if(!/\p{Script=Han}/u.test(topic))throw Error('该建议没有中文技术主题；请重新生成方案或手动填写中文主题，可保留PLC等缩写。本次未翻译或调用模型。');
+ if(!plan.input_snapshot)throw Error('旧方案没有可核对的原始需求快照；请重新生成方案或手动填写中文主题。');
+ if(plan.input_snapshot.need!==state.need||key(plan.input_snapshot.demand)!==key(state.demand))throw Error('生成方案后需求已变化；请重新生成方案，或核对后手动填写中文主题。');
+ // Adopting a suggestion affects future work only; previous results retain their actual query and scores.
+ return {...state,ranking_query:topic,ranking_manual:true};
 }
 function freshRecord(state) {
  const queries=checkedQueries(state.queries);
