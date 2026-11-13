@@ -1,0 +1,77 @@
+{
+  "scope": "Constructed industrial-network demand with four saved public records; diagnostic ordering regression, not accuracy or industrial feasibility evaluation",
+  "created_before_new_inference": true,
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "queries": {
+    "confirmed_patent_terms": "网络自愈 故障恢复 工业以太网 网络容错",
+    "confirmed_openalex_query": "industrial ethernet network fault recovery redundancy"
+  },
+  "query_sha256": {
+    "confirmed_patent_terms": "161144fb273e79ac4640ad232e6af836e18a708c46a3d77424c3bbf4a40c2f63",
+    "confirmed_openalex_query": "480121302d2fc19d212864ed0286dd9cce18e47b07cf12e0ababce32289a6f56"
+  },
+  "expected_core_orderings": [
+    {
+      "more_relevant": "https://openalex.org/W2554953808",
+      "less_relevant": "https://openalex.org/W2610790980"
+    },
+    {
+      "more_relevant": "CN121508753A",
+      "less_relevant": "CN1561915A"
+    }
+  ],
+  "records": [
+    {
+      "id": "https://openalex.org/W2554953808",
+      "title": "RPE: A Seamless Redundancy Protocol for Ethernet Networks",
+      "abstract": "High availability is crucial for industrial Ethernet networks and Ethernet-based control systems, such as automation networks and substation automation systems. Because the standard Ethernet does not support fault tolerance capability, the high availability of Ethernet networks can be increased by using redundancy protocols. Various redundancy protocols for Ethernet networks have been developed and standardized, such as rapid spanning tree protocol (RSTP), media redundancy protocol (MRP), parallel redundancy protocol (PRP), high-availability seamless redundancy (HSR), and others. RSTP and MRP provide redundancy in the network, whereas PRP and HSR provide redundancy in the end nodes. RSTP and MRP have a disadvantage in switchover delay. PRP and HSR provide zero recovery time, but PRP requires a duplicate network infrastructure, and HSR is mainly used in ring-based topologies. Additionally, PRP and HSR provide seamless redundancy in the end nodes and are applied in dedicated HSR networks with dedicated HSR nodes. In this paper, we present a novel seamless redundancy protocol for Ethernet networks, which is called the Redundancy Protocol for Ethernet (RPE). The RPE provides seamless redundancy in the network. This protocol not only provides seamless communications with zero switchover time in case of failure but also supports all topologies. The RPE is transparent and compatible with standard Ethernet nodes. These features make the RPE very useful in time-critical and mission-critical systems, such as substation automation systems, automation networks, and other industrial Ethernet networks.",
+      "source_url": "https://openalex.org/W2554953808",
+      "stored_raw_score": -1.55078125,
+      "kind": "paper",
+      "passage_sha256": "c05fe1463afed4dfe1220be1a620324b34cf797803185087ad551c947df7bbef"
+    },
+    {
+      "id": "https://openalex.org/W2610790980",
+      "title": "Roundtable on Fermilab III, The Great Computer Debate and Technology for the Nineties",
+      "abstract": "~ -0 ~ < 70 • All Quarks and Leptons Have Spin 1/2 • Three Generations Have Been Observed • The Third Generation is Not Yet Complete Because the Top (Q = 2/3) Hasn't Been Seen • Quarks and Leptons Interact Through Exchange of Gauge Bosons (Spin = 1) Periodic table for elementary particles.xi",
+      "source_url": "https://openalex.org/W2610790980",
+      "stored_raw_score": 3.814453125,
+      "kind": "paper",
+      "passage_sha256": "38d83b3ce003956e70568d241d544711ce04a9632950c6c071aec0c77341a291"
+    },
+    {
+      "id": "CN1561915A",
+      "title": "X线机的运动保护及故障恢复装置",
+      "abstract": "一种X线机的运动保护及故障恢复装置，它由检测电路、故障显示电路、切断电路、恢复电路、恢复按键电路、控制器和电机组成，检测电路的一对常闭触点输出端和故障显示电路的发光二极管相接，一对常开触点输出端和切断电路的线圈一端相接，另外两对常开触点输出端接控制器的电源，恢复按键电路的一对常开触点和一对常闭触点串联后，一端和恢复电路的线圈输出端相接，另一端接+24V电源，恢复按键电路的一对常开触点输入端与恢复电路的保险丝输出端相接，其输出端接控制器的电源；当X线机床体在运动过程中达到极限位置，本装置切断控制器电源使电机停止运动，同时显示故障点，当按下恢复开关时运动系统自动恢复到正常工作状态。",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "stored_raw_score": 2.224609375,
+      "kind": "patent",
+      "passage_sha256": "66f2d19a6f497d5643b71d151fa881c8da234b50abc99da1fd11d70b47d32d26"
+    },
+    {
+      "id": "CN121508753A",
+      "title": "一种工业以太网环形冗余通信系统和方法",
+      "abstract": "本发明公开了一种工业以太网环形冗余通信系统和方法，其中，系统包括：包括主控制站和至少一个远程站，主控制站包括控制器、第一交换芯片、第一扩展通信单元以及至少一个第一通信或I/O单元，所述控制器、所述第一扩展通信单元、所述至少一个第一通信或I/O单元分别与所述第一交换芯片连接，所述第一扩展通信单元的两个端口与所述第一交换芯片连接；至少一个远程站包括第二交换芯片、第二扩展通信单元以及至少一个第二通信或I/O单元，所述第二扩展通信单元、所述至少一个第二通信或I/O单元分别与所述第二交换芯片连接，所述第二扩展通信单元的两个端口与所述第二交换芯片连接；所述第一扩展通信单元和所述第二扩展通信单元之间通信。",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "stored_raw_score": 0.289306640625,
+      "kind": "patent",
+      "passage_sha256": "84cf23695fdc5e493535b1593d5f1fc8a111f652fd0b6ccae050ad3966915db3"
+    }
+  ],
+  "pair_sha256": {
+    "confirmed_patent_terms": {
+      "https://openalex.org/W2554953808": "a292d10ab7b9e41bc29ef57e64d3d55d7a90cd77403929b8dbc6707f942ff529",
+      "https://openalex.org/W2610790980": "30cc1072e45fa4e8df3fed399e78e6571c457c2a41d6ec087aabf96229a667ca",
+      "CN1561915A": "9c5e4f29df91a5c73855a7b41195355a3eeae1ed7f232cfbd7e9818bec4cbac5",
+      "CN121508753A": "ceb4334fff2b313c374a7d8eacfdb796c72404c737c74542c9008472d163b782"
+    },
+    "confirmed_openalex_query": {
+      "https://openalex.org/W2554953808": "429a6f78f44e93cec6dc42d5891136d03f3d224c121462e9b4af631e163b0b39",
+      "https://openalex.org/W2610790980": "1b7502ede591576a8b7eebc8add497eb1162f5bea9bcc4c2482b621b975136e5",
+      "CN1561915A": "e1157a47a4ce19eafc9605dc4c70cee4680c53a9c8d0fcffe3ee20d53759351c",
+      "CN121508753A": "a91731c765922f4f7d5d3e14f841c233def6f46817ee07a3ed68699d0be05fd4"
+    }
+  },
+  "query_source": "Previously user-confirmed actual retrieval query snapshots; no generated new terms or semantic rewrite"
+}

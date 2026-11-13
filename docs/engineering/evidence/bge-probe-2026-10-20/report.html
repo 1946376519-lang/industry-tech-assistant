@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BGE 分数分区预览</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.7 system-ui,sans-serif;max-width:1080px;margin:36px auto;padding:0 24px;color:#183147;background:#f5f8fb}h1{line-height:1.25;margin-bottom:12px}h2{font-size:22px;line-height:1.55;margin:0 0 22px}h3,h4{margin:0}h4{font-size:16px}.sub,.eyebrow{color:#5b7185}.eyebrow{font-size:13px;margin:0 0 8px}.notice{padding:14px 18px;background:#fff3df;border-left:4px solid #bb771e;border-radius:4px}.policy,.case,.runtime{background:white;border:1px solid #dce5ed;border-radius:12px;padding:24px;margin:24px 0}.policy code{overflow-wrap:anywhere}.group-heading,.candidate-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.group-heading{margin-bottom:12px}.group-heading h3 span{font-size:14px;font-weight:400;color:#5b7185;margin-left:8px}.range{font-size:13px;color:#35704c;white-space:nowrap}.candidate{border:1px solid #dce5ed;border-radius:9px;padding:18px;margin:12px 0}.recommendations .candidate{border-left:4px solid #39805b;background:#f6fbf8}.candidate p{margin:10px 0;color:#465f73}.score{font:700 22px ui-monospace,monospace;color:#28704a;white-space:nowrap}.supplementary .score{color:#856324}details>summary{cursor:pointer}.supplementary{border:1px solid #ddd9ca;border-radius:9px;background:#fcfaf3;margin-top:20px}.supplementary>summary{padding:16px;font-weight:600}.supplementary>summary span{font-size:13px;font-weight:400;color:#6c6c59;margin-left:12px}.fold-content{padding:0 16px 8px}.score-details{font-size:13px;color:#5b7185}.score-details summary{text-decoration:underline}.excluded-count,.empty{font-size:14px;color:#64798b}.downloads{display:flex;gap:12px;flex-wrap:wrap}a{color:#216394}.downloads a{border:1px solid #ccdce9;padding:8px 12px;border-radius:7px;background:white;text-decoration:none}.runtime{font-size:14px}code{overflow-wrap:anywhere}@media(max-width:600px){body{padding:0 14px;margin-top:24px}.case,.policy,.runtime{padding:18px}h1{font-size:28px}h2{font-size:19px}.candidate-head,.group-heading{align-items:flex-start;flex-wrap:wrap;gap:6px}.score{font-size:21px}.supplementary>summary span{display:block;margin-left:0}}
+</style><h1>BGE 分数分区预览</h1><p class="sub">展示分 −1～1 · 正分推荐 · 补充候选折叠查看</p>
+<p class="notice"><strong>以下使用六段合成材料的真实模型输出，非真实论文。</strong>本次仅更新分数转换与展示方式，没有重新运行模型。阈值是产品展示规则，尚未用真实论文校准。</p>
+<div class="policy"><strong>本版展示规则</strong><p>推荐区：0～1；补充折叠区：−0.5～0（不含0）；低于−0.5保留在完整记录。0归推荐区，−0.5归补充区。</p>
+<details class="score-policy"><summary>查看分数转换方式</summary><p><code>展示分 = tanh(原始分 / 2) = 2 × sigmoid(原始分) − 1</code></p><p>固定转换后范围为−1～1，分组使用未四舍五入的值，排序保留原始分的顺序。该分数不是成功概率；负分不代表材料在科学上没有价值。不是按本批最高/最低分拉伸。</p></details></div>
+<div class="downloads"><a href="grouped-results.json" download>下载完整分组记录</a><a href="results.json" download>查看原始推理记录</a></div>
+<section class="case" data-group="ventilation"><p class="eyebrow">企业需求</p><h2>在不更换现有风机的条件下，降低通风设备噪声，同时维持现有风量。</h2>
+<div class="recommendations"><div class="group-heading"><h3>推荐材料 <span>1 篇</span></h3><span class="range">0 ≤ 分数 ≤ 1</span></div><article class="candidate" data-id="A1" data-score="0.4358054136064835" data-raw="0.93408203125">
+<div class="candidate-head"><h4>A1 · 英文：保留风机的管道消声改造</h4><span class="score">+0.4358</span></div>
+<p>A retrofit acoustic liner is inserted into an existing ventilation duct. The design compares noise reduction and airflow loss while retaining the original fan.</p><details class="score-details"><summary>评分详情</summary>
+<p>展示分：+0.435805；原始 logit：0.934082。输入 token：64 / 64（保留 / 原始）。</p>
+<p>展示分用于分区，原始分用于保持排序；该分数不表示解决问题的概率。</p></details></article></div>
+<details class="supplementary"><summary>补充候选 · 0 篇 <span>−0.5 ≤ 分数 &lt; 0 · 点击展开</span></summary><div class="fold-content"><p class="empty">本批没有落在此区间的材料。</p></div></details>
+<p class="excluded-count">另有 2 篇材料分数低于 −0.5，不进入以上两个区域，仍保留在完整下载记录中。</p></section><section class="case" data-group="visual_inspection"><p class="eyebrow">企业需求</p><h2>用生产线相机检测金属零件表面的划痕和凹坑，并在边缘设备上实时运行。</h2>
+<div class="recommendations"><div class="group-heading"><h3>推荐材料 <span>1 篇</span></h3><span class="range">0 ≤ 分数 ≤ 1</span></div><article class="candidate" data-id="B1" data-score="0.9972337651525205" data-raw="6.58203125">
+<div class="candidate-head"><h4>B1 · 中文：边缘设备上的金属表面视觉检测</h4><span class="score">+0.9972</span></div>
+<p>使用生产线相机采集金属零件表面图像，以轻量视觉模型识别划痕和凹坑，设计目标是在边缘设备上完成在线检测。</p><details class="score-details"><summary>评分详情</summary>
+<p>展示分：+0.997234；原始 logit：6.582031。输入 token：61 / 61（保留 / 原始）。</p>
+<p>展示分用于分区，原始分用于保持排序；该分数不表示解决问题的概率。</p></details></article></div>
+<details class="supplementary"><summary>补充候选 · 1 篇 <span>−0.5 ≤ 分数 &lt; 0 · 点击展开</span></summary><div class="fold-content"><article class="candidate" data-id="B2" data-score="-0.49780723623631484" data-raw="-1.0927734375">
+<div class="candidate-head"><h4>B2 · 英文：实验室电镜与离线分析</h4><span class="score">-0.4978</span></div>
+<p>Surface scratches and pits on metal specimens are characterized using a scanning electron microscope in a laboratory. Images are analyzed offline on a workstation.</p><details class="score-details"><summary>评分详情</summary>
+<p>展示分：-0.497807；原始 logit：-1.092773。输入 token：65 / 65（保留 / 原始）。</p>
+<p>展示分用于分区，原始分用于保持排序；该分数不表示解决问题的概率。</p></details></article></div></details>
+<p class="excluded-count">另有 1 篇材料分数低于 −0.5，不进入以上两个区域，仍保留在完整下载记录中。</p></section>
+<details class="runtime"><summary>查看原始运行证据</summary><p>模型：BAAI/bge-reranker-v2-m3<br>版本：<code>953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e</code><br>实际设备：NVIDIA GeForce RTX 5060 Laptop GPU · cuda:0 · torch.float16</p>
+<p>模型及分词器加载 1.602 秒；首次六对评分 251.074 毫秒；预热后七次中位 19.547 毫秒。输入长51～65 tokens，batch=3；计时包含分词、数据传输、前向计算及GPU同步，不含下载或模型加载。</p>
+<p>本进程 PyTorch 预热后峰值已分配显存 1097.04 MiB，预留 1114.0 MiB，不是整卡总使用量。</p>
+<p>原始探针时间（UTC）：2026-10-19T17:19:44.506825+00:00<br>本次展示生成时间（UTC）：2026-10-20T02:14:52.681426+00:00</p><p>当前为独立报告预览，正式论文检索页面尚待开发。</p></details></html>

@@ -1,0 +1,77 @@
+{
+  "recorded_at": "2026-10-20T04:40:55.352Z",
+  "schema_version": "paper-search/3.0",
+  "provider": "OpenAlex",
+  "retrieved_at": "2026-10-20T04:39:26.424789+00:00",
+  "reported_total": 905,
+  "upstream_count": 905,
+  "valid_count": 888,
+  "invalid_count": 13,
+  "duplicate_count": 4,
+  "groups": {
+    "below_threshold": 851,
+    "unscored": 34,
+    "supplementary": 3
+  },
+  "coverage": {
+    "status": "complete",
+    "stage": "done",
+    "stop_reason": "exhausted",
+    "paging": "basic",
+    "page_size": 100,
+    "pages_fetched": 10,
+    "reported_total_initial": 905,
+    "reported_total_latest": 905,
+    "reported_total_max": 905,
+    "count_changed": false,
+    "processed_response_bytes": 4790302,
+    "limits": {
+      "max_records": 5000,
+      "max_fetch_bytes": 67108864,
+      "max_seconds": 600
+    },
+    "fetched_count": 905,
+    "valid_count": 888,
+    "invalid_count": 13,
+    "duplicate_count": 4,
+    "eligible_count": 854,
+    "scored_count": 854,
+    "unscored_count": 34,
+    "remaining_reported": 0,
+    "completion_basis": "short_page",
+    "operation_complete": true,
+    "finished_at": "2026-10-20T04:40:11.677998+00:00",
+    "duration_ms": 45250
+  },
+  "rerank": {
+    "status": "succeeded",
+    "error": null,
+    "metadata": {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "max_length": 512,
+      "query_max_tokens": 192,
+      "batch_size": 3,
+      "device": "cuda:0",
+      "dtype": "float16",
+      "duration_ms": 16457.11959991604
+    },
+    "batches_completed": 29
+  },
+  "score_range": [
+    -0.9999668570949881,
+    -0.10133554934986408
+  ],
+  "supplementary_original_ranks": [
+    103,
+    678,
+    683
+  ],
+  "truncated_count": 151,
+  "business_calls": {
+    "openalex": 10,
+    "deepseek": 0,
+    "local_bge": 29
+  },
+  "data_note": "Existing user query replayed once with authorization; enterprise text and paper abstracts excluded from this summary. Full record kept locally only."
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "real-route-acceptance/1.0",
+  "started_at": "2026-10-24T13:52:51.680522Z",
+  "status": "completed",
+  "evidence_successes": 3,
+  "comparison_successes": 3,
+  "route_success": true,
+  "data_class": "frozen public real sources plus fresh real model output; constructed public R&D scenario",
+  "accuracy_claim": false,
+  "engineering_validation": false,
+  "route_count": 3,
+  "route_sources": [
+    {
+      "route_id": "r0001",
+      "source_count": 1
+    },
+    {
+      "route_id": "r0002",
+      "source_count": 1
+    },
+    {
+      "route_id": "r0003",
+      "source_count": 1
+    }
+  ],
+  "selected_count": 3,
+  "included_count": 3,
+  "excluded_count": 0,
+  "reference_registry_count": 65,
+  "production_frontend_acceptance": true,
+  "finished_at": "2026-10-24T13:53:30.627429Z",
+  "provider_http_attempts": 7,
+  "reserved_upper_cny": 1.069376,
+  "charged_upper_cny": 0.174488,
+  "cnipa_http_calls": 0,
+  "source_adapter_events": 6
+}

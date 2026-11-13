@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-24",
+  "base_commit": "4cdadfc",
+  "authorization": "用户批准最小修复后要求开始实现",
+  "scope": "专利检索方案保留当前BGE匹配主题、默认/人工状态和完整需求",
+  "data_kind": "合成需求、模拟模型/数据源响应；截图和状态示例不是真实模型效果",
+  "paid_api_calls": 0,
+  "api_cost_rmb": 0,
+  "local_bge_inference_calls": 0,
+  "new_upstream_search_calls": 0,
+  "python": {"command": ".venv/Scripts/python.exe -m pytest -q", "passed": 1024, "seconds": 79.45, "warnings": 1, "warning": "既有Starlette/httpx弃用提示"},
+  "javascript": {"command": "node --test tests/*.mjs", "passed": 164, "failed": 0},
+  "new_cases": {"state": 4, "browser": 3, "backend_request_contract": 1},
+  "independent_review": {"actionable_findings": 0, "state_subset_passed": 4},
+  "runtime": {"web": "ok", "configured": true, "production_model": "deepseek-flash", "app_bge": "ready", "web_restarted": true, "bge_restarted": false, "user_tab_refreshed": false, "current_static_files_match": 3},
+  "schema_changes": false,
+  "model_or_threshold_changes": false,
+  "limits": ["真实提示词输出质量未重测", "BGE语义排序反例仍保留", "未实施项目恢复或论文证据链"]
+}

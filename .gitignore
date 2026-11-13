@@ -14,6 +14,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.worktrees/
 
 # Frontend dependencies and generated output
 node_modules/
@@ -26,6 +27,7 @@ coverage/
 data/private/
 data/raw/
 outputs/
+output/
 tmp/
 *.sqlite
 *.sqlite3
@@ -37,3 +39,4 @@ tmp/
 .idea/
 .DS_Store
 Thumbs.db
+.pytest-tmp/

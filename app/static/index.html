@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>产业技术需求助手 · 证据与技术方向</title>
+  <link rel="stylesheet" href="/assets/20261025-paper-recovery/styles.css">
+  <link rel="stylesheet" href="/assets/20261025-paper-recovery/uipro.css">
+  <script type="module" src="/assets/20261025-paper-recovery/app.mjs"></script>
+</head>
+<body class="workbench-ui uipro-ui">
+  <svg class="workbench-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="wb-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol><symbol id="wb-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="wb-edit" viewBox="0 0 24 24"><path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 3 5 5-9 9-5 1 1-5 8-10Z"/></symbol><symbol id="wb-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol><symbol id="wb-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16M3 9h18"/></symbol><symbol id="wb-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8m-8 4h6"/></symbol><symbol id="wb-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="wb-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="wb-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="wb-book" viewBox="0 0 24 24"><path d="M12 5C8 2 4 3 3 4v15c3-2 6-1 9 1 3-2 6-3 9-1V4c-1-1-5-2-9 1Zm0 0v15"/></symbol><symbol id="wb-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h7"/></symbol></svg>
+  <a class="workbench-skip" href="#workbench-main">跳到主要内容</a>
+  <button id="workbench-menu-backdrop" class="workbench-menu-backdrop" type="button" aria-label="关闭工作台导航" hidden></button>
+  <aside id="workbench-sidebar" class="workbench-sidebar sidebar" aria-label="工作台导航">
+    <a class="workbench-brand" href="#overview"><span class="workbench-brand-mark"><svg class="wb-icon" aria-hidden="true"><use href="#wb-layers"/></svg></span><span>产业技术需求助手<small>产业研发工作空间</small></span></a>
+    <div class="workbench-space project-switcher"><span class="eyebrow">当前研究项目</span><strong class="workbench-project-label" data-workbench-summary="projectName">未命名项目</strong><small>独立研究 · 保存与导出</small></div>
+    <p class="workbench-nav-caption">研究流程</p>
+    <nav class="workbench-nav"><a href="#overview" data-workbench-page="overview"><svg class="wb-icon" aria-hidden="true"><use href="#wb-grid"/></svg><span>研究工作台</span></a><a href="#demand" data-workbench-page="demand"><svg class="wb-icon" aria-hidden="true"><use href="#wb-edit"/></svg><span>需求梳理</span></a><a href="#search" data-workbench-page="search"><svg class="wb-icon" aria-hidden="true"><use href="#wb-search"/></svg><span>论文与专利</span></a><a href="#analysis" data-workbench-page="analysis"><svg class="wb-icon" aria-hidden="true"><use href="#wb-columns"/></svg><span>技术分析</span></a><a href="#brief" data-workbench-page="brief"><svg class="wb-icon" aria-hidden="true"><use href="#wb-file"/></svg><span>产业技术简报</span></a></nav>
+    <div class="workbench-sidebar-note"><svg class="wb-icon" aria-hidden="true"><use href="#wb-check"/></svg><strong>让技术判断有据可循</strong><p>从企业约束出发，连接论文、专利与可回查的研究依据。</p></div>
+    <a class="workbench-all-link" href="#all" data-workbench-page="all">全部展开<span>连续工作模式 ↗</span></a>
+  </aside>
+  <div class="workbench-body workspace">
+  <header class="workbench-topbar topbar"><div class="workbench-breadcrumb"><button id="workbench-menu-toggle" class="workbench-icon-button" type="button" aria-label="展开工作台导航" aria-controls="workbench-sidebar" aria-expanded="false"><svg class="wb-icon" aria-hidden="true"><use href="#wb-menu"/></svg></button><a href="#overview">工作空间</a><span>/</span><strong id="workbench-breadcrumb">研究工作台</strong></div><div class="workbench-topbar-meta"><a href="#overview" id="workbench-save-status" title="项目保存状态">正在读取本机项目</a><span class="workbench-version">研究工作空间</span><span class="workbench-avatar">研</span></div></header>
+  <main id="workbench-main" class="content" tabindex="-1">
+    <div class="service-strip"><p id="service-status" role="status" aria-live="polite">正在读取共享费用状态……</p><button id="refresh-service-status" type="button" class="text-button">刷新状态</button></div>
+    <section id="workbench-overview" data-workbench-view="overview" aria-labelledby="workbench-overview-heading">
+      <div class="workbench-page-heading page-heading"><div><p class="eyebrow">企业技术研究 / 项目工作空间</p><h1 id="workbench-overview-heading">研究工作台</h1><p class="help">把分散的科研资源，组织成有依据的研发下一步。</p></div><a class="button secondary" href="#brief">查看产业技术简报<svg class="wb-icon" aria-hidden="true"><use href="#wb-arrow"/></svg></a></div>
+      <section class="project-hero workbench-project-card"><div class="hero-copy"><p class="eyebrow">当前研究项目</p><h2 data-workbench-summary="projectName">未命名项目</h2><p class="workbench-problem" data-workbench-summary="problem">先定义需要解决的企业技术问题。</p><div class="hero-actions"><a class="button primary workbench-button" href="#demand" data-workbench-next>继续项目<svg class="wb-icon" aria-hidden="true"><use href="#wb-arrow"/></svg></a><a class="button secondary" href="#demand">查看企业需求</a></div></div><div class="hero-map" aria-label="产业技术研究流程"><div class="map-node"><span>企业需求</span><strong>问题与约束</strong></div><span class="map-bridge" aria-hidden="true"><svg class="wb-icon"><use href="#wb-arrow"/></svg></span><div class="map-node mid"><span>双源科研证据</span><strong>论文 + 专利</strong></div><span class="map-bridge" aria-hidden="true"><svg class="wb-icon"><use href="#wb-arrow"/></svg></span><div class="map-node"><span>可行动的产出</span><strong>路线与简报</strong></div></div></section>
+      <div class="workbench-overview-grid overview-bottom"><section class="panel"><div class="panel-header"><div><p class="eyebrow">研究路径</p><h2>从问题到下一步行动</h2></div></div><ol class="stage-list"><li class="stage-item" data-workbench-stage="demand"><span class="step-number">01</span><a href="#demand"><strong>明确企业问题</strong><span>技术目标、工况与必须满足的约束</span></a></li><li class="stage-item" data-workbench-stage="search"><span class="step-number">02</span><a href="#search"><strong>检索论文与专利</strong><span>发现相关资料，按相关性安排阅读</span></a></li><li class="stage-item" data-workbench-stage="analysis"><span class="step-number">03</span><a href="#analysis"><strong>核对条件与原文</strong><span>区分一致、冲突与信息不足</span></a></li><li class="stage-item" data-workbench-stage="brief"><span class="step-number">04</span><a href="#brief"><strong>形成路线与简报</strong><span>人工采用后组织下一步验证行动</span></a></li></ol></section>
+      <section class="panel constraints-panel"><div class="panel-header"><div><p class="eyebrow">当前研究进展</p><h2>以真实依据推进项目</h2></div></div><div class="insight-banner workbench-next"><strong>下一步做什么</strong><p data-workbench-summary="nextStep">先定义需要解决的技术问题。</p><a class="workbench-text-link" href="#demand" data-workbench-next>继续当前步骤 →</a></div><div class="metrics workbench-metrics"><a class="stat workbench-metric" href="#search"><span>科研材料</span><strong data-workbench-summary="materialCount">0</strong><small><span data-workbench-summary="paperCount">0</span> 篇论文 · <span data-workbench-summary="patentCount">0</span> 件专利</small></a><a class="stat workbench-metric" href="#analysis"><span>已采用有效阅读</span><strong data-workbench-summary="readingCount">0</strong><small>待采用 <span data-workbench-summary="pendingCount">0</span> · 过期 <span data-workbench-summary="staleCount">0</span></small></a><a class="stat workbench-metric" href="#brief"><span>已采用技术路线</span><strong data-workbench-summary="routeCount">0</strong><small>简报：<span data-workbench-summary="briefStatus">尚未生成</span></small></a></div><p class="help">相关分数安排阅读顺序；技术适用性需要继续对照企业条件。</p></section></div>
+      <section class="panel workbench-project-section"><div class="panel-header"><div><p class="eyebrow">保存、恢复与分享</p><h2>我的项目</h2></div></div><div id="workbench-project-host"></div></section>
+    </section>
+    <section id="workbench-demand" data-workbench-view="demand" aria-labelledby="workbench-demand-heading"><div class="workbench-page-heading page-heading"><div><p class="eyebrow">01 / 需求梳理</p><h1 id="workbench-demand-heading">先把企业问题说清楚</h1><p class="help">整理技术目标和现实约束，让检索围绕同一个问题展开。</p></div><a class="workbench-text-link" href="#search">进入资料检索<svg class="wb-icon" aria-hidden="true"><use href="#wb-arrow"/></svg></a></div>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="section-head"><div><p class="eyebrow">可选辅助</p><h2 id="input-heading">描述你的技术需求</h2></div><span id="config-badge" class="badge">检查配置中</span></div>
+        <p class="help">可以写一段描述让 AI 整理，也可以直接填写右侧需求卡。</p>
+        <label for="input-text">原始需求描述</label>
+        <textarea id="input-text" rows="6" placeholder="例如：我们的设备在室内运行时噪声较高，希望在不更换主机的情况下将噪声降至60分贝以下……"></textarea>
+        <div class="input-meta"><button id="example" class="text-button" type="button">填入示例</button><span id="char-count">0 / 6,000 字符</span></div>
+        <button id="generate" class="primary full" type="button" disabled>AI 整理需求</button>
+        <p id="config-note" class="help">正在检查本地模型配置。手动填写与下载始终可用。</p>
+        <div id="replace-confirm" class="notice" hidden><p>整理成功将替换当前需求卡，请先下载需要保留的内容。</p><div class="button-row"><button id="confirm-generate" class="primary" type="button">确认整理并替换</button><button id="cancel-generate" class="secondary" type="button">取消</button></div></div>
+        <p id="generation-status" class="status" role="status" aria-live="polite"></p>
+        <details id="source-details" hidden><summary>查看 AI 整理使用的原始描述</summary><pre id="source-snapshot"></pre><p class="help">这里保存调用时的输入；修改上方描述不会改变这份快照。</p></details>
+        <div class="tip"><span class="tip-number">i</span><p>示例仅用于了解操作。请核对整理结果中的数字、单位和适用条件。</p></div>
+      </section>
+      <section class="panel card-panel" aria-labelledby="card-heading">
+        <div class="section-head"><div><p class="eyebrow">确认后的需求将用于后续检索</p><h2 id="card-heading">技术需求卡</h2></div><span id="card-mode" class="badge">手动填写</span></div>
+        <p class="help">先填写你已知的信息。没有提供的内容可以留空。</p>
+        <fieldset id="card-fields"><legend class="sr-only">可编辑的需求卡</legend>
+          <div class="problem-field"><label for="problem">技术问题 <span class="required" aria-hidden="true">必填</span></label><textarea id="problem" aria-label="技术问题" aria-required="true" rows="3" placeholder="希望解决的具体技术问题是什么？"></textarea></div>
+          <div id="list-fields"></div>
+        </fieldset>
+        <div class="card-footer"><p id="edit-status" class="help">未提供的信息不会自动补成事实。</p><button id="download" class="primary" type="button">下载 JSON</button></div>
+        <p id="download-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    </section>
+    <section id="workbench-search" data-workbench-view="search" aria-labelledby="workbench-search-heading"><div class="workbench-page-heading page-heading"><div><p class="eyebrow">02 / 论文与专利</p><h1 id="workbench-search-heading">找到值得分析的科研材料</h1><p class="help">从技术主题出发检索论文与中国专利，按相关性安排阅读顺序。</p></div><a class="workbench-text-link" href="#analysis">进入证据分析<svg class="wb-icon" aria-hidden="true"><use href="#wb-arrow"/></svg></a></div><nav class="workbench-search-tabs" aria-label="检索资料类型"><a href="#search" data-workbench-search="paper">科研论文<span>OpenAlex</span></a><a href="#patents" data-workbench-search="patent">中国专利<span>CNIPA</span></a></nav>
+    <section class="panel retrieval-panel" aria-labelledby="retrieval-heading" data-workbench-source="paper">
+      <div class="section-head"><div><p class="eyebrow">02 · 从需求寻找阅读材料</p><h2 id="retrieval-heading">科研论文检索</h2></div><span id="bge-status" class="badge">检查 BGE 中</span></div>
+      <p class="help">先核对需求卡，再确认下方两种输入。OpenAlex 按当前查询逐页获取命中记录，本地 BGE 分批比较主题相关性。单次运行上限为 5,000 条、64 MiB 上游数据或 10 分钟；达到上限会保留部分结果并说明原因。分页与本地评分不会调用 DeepSeek。</p>
+      <fieldset id="retrieval-fields"><legend class="sr-only">论文检索输入</legend>
+        <div class="retrieval-input-grid">
+          <div>
+            <label for="search-query">检索词</label>
+            <textarea id="search-query" aria-label="检索词" rows="4" aria-describedby="query-help query-count" placeholder="例如：fan noise reduction ventilation"></textarea>
+            <div class="input-meta"><span id="query-help">用于 OpenAlex，可填写中文或英文</span><span id="query-count">0 / 200 字符</span></div>
+            <button id="generate-search-plan" class="secondary" type="button" disabled>生成检索词</button>
+            <p id="search-plan-config" class="help">可直接手动填写检索词。</p>
+            <p id="plan-status" class="status" role="status" aria-live="polite"></p>
+            <p id="plan-review" class="review-note" hidden>需求卡已变化，请重新核对检索词建议；当前检索词已保留。</p>
+            <details id="search-plan-details" hidden open><summary>查看原始检索词建议</summary><p id="plan-explanation"></p><ul id="plan-terms"></ul><p id="plan-metadata" class="help"></p></details>
+          </div>
+          <div>
+            <label for="ranking-query">本次匹配需求</label>
+            <textarea id="ranking-query" aria-label="本次匹配需求" rows="6" aria-describedby="ranking-help ranking-count" placeholder="填写简洁的技术主题、对象与目标"></textarea>
+            <div class="input-meta"><span id="ranking-help">BGE 用这段主题文字比较标题与摘要</span><span id="ranking-count">0 / 600 字符</span></div>
+            <p class="help">默认随左侧检索词填写简短研究主题；人工修改后不会被覆盖。“60分贝以下、不更换主机”等完整企业条件保留在需求卡与快照中，由后续条件分析核对。模型另有 192 token 上限，超限须手动缩短。</p>
+            <button id="use-search-topic" class="secondary" type="button">使用当前检索主题</button>
+            <p id="ranking-topic-review" class="review-note" hidden>原输入和旧评分已保留。可以主动使用当前检索主题，再对已有论文重新排序；修改输入不会自动改写旧结果。</p>
+            <p id="ranking-limit" class="review-note" hidden>匹配需求超过 600 字符，请手动缩短后再检索；完整内容已保留。</p>
+            <p id="ranking-review" class="review-note" hidden>需求卡已变化，请重新核对人工填写的匹配需求；内容未被覆盖。</p>
+          </div>
+        </div>
+        <div class="search-action"><button id="search-papers" class="primary" type="button">检索并排序</button><button id="rerank-existing" class="secondary" type="button" disabled>仅重排已有论文</button><p id="bge-note" class="help">正在检查本地 BGE。状态检查不会检索论文或调用 DeepSeek。</p></div>
+      </fieldset>
+      <div class="coverage-note"><p id="paper-source-status" role="status">文献库访问状态尚未检查；本地重排无需重新访问文献库。</p><button id="paper-source-refresh" class="secondary" type="button">刷新来源状态（仅本地）</button></div>
+      <button id="stop-search" class="secondary" type="button" hidden>停止并保留已获取结果</button>
+      <p id="retrieval-status" class="status" role="status" aria-live="polite"></p>
+      <p id="retrieval-progress" class="coverage-note" role="status" aria-live="polite" hidden></p>
+      <div id="retrieval-results" class="retrieval-results" hidden>
+        <div class="section-head result-header"><h3 id="result-heading">本次检索结果</h3><button id="download-retrieval" class="secondary" type="button" disabled>下载检索记录</button></div>
+        <p id="result-basis" class="help result-basis"></p>
+        <p id="retrieval-summary" class="help"></p>
+        <p id="coverage-summary" class="coverage-note"></p>
+        <p id="rerank-summary" class="status"></p>
+        <p id="paper-result-diagnostics" class="help"></p>
+        <p id="paper-recovery-summary" class="coverage-note" hidden></p>
+        <p id="paper-recovery-query-note" class="review-note" hidden></p>
+        <details id="paper-recovery-input" hidden><summary>查看本轮本地重排输入与完整企业需求</summary><pre id="paper-recovery-input-snapshot"></pre></details>
+        <details id="paper-score-history" hidden><summary>查看最近两轮旧评分摘要</summary><pre id="paper-score-history-summary"></pre></details>
+        <details id="rerank-runtime-details" hidden><summary>查看本次模型与运行信息</summary><pre id="rerank-runtime-metadata"></pre></details>
+        <details id="retrieval-snapshot"><summary>查看本次记录的输入与需求快照</summary><h4>检索时间与实际检索词</h4><pre id="result-query-snapshot"></pre><h4>实际匹配需求</h4><pre id="result-ranking-query"></pre><h4>点击检索时的需求卡</h4><pre id="result-demand-snapshot"></pre></details>
+        <p class="score-note">展示分范围为 −1 到 1，用于本批候选的阅读优先级。分区阈值由用户指定，未经真实文献校准；分数不是工业匹配概率或技术成功概率。数据库报告的命中数不代表找到了全部相关成果。</p>
+        <section id="recommended-section" class="paper-group" aria-labelledby="recommended-heading">
+          <div class="group-heading"><div><h3 id="recommended-heading">优先阅读 · 推荐区</h3><p class="help">展示分 [0, 1]。默认展示本批推荐中的前 10 篇，可展开其余推荐。</p></div><label class="order-control">推荐区顺序<select id="recommended-order" aria-label="推荐区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label></div>
+          <div id="recommended-list" class="paper-list"></div><button id="expand-recommended" class="secondary expand-button" type="button" hidden>展开其余推荐</button>
+        </section>
+        <details id="supplementary-section" class="paper-group supplementary-group"><summary id="supplementary-count">补充候选（0）</summary><p class="help">仅包含展示分 [−0.5, 0) 的候选。切换顺序会比较同一组论文；此分区只表示本次阅读顺序。</p><label class="order-control">补充区顺序<select id="supplementary-order" aria-label="补充区顺序"><option value="bge">BGE 顺序</option><option value="original">数据库原序</option></select></label><div id="supplementary-list" class="paper-list"></div><button id="more-supplementary" class="secondary expand-button" type="button" hidden>显示更多补充候选</button></details>
+        <section id="unscored-section" class="paper-group" aria-labelledby="unscored-heading" hidden><h3 id="unscored-heading">信息不足的候选</h3><p class="help">缺少可用摘要或本次未完成重排，按数据库原序保存；未评分不代表不相关。</p><div id="unscored-list" class="paper-list"></div><button id="more-unscored" class="secondary expand-button" type="button" hidden>显示更多未评分候选</button></section>
+        <details id="below-threshold-section" class="paper-group" hidden><summary id="below-threshold-count">低分候选（0）</summary><p class="help">展示分低于−0.5的保留项。低分不等于没有关联，可展开核对标题和原文；分数与分区标准不变。</p><div id="below-threshold-list" class="paper-list"></div><button id="more-below-threshold" class="secondary expand-button" type="button" hidden>显示更多低分候选</button></details>
+      </div>
+      <p id="retrieval-download-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel patent-panel" aria-labelledby="patent-heading" data-workbench-source="patent">
+      <div class="section-head"><div><p class="eyebrow">02 · 从需求寻找阅读材料</p><h2 id="patent-heading">中国专利检索</h2></div><a class="patent-jump" href="#retrieval-heading">查看论文检索</a></div>
+      <p class="help">从国家知识产权局重点产业专利信息服务平台，按名称或摘要检索普通关键字。多路匹配每轮获取各路 1 页；单组检索每次获取 1 页，每页最多 10 条。累计最多主动获取 500 页、5,000 条记录。需要时再读取单条专利的中文权利要求和说明书。</p>
+      <section class="patent-smart-panel" aria-labelledby="patent-smart-heading">
+        <h3 id="patent-smart-heading">从技术需求寻找相关专利</h3>
+        <p class="help">先拆分技术概念与应用场景，再审核多组查询。每轮主动获取各路一页，合并去重后用本地 BGE 排序；生成方案为可选的单次 DeepSeek 调用。</p>
+        <fieldset id="patent-smart-fields"><legend class="sr-only">多路专利匹配输入</legend>
+          <label for="patent-smart-need">专利技术需求</label><textarea id="patent-smart-need" rows="3" aria-label="专利技术需求" placeholder="例如：希望改善汽车高速行驶时的下压力"></textarea>
+          <div class="search-action"><button id="patent-smart-plan" class="secondary" type="button">生成专利检索方案</button><p class="help">也可直接填写下方查询和匹配需求。方案生成后，请核对词义、扩展词和检索字段。</p></div>
+          <details id="patent-smart-plan-details" hidden open><summary>查看概念、场景与扩展建议</summary><p id="patent-smart-plan-concepts" class="help"></p><p id="patent-smart-plan-contexts" class="help"></p><p id="patent-smart-plan-expansions" class="help"></p><p id="patent-smart-plan-ranking" class="help"></p><button id="patent-smart-use-plan-topic" class="secondary" type="button">采用建议中文匹配主题</button><p id="patent-smart-plan-explanation" class="help"></p><p id="patent-smart-plan-metadata" class="help"></p></details>
+          <div class="patent-smart-queries">
+            <div class="patent-smart-query"><label>专利查询词 1<input id="patent-smart-query-1" aria-label="专利查询词 1" type="text"></label><label>专利查询字段 1<select id="patent-smart-field-1" aria-label="专利查询字段 1"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+            <div class="patent-smart-query"><label>专利查询词 2<input id="patent-smart-query-2" aria-label="专利查询词 2" type="text"></label><label>专利查询字段 2<select id="patent-smart-field-2" aria-label="专利查询字段 2"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+            <div class="patent-smart-query"><label>专利查询词 3<input id="patent-smart-query-3" aria-label="专利查询词 3" type="text"></label><label>专利查询字段 3<select id="patent-smart-field-3" aria-label="专利查询字段 3"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+            <div class="patent-smart-query"><label>专利查询词 4<input id="patent-smart-query-4" aria-label="专利查询词 4" type="text"></label><label>专利查询字段 4<select id="patent-smart-field-4" aria-label="专利查询字段 4"><option value="title">名称</option><option value="abstract">摘要</option></select></label></div>
+          </div>
+          <p class="help">最多 4 路不同的名称／摘要普通关键字查询，每路 1–100 字符；留空的行不参与检索。概念用于扩大召回，应用场景可在下方匹配需求中保留。</p>
+          <label for="patent-smart-ranking">专利匹配需求</label><textarea id="patent-smart-ranking" aria-label="专利匹配需求" rows="4" placeholder="填写简洁的中文技术主题，可保留PLC等缩写"></textarea><p class="help">中文专利建议使用已核对的中文短主题，可保留PLC等缩写。默认采用需求卡的技术问题；生成检索方案不会自动覆盖这里的主题，核对后可点击“采用建议中文匹配主题”。完整需求与约束保留在上方技术需求及快照中；主题评分可能错配，不代表条件满足，需另行对照原文。1–600 字符，本地模型另有 192 token 上限，人工输入不会自动截断。</p>
+          <div class="search-action"><button id="patent-smart-search" class="primary" type="button">多路检索并排序</button></div>
+        </fieldset>
+        <button id="patent-smart-stop" class="secondary" type="button" hidden>停止多路检索</button>
+        <p id="patent-smart-status" class="status" role="status" aria-live="polite"></p>
+        <p id="patent-smart-stale" class="review-note" hidden>输入或需求卡已变化。下方保留此前快照；继续获取和读取全文沿用原始查询与匹配需求。</p>
+        <div id="patent-smart-results" class="patent-results" hidden>
+          <div class="section-head result-header"><h3>多路专利匹配记录</h3><button id="patent-smart-download" class="secondary" type="button" disabled>下载多路专利记录</button></div>
+          <p id="patent-smart-summary" class="help"></p><div id="patent-smart-coverage" class="coverage-note"></div>
+          <details><summary>查看输入快照与模型批次</summary><pre id="patent-smart-snapshot"></pre><pre id="patent-smart-models"></pre></details>
+          <div id="multi-patent-panel"></div>
+          <div id="candidate-routes-panel"></div>
+          <div id="industry-brief-panel"></div>
+          <p class="score-note">展示分 −1 到 1，仅表示本次主题相关性和阅读优先级；分区阈值未经真实专利校准，不能解释为技术成功概率、可实施结论或专利法律判断。</p>
+          <section class="paper-group"><h3>优先阅读 · 推荐区</h3><p class="help">展示分 [0, 1]，默认显示前 10 条，可继续展开。</p><div id="patent-smart-list" class="patent-list"></div><button id="patent-smart-expand" class="secondary" type="button" hidden>展开更多推荐</button></section>
+          <details id="patent-smart-supplementary" class="paper-group"><summary id="patent-smart-supplementary-count">补充候选（0）</summary><p class="help">展示分 [−0.5, 0)，用于补充阅读。</p><div id="patent-smart-supplementary-list" class="patent-list"></div><button id="patent-smart-supplementary-more" class="secondary" type="button" hidden>显示更多补充候选</button></details>
+          <section id="patent-smart-unscored" class="paper-group" hidden><h3>未评分候选</h3><p class="help">缺少摘要或评分未完成，未评分不代表不相关。</p><div id="patent-smart-unscored-list" class="patent-list"></div><button id="patent-smart-unscored-more" class="secondary" type="button" hidden>显示更多未评分候选</button></section>
+          <details id="patent-smart-below" class="paper-group" hidden><summary id="patent-smart-below-count">低分候选（0）</summary><p class="help">展示分低于−0.5的保留项，低分不代表没有技术关联；可展开核对并按需读取原文。</p><div id="patent-smart-below-list" class="patent-list"></div><button id="patent-smart-below-more" class="secondary" type="button" hidden>显示更多低分候选</button></details>
+          <div class="search-action"><button id="patent-smart-more" class="secondary" type="button" disabled>继续获取各路下一页</button><button id="patent-smart-rerank" class="secondary" type="button" disabled>重试未完成评分</button></div>
+        </div>
+      </section>
+      <h3 class="patent-basic-heading">单组关键字检索</h3>
+      <fieldset id="patent-fields"><legend class="sr-only">专利检索输入</legend>
+        <div class="patent-input-grid">
+          <div><label for="patent-field">检索字段</label><select id="patent-field" aria-label="专利检索字段"><option value="title">名称</option><option value="abstract">摘要</option></select></div>
+          <div><label for="patent-query">专利检索词</label><textarea id="patent-query" aria-label="专利检索词" rows="2" aria-describedby="patent-query-help patent-query-count" placeholder="例如：风机 降噪"></textarea><div class="input-meta"><span id="patent-query-help">1–100 字符普通关键字，不支持检索表达式；内容不会自动截断。</span><span id="patent-query-count">0 / 100 字符</span></div></div>
+        </div>
+        <div class="search-action"><button id="search-patents" class="primary" type="button">检索专利</button><p class="help">只向官方来源发送所选字段和当前专利检索词。需求卡只保存在本页的检索快照中。专利候选按来源原序展示。</p></div>
+      </fieldset>
+      <p id="patent-status" class="status" role="status" aria-live="polite"></p>
+      <p id="patent-stale" class="review-note" hidden>专利检索词、字段或需求卡已变化。下方仍是此前记录；继续获取和读取全文沿用记录中的原始查询，请核对快照。</p>
+      <div id="patent-results" class="patent-results" hidden>
+        <div class="section-head result-header"><h3 id="patent-result-heading">本次专利检索记录</h3><button id="download-patents" class="secondary" type="button" disabled>下载专利检索记录</button></div>
+        <p id="patent-basis" class="help result-basis"></p>
+        <p id="patent-summary" class="help"></p>
+        <p id="patent-coverage" class="coverage-note"></p>
+        <ul id="patent-warnings" class="patent-warnings" hidden></ul>
+        <details id="patent-snapshot"><summary>查看专利检索的查询与需求快照</summary><h4>实际检索字段、检索词与时间</h4><pre id="patent-query-snapshot"></pre><h4>点击检索时的需求卡</h4><pre id="patent-demand-snapshot"></pre></details>
+        <div class="patent-pagination"><button id="patent-prev" class="secondary" type="button" disabled>查看已获取的上一页</button><p id="patent-page-status" class="help" aria-live="polite"></p><button id="patent-next" class="secondary" type="button" disabled>继续获取下一页</button></div>
+        <div id="patent-list" class="patent-list"></div>
+      </div>
+      <p id="patent-download-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    </section>
+    <div class="workbench-page-heading page-heading" data-workbench-view="analysis"><div><p class="eyebrow">03 / 技术分析</p><h1>从“主题相关”走向“条件适用”</h1><p class="help">对照共同企业条件，分别保留原文明示、应用推断和待验证问题。</p></div><a class="workbench-text-link" href="#brief">进入技术简报<svg class="wb-icon" aria-hidden="true"><use href="#wb-arrow"/></svg></a></div>
+    <div class="workbench-page-heading page-heading" data-workbench-view="brief"><div><p class="eyebrow">04 / 产业技术简报</p><h1>产业技术简报</h1><p class="help">从已采用阅读形成候选路线，经人工核对采用后预览和导出简报。</p></div><a class="workbench-text-link" href="#analysis">回看证据分析<svg class="wb-icon" aria-hidden="true"><use href="#wb-arrow"/></svg></a></div>
+    <section id="patent-brief-workbench" class="panel industry-brief-content" data-workbench-view="brief" aria-labelledby="patent-brief-workbench-heading" hidden>
+      <h2 id="patent-brief-workbench-heading">专利技术简报</h2><p class="help">这里展示专利分析中已整理的同一份简报，保留原文依据与核对提示。</p>
+      <a class="workbench-text-link" href="#industry-brief-panel">回到专利分析核对与下载</a><div id="patent-brief-workbench-content"></div>
+    </section>
+    <section id="technical-workspace-panel" class="panel retrieval-panel" aria-label="论文与专利联合技术分析" tabindex="-1" data-workbench-view="analysis brief"></section>
+    <footer>项目可保存于本机，并导出文件用于恢复；请留意保存状态。<span>论文与专利为候选材料，技术路线和简报均需核对适用条件与原文，并开展后续验证。</span></footer>
+  </main>
+  </div>
+</body>
+</html>

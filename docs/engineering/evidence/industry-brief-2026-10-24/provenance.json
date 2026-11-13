@@ -1,0 +1,103 @@
+{
+  "data_class": "public real patent text; frozen 2026-10-21 CNIPA acquisition",
+  "source_file": "outputs/evidence-eval-2026-10-21/cases.json",
+  "source_file_sha256": "f9708fefdd61dc27930132c5b5d91296892f9c817645fb1ebcaa58708041e45e",
+  "sources": [
+    {
+      "publication_number": "CN121849250A",
+      "title": "具有设置有偏转器的下压力翼部的道路车辆",
+      "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+      "source_retrieved_at": "2026-10-21T09:26:13.571065+00:00",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "query": "下压力",
+      "field": "title",
+      "page": 1,
+      "position": 5,
+      "paragraphs": 60,
+      "text_characters": 3950,
+      "source_units": 72,
+      "evidence_request": {
+        "bytes": 23417,
+        "sha256": "eb4765802615d44aa19d8d74b54d7c7dcdbabb83ce0ca13b6cf4bf993f09b4a7",
+        "message_characters": 13398
+      },
+      "comparison_request": {
+        "bytes": 24017,
+        "sha256": "2d6f96cbf3b9d959cd2c681a42dfd840796228f448251e882a3311082c6d6aaf",
+        "message_characters": 13660
+      }
+    },
+    {
+      "publication_number": "CN112693530A",
+      "title": "下压力自适应调节装置、下压力自适应调节方法及汽车",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+      "source_retrieved_at": "2026-10-21T09:26:22.892464+00:00",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "query": "下压力",
+      "field": "title",
+      "page": 2,
+      "position": 5,
+      "paragraphs": 51,
+      "text_characters": 5320,
+      "source_units": 76,
+      "evidence_request": {
+        "bytes": 27432,
+        "sha256": "001162cd626d0a1842df2304307e3b50c30c50718429039c812c40cec4c686e3",
+        "message_characters": 15283
+      },
+      "comparison_request": {
+        "bytes": 28032,
+        "sha256": "99cf434c20bb2d2eb138159ea4848dab23047d76d94ad1ee5c00333ace9fe3e9",
+        "message_characters": 15545
+      }
+    },
+    {
+      "publication_number": "CN122830835A",
+      "title": "空气动力学载荷增加的汽车",
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+      "source_retrieved_at": "2026-10-21T09:27:59.858634+00:00",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "query": "空气动力学",
+      "field": "abstract",
+      "page": 2,
+      "position": 9,
+      "paragraphs": 104,
+      "text_characters": 8135,
+      "source_units": 162,
+      "evidence_request": {
+        "bytes": 46943,
+        "sha256": "d317ff4fc0a512b5f0eaee0a01b4cf6c5e43e9d8c578b4978c29899737d85098",
+        "message_characters": 27577
+      },
+      "comparison_request": {
+        "bytes": 47543,
+        "sha256": "9118ac8483ee36f913117f95322d983779a22f3e4970088490584dc5ec3fe0c1",
+        "message_characters": 27839
+      }
+    }
+  ],
+  "acquisition": "Captured source adapter supplies the exact saved original paragraphs and retrieval metadata; no live CNIPA request in this acceptance.",
+  "source_authenticity_boundary": "Metadata and hashes checked against the existing acquisition artifact; no new source-site authenticity, freshness, legal-status, drawings, PDF or engineering validation.",
+  "model_boundary": "Fresh DeepSeek outputs only; no historical/synthetic model judgment reused.",
+  "adoption_boundary": "Production software state machines accept these as working material after structural/source-reference checks; this is automated acceptance, not expert approval.",
+  "requested_model": "deepseek-flash",
+  "provider": "DeepSeek",
+  "provider_endpoint": "https://api.deepseek.com/chat/completions",
+  "calls_limit": 7,
+  "budget_cny": 2,
+  "automatic_retries": 0,
+  "per_call_reserved_upper_cny": 0.152768,
+  "seven_calls_reserved_upper_cny": 1.069376,
+  "scenario_class": "constructed public development scenario; not enterprise demand or an industrial trial",
+  "started_at": "2026-10-24T13:52:51.675650Z",
+  "production_code_sha256": {
+    "app/patent_evidence.py": "4d4e32f1e1877bf9e8aab5b1215ebf4a43280e3a87e2a5e8cb9acbdfce68c31f",
+    "app/patent_comparison.py": "4b9b4e3064caeb44e80a121b848ab382741a35b44bd90cca56bebcf80f735e03",
+    "app/candidate_routes.py": "a280b295cfee59efc02df8d1139db0f5d457efa5c08ae36e74f7a807559e2b44",
+    "app/evidence_units.py": "8ca4495303f87077a89aa3202980f7a702a18fd28e524cc60ca70a861baa118a",
+    "app/static/patent-evidence-state.mjs": "3f7b43a402f29e7075c901651b2db1541ce9f164ca070d6e786dbe0d106feff1",
+    "app/static/patent-comparison-state.mjs": "ca183423697e06bb727aa84c36dda36bbabe9e1548eab7f6d0fab6ed777bbe18",
+    "app/static/multi-patent-state.mjs": "badaa5ca1edc39de21bede1a60898393b12aa73f7fe0c611ba88e416ab006995",
+    "app/static/candidate-routes-state.mjs": "40b361b9c0fb65d1ab228a2bccefd04c917fcb5341620eb8c52a4b69413b276a"
+  }
+}

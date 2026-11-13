@@ -1,0 +1,17 @@
+[
+  {
+    "path": "real-brief.html",
+    "bytes": 41901,
+    "sha256": "df3acc959ed088fd450f1ca93a4c6ca95cc180e5881a0a0c9639672c659a3cfc"
+  },
+  {
+    "path": "source-snapshot-events.json",
+    "bytes": 2756,
+    "sha256": "fc4f02c812af5a322622abd08d00fec02bb73369916f8a57e08336302c0a09eb"
+  },
+  {
+    "path": "summary.json",
+    "bytes": 47752,
+    "sha256": "ff8b3ec2a567b1b5c515545e2573872735a2af2c3a03c6cd1745c63f5725d91b"
+  }
+]

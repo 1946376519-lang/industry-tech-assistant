@@ -1,0 +1,499 @@
+{
+  "schema_version": "relevance-regression-fixture/1.0",
+  "status": "frozen_inputs_no_scores",
+  "created_on": "2026-10-24",
+  "scope": "8 saved public title/abstract records; 3 clearly separated topics; 8 query-language-kind cases. A diagnostic contrast set, not a representative relevance benchmark, not industrial feasibility evidence.",
+  "execution": {
+    "paid_api_calls": 0,
+    "external_fetches": 0,
+    "bge_forward_calls": 0,
+    "weights_loaded": false,
+    "service_restarts": 0
+  },
+  "source_files": [
+    {
+      "path": "docs/engineering/evidence/relevance-repair-2026-10-24/cases.json",
+      "sha256": "a9e902680f0e69e8fe775aa2bb8329da43dcc453539fe079d4a0b8a0bb69b873",
+      "bytes": 7658
+    },
+    {
+      "path": "outputs/retrieval/real-paper-search.json",
+      "sha256": "99918701151832679de7729e76ed80c830bd51f9a2ea7802164225f626d0aa4c",
+      "bytes": 179674
+    },
+    {
+      "path": "outputs/patent-matching/round-1-export.json",
+      "sha256": "e0a1fff11cc2201659b86949995e3c1bc322e1285d0d3b4b4be320a7b78b66cf",
+      "bytes": 298134
+    },
+    {
+      "path": "outputs/patent-matching/round-2-export.json",
+      "sha256": "ca9fe0ec2f82a3f69073472fa686c14575ca41769596378507143bc09d8f66eb",
+      "bytes": 653800
+    }
+  ],
+  "hash_definition": "SHA256 of original source-file bytes; passage is exact title + LF + abstract in UTF-8; query hash is exact UTF-8 query. No normalization.",
+  "records": [
+    {
+      "id": "https://openalex.org/W2554953808",
+      "kind": "paper",
+      "title": "RPE: A Seamless Redundancy Protocol for Ethernet Networks",
+      "abstract": "High availability is crucial for industrial Ethernet networks and Ethernet-based control systems, such as automation networks and substation automation systems. Because the standard Ethernet does not support fault tolerance capability, the high availability of Ethernet networks can be increased by using redundancy protocols. Various redundancy protocols for Ethernet networks have been developed and standardized, such as rapid spanning tree protocol (RSTP), media redundancy protocol (MRP), parallel redundancy protocol (PRP), high-availability seamless redundancy (HSR), and others. RSTP and MRP provide redundancy in the network, whereas PRP and HSR provide redundancy in the end nodes. RSTP and MRP have a disadvantage in switchover delay. PRP and HSR provide zero recovery time, but PRP requires a duplicate network infrastructure, and HSR is mainly used in ring-based topologies. Additionally, PRP and HSR provide seamless redundancy in the end nodes and are applied in dedicated HSR networks with dedicated HSR nodes. In this paper, we present a novel seamless redundancy protocol for Ethernet networks, which is called the Redundancy Protocol for Ethernet (RPE). The RPE provides seamless redundancy in the network. This protocol not only provides seamless communications with zero switchover time in case of failure but also supports all topologies. The RPE is transparent and compatible with standard Ethernet nodes. These features make the RPE very useful in time-critical and mission-critical systems, such as substation automation systems, automation networks, and other industrial Ethernet networks.",
+      "source_url": "https://openalex.org/W2554953808",
+      "origin": "docs/engineering/evidence/relevance-repair-2026-10-24/cases.json",
+      "passage_sha256": "c05fe1463afed4dfe1220be1a620324b34cf797803185087ad551c947df7bbef",
+      "selection_reason": "Existing four-record diagnostic retained unchanged; no score-based label copied."
+    },
+    {
+      "id": "https://openalex.org/W2610790980",
+      "kind": "paper",
+      "title": "Roundtable on Fermilab III, The Great Computer Debate and Technology for the Nineties",
+      "abstract": "~ -0 ~ < 70 • All Quarks and Leptons Have Spin 1/2 • Three Generations Have Been Observed • The Third Generation is Not Yet Complete Because the Top (Q = 2/3) Hasn't Been Seen • Quarks and Leptons Interact Through Exchange of Gauge Bosons (Spin = 1) Periodic table for elementary particles.xi",
+      "source_url": "https://openalex.org/W2610790980",
+      "origin": "docs/engineering/evidence/relevance-repair-2026-10-24/cases.json",
+      "passage_sha256": "38d83b3ce003956e70568d241d544711ce04a9632950c6c071aec0c77341a291",
+      "selection_reason": "Existing four-record diagnostic retained unchanged; no score-based label copied."
+    },
+    {
+      "id": "CN1561915A",
+      "kind": "patent",
+      "title": "X线机的运动保护及故障恢复装置",
+      "abstract": "一种X线机的运动保护及故障恢复装置，它由检测电路、故障显示电路、切断电路、恢复电路、恢复按键电路、控制器和电机组成，检测电路的一对常闭触点输出端和故障显示电路的发光二极管相接，一对常开触点输出端和切断电路的线圈一端相接，另外两对常开触点输出端接控制器的电源，恢复按键电路的一对常开触点和一对常闭触点串联后，一端和恢复电路的线圈输出端相接，另一端接+24V电源，恢复按键电路的一对常开触点输入端与恢复电路的保险丝输出端相接，其输出端接控制器的电源；当X线机床体在运动过程中达到极限位置，本装置切断控制器电源使电机停止运动，同时显示故障点，当按下恢复开关时运动系统自动恢复到正常工作状态。",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "origin": "docs/engineering/evidence/relevance-repair-2026-10-24/cases.json",
+      "passage_sha256": "66f2d19a6f497d5643b71d151fa881c8da234b50abc99da1fd11d70b47d32d26",
+      "selection_reason": "Existing four-record diagnostic retained unchanged; no score-based label copied."
+    },
+    {
+      "id": "CN121508753A",
+      "kind": "patent",
+      "title": "一种工业以太网环形冗余通信系统和方法",
+      "abstract": "本发明公开了一种工业以太网环形冗余通信系统和方法，其中，系统包括：包括主控制站和至少一个远程站，主控制站包括控制器、第一交换芯片、第一扩展通信单元以及至少一个第一通信或I/O单元，所述控制器、所述第一扩展通信单元、所述至少一个第一通信或I/O单元分别与所述第一交换芯片连接，所述第一扩展通信单元的两个端口与所述第一交换芯片连接；至少一个远程站包括第二交换芯片、第二扩展通信单元以及至少一个第二通信或I/O单元，所述第二扩展通信单元、所述至少一个第二通信或I/O单元分别与所述第二交换芯片连接，所述第二扩展通信单元的两个端口与所述第二交换芯片连接；所述第一扩展通信单元和所述第二扩展通信单元之间通信。",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "origin": "docs/engineering/evidence/relevance-repair-2026-10-24/cases.json",
+      "passage_sha256": "84cf23695fdc5e493535b1593d5f1fc8a111f652fd0b6ccae050ad3966915db3",
+      "selection_reason": "Existing four-record diagnostic retained unchanged; no score-based label copied."
+    },
+    {
+      "id": "https://openalex.org/W380096166",
+      "kind": "paper",
+      "title": "102 Noise reduction of a ceiling mounted ventilation fan using acoustic transparent wall",
+      "abstract": "An acoustic transparent wall was developed and applied to a ceiling mounted ventilation fan to reduce its noise radiation. The acoustic transparent wall is a plate through which sound can pass easily but flow cannot pass. If the casing of a ventilating fan is constructed by an acoustic transparent wall, the noise generated by the fan is expected to be radiated into the ceiling and hardly into the room. It is composed of a thin film, clothes and wire nets. In this paper, their appropriate combinations were studied and its noise reducing effect was proved. A trial application of this technique to a real machine obtained 3〜4 dB noise reduction.",
+      "source_url": "https://openalex.org/W380096166",
+      "origin": "outputs/retrieval/real-paper-search.json",
+      "passage_sha256": "f71a5ce63993efe54444f2c4b4fedfecbf90c5ca2891f47d5ee50aae07232e05",
+      "selection_reason": "Ventilation noise is explicit in title and abstract; selected for clear topic, not score or deployment suitability."
+    },
+    {
+      "id": "https://openalex.org/W4235979289",
+      "kind": "paper",
+      "title": "Active Noise Reduction in Ventilation Ducts",
+      "abstract": "ANC is commonly used in several noise exposed areas. The basic Idea has been extensively analyzed in literature, especially for cancellation of sinusoidal noise in ducts. Here, the challenge for an ANC-System is the attenuation of undesired broadband noise in a ventilation duct with high air flow. In this case special consideration must be given towards the performance of the acoustic sensors while exposed to turbulent flow. The concept of a Swinbanks-source in combination with an adaptive filter appears to fit well for the given problem. Furthermore, causality constraints concerning the feed forward adaptive controller are analyzed with respect to sensor- and actuator placement. In an experimental setup with a duct of 8 m length and a diameter of 350 mm, noise attenuation of 14 dB in a frequency range from 50<f<450 Hertz can be achieved downstream of the control source.",
+      "source_url": "https://openalex.org/W4235979289",
+      "origin": "outputs/retrieval/real-paper-search.json",
+      "passage_sha256": "25c34fad1b649db425d4253e2229d7d39d4081c2e20ec1a75fdfa46e0e5a6947",
+      "selection_reason": "Ventilation noise is explicit in title and abstract; selected for clear topic, not score or deployment suitability."
+    },
+    {
+      "id": "CN112693530A",
+      "kind": "patent",
+      "title": "下压力自适应调节装置、下压力自适应调节方法及汽车",
+      "abstract": "本发明提供一种下压力自适应调节装置，所述下压力自适应调节装置包括电机和导流鳍，所述电机设置于汽车内部，所述导流鳍对称地设置于前保险杠两侧或前翼子板上，所述电机的输出轴与所述导流鳍固定连接并可带动所述导流鳍伸缩转动；所述导流鳍不工作时所述导流鳍隐藏于所述前保险杠或所述前翼子板中，所述导流鳍工作时所述输出轴带动所述导流鳍伸出所述前保险杠或所述前翼子板外并转动以调整角度。本发明还提供一种下压力自适应调节方法、以及一种汽车。上述下压力自适应调节装置，由于包括导流鳍，导流鳍使用时可根据需要自适应调节角度以有效增加汽车前轴下压力，导流鳍不使用时隐藏以避免增加整车风阻。",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "origin": "outputs/patent-matching/round-2-export.json",
+      "passage_sha256": "040427e908c2a0eae41af018a7d60eec51f412f15254471d46077c10156036da",
+      "selection_reason": "Automotive downforce and adjustable guide fins are explicit in title/abstract."
+    },
+    {
+      "id": "CN117428986A",
+      "kind": "patent",
+      "title": "一种自动调节下压力的海绵连续发泡压顶装置",
+      "abstract": "本发明涉及海绵发泡领域，提供一种自动调节下压力的海绵连续发泡压顶装置，包括框架结构、设置在框架结构的底部的压顶结构以及升降结构，框架结构带动压顶结构升降位移；升降结构的配重组件和调压组件均与压顶结构连接并能共同拉起压顶结构和框架结构，调压组件自动调节其对压顶结构的拉力，配重组件和调压组件的总拉力小于或大于或等于框架结构和压顶结构的总重力，使得压顶结构能够自动升降位移。本发明的压顶装置，通过自动调节调压组件的拉力大小，使得压顶结构能够自动升降位移，以实时调节压顶结构对海绵顶部的下压力，实现压顶结构自动压合海绵的顶部凸起，节省人工成本，同时保持海绵顶部的平整度、密度、高度一致，提高海绵利用率。",
+      "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+      "origin": "outputs/patent-matching/round-1-export.json",
+      "passage_sha256": "265375fc6e196b253eff3b34e6e732214767c840c93c1839fa1d9bedd91b1db7",
+      "selection_reason": "Same Chinese down-pressure phrase, but abstract explicitly concerns sponge foaming rather than vehicles."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "network-papers-zh",
+      "topic": "industrial_ethernet_redundancy",
+      "query_language": "zh",
+      "query": "工业以太网网络故障恢复和冗余",
+      "query_origin": "Author-written narrow topic probe, not the historical user query; frozen before any new scoring.",
+      "query_sha256": "ccbac077132edd5890514825c4ce3dd8bd0f5e0f466c26492357d97269f8ff93",
+      "candidate_ids": [
+        "https://openalex.org/W2554953808",
+        "https://openalex.org/W2610790980",
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "explicit_topic_hits": [
+        "https://openalex.org/W2554953808"
+      ],
+      "explicit_topic_contrasts": [
+        "https://openalex.org/W2610790980",
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "https://openalex.org/W2554953808",
+          "lower": "https://openalex.org/W2610790980"
+        },
+        {
+          "higher": "https://openalex.org/W2554953808",
+          "lower": "https://openalex.org/W380096166"
+        },
+        {
+          "higher": "https://openalex.org/W2554953808",
+          "lower": "https://openalex.org/W4235979289"
+        }
+      ],
+      "label_basis": "RPE explicitly describes Ethernet fault tolerance/redundancy; other abstracts discuss particles or acoustic noise, not communication recovery.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    },
+    {
+      "case_id": "network-patents-zh",
+      "topic": "industrial_ethernet_redundancy",
+      "query_language": "zh",
+      "query": "工业以太网网络故障恢复和冗余",
+      "query_origin": "Author-written narrow topic probe, not the historical user query; frozen before any new scoring.",
+      "query_sha256": "ccbac077132edd5890514825c4ce3dd8bd0f5e0f466c26492357d97269f8ff93",
+      "candidate_ids": [
+        "CN121508753A",
+        "CN1561915A",
+        "CN112693530A",
+        "CN117428986A"
+      ],
+      "explicit_topic_hits": [
+        "CN121508753A"
+      ],
+      "explicit_topic_contrasts": [
+        "CN1561915A",
+        "CN112693530A",
+        "CN117428986A"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "CN121508753A",
+          "lower": "CN1561915A"
+        },
+        {
+          "higher": "CN121508753A",
+          "lower": "CN112693530A"
+        },
+        {
+          "higher": "CN121508753A",
+          "lower": "CN117428986A"
+        }
+      ],
+      "label_basis": "Ring-redundancy title/abstract names industrial Ethernet; other abstracts concern X-ray motion recovery, vehicle downforce, or sponge foaming.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    },
+    {
+      "case_id": "network-papers-en",
+      "topic": "industrial_ethernet_redundancy",
+      "query_language": "en",
+      "query": "industrial ethernet network fault recovery redundancy",
+      "query_origin": "Exact historical confirmed OpenAlex query recorded in docs/verification/bge-relevance-query.md.",
+      "query_sha256": "480121302d2fc19d212864ed0286dd9cce18e47b07cf12e0ababce32289a6f56",
+      "candidate_ids": [
+        "https://openalex.org/W2554953808",
+        "https://openalex.org/W2610790980",
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "explicit_topic_hits": [
+        "https://openalex.org/W2554953808"
+      ],
+      "explicit_topic_contrasts": [
+        "https://openalex.org/W2610790980",
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "https://openalex.org/W2554953808",
+          "lower": "https://openalex.org/W2610790980"
+        },
+        {
+          "higher": "https://openalex.org/W2554953808",
+          "lower": "https://openalex.org/W380096166"
+        },
+        {
+          "higher": "https://openalex.org/W2554953808",
+          "lower": "https://openalex.org/W4235979289"
+        }
+      ],
+      "label_basis": "RPE explicitly describes Ethernet fault tolerance/redundancy; other abstracts discuss particles or acoustic noise, not communication recovery.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    },
+    {
+      "case_id": "network-patents-en",
+      "topic": "industrial_ethernet_redundancy",
+      "query_language": "en",
+      "query": "industrial ethernet network fault recovery redundancy",
+      "query_origin": "Exact historical confirmed OpenAlex query recorded in docs/verification/bge-relevance-query.md.",
+      "query_sha256": "480121302d2fc19d212864ed0286dd9cce18e47b07cf12e0ababce32289a6f56",
+      "candidate_ids": [
+        "CN121508753A",
+        "CN1561915A",
+        "CN112693530A",
+        "CN117428986A"
+      ],
+      "explicit_topic_hits": [
+        "CN121508753A"
+      ],
+      "explicit_topic_contrasts": [
+        "CN1561915A",
+        "CN112693530A",
+        "CN117428986A"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "CN121508753A",
+          "lower": "CN1561915A"
+        },
+        {
+          "higher": "CN121508753A",
+          "lower": "CN112693530A"
+        },
+        {
+          "higher": "CN121508753A",
+          "lower": "CN117428986A"
+        }
+      ],
+      "label_basis": "Ring-redundancy title/abstract names industrial Ethernet; other abstracts concern X-ray motion recovery, vehicle downforce, or sponge foaming.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    },
+    {
+      "case_id": "ventilation-papers-zh",
+      "topic": "ventilation_noise",
+      "query_language": "zh",
+      "query": "通风管道和风机的噪声降低",
+      "query_origin": "Author-written narrow topic probe; frozen before any new scoring; not a retrofit/airflow feasibility demand.",
+      "query_sha256": "26722a9d55fc8d8b9de277badf8da038fc7561a976e9a194a9c876e38b28fc78",
+      "candidate_ids": [
+        "https://openalex.org/W2554953808",
+        "https://openalex.org/W2610790980",
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "explicit_topic_hits": [
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "explicit_topic_contrasts": [
+        "https://openalex.org/W2554953808",
+        "https://openalex.org/W2610790980"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "https://openalex.org/W380096166",
+          "lower": "https://openalex.org/W2554953808"
+        },
+        {
+          "higher": "https://openalex.org/W380096166",
+          "lower": "https://openalex.org/W2610790980"
+        },
+        {
+          "higher": "https://openalex.org/W4235979289",
+          "lower": "https://openalex.org/W2554953808"
+        },
+        {
+          "higher": "https://openalex.org/W4235979289",
+          "lower": "https://openalex.org/W2610790980"
+        }
+      ],
+      "label_basis": "Both hits explicitly describe ventilation noise control; RPE is Ethernet communications and Fermilab excerpt is particle physics. No order asserted between the two noise papers.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    },
+    {
+      "case_id": "ventilation-papers-en",
+      "topic": "ventilation_noise",
+      "query_language": "en",
+      "query": "noise reduction in ventilation ducts and fans",
+      "query_origin": "Author-written narrow topic probe; frozen before any new scoring; not a retrofit/airflow feasibility demand.",
+      "query_sha256": "ceb5896076533f9b41036968dab912f07198061c566eeac2bf063ec6d66b3de9",
+      "candidate_ids": [
+        "https://openalex.org/W2554953808",
+        "https://openalex.org/W2610790980",
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "explicit_topic_hits": [
+        "https://openalex.org/W380096166",
+        "https://openalex.org/W4235979289"
+      ],
+      "explicit_topic_contrasts": [
+        "https://openalex.org/W2554953808",
+        "https://openalex.org/W2610790980"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "https://openalex.org/W380096166",
+          "lower": "https://openalex.org/W2554953808"
+        },
+        {
+          "higher": "https://openalex.org/W380096166",
+          "lower": "https://openalex.org/W2610790980"
+        },
+        {
+          "higher": "https://openalex.org/W4235979289",
+          "lower": "https://openalex.org/W2554953808"
+        },
+        {
+          "higher": "https://openalex.org/W4235979289",
+          "lower": "https://openalex.org/W2610790980"
+        }
+      ],
+      "label_basis": "Both hits explicitly describe ventilation noise control; RPE is Ethernet communications and Fermilab excerpt is particle physics. No order asserted between the two noise papers.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    },
+    {
+      "case_id": "automotive-patents-zh",
+      "topic": "automotive_downforce",
+      "query_language": "zh",
+      "query": "通过可调节导流鳍增加汽车下压力",
+      "query_origin": "Author-written narrow topic probe; frozen before any new scoring; English is a manual topic paraphrase, not an automatic translation feature.",
+      "query_sha256": "c6aaef70247b191862a875623571d9722695974c76f3dc226f5c0e2a363a6e36",
+      "candidate_ids": [
+        "CN121508753A",
+        "CN1561915A",
+        "CN112693530A",
+        "CN117428986A"
+      ],
+      "explicit_topic_hits": [
+        "CN112693530A"
+      ],
+      "explicit_topic_contrasts": [
+        "CN117428986A",
+        "CN121508753A",
+        "CN1561915A"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "CN112693530A",
+          "lower": "CN117428986A"
+        },
+        {
+          "higher": "CN112693530A",
+          "lower": "CN121508753A"
+        },
+        {
+          "higher": "CN112693530A",
+          "lower": "CN1561915A"
+        }
+      ],
+      "label_basis": "Automotive abstract explicitly names motor-driven guide fins and increased front axle downforce; sponge abstract is a lexical confounder and the others are communication/X-ray devices.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    },
+    {
+      "case_id": "automotive-patents-en",
+      "topic": "automotive_downforce",
+      "query_language": "en",
+      "query": "adjustable guide fins to increase automotive downforce",
+      "query_origin": "Author-written narrow topic probe; frozen before any new scoring; English is a manual topic paraphrase, not an automatic translation feature.",
+      "query_sha256": "7d720417001ecd669b25730b32f274075df83ac2065692d764028c4095977be5",
+      "candidate_ids": [
+        "CN121508753A",
+        "CN1561915A",
+        "CN112693530A",
+        "CN117428986A"
+      ],
+      "explicit_topic_hits": [
+        "CN112693530A"
+      ],
+      "explicit_topic_contrasts": [
+        "CN117428986A",
+        "CN121508753A",
+        "CN1561915A"
+      ],
+      "unjudged_ids": [],
+      "expected_pairs": [
+        {
+          "higher": "CN112693530A",
+          "lower": "CN117428986A"
+        },
+        {
+          "higher": "CN112693530A",
+          "lower": "CN121508753A"
+        },
+        {
+          "higher": "CN112693530A",
+          "lower": "CN1561915A"
+        }
+      ],
+      "label_basis": "Automotive abstract explicitly names motor-driven guide fins and increased front axle downforce; sponge abstract is a lexical confounder and the others are communication/X-ray devices.",
+      "feasibility_labels": null,
+      "expected_scores": null,
+      "inference_status": "not_run"
+    }
+  ],
+  "metrics_proposed": [
+    {
+      "name": "explicit_pair_ordering",
+      "definition": "For every expected pair, report raw score(higher), raw score(lower), margin, pass if margin > 0, and tie separately. Report numerator/denominator for each topic, language, and kind; never count pairs as independent documents.",
+      "purpose": "Checks only predeclared obvious topic contrasts; labels derive from cited text, not BGE."
+    },
+    {
+      "name": "within_fixture_topic_hit_rank",
+      "definition": "Report rank of every explicit_topic_hit among its frozen candidate set. Do not claim corpus precision, recall, or general relevance accuracy. Unjudged candidates must remain unjudged.",
+      "purpose": "Shows positives being pushed below unrelated material without inventing total orders among true hits."
+    },
+    {
+      "name": "threshold_visibility_audit",
+      "definition": "Report each explicit topic hit and contrast with raw score, existing transformed score, current UI group, missing/unscored status and truncation. Explicitly count topic hits hidden by the current display threshold; negative raw scores remain eligible true hits. Do not tune the threshold using this fixture.",
+      "purpose": "Separates relative order from whether the UI hides relevant material."
+    },
+    {
+      "name": "language_variant_deltas",
+      "definition": "For each topic/kind compare Chinese and English pair margins and hit ranks side by side. Keep each variant as a separate case and report failures; do not select the best language per topic after scoring.",
+      "purpose": "Detects query-language sensitivity without declaring English a universal fix."
+    },
+    {
+      "name": "input_integrity",
+      "definition": "If an explicitly authorized future run is made, persist exact query, candidate IDs, passage hashes, raw returned scores, model revision/runtime, token lengths, truncation and one-row-per-ID coverage; no silent retries or dropped failures.",
+      "purpose": "Makes score/rank changes distinguishable from source or integration changes."
+    }
+  ],
+  "decision_rule_proposed": "Use all expected pairs as a transparent diagnostic gate (every strict ordering must hold, ties fail the strict gate); report failures individually. Passing does not justify production quality or acceptance/feasibility claims. Existing four-record historical outputs must be shown separately and must not be presented as scores for these new queries.",
+  "limitations": [
+    "Labels are deliberately obvious topical contrasts based on title/abstract text; they are proposed human-readable assertions, not a blinded domain-expert gold set.",
+    "New query strings are selected after the earlier four-record failure was known, though no new BGE score was inspected. This is a regression proposal, not an independent test.",
+    "Eight records and three topics cannot estimate general accuracy, recall, cross-language quality, real industrial effects or calibration. Repeated queries/pairs share records.",
+    "No hard within-topic ranking is asserted. Silence about budget, deployment, compatibility, recovery time or airflow is not a feasibility failure label; all feasibility labels remain null.",
+    "Saved OpenAlex abstracts can contain extraction/OCR artifacts; preserved exactly. Generic CNIPA URLs identify the provider rather than a resolvable per-record permalink, so publication IDs plus local origin/hash are required.",
+    "outputs/bge-probe/cases.json is synthetic_smoke_test_not_real_papers and is intentionally excluded from public-record evidence.",
+    "This file proposes future measurements only. No scoring, benchmark pass/fail, model improvement or threshold change occurred."
+  ],
+  "portable_fixture_created_on": "2026-10-25",
+  "fixture_origin": {
+    "path": "outputs/query-quality-2026-10-24/proposed-fixture.json",
+    "sha256": "7486b804136aee99879fce3fc8c82bbdc04f5746c84b85965fa3438ee4d04cce",
+    "scope": "Frozen previously proposed public metadata contrast set; all text and expected pairs unchanged."
+  }
+}

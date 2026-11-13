@@ -1,0 +1,63 @@
+{
+  "schema_version": "public-full-article-whitespace-extraction/1.0",
+  "created_on": "2026-10-25",
+  "network_requests": 0,
+  "paid_calls": 0,
+  "source_id": "arxiv:2507.11250v1",
+  "title": "Resilient Time-Sensitive Networking for Industrial IoT: Configuration and Fault-Tolerance Evaluation",
+  "origin_url": "https://arxiv.org/html/2507.11250v1",
+  "provider": "arXiv",
+  "retrieved_at": "2026-10-24T16:09:49.682944+00:00",
+  "coverage": "full_text",
+  "original_html": {
+    "file": "arxiv-2507.11250v1.html.html",
+    "sha256": "bae44f48cb4461fd4d3e07b8aa13f69180ad1b9de243aecedb5627f17d547f2c",
+    "bytes": 133424
+  },
+  "original_text": {
+    "file": "arxiv-2507.11250v1.full-article.txt",
+    "sha256": "527f8d10385be322ff4ba53daefb8e60b027d23ffb58e15b94fbb9d6168dcbb1",
+    "bytes": 35612
+  },
+  "extraction": {
+    "method": "Full article DOM text in original order; script/style excluded as before; whitespace within each text node collapsed to one space; inline text nodes separated by spaces; LF only at semantic block boundaries.",
+    "block_tags": [
+      "blockquote",
+      "caption",
+      "dd",
+      "dt",
+      "figcaption",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "li",
+      "p",
+      "pre",
+      "tr"
+    ],
+    "token_integrity": "Exact ordered nonwhitespace tokens equal original complete article extraction; no deletion, reordering or truncation.",
+    "token_count": 4983,
+    "limitations": "Figure pixels/PDF not fetched; mathematical rendering and whitespace-sensitive formulas/tables not verified; attribution and references retained."
+  },
+  "normalized_text": {
+    "file": "arxiv-2507.11250v1.full-article-blocks.txt",
+    "sha256": "0ac77ee241d8c22d21fdd43a119d4d2297f8b32e40487d97b9083c063092c919",
+    "bytes": 35607,
+    "codepoints": 35217
+  },
+  "source_payload": {
+    "file": "arxiv-2507.11250v1.blocks-source-payload.json",
+    "generic_source_hash": "04b4c82ba5ba95134b520f4c8fd673f8c498fdf1a42eb25592ca8084b6f50682",
+    "source_units": 230
+  },
+  "model_preflight": {
+    "file": "arxiv-2507.11250v1.blocks-analysis-request-preflight.json",
+    "bytes": 66870,
+    "sha256": "08d13779306528cc202c15f337c192b4f94e7e1267c8ad34f10e897ca9bae4e7",
+    "within_120000_bytes": true,
+    "basis": "Current technical-analysis system prompt and original7confirmedconditions; no request executed"
+  }
+}

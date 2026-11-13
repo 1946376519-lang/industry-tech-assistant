@@ -1,0 +1,50 @@
+{
+  "schema_version": "chinese-semantic-stage-preparation/1.0",
+  "recorded_date": "2026-10-22",
+  "status": "awaiting_paid_authorization",
+  "paid_api_calls": 0,
+  "semantic_results": null,
+  "requested_model": "deepseek-flash",
+  "documented_model_version": "DeepSeek-V4.1-Flash-1017",
+  "documented_version_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "returned_model_version": null,
+  "case_count": 18,
+  "categories": {
+    "negation": 6,
+    "numbers": 6,
+    "scope": 6
+  },
+  "predefined_labels": {
+    "supported": 6,
+    "contradicted": 6,
+    "insufficient": 6
+  },
+  "label_origin": "author-written synthetic convenience cases, independently reviewed; not domain-expert gold labels",
+  "output_labels": [
+    "supported",
+    "contradicted",
+    "insufficient"
+  ],
+  "hidden_from_model": [
+    "category",
+    "expected_verdict",
+    "label_reason"
+  ],
+  "maximum_request_count": 18,
+  "automatic_retries": false,
+  "max_output_tokens_per_request": 4096,
+  "price_checked_on": "2026-10-22",
+  "pricing_basis": "peak uncached conservative input2/output8 CNY per million tokens",
+  "reserved_estimate_cny": 0.667562,
+  "suggested_budget_cny": 1,
+  "reservation_method": "per request (serialized UTF-8 byte length + 256) * 2 + 4096 * 8 micro-CNY; reuse current budget client rule",
+  "cases_fingerprint": "e98fa21edecdd1afa7d5e6cb3a5dccfaaf48eff72df295c16a3a59a565e685fd",
+  "prompt_sha256": "f62ba99b106ec3f9af115143f76be16feb86b0467e46f680ee25650ee0a79cd7",
+  "limits": [
+    "no model has reviewed these cases yet",
+    "not an end-to-end product or industrial validation",
+    "three-class protocol differs from the previous four-class reviewer",
+    "estimated reservations are not provider billing guarantees",
+    "no old 20-call evaluation authorization is reused"
+  ]
+}

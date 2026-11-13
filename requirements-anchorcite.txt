@@ -1,0 +1,3 @@
+# Optional offline diagnostics only. Do not install the [model] extra here.
+# Fixed audited release; core dependency pydantic is already in requirements.txt.
+anchorcite==0.1.0

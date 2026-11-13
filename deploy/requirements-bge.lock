@@ -1,0 +1,6 @@
+# Existing engine requires torch==2.10.0+cu128 and transformers==4.57.6.
+# Torch is installed from the official CUDA 12.8 index in Dockerfile.bge.
+fastapi==0.148.0
+uvicorn==0.54.0
+pydantic==2.14.1
+transformers==4.57.6

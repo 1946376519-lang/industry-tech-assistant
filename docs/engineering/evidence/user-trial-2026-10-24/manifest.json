@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-24",
+  "public_or_constructed_inputs_only": true,
+  "files": [
+    {
+      "file": "scope.json",
+      "bytes": 669,
+      "sha256": "4cd60ecc73e4d81a576d4b231f412baf7889a07bb0431e7f1ee0ae509e9328bd"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 2141,
+      "sha256": "7b45e1deb078b670af83deeeb42be7cf4f8d108be38ce4d795c18a74b4d5c99f"
+    },
+    {
+      "file": "budget-ledger.json",
+      "bytes": 4087,
+      "sha256": "6ba68357218fc6e9fd87dde030bbe947065c16c09756f8fe7b5b80bb5968d31a"
+    },
+    {
+      "file": "chain-loss-proof.json",
+      "bytes": 1719,
+      "sha256": "f4fd39e493b28bdabf5be33e3d23fa3a1201ad1f0222b85092b14a6ef367c631"
+    },
+    {
+      "file": "ui-evidence.json",
+      "bytes": 25778,
+      "sha256": "f15096bce50fea50b014a12d28a65167a5a2e09556ce016c7cba57b61cd46a5c"
+    },
+    {
+      "file": "comparison-heal.json",
+      "bytes": 127768,
+      "sha256": "9be1321a85cd9693d26ed2bc8220594f28b4b04a68516e3598a23d12e59edf84"
+    },
+    {
+      "file": "matrix-blocked.png",
+      "bytes": 79471,
+      "sha256": "02a57452904310fdad05c85b306b0c9d7acd9fe19b12ca384bd4773851123649"
+    },
+    {
+      "file": "brief-blocked.png",
+      "bytes": 81844,
+      "sha256": "54b04067ab4c715398e3fd7872840a5613707323f89b85f437efb74e8f7a1d1b"
+    },
+    {
+      "file": "kimi-ledger.json",
+      "bytes": 871,
+      "sha256": "2bdf3fd6969201ae58b7bb19f2c85a113b25793ce7bed16fdeada55b3654a353"
+    },
+    {
+      "file": "kimi-post-attempt.json",
+      "bytes": 1417,
+      "sha256": "5b7344424a71b12418e2f96917812de60cdf342c8b7795ee8976c32092457fb0"
+    },
+    {
+      "file": "kimi-packet.txt",
+      "bytes": 6108,
+      "sha256": "f93b5a38c1bde25d9522f6e70fdae0d76ca21f4b25d13ce9325dadac974f22c4"
+    }
+  ],
+  "notes": "Real UI trial did not reach new brief. Old vehicle artifact audited separately. Kimi connection attempt incomplete; no model opinion. Raw1830paper/80patent exports kept local only; no credentials, headers or machine logs."
+}

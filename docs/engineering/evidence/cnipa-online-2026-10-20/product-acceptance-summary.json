@@ -1,0 +1,162 @@
+{
+  "recorded_date": "2026-10-20",
+  "timezone": "Asia/Shanghai",
+  "data_class": "public live patent query via actual local webpage",
+  "source_url": "https://chinaip.cnipa.gov.cn/chinaip/index.html",
+  "query_snapshot": {
+    "query": "电机散热",
+    "field": "title"
+  },
+  "schema_version": "cnipa-patent-search/1.0",
+  "pages": [
+    {
+      "page": 1,
+      "retrieved_at": "2026-10-20T11:25:58.975669+00:00",
+      "reported_total": 2123,
+      "reported_pages": 213,
+      "upstream_count": 10,
+      "invalid_count": 0,
+      "duplicate_count": 0
+    },
+    {
+      "page": 2,
+      "retrieved_at": "2026-10-20T11:26:18.602295+00:00",
+      "reported_total": 2123,
+      "reported_pages": 213,
+      "upstream_count": 10,
+      "invalid_count": 0,
+      "duplicate_count": 0
+    }
+  ],
+  "unique_publication_numbers": [
+    "CN122890784A",
+    "CN122402209A",
+    "CN103023213A",
+    "CN114720015A",
+    "CN115313767A",
+    "CN119483332A",
+    "CN105862961A",
+    "CN121841012A",
+    "CN103511028A",
+    "CN103904813A",
+    "CN106612047A",
+    "CN103095025A",
+    "CN121124450A",
+    "CN116191784A",
+    "CN120811029A",
+    "CN119966134A",
+    "CN119362774A",
+    "CN119298526A",
+    "CN117013746A",
+    "CN116231968A"
+  ],
+  "coverage": {
+    "received_pages": 2,
+    "received_unique_records": 20,
+    "current_page": 2,
+    "reported_total_initial": 2123,
+    "reported_total_latest": 2123,
+    "reported_pages_initial": 213,
+    "reported_pages_latest": 213,
+    "count_changed": false,
+    "upstream_count": 20,
+    "invalid_count": 0,
+    "duplicate_count": 0,
+    "has_next": true,
+    "page_limit": 500,
+    "record_limit": 5000,
+    "coverage_note": "只记录用户主动获取的页面与已接收的去重记录；数量不代表已审阅全部命中或全部相关专利。"
+  },
+  "fulltext_sample": {
+    "publication_number": "CN106612047A",
+    "page": 2,
+    "position": 0,
+    "retrieved_at": "2026-10-20T11:26:42.578872+00:00",
+    "status": "available",
+    "claim_count": 8,
+    "description_paragraph_count": 33,
+    "numbered_description_count": 33,
+    "claims_ids": [
+      "cl0001",
+      "cl0002",
+      "cl0003",
+      "cl0004",
+      "cl0005",
+      "cl0006",
+      "cl0007",
+      "cl0008"
+    ],
+    "description_ids_contiguous": true,
+    "missing_sections": []
+  },
+  "calls": {
+    "cnipa_http_requests": 9,
+    "cnipa_get": 3,
+    "cnipa_post": 6,
+    "deepseek_generation": 0,
+    "bge_inference": 0,
+    "openalex_search": 0
+  },
+  "request_status_evidence": [
+    {
+      "time": "2026-10-20T11:25:55.591436+00:00",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:25:55.821419+00:00",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:26:11.850240+00:00",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:26:11.925213+00:00",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:26:15.666893+00:00",
+      "method": "POST",
+      "path": "/search!doOverviewSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:26:31.759531+00:00",
+      "method": "GET",
+      "path": "/chinaip/index.html",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:26:31.908492+00:00",
+      "method": "POST",
+      "path": "/search!doOverviewSearch4Index.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:26:35.954730+00:00",
+      "method": "POST",
+      "path": "/search!doOverviewSearch.action",
+      "status": 200
+    },
+    {
+      "time": "2026-10-20T11:26:38.965675+00:00",
+      "method": "POST",
+      "path": "/search!doDetailSearch.action",
+      "status": 200
+    }
+  ],
+  "download_sha256": "183f11a110509b342f61d5dadd36f941465d01533e22dc3fefef555762f0bb2d",
+  "limits": [
+    "Only first two pages of this query and one selected fulltext were tested live.",
+    "No corpus completeness, relevance quality, long-term stability or industrial applicability evaluation.",
+    "Claims and description text only; no drawings, PDF or legal status."
+  ]
+}

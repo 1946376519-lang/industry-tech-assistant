@@ -1,0 +1,24 @@
+{
+  "recorded_date": "2026-10-22",
+  "input_category": "handwritten synthetic convenience cases",
+  "case_count": 16,
+  "distribution": "anchorcite",
+  "version": "0.1.0",
+  "tag_commit": "a45371ebe7b7854981e5dab0af5530212b77d6d8",
+  "wheel_sha256": "d6bad02df4d72490bc8c17084effb8b4b7fe38d5d553917a63e5ab608d9938b3",
+  "license": "MIT",
+  "official_source": "https://github.com/ali1051/anchorcite/tree/a45371ebe7b7854981e5dab0af5530212b77d6d8",
+  "scorer": "LexicalScorer",
+  "neural_models_loaded": false,
+  "paid_api_calls": 0,
+  "files": {
+    "report.json": {
+      "bytes": 9460,
+      "sha256": "28bc684ec6894119efd6567c1582f0971f3d576a3c69f1d00d32fc2a5f40053e"
+    },
+    "report.html": {
+      "bytes": 10840,
+      "sha256": "bfb6ad2d2988accbbd77e7e4dbae8039c536433cb3834a212e3c031ea24ca0b8"
+    }
+  }
+}

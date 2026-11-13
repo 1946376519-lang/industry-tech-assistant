@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-24",
+  "data_kind": "synthetic fixtures; not real retrieval results",
+  "new_api_calls": 0,
+  "files": [
+    {
+      "name": "papers-collapsed.png",
+      "bytes": 58630,
+      "sha256": "a44dfcb9b7330635885693bdc97c224ab5dd05d149fa32d9e0cd42cb11a94a06"
+    },
+    {
+      "name": "smart-patents-collapsed.png",
+      "bytes": 10034,
+      "sha256": "5cb5f65f1f4a20d50f3b3a6ec7ee0bdde2450b9d6aea27e3a18edc2b64eb19a4"
+    },
+    {
+      "name": "basic-patents-collapsed.png",
+      "bytes": 51457,
+      "sha256": "2d2f80238cb7ca41ad00b2aa385ead3bc9b12087e7375b9931dac6c52a1e8465"
+    },
+    {
+      "name": "summary.json",
+      "bytes": 1163,
+      "sha256": "f9483f8b35e7488a7b32ff33618f38dedbd1152bbd7efd515953300422abc139"
+    }
+  ]
+}

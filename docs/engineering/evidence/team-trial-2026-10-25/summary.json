@@ -1,0 +1,20 @@
+{
+  "schema_version": "team-preparation/1.0",
+  "public_mock_browser_material_only": true,
+  "model_api_calls": 0,
+  "core_batch_calls_unchanged": 5,
+  "core_batch_estimated_cny": 0.201358,
+  "offline_python_passed": 1186,
+  "offline_python_skipped": 1,
+  "python_seconds": 126.45,
+  "offline_js_passed": 202,
+  "js_milliseconds": 703.0493,
+  "warning": "One existing Starlette/httpx deprecation. Windows symlink fixture skipped.",
+  "five_client_scope": "Five isolated local Chromium contexts, not physical Mac/Windows cross-network acceptance.",
+  "deployment_state": "source package only; no server, domain, Docker build, GPU container, TLS issuance or remote access verified",
+  "release_zip": "outputs/team-deployment/source-bundle-reviewed.zip",
+  "release_source_files": 87,
+  "release_zip_bytes": 260303,
+  "release_zip_sha256": "d260476fd60da9ae39d178d5832ae80240418f05da9475f89b091578a1c4b2c8",
+  "copy_race": "Independent review reproduced, revision guard added before first asynchronous copy; generic boundary and actual page regressions passed."
+}

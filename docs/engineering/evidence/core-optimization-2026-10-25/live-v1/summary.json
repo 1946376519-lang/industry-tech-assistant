@@ -1,0 +1,29 @@
+{
+  "schema_version": "core-optimization-case/1.0",
+  "events": [
+    {
+      "stage": "analysis-1-v1",
+      "source_id": "CN121603458A",
+      "status_code": 200,
+      "accepted": true
+    },
+    {
+      "stage": "analysis-2-v1",
+      "source_id": "arxiv:2507.11250v1",
+      "status_code": 200,
+      "accepted": true
+    },
+    {
+      "stage": "routes-v1",
+      "status_code": 502,
+      "accepted": false
+    }
+  ],
+  "completed": false,
+  "elapsed_seconds": 18.98677909997059,
+  "attempts": 3,
+  "conservative_cost_cny": 0.131468,
+  "automatic_retries": 0,
+  "baseline": "complete-demo-2026-10-25",
+  "created_after_optimization": true
+}

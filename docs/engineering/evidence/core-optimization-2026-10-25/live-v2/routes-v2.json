@@ -1,0 +1,19 @@
+{
+  "status_code": 502,
+  "result": {
+    "error": {
+      "code": "invalid_technical_response",
+      "message": "模型返回内容被拒收：$：模型内容不是有效JSON；原有结果保留，请主动重试。",
+      "diagnostics": {
+        "schema_version": "model-rejection/1.0",
+        "category": "invalid_json",
+        "issues": [
+          {
+            "path": "$",
+            "rule": "invalid_model_json"
+          }
+        ]
+      }
+    }
+  }
+}

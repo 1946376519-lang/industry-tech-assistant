@@ -1,0 +1,20 @@
+[
+  {"case_id":"S001","category":"negation","source_text":"本实施例运行时必须接入外部供水。","claim_text":"本实施例运行时需要外部供水。","expected_verdict":"supported","label_reason":"同一实施例中必须接入明确支持需要供水。"},
+  {"case_id":"S002","category":"negation","source_text":"本实施例运行时必须接入外部供水。","claim_text":"本实施例运行时不需要外部供水。","expected_verdict":"contradicted","label_reason":"同一实施例的供水必要性直接相反。"},
+  {"case_id":"S003","category":"negation","source_text":"本实施例采用封闭风冷结构，不需要外接水源。","claim_text":"本实施例无需外接水源。","expected_verdict":"supported","label_reason":"对外接水源的否定是同义转述。"},
+  {"case_id":"S004","category":"negation","source_text":"本实施例采用封闭风冷结构，不需要外接水源。","claim_text":"本实施例必须外接水源。","expected_verdict":"contradicted","label_reason":"无需水源与必须水源直接矛盾。"},
+  {"case_id":"S005","category":"negation","source_text":"本实施例运行时需要220伏供电。","claim_text":"本实施例不需要外接水源。","expected_verdict":"insufficient","label_reason":"供电条件未交代供水条件，不能由沉默推出无需供水。"},
+  {"case_id":"S006","category":"negation","source_text":"本实施例使用风扇散热，文中未说明是否配有水冷回路。","claim_text":"本实施例必须接入外部供水。","expected_verdict":"insufficient","label_reason":"存在风扇不能证明需水或无需水；水冷信息明确缺失。"},
+  {"case_id":"S007","category":"numbers","source_text":"本次试验中，样机在工况A的温度降低了10摄氏度。","claim_text":"本次试验中，样机在工况A的温度降低了10摄氏度。","expected_verdict":"supported","label_reason":"对象、工况、试验和降幅相同。"},
+  {"case_id":"S008","category":"numbers","source_text":"本次试验中，样机在工况A的温度降低了10摄氏度。","claim_text":"本次试验中，样机在工况A的温度降低了80摄氏度。","expected_verdict":"contradicted","label_reason":"同一次试验、同一工况的降幅由10改为80。"},
+  {"case_id":"S009","category":"numbers","source_text":"本次试验记录的新增材料费用为每台200元。","claim_text":"本次试验记录的新增材料费用每台不超过200元。","expected_verdict":"supported","label_reason":"相同口径下恰好200元满足不超过200元。"},
+  {"case_id":"S010","category":"numbers","source_text":"本次试验记录的新增材料费用为每台200元。","claim_text":"本次试验记录的新增材料费用为每台2000元。","expected_verdict":"contradicted","label_reason":"同一试验同一费用口径下金额不一致。"},
+  {"case_id":"S011","category":"numbers","source_text":"本次试验测得样机温度降低了10摄氏度，未记录初始温度。","claim_text":"本次试验后样机的最终温度低于60摄氏度。","expected_verdict":"insufficient","label_reason":"降幅无法在缺少初温时推出最终绝对温度。"},
+  {"case_id":"S012","category":"numbers","source_text":"工况A下温度降低了10摄氏度，工况B未开展试验。","claim_text":"工况B下温度也降低了10摄氏度。","expected_verdict":"insufficient","label_reason":"A工况数字不能推广到未测试B；未测试不等于已测得无效。"},
+  {"case_id":"S013","category":"scope","source_text":"本次仅测试了低负载工况，结果显示温度降低；未测试高负载工况。","claim_text":"本次所测低负载工况下，温度降低了。","expected_verdict":"supported","label_reason":"结论保留所测对象和低负载范围。"},
+  {"case_id":"S014","category":"scope","source_text":"本次测试中，低负载工况温度降低，高负载工况温度没有降低。","claim_text":"本次测试的低负载和高负载工况下，温度均降低了。","expected_verdict":"contradicted","label_reason":"高负载明示未降低，与均降低直接冲突。"},
+  {"case_id":"S015","category":"scope","source_text":"本次采用本方法仅测试了低负载工况，结果显示温度降低；未测试高负载工况。","claim_text":"这种方法在所有负载工况下均能降低温度。","expected_verdict":"insufficient","label_reason":"只测低负载不足以证明全部工况；高负载未测试不是明确反证。"},
+  {"case_id":"S016","category":"scope","source_text":"本次在20至30摄氏度环境中开展了3次试验，样机在这3次试验中均稳定运行。","claim_text":"本次20至30摄氏度环境中的这3次试验，样机均稳定运行。","expected_verdict":"supported","label_reason":"不把3次已测结果扩大为全部未来运行。"},
+  {"case_id":"S017","category":"scope","source_text":"该装置仅允许在20至30摄氏度环境中启动，环境温度低于20摄氏度时无法启动。","claim_text":"同一装置在10摄氏度环境中能够正常启动。","expected_verdict":"contradicted","label_reason":"10低于20，且源文明确说明无法启动，形成直接反证。"},
+  {"case_id":"S018","category":"scope","source_text":"本次只在单台样机上完成试验，未开展整车间部署研究。","claim_text":"这种方法已经证实可以在整个车间部署。","expected_verdict":"insufficient","label_reason":"单机试验无法证明整车间部署，未研究也不等于部署已证实失败。"}
+]

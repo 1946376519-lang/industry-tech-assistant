@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-24",
+  "scope": "阶段性证据、安全拒收诊断、简报阅读辅助；BGE默认输入有限修正",
+  "data": "既有公开题录、公开专利冻结文本与构造需求；未新增上游检索",
+  "paid_model_calls": 0,
+  "paid_model_cost_rmb": 0,
+  "local_bge_pair_forwards": 26,
+  "unique_relevance_records": 4,
+  "python": {"command": ".venv/Scripts/python.exe -m pytest -q", "passed": 1016, "seconds": 135.61, "warnings": 1, "warning": "既有Starlette/httpx弃用提示", "mode": "offline mocked providers", "executor": "diagnostics implementer"},
+  "javascript": {"command": "node --test tests/*.mjs", "passed": 160, "failed": 0, "executor": "root"},
+  "independent_review": {"findings": 0, "targeted_js_passed": 75, "source_hints_audited": 26, "python_subset": "restricted local communication; stopped without result, not counted"},
+  "derived_old_brief": {"routes": 3, "verification_tasks": 20, "old_model_gaps": 14, "lexical_hints": 26, "adopted_references_unchanged": 65, "new_network_case": false},
+  "runtime": {"web": "ok", "app_bge": "ready", "configured": true, "production_model": "deepseek-flash", "candidate_selected_min": 1, "web_restarted": true, "bge_restarted": false, "existing_user_tab_reloaded": false},
+  "unresolved": ["中文专利语义排序反例及相关论文低于展示门槛", "提示词语义质量尚未真实模型复测", "论文证据纳入候选路线", "项目保存恢复", "企业现场及专家评价"],
+  "limits": "软件通过、词片命中及出处核对均不证明语义支持、产业适用性或工程效果。"
+}

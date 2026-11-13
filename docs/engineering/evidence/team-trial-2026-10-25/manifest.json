@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "path": "summary.json",
+      "bytes": 1081,
+      "sha256": "b7cc8040d31490e755e34e1eff7b58af9631ea25f3466825a12d53e3f2be2ef4"
+    },
+    {
+      "path": "workspace-desktop.png",
+      "bytes": 93590,
+      "sha256": "dafb3a81a27a25874e8dd6ba25bd3d43dca9efda200c8c9e2b38e1959f6e4bf5"
+    }
+  ]
+}

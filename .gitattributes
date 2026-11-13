@@ -1,0 +1,4 @@
+# Preserve archived experiment evidence byte for byte across platforms.
+docs/engineering/evidence/** -text whitespace=cr-at-eol
+# This generated original contains whitespace-only lines; do not rewrite evidence.
+docs/engineering/evidence/fresh-patent-brief-2026-10-25/real-brief.html whitespace=cr-at-eol,-blank-at-eol

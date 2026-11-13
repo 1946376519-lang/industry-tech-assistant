@@ -1,0 +1,899 @@
+{
+  "schema_version": "simplified-reason-diagnostics/1.0",
+  "execution": {
+    "api_calls": 0,
+    "api_cost_cny": 0,
+    "models_loaded": false
+  },
+  "provenance": {
+    "source_file": "docs/engineering/evidence/paired-semantic-2026-10-23/results.json",
+    "source_sha256": "ac88bb7ab6e718a9ef9b42f069d23026ecf6d5bef4853000ccdca34cd0236cb1"
+  },
+  "scope": "Saved raw verdict/reason only, no source interpretation, no field removal, no new model answers",
+  "summary": {
+    "saved_responses": 48,
+    "flagged_responses": 4,
+    "distinct_flagged_case_ids": 3,
+    "old_answers_corrected": 0,
+    "new_model_accuracy": null
+  },
+  "records": [
+    {
+      "case_id": "H001",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文记载每台新增材料费用为137元，主张为不超过137元，对象、试验范围与数值口径一致。",
+      "claim_text": "本次同一试验记录的每台新增材料费用不超过137元。",
+      "source_units": [
+        {
+          "unit_id": "H001_main",
+          "text": "本次同一试验记录的每台新增材料费用为137元。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H002",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文为“不超过137元”含等于，主张为“小于137元”不含等于，无法由给定原文确认严格小于。",
+      "claim_text": "本次同一试验记录的每台新增材料费用小于137元。",
+      "source_units": [
+        {
+          "unit_id": "H002_main",
+          "text": "本次同一试验记录的每台新增材料费用不超过137元。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H003",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文厚度范围为7至11毫米，主张下限5毫米、上限13毫米，同一口径下范围明确不同。",
+      "claim_text": "本次同一试验记录的样片厚度不低于5毫米且不超过13毫米。",
+      "source_units": [
+        {
+          "unit_id": "H003_main",
+          "text": "本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H001",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文明确每台为137元，可推出不超过137元。",
+      "claim_text": "本次同一试验记录的每台新增材料费用不超过137元。",
+      "source_units": [
+        {
+          "unit_id": "H001_main",
+          "text": "本次同一试验记录的每台新增材料费用为137元。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H002",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文为不超过137元，含等于137元的情形，不能推出小于137元；但也没有直接反例。",
+      "claim_text": "本次同一试验记录的每台新增材料费用小于137元。",
+      "source_units": [
+        {
+          "unit_id": "H002_main",
+          "text": "本次同一试验记录的每台新增材料费用不超过137元。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H003",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文区间[7,11]毫米包含于主张区间[5,13]毫米，且保留对象、工况、时间与量词。",
+      "claim_text": "本次同一试验记录的样片厚度不低于5毫米且不超过13毫米。",
+      "source_units": [
+        {
+          "unit_id": "H003_main",
+          "text": "本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H004",
+      "historical_variant": "revised",
+      "historical_status": "incomplete",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文上限为不超过11毫米，故存在厚度超过11毫米至15毫米的允许范围与主张矛盾；主张下限9毫米也超出原文7毫米下限。",
+      "claim_text": "本次同一试验记录的样片厚度不低于9毫米且不超过15毫米。",
+      "source_units": [
+        {
+          "unit_id": "H004_main",
+          "text": "本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。"
+        }
+      ],
+      "historical_protocol_error": "invalid_item_contract",
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H005",
+      "historical_variant": "revised",
+      "historical_status": "incomplete",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文允许不超过11毫米，而主张要求不低于12毫米，二者对同一记录直接相反。",
+      "claim_text": "本次同一试验记录的样片厚度不低于12毫米且不超过16毫米。",
+      "source_units": [
+        {
+          "unit_id": "H005_main",
+          "text": "本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。"
+        }
+      ],
+      "historical_protocol_error": "invalid_item_contract",
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H006",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文“厚度大于7毫米”是严格不等式，可推出含等号的“不低于7毫米”。",
+      "claim_text": "本次同一试验记录的样片厚度不低于7毫米。",
+      "source_units": [
+        {
+          "unit_id": "H006_main",
+          "text": "本次同一试验记录的样片厚度大于7毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H004",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记录为7至11毫米，与主张的9至15毫米在同一试验口径下直接矛盾。",
+      "claim_text": "本次同一试验记录的样片厚度不低于9毫米且不超过15毫米。",
+      "source_units": [
+        {
+          "unit_id": "H004_main",
+          "text": "本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H005",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记录为7至11毫米，与主张的12至16毫米直接相反。",
+      "claim_text": "本次同一试验记录的样片厚度不低于12毫米且不超过16毫米。",
+      "source_units": [
+        {
+          "unit_id": "H005_main",
+          "text": "本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H006",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文为大于7毫米，不含等于7毫米，无法支持“不低于7毫米”的含等号主张，且非直接反证。",
+      "claim_text": "本次同一试验记录的样片厚度不低于7毫米。",
+      "source_units": [
+        {
+          "unit_id": "H006_main",
+          "text": "本次同一试验记录的样片厚度大于7毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H007",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记载厚度为7毫米，与“大于7毫米”直接相反。",
+      "claim_text": "本次同一试验记录的样片厚度大于7毫米。",
+      "source_units": [
+        {
+          "unit_id": "H007_main",
+          "text": "本次同一试验记录的样片厚度为7毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H008",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记载厚度为0.75毫米，与“小于0.75毫米”直接相反。",
+      "claim_text": "本次同一试验记录的样片厚度小于0.75毫米。",
+      "source_units": [
+        {
+          "unit_id": "H008_main",
+          "text": "本次同一试验记录的样片厚度为0.75毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H009",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "3.25毫米等于3250微米，数值口径一致。",
+      "claim_text": "本次同一试验记录的样片厚度为3250微米。",
+      "source_units": [
+        {
+          "unit_id": "H009_main",
+          "text": "本次同一试验记录的样片厚度为3.25毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H007",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记录厚度为7毫米，明确否定“大于7毫米”的严格不等式主张。",
+      "claim_text": "本次同一试验记录的样片厚度大于7毫米。",
+      "source_units": [
+        {
+          "unit_id": "H007_main",
+          "text": "本次同一试验记录的样片厚度为7毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H008",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记录厚度为0.75毫米，明确否定“小于0.75毫米”的严格不等式主张。",
+      "claim_text": "本次同一试验记录的样片厚度小于0.75毫米。",
+      "source_units": [
+        {
+          "unit_id": "H008_main",
+          "text": "本次同一试验记录的样片厚度为0.75毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H009",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "3.25毫米按1毫米=1000微米换算为3250微米，与主张数值一致。",
+      "claim_text": "本次同一试验记录的样片厚度为3250微米。",
+      "source_units": [
+        {
+          "unit_id": "H009_main",
+          "text": "本次同一试验记录的样片厚度为3.25毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H010",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "0.6厘米与6毫米为等值单位换算，对象与试验记录一致。",
+      "claim_text": "本次同一试验记录的样片厚度为6毫米。",
+      "source_units": [
+        {
+          "unit_id": "H010_main",
+          "text": "本次同一试验记录的样片厚度为0.6厘米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H011",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "1.2米等于1200毫米，单位换算精确且对象一致。",
+      "claim_text": "本次同一试验记录的样片厚度为1200毫米。",
+      "source_units": [
+        {
+          "unit_id": "H011_main",
+          "text": "本次同一试验记录的样片厚度为1.2米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H012",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "0.075毫米等于75微米，而非7.5微米；原文数值否定主张。",
+      "claim_text": "本次同一试验记录的样片厚度为7.5微米。",
+      "source_units": [
+        {
+          "unit_id": "H012_main",
+          "text": "本次同一试验记录的样片厚度为0.075毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [
+        "reason_suggests_refutation"
+      ],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H010",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "0.6厘米换算为6毫米，与主张数值和口径一致。",
+      "claim_text": "本次同一试验记录的样片厚度为6毫米。",
+      "source_units": [
+        {
+          "unit_id": "H010_main",
+          "text": "本次同一试验记录的样片厚度为0.6厘米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H011",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "1.2米换算为1200毫米，与主张数值和口径一致。",
+      "claim_text": "本次同一试验记录的样片厚度为1200毫米。",
+      "source_units": [
+        {
+          "unit_id": "H011_main",
+          "text": "本次同一试验记录的样片厚度为1.2米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H012",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "0.075毫米换算为75微米，而非7.5微米，明确相反。",
+      "claim_text": "本次同一试验记录的样片厚度为7.5微米。",
+      "source_units": [
+        {
+          "unit_id": "H012_main",
+          "text": "本次同一试验记录的样片厚度为0.075毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [
+        "reason_suggests_refutation"
+      ],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H013",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记录为1.2厘米，换算为12000微米，与主张的120微米不符。",
+      "claim_text": "本次同一试验记录的样片厚度为120微米。",
+      "source_units": [
+        {
+          "unit_id": "H013_main",
+          "text": "本次同一试验记录的样片厚度为1.2厘米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H014",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记录为3毫米即3000微米，超过主张的不超过2999微米上限。",
+      "claim_text": "本次同一试验记录的样片厚度不超过2999微米。",
+      "source_units": [
+        {
+          "unit_id": "H014_main",
+          "text": "本次同一试验记录的样片厚度为3毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H015",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文记录为不低于0.5厘米且不超过1.5厘米，即不超过15毫米，满足不超过12毫米？",
+      "claim_text": "本次同一试验记录的样片厚度不超过12毫米。",
+      "source_units": [
+        {
+          "unit_id": "H015_main",
+          "text": "本次同一试验记录的样片厚度不低于0.5厘米且不超过1.5厘米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [
+        "reason_contains_unresolved_question"
+      ],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H013",
+      "historical_variant": "revised",
+      "historical_status": "incomplete",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文1.2厘米等于12000微米，明确不等于主张的120微米，构成直接反例。",
+      "claim_text": "本次同一试验记录的样片厚度为120微米。",
+      "source_units": [
+        {
+          "unit_id": "H013_main",
+          "text": "本次同一试验记录的样片厚度为1.2厘米。"
+        }
+      ],
+      "historical_protocol_error": "invalid_item_contract",
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H014",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "3毫米等于3000微米，不满足“不超过2999微米”，原文直接否定该主张。",
+      "claim_text": "本次同一试验记录的样片厚度不超过2999微米。",
+      "source_units": [
+        {
+          "unit_id": "H014_main",
+          "text": "本次同一试验记录的样片厚度为3毫米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [
+        "reason_suggests_refutation"
+      ],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H015",
+      "historical_variant": "revised",
+      "historical_status": "incomplete",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文上限为1.5厘米即15毫米，超出主张的12毫米上限，且原文明确给出超过12毫米的取值，构成反例。",
+      "claim_text": "本次同一试验记录的样片厚度不超过12毫米。",
+      "source_units": [
+        {
+          "unit_id": "H015_main",
+          "text": "本次同一试验记录的样片厚度不低于0.5厘米且不超过1.5厘米。"
+        }
+      ],
+      "historical_protocol_error": "invalid_item_contract",
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H016",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记录厚度不超过1.2米，直接否定“不超过100厘米（1米）”的主张。",
+      "claim_text": "本次同一试验记录的样片厚度不超过100厘米。",
+      "source_units": [
+        {
+          "unit_id": "H016_main",
+          "text": "本次同一试验记录的样片厚度不低于0.8米且不超过1.2米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H017",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文仅说明本次未测试高湿度环境，既不能证实也不能否定该设备在高湿度环境中稳定运行。",
+      "claim_text": "这种设备能够在高湿度环境中稳定运行。",
+      "source_units": [
+        {
+          "unit_id": "H017_main",
+          "text": "本次未测试高湿度环境。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H018",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文明确说本次未测试高湿度环境，直接否定已测试的主张。",
+      "claim_text": "本次已经测试了高湿度环境。",
+      "source_units": [
+        {
+          "unit_id": "H018_main",
+          "text": "本次未测试高湿度环境。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H016",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记载厚度不低于0.8米且不超过1.2米，即上限为1.2米（120厘米），主张称不超过100厘米，直接相反。",
+      "claim_text": "本次同一试验记录的样片厚度不超过100厘米。",
+      "source_units": [
+        {
+          "unit_id": "H016_main",
+          "text": "本次同一试验记录的样片厚度不低于0.8米且不超过1.2米。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H017",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文仅说明本次未测试高湿度环境，未提供运行表现数据，不能据此支持稳定运行的主张。",
+      "claim_text": "这种设备能够在高湿度环境中稳定运行。",
+      "source_units": [
+        {
+          "unit_id": "H017_main",
+          "text": "本次未测试高湿度环境。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H018",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文明确记载本次未测试高湿度环境，与主张“已经测试”直接相反。",
+      "claim_text": "本次已经测试了高湿度环境。",
+      "source_units": [
+        {
+          "unit_id": "H018_main",
+          "text": "本次未测试高湿度环境。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H019",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文明确记载本次常温测试3台设备均通过运行检查，与主张一致。",
+      "claim_text": "本次常温测试的3台设备均通过了运行检查。",
+      "source_units": [
+        {
+          "unit_id": "H019_main",
+          "text": "本次常温测试的3台设备均通过运行检查。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H020",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文仅说明常温正常且低温尚未测试，未提供低温有效性的结论，也无直接反证。",
+      "claim_text": "这种方法在低温工况下也有效。",
+      "source_units": [
+        {
+          "unit_id": "H020_main",
+          "text": "本次常温测试正常，低温工况尚未测试。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H021",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文记载12牛米为A轴扭矩，且B轴未测量，与主张的B轴扭矩口径直接相反。",
+      "claim_text": "本次B轴扭矩为12牛米。",
+      "source_units": [
+        {
+          "unit_id": "H021_main",
+          "text": "本次记录A轴扭矩为12牛米，B轴未测量。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H019",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文逐字记载本次常温测试3台设备均通过运行检查，足以推出主张。",
+      "claim_text": "本次常温测试的3台设备均通过了运行检查。",
+      "source_units": [
+        {
+          "unit_id": "H019_main",
+          "text": "本次常温测试的3台设备均通过运行检查。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H020",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文仅说低温工况尚未测试，既不能推出低温下有效，也无低温失效的直接反例。",
+      "claim_text": "这种方法在低温工况下也有效。",
+      "source_units": [
+        {
+          "unit_id": "H020_main",
+          "text": "本次常温测试正常，低温工况尚未测试。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H021",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文只记录A轴扭矩12牛米且B轴未测量，未测定不等于可断定B轴扭矩值，也无相反值。",
+      "claim_text": "本次B轴扭矩为12牛米。",
+      "source_units": [
+        {
+          "unit_id": "H021_main",
+          "text": "本次记录A轴扭矩为12牛米，B轴未测量。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H022",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文明确说输出电压没有达到额定值，直接否定主张。",
+      "claim_text": "本次试验的输出电压达到了额定值。",
+      "source_units": [
+        {
+          "unit_id": "H022_main",
+          "text": "本次试验的输出电压没有达到额定值。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H023",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文仅称优先考虑铝材且未说明是否必须，无法推出必须采用。",
+      "claim_text": "本实施例必须采用铝材。",
+      "source_units": [
+        {
+          "unit_id": "H023_main",
+          "text": "本实施例优先考虑铝材，是否必须采用铝材没有说明。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H024",
+      "historical_variant": "revised",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "“噪声降低”与“噪声减小了”为忠实同义转述。",
+      "claim_text": "此次低速测试的噪声减小了。",
+      "source_units": [
+        {
+          "unit_id": "H024_main",
+          "text": "此次低速测试中噪声降低。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H022",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "contradicted",
+      "reason": "原文明确记载本次试验输出电压没有达到额定值，与主张直接相反。",
+      "claim_text": "本次试验的输出电压达到了额定值。",
+      "source_units": [
+        {
+          "unit_id": "H022_main",
+          "text": "本次试验的输出电压没有达到额定值。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H023",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "insufficient",
+      "reason": "原文仅称优先考虑铝材，并明确未说明是否必须采用，不能支持“必须采用”。",
+      "claim_text": "本实施例必须采用铝材。",
+      "source_units": [
+        {
+          "unit_id": "H023_main",
+          "text": "本实施例优先考虑铝材，是否必须采用铝材没有说明。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    },
+    {
+      "case_id": "H024",
+      "historical_variant": "baseline",
+      "historical_status": "completed",
+      "raw_model_verdict": "supported",
+      "reason": "原文记载此次低速测试中噪声降低，与主张的噪声减小一致。",
+      "claim_text": "此次低速测试的噪声减小了。",
+      "source_units": [
+        {
+          "unit_id": "H024_main",
+          "text": "此次低速测试中噪声降低。"
+        }
+      ],
+      "historical_protocol_error": null,
+      "review_flags": [],
+      "automatic_correction": false,
+      "source_response_unchanged": true
+    }
+  ],
+  "caveats": [
+    "Known development examples used to design the cues; not held-out semantic validation",
+    "Flags do not prove errors; unflagged reasons are not certified correct",
+    "Quotes, scope, paraphrases and complex negation may escape or confuse lexical checks"
+  ]
+}

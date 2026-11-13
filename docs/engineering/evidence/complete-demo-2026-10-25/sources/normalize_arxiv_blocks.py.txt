@@ -1,0 +1,78 @@
+"""Offline full-article extraction from the immutable, fetched official HTML.
+
+Retain every nonblank article text-node token in DOM order. Normalize whitespace
+within nodes, separate inline nodes with spaces, and use LF only at semantic
+block boundaries. No text truncation, content filtering, or new network request.
+"""
+import hashlib
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import sys
+
+OUT=Path(__file__).resolve().parent
+ROOT=OUT.parents[2]
+sys.path.insert(0,str(ROOT))
+from app.technical_sources import source_snapshot,source_units,TechnicalSource
+from app.technical_analysis import SYSTEM_PROMPT
+import httpx
+
+BLOCKS={'p','h1','h2','h3','h4','h5','h6','li','tr','blockquote','pre','figcaption','caption','dt','dd'}
+class Blocks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.article=self.skip=0
+        self.parts=[]
+    def boundary(self):
+        if self.parts and self.parts[-1]!='\n':self.parts.append('\n')
+    def handle_starttag(self,tag,attrs):
+        if tag=='article':self.article+=1
+        if self.article and tag in ('script','style'):self.skip+=1
+        if self.article and not self.skip and tag in BLOCKS:self.boundary()
+    def handle_endtag(self,tag):
+        if self.article and tag in ('script','style'):self.skip-=1
+        if self.article and not self.skip and tag in BLOCKS:self.boundary()
+        if tag=='article':self.article-=1
+    def handle_data(self,data):
+        if self.article and not self.skip and data.strip():self.parts.extend([' ',' '.join(data.split())])
+
+html_path=OUT/'arxiv-2507.11250v1.html.html'
+raw=html_path.read_bytes();parser=Blocks();parser.feed(raw.decode('utf8'))
+text=''.join(parser.parts)
+text='\n'.join(re.sub(r'[ \t]+',' ',line).strip() for line in text.splitlines() if line.strip())
+original=(OUT/'arxiv-2507.11250v1.full-article.txt').read_bytes()
+assert re.findall(r'\S+',text)==re.findall(r'\S+',original.decode('utf8')),'Nonwhitespace token sequence changed'
+blob=text.encode('utf8');txt_name='arxiv-2507.11250v1.full-article-blocks.txt'
+(OUT/txt_name).write_bytes(blob)
+old=json.loads((OUT/'arxiv-2507.11250v1.source-payload.json').read_text(encoding='utf8'))
+source=dict(old,paragraphs=[dict(id='p0001',text=text)])
+TechnicalSource.model_validate(source)
+payload_name='arxiv-2507.11250v1.blocks-source-payload.json'
+(OUT/payload_name).write_text(json.dumps(source,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+snapshot=source_snapshot(source);units=source_units(source)
+comparison=json.loads((ROOT/'outputs/user-trial-2026-10-24/comparison-heal.json').read_text(encoding='utf8'))['revision']['result']
+model_payload=dict(need_context=comparison['need_context'],conditions=comparison['conditions'],source={k:snapshot[k] for k in ('source_id','kind','title','coverage')},source_units=units)
+request=dict(model='deepseek-flash',messages=[dict(role='system',content=SYSTEM_PROMPT),dict(role='user',content=json.dumps(model_payload,ensure_ascii=False,separators=(',',':')))],response_format={'type':'json_object'},thinking={'type':'disabled'},max_tokens=4096)
+request_raw=httpx.Request('POST','https://api.deepseek.com/chat/completions',json=request).content
+(OUT/'arxiv-2507.11250v1.blocks-analysis-request-preflight.json').write_bytes(request_raw)
+provenance=dict(schema_version='public-full-article-whitespace-extraction/1.0',created_on='2026-10-25',network_requests=0,paid_calls=0,
+    source_id=source['source_id'],title=source['title'],origin_url=source['origin_url'],provider=source['provider'],retrieved_at=source['retrieved_at'],coverage='full_text',
+    original_html=dict(file=html_path.name,sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw)),
+    original_text=dict(file='arxiv-2507.11250v1.full-article.txt',sha256=hashlib.sha256(original).hexdigest(),bytes=len(original)),
+    extraction=dict(method='Full article DOM text in original order; script/style excluded as before; whitespace within each text node collapsed to one space; inline text nodes separated by spaces; LF only at semantic block boundaries.',block_tags=sorted(BLOCKS),
+        token_integrity='Exact ordered nonwhitespace tokens equal original complete article extraction; no deletion, reordering or truncation.',token_count=len(re.findall(r'\S+',text)),
+        limitations='Figure pixels/PDF not fetched; mathematical rendering and whitespace-sensitive formulas/tables not verified; attribution and references retained.'),
+    normalized_text=dict(file=txt_name,sha256=hashlib.sha256(blob).hexdigest(),bytes=len(blob),codepoints=len(text)),
+    source_payload=dict(file=payload_name,generic_source_hash=snapshot['source_hash'],source_units=len(units)),
+    model_preflight=dict(file='arxiv-2507.11250v1.blocks-analysis-request-preflight.json',bytes=len(request_raw),sha256=hashlib.sha256(request_raw).hexdigest(),within_120000_bytes=len(request_raw)<=120000,
+        basis='Current technical-analysis system prompt and original7confirmedconditions; no request executed'))
+(OUT/'arxiv-2507.11250v1.blocks-provenance.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+descriptors_path=OUT.parent/'manual-source-descriptors.json'
+descriptors=json.loads(descriptors_path.read_text(encoding='utf8'))
+descriptor=descriptors['descriptors'][0]
+descriptor.update(text_file='sources/'+txt_name,payload_file='sources/'+payload_name,text_sha256=hashlib.sha256(blob).hexdigest(),text_bytes=len(blob),text_codepoints=len(text),generic_source_hash=snapshot['source_hash'],source_unit_count=len(units),
+    actual_scope_note='Complete official HTML article text, block-only whitespace extraction; all original nonwhitespace tokens retained in order. See blocks-provenance.json. No PDF/figure pixels/formula rendering verification. Original extraction immutable.')
+descriptors['paper_original_descriptor_preserved_in']='sources/arxiv-2507.11250v1.source-payload.json'
+descriptors_path.write_text(json.dumps(descriptors,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+print(json.dumps(provenance,ensure_ascii=False,indent=2))

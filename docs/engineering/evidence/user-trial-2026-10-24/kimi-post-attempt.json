@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-10-24T14:34:33.728281+00:00",
+  "status": "incomplete",
+  "reason": "transport_error:URLError",
+  "attempts_consumed": 1,
+  "max_attempts": 1,
+  "automatic_retries": 0,
+  "full_request_utf8_bytes": 6984,
+  "request_sha256": "71475ef3b3f93d55bfa4285a881e4c77284573302568d945b9adcf22b949f892",
+  "request_hash_matches_reservation": true,
+  "model_requested": "kimi-k3",
+  "reasoning_effort": "low",
+  "max_completion_tokens_including_reasoning": 4096,
+  "tools_field_present": false,
+  "final_response_present": false,
+  "reasoning_present": false,
+  "response_hash": null,
+  "raw_usage": null,
+  "reserved_upper_cny": 0.7296,
+  "reported_usage_cost_upper_cny": null,
+  "root_previous_conservative_upper_cny": 0.86,
+  "round_conservative_upper_cny_including_unknown_kimi": 1.5896,
+  "cost_boundary": "No HTTP/model response or usage received. Billing unknown; retain full .7296 reservation. This is not confirmed charged spend.",
+  "evidence_passed_scope": [
+    "CASE A: parent-observed fresh UI workflow facts for constructed CAST2026 topic4 factory network-resilience task; routes/brief never reached",
+    "CASE B: selected historical vehicle brief excerpt and exact formula/source-to-model projection chain; not fresh UI evidence"
+  ],
+  "result_scope": "No Kimi review obtained. No final content, raw usage, or cache fields available. No retry will occur."
+}

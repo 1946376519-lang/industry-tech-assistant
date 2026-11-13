@@ -1,0 +1,9 @@
+#project-toolbar{display:grid;grid-template-columns:minmax(180px,.6fr) minmax(0,1.4fr);gap:12px 18px;margin-bottom:26px;min-width:0}
+#project-toolbar h2,#project-toolbar>.help,#project-toolbar>.actions,#project-status{grid-column:1/-1;margin:0}
+#project-toolbar h2{font-size:18px}
+#project-select{grid-column:1/-1;width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #d5e0d8;border-radius:8px;background:#fcfdfb;color:var(--ink);font:inherit}
+#project-toolbar input,#project-toolbar textarea{width:100%;min-width:0;border:1px solid #d5e0d8;border-radius:8px;background:#fcfdfb;color:var(--ink);padding:10px 12px;font:inherit}
+#project-toolbar input{align-self:start;min-height:46px}
+#project-toolbar .actions{display:flex;flex-wrap:wrap;gap:10px}
+#project-status{overflow-wrap:anywhere;font-size:12px}
+@media(max-width:600px){#project-toolbar{grid-template-columns:minmax(0,1fr);padding:18px}#project-toolbar .actions button{flex:1 1 140px}}

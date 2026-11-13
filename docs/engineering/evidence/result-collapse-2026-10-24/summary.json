@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-24",
+  "authorization": "在列举文献专利时都纳入折叠，不然这样看太长了",
+  "data_kind": "合成题录及模拟接口，仅作软件界面验收；截图不是真实检索结果",
+  "implementation": "原生details/summary、按稳定ID的Map、WeakMap代次及同步DOM状态读取",
+  "covered": ["论文推荐/补充/未评分", "智能专利推荐/补充/未评分", "单组专利结果"],
+  "paid_model_calls": 0,
+  "local_bge_inference_calls": 0,
+  "upstream_search_calls": 0,
+  "new_dependencies": 0,
+  "service_restarts": 0,
+  "existing_user_tab_reloaded": false,
+  "python": {"passed": 1020, "warnings": 1, "seconds": 80.69, "command": ".venv/Scripts/python.exe -m pytest -q"},
+  "javascript": {"passed": 160, "failed": 0, "command": "node --test tests/*.mjs"},
+  "new_browser_cases": 4,
+  "independent_review": {"actionable_findings": 0, "syntax_modules_checked": 4},
+  "runtime": {"web": "ok", "current_static_files_match": 5},
+  "boundaries": "仅改变列表阅读方式，未改变模型、分数、检索质量、原文或下载协议；内部折叠保留原有行为，不持久化刷新后的状态。"
+}

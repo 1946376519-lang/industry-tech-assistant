@@ -1,0 +1,41 @@
+{
+  "schema_version": "semantic-stage-offline-summary/1.0",
+  "recorded_date": "2026-10-22",
+  "model_api_calls": 0,
+  "python_subset": {
+    "passed": 222,
+    "seconds": 1.42
+  },
+  "explicit_real_core_subset": {
+    "passed": 3,
+    "skipped": 0,
+    "seconds": 0.59,
+    "included_in_python_subset": true
+  },
+  "runner_protocol_checks": {
+    "passed": 10,
+    "included_in_python_subset": false
+  },
+  "anchorcite_probe": {
+    "cases": 16,
+    "candidate_cases": 3,
+    "no_candidate_cases": 13,
+    "semantic_checked_count": 0
+  },
+  "frozen_public_replay": {
+    "publication_number": "CN105835964A",
+    "schema_version": "patent-evidence-card/1.0",
+    "scope": "current_selected_citations",
+    "statements": 13,
+    "original_citations": 17,
+    "lexical_candidates": 0,
+    "uncited_statements": 0,
+    "semantic_checked_count": 0,
+    "input_sha256_before": "ec82f6b465be1b72f786e73cd6dbb07e2c46db4763f4c81cb6a686976a5bbf71",
+    "input_sha256_after": "ec82f6b465be1b72f786e73cd6dbb07e2c46db4763f4c81cb6a686976a5bbf71",
+    "source_hash": "78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595",
+    "record_hash": "03c05cbf038ec15af5efdb7ca01d2f662c85806ff0bee2d3d8a9c6e410259443",
+    "raw_input_archived": false,
+    "notes": "Summary only; no private notes or local export content copied."
+  }
+}

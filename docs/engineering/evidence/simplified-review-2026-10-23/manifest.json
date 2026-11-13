@@ -1,0 +1,58 @@
+{
+  "schema_version": "simplified-review-archive/1.0",
+  "recorded_date": "2026-10-23",
+  "base_commit": "2eaeed1",
+  "api_calls": 0,
+  "api_cost_cny": 0,
+  "models_loaded": false,
+  "new_model_accuracy": null,
+  "new_paid_budget_authorized": false,
+  "source_run": {
+    "source_file": "docs/engineering/evidence/paired-semantic-2026-10-23/results.json",
+    "source_sha256": "ac88bb7ab6e718a9ef9b42f069d23026ecf6d5bef4853000ccdca34cd0236cb1"
+  },
+  "files": {
+    "sandbox.json": {
+      "bytes": 68473,
+      "sha256": "0efc9c3898ffc40bd75810fe4f18b4219cbe84b7bda135052ad62f6361677a20",
+      "source": "outputs/simplified-review-2026-10-23/sandbox.json"
+    },
+    "report.html": {
+      "bytes": 9106,
+      "sha256": "9545b3de6d8719b7fcfd154148970493167f2ea9f4eb943f156b235fe0c24797",
+      "source": "outputs/simplified-review-2026-10-23/report.html"
+    },
+    "diagnostics.json": {
+      "bytes": 33861,
+      "sha256": "179b6172177be4f78a1f68a7f3fd995f40d8b189eb7d95676bd966b4abc23b38",
+      "source": "outputs/simplified-review-2026-10-23/diagnostics.json"
+    },
+    "diagnostics.html": {
+      "bytes": 3581,
+      "sha256": "f8b5d697fe3340c24c62b7e0e41c7673e20f8a68c2ee387259f527cc4901c9c4",
+      "source": "outputs/simplified-review-2026-10-23/diagnostics.html"
+    },
+    "system-prompt.txt": {
+      "bytes": 1637,
+      "sha256": "a25b8191b4f75ae802a427865239b212f59e235bea032502361974c6862439b6",
+      "source": "evals/semantic_simplified_prompt.txt"
+    },
+    "replay_diagnostics.py": {
+      "bytes": 5527,
+      "sha256": "2fc42dc63af11efc680c963c8b2332830c3766361eed2a5dd2b7b375fe2353e0",
+      "source": "outputs/simplify-dev-2026-10-23/prepare_diagnostics.py"
+    }
+  },
+  "implementation_normalized_text_sha256": {
+    "evals/semantic_protocol.py": "f9e38457f557e174b6be7472e9ee13c439fcd3f36f94fce3db079fc726701739",
+    "evals/review_sandbox.py": "e9d2bc1b7ec953b27a1d14c8b370f48dd217c0c5d2419701e4374c4f6cbd0090",
+    "evals/semantic_simplified_prompt.txt": "a25b8191b4f75ae802a427865239b212f59e235bea032502361974c6862439b6",
+    "tests/test_simplified_protocol.py": "fdeccaac3a13559963d5c6a661f92e99f1a8257a296b2325345ea1714739ef9f"
+  },
+  "caveats": [
+    "Hints only, not corrections, rejections or rescoring",
+    "Known development examples; no independent semantic or industrial accuracy measured",
+    "Old baseline/revised protocols, prompts, reports and scores unchanged",
+    "Prepared requests are not executed;24 cases have already been used in D034"
+  ]
+}

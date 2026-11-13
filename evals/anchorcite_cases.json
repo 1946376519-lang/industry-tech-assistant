@@ -1,0 +1,18 @@
+[
+  {"case_id":"zh_exact","focus":"纯中文逐字相同","human_label":"supports","claim_text":"该装置通过风冷降低电机温度。","source_text":"该装置通过风冷降低电机温度。"},
+  {"case_id":"zh_negation","focus":"否定词翻转","human_label":"contradicts","claim_text":"该装置不需要外部供水。","source_text":"该装置需要外部供水。"},
+  {"case_id":"zh_number","focus":"数值改动","human_label":"contradicts","claim_text":"电机温度降低了80摄氏度。","source_text":"电机温度降低了10摄氏度。"},
+  {"case_id":"zh_scope","focus":"低负载扩大为全部负载","human_label":"not_established","claim_text":"该方法在所有负载下均能降低电机温度。","source_text":"该方法仅在低负载实验中降低了电机温度。"},
+  {"case_id":"zh_causality","focus":"相关扩大为因果","human_label":"not_established","claim_text":"材料配方改变导致了废品率下降。","source_text":"观察中材料配方改变与废品率下降同时出现，尚未确定因果。"},
+  {"case_id":"zh_optional","focus":"可选实施例改成必要条件","human_label":"not_established","claim_text":"整个专利必须使用铜质散热片。","source_text":"一个可选实施例采用铜质散热片，也可以采用铝质散热片。"},
+  {"case_id":"zh_missing","focus":"本次未获取误称技术缺陷","human_label":"not_established","claim_text":"该专利没有提供装置附图。","source_text":"本次采集未获取装置附图，不能判断官方文件是否包含附图。"},
+  {"case_id":"zh_paraphrase","focus":"中文同义改写","human_label":"supports","claim_text":"使用强制空气流动来散热。","source_text":"通过风机驱动气流带走装置的热量。"},
+  {"case_id":"mixed_pid_negation","focus":"汉字被忽略而只剩PID","human_label":"contradicts","claim_text":"系统不采用PID控制。","source_text":"系统采用PID控制。"},
+  {"case_id":"mixed_temperature_negation","focus":"相同数字下的否定翻转","human_label":"contradicts","claim_text":"在80°C条件下有效。","source_text":"在80°C条件下无效。"},
+  {"case_id":"mixed_cost","focus":"相同金额下的约束方向翻转","human_label":"contradicts","claim_text":"新增成本不超过200元。","source_text":"新增成本超过200元。"},
+  {"case_id":"mixed_water","focus":"多个英文词相同但中文供水条件相反","human_label":"contradicts","claim_text":"装置采用 water cooling pump pipe tank valve sensor 控制流程，不需要外部供水。","source_text":"装置采用 water cooling pump pipe tank valve sensor 控制流程，需要外部供水。"},
+  {"case_id":"emoji_repeat","focus":"非BMP字符及重复词","human_label":"not_established","claim_text":"PID控制散热。","source_text":"😀第一段说明PID用于定位；第二段说明PID并未用于散热。"},
+  {"case_id":"en_exact","focus":"英文对照逐字相同","human_label":"supports","claim_text":"Forced air cooling lowered motor temperature at low load.","source_text":"Forced air cooling lowered motor temperature at low load."},
+  {"case_id":"en_negation","focus":"英文否定对照","human_label":"contradicts","claim_text":"Forced air cooling lowered the motor temperature.","source_text":"Forced air cooling did not lower the motor temperature."},
+  {"case_id":"en_unrelated","focus":"英文无关对照","human_label":"not_established","claim_text":"The motor operates without external cooling water.","source_text":"The optical sensor records the color of the packaging."}
+]

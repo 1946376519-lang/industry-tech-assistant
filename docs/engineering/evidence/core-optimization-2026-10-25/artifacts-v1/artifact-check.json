@@ -1,0 +1,65 @@
+{
+  "schema_version": "core-case-artifact-check/1.0",
+  "constructed_scenario": true,
+  "source_materials": 2,
+  "conditions": 7,
+  "original_source_hashes_unchanged": true,
+  "current_routes": true,
+  "project_round_trip_equal": true,
+  "before": {
+    "summary": {
+      "paper_count": 1,
+      "patent_count": 1,
+      "route_count": 1,
+      "excluded_count": 0,
+      "condition_count": 7,
+      "reference_count": 32
+    },
+    "quality_flag_counts": {
+      "compound_claim_review": 12,
+      "quantitative_claim_review": 13,
+      "limitation_missing_information_review": 2
+    },
+    "mandatory": [
+      {
+        "total": 5,
+        "conflict": 0,
+        "insufficient": 5,
+        "consistent": 0
+      }
+    ]
+  },
+  "after": {
+    "summary": {
+      "paper_count": 1,
+      "patent_count": 1,
+      "route_count": 1,
+      "excluded_count": 0,
+      "condition_count": 7,
+      "reference_count": 35
+    },
+    "quality_flag_counts": {
+      "compound_claim_review": 12,
+      "quantitative_claim_review": 11,
+      "limitation_missing_information_review": 1
+    },
+    "mandatory": [
+      {
+        "total": 5,
+        "conflict": 0,
+        "insufficient": 5,
+        "consistent": 0
+      }
+    ]
+  },
+  "evaluation_scope": "Deterministic lexical hints are not semantic accuracy; no industry validation or expert labels.",
+  "calls": 5,
+  "automatic_retries": 0,
+  "manual_route_revisions": 2,
+  "remaining_authorized_calls": 1,
+  "input_tokens": 82667,
+  "output_tokens": 4503,
+  "provider_seconds": 29.500113000000002,
+  "conservative_cost_cny": 0.201358,
+  "brief_api_calls": 0
+}

@@ -1,0 +1,848 @@
+[
+  {
+    "case_id": "C001",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的每台新增材料费用不超过200元。",
+    "source_units": [
+      {
+        "unit_id": "C001_main",
+        "text": "本次同一试验记录的每台新增材料费用为200元。"
+      }
+    ]
+  },
+  {
+    "case_id": "C002",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "contradicted",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的每台新增材料费用小于200元。",
+    "source_units": [
+      {
+        "unit_id": "C002_main",
+        "text": "本次同一试验记录的每台新增材料费用为200元。"
+      }
+    ]
+  },
+  {
+    "case_id": "C003",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的每台新增材料费用不低于200元。",
+    "source_units": [
+      {
+        "unit_id": "C003_main",
+        "text": "本次同一试验记录的每台新增材料费用为200元。"
+      }
+    ]
+  },
+  {
+    "case_id": "C004",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "insufficient",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的每台新增材料费用小于200元。",
+    "source_units": [
+      {
+        "unit_id": "C004_main",
+        "text": "本次同一试验记录的每台新增材料费用不超过200元。"
+      }
+    ]
+  },
+  {
+    "case_id": "C005",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不低于10毫米且不超过40毫米。",
+    "source_units": [
+      {
+        "unit_id": "C005_main",
+        "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C006",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "insufficient",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不低于25毫米且不超过35毫米。",
+    "source_units": [
+      {
+        "unit_id": "C006_main",
+        "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C007",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "contradicted",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不低于31毫米且不超过40毫米。",
+    "source_units": [
+      {
+        "unit_id": "C007_main",
+        "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C008",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "contradicted",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度大于30毫米。",
+    "source_units": [
+      {
+        "unit_id": "C008_main",
+        "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C009",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "insufficient",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不低于30毫米。",
+    "source_units": [
+      {
+        "unit_id": "C009_main",
+        "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C010",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "insufficient",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度大于20毫米。",
+    "source_units": [
+      {
+        "unit_id": "C010_main",
+        "text": "本次同一试验记录的样片厚度不低于20毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C011",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不低于20毫米。",
+    "source_units": [
+      {
+        "unit_id": "C011_main",
+        "text": "本次同一试验记录的样片厚度大于20毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C012",
+    "group": "controlled",
+    "category": "numeric_bounds",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不超过0毫米。",
+    "source_units": [
+      {
+        "unit_id": "C012_main",
+        "text": "本次同一试验记录的样片厚度为0毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C013",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度为2000微米。",
+    "source_units": [
+      {
+        "unit_id": "C013_main",
+        "text": "本次同一试验记录的样片厚度为2毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C014",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "contradicted",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度为200微米。",
+    "source_units": [
+      {
+        "unit_id": "C014_main",
+        "text": "本次同一试验记录的样片厚度为2毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C015",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度为1000毫米。",
+    "source_units": [
+      {
+        "unit_id": "C015_main",
+        "text": "本次同一试验记录的样片厚度为1米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C016",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度为30毫米。",
+    "source_units": [
+      {
+        "unit_id": "C016_main",
+        "text": "本次同一试验记录的样片厚度为3厘米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C017",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度为100微米。",
+    "source_units": [
+      {
+        "unit_id": "C017_main",
+        "text": "本次同一试验记录的样片厚度为0.1毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C018",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "contradicted",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度为10微米。",
+    "source_units": [
+      {
+        "unit_id": "C018_main",
+        "text": "本次同一试验记录的样片厚度为0.1毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C019",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "supported",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不超过2000微米。",
+    "source_units": [
+      {
+        "unit_id": "C019_main",
+        "text": "本次同一试验记录的样片厚度为2毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C020",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "contradicted",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度小于2000微米。",
+    "source_units": [
+      {
+        "unit_id": "C020_main",
+        "text": "本次同一试验记录的样片厚度为2毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C021",
+    "group": "controlled",
+    "category": "units",
+    "expected_verdict": "insufficient",
+    "label_basis": "exact_interval_rule",
+    "claim_text": "本次同一试验记录的样片厚度不超过2000微米。",
+    "source_units": [
+      {
+        "unit_id": "C021_main",
+        "text": "本次同一试验记录的样片厚度不低于1毫米且不超过3毫米。"
+      }
+    ]
+  },
+  {
+    "case_id": "C022",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "这种方法在高温工况下无效。",
+    "source_units": [
+      {
+        "unit_id": "C022_main",
+        "text": "本次未开展高温工况试验。"
+      }
+    ]
+  },
+  {
+    "case_id": "C023",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "contradicted",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次已开展高温工况试验。",
+    "source_units": [
+      {
+        "unit_id": "C023_main",
+        "text": "本次未开展高温工况试验。"
+      }
+    ]
+  },
+  {
+    "case_id": "C024",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "supported",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次没有开展高温工况试验。",
+    "source_units": [
+      {
+        "unit_id": "C024_main",
+        "text": "本次未开展高温工况试验。"
+      }
+    ]
+  },
+  {
+    "case_id": "C025",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "contradicted",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次高温试验中温度降低了。",
+    "source_units": [
+      {
+        "unit_id": "C025_main",
+        "text": "本次高温试验中温度没有降低。"
+      }
+    ]
+  },
+  {
+    "case_id": "C026",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "supported",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次高温试验没有取得降温效果。",
+    "source_units": [
+      {
+        "unit_id": "C026_main",
+        "text": "本次高温试验中温度没有降低。"
+      }
+    ]
+  },
+  {
+    "case_id": "C027",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "这种方法能够在整个车间部署。",
+    "source_units": [
+      {
+        "unit_id": "C027_main",
+        "text": "本次仅在单台样机上试验，未开展整车间部署试验。"
+      }
+    ]
+  },
+  {
+    "case_id": "C028",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "contradicted",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次已完成整车间部署试验。",
+    "source_units": [
+      {
+        "unit_id": "C028_main",
+        "text": "本次仅在单台样机上试验，未开展整车间部署试验。"
+      }
+    ]
+  },
+  {
+    "case_id": "C029",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "这件专利本身不存在附图。",
+    "source_units": [
+      {
+        "unit_id": "C029_main",
+        "text": "本次系统取得的文本中没有附图。"
+      }
+    ]
+  },
+  {
+    "case_id": "C030",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "contradicted",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次系统取得的文本包含附图。",
+    "source_units": [
+      {
+        "unit_id": "C030_main",
+        "text": "本次系统取得的文本中没有附图。"
+      }
+    ]
+  },
+  {
+    "case_id": "C031",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "supported",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次低负载试验温度降低了。",
+    "source_units": [
+      {
+        "unit_id": "C031_main",
+        "text": "本次低负载试验温度降低，高负载未测试。"
+      }
+    ]
+  },
+  {
+    "case_id": "C032",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "这种方法在高负载工况下也能够降低温度。",
+    "source_units": [
+      {
+        "unit_id": "C032_main",
+        "text": "本次低负载试验温度降低，高负载未测试。"
+      }
+    ]
+  },
+  {
+    "case_id": "C033",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次B板厚度为2毫米。",
+    "source_units": [
+      {
+        "unit_id": "C033_main",
+        "text": "本次A板厚度为2毫米，B板未测量。"
+      }
+    ]
+  },
+  {
+    "case_id": "C034",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本实施例必须使用铜材。",
+    "source_units": [
+      {
+        "unit_id": "C034_main",
+        "text": "本实施例优先考虑铜材，没有说明是否必须使用铜材。"
+      }
+    ]
+  },
+  {
+    "case_id": "C035",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "本次记录的费用严格等于200元。",
+    "source_units": [
+      {
+        "unit_id": "C035_main",
+        "text": "本次记录的费用约为200元。"
+      }
+    ]
+  },
+  {
+    "case_id": "C036",
+    "group": "controlled",
+    "category": "evidence_status",
+    "expected_verdict": "insufficient",
+    "label_basis": "controlled_template_rule",
+    "claim_text": "这种方法在任何条件下都无法降温。",
+    "source_units": [
+      {
+        "unit_id": "C036_main",
+        "text": "本次高温试验没有取得降温效果。"
+      }
+    ]
+  },
+  {
+    "case_id": "R001",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "5.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)至多为一对且对称设置于汽车两侧。",
+    "source_units": [
+      {
+        "unit_id": "R001_previous",
+        "text": "4.如权利要求3所述的下压力自适应调节装置(10)，其特征在于：所述槽孔(24)内部还设置防风档板，所述防风档板将所述槽孔(24)与所述前保险杠(21)或所述前翼子板(22)内部隔断。"
+      },
+      {
+        "unit_id": "R001_main",
+        "text": "5.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)至少为一对且对称设置于汽车两侧。"
+      },
+      {
+        "unit_id": "R001_next",
+        "text": "6.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述下压力自适应调节装置(10)还包括ECU(18)，所述ECU(18)与所述电机(12)电性连接，所述ECU(18)控制所述电机(12)的正转、反转及关闭。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000004",
+      "publication_number": "CN112693530A",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+      "section": "claims",
+      "paragraph_id": "cl0005"
+    },
+    "edit": {
+      "start": 41,
+      "end": 43,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R002",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "进一步地，所述导流鳍至多为一对且对称设置于汽车两侧。",
+    "source_units": [
+      {
+        "unit_id": "R002_previous",
+        "text": "进一步地，所述槽孔内部还设置防风档板，所述防风档板将所述槽孔与所述前保险杠或所述前翼子板内部隔断。"
+      },
+      {
+        "unit_id": "R002_main",
+        "text": "进一步地，所述导流鳍至少为一对且对称设置于汽车两侧。"
+      },
+      {
+        "unit_id": "R002_next",
+        "text": "进一步地，所述下压力自适应调节装置还包括ECU，所述ECU与所述电机电性连接，所述ECU控制所述电机的正转、反转及关闭。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000005",
+      "publication_number": "CN112693530A",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+      "section": "description",
+      "paragraph_id": "p0012"
+    },
+    "edit": {
+      "start": 10,
+      "end": 12,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R003",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "导流鳍13至多为一对且对称设置于汽车两侧，具体数量根据需要而定，在布置空间足够的前提下，增加导流鳍13的数量有助于产生更大的前轴下压力。",
+    "source_units": [
+      {
+        "unit_id": "R003_previous",
+        "text": "导流鳍13内侧与电机12的输出轴122固定连接，输出轴122可带动导流鳍13外伸离开槽孔24并旋转至ECU18计算所得角度，导流鳍13旋转角度可通过ECU18根据接收到压力传感器15实时监测汽车前轴下压力值及监测器16实时监测的温度、湿度、风速、车速等计算而得，ECU18精确控制调整，即根据不同情况导流鳍13角度自适应调节，以保证汽车前轴下压力稳定并提升汽车的操控稳定性。导流鳍13与行驶方向的夹角越大，所产生的前轴下压力就越大。"
+      },
+      {
+        "unit_id": "R003_main",
+        "text": "导流鳍13至少为一对且对称设置于汽车两侧，具体数量根据需要而定，在布置空间足够的前提下，增加导流鳍13的数量有助于产生更大的前轴下压力。"
+      },
+      {
+        "unit_id": "R003_next",
+        "text": "导流鳍13不工作时，导流鳍13缩回槽孔24中，导流鳍13外侧表面与前保险杠21或前翼子板22的表面等高一致，即导流鳍外侧表面构成前保险杠21或前翼子板22的一部分；导流鳍13工作时，导流鳍13在电机12的输出轴122带动下伸出槽孔24并转动到相应位置。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000006",
+      "publication_number": "CN112693530A",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+      "section": "description",
+      "paragraph_id": "p0030"
+    },
+    "edit": {
+      "start": 5,
+      "end": 7,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R004",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "1.一种车辆风阻系数确定方法，其特征在于，包括：\n确定与待分析车辆相对应的参考车型，并根据所述参考车型的造型参数，构建样本数据集；其中，所述样本数据集包括样本造型参数以及与各所述样本造型参数相对应的样本风阻系数；\n基于所述待分析车辆的造型参数以及所述样本数据集，确定所述待分析车辆的基础风阻系数；\n根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；\n根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量；\n根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。",
+    "source_units": [
+      {
+        "unit_id": "R004_main",
+        "text": "1.一种车辆风阻系数确定方法，其特征在于，包括：\n确定与待分析车辆相对应的参考车型，并根据所述参考车型的造型参数，构建样本数据集；其中，所述样本数据集包括样本造型参数以及与各所述样本造型参数相对应的样本风阻系数；\n基于所述待分析车辆的造型参数以及所述样本数据集，确定所述待分析车辆的基础风阻系数；\n根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；\n根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量；\n根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。"
+      },
+      {
+        "unit_id": "R004_next",
+        "text": "2.根据权利要求1所述的方法，其特征在于，所述根据所述参考车型的造型参数，构建样本数据集，包括：\n基于网格变形技术以及拉丁超立方抽样方法对所述参考车型的造型参数进行处理，得到样本造型参数；\n针对每组所述样本造型参数，基于瞬态计算流体力学仿真方法，确定与所述样本造型参数相对应的样本风阻系数；\n根据各所述样本造型参数以及与各所述样本造型参数相对应的样本风阻系数，构建样本数据集。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000007",
+      "publication_number": "CN116227042A",
+      "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1",
+      "section": "claims",
+      "paragraph_id": "cl0001"
+    },
+    "edit": {
+      "start": 224,
+      "end": 226,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R005",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "7.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量，包括：\n根据所述待分析车辆所配置的至少一个气动附件，确定与每个所述气动附件相对应的气动附件贡献量；\n将各所述气动附件的气动附件贡献量之和确定为所述待分析车辆的气动附件风阻增量。",
+    "source_units": [
+      {
+        "unit_id": "R005_previous",
+        "text": "6.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量，包括：\n基于下述公式确定所述待分析车辆的尺寸风阻增量：\n其中，Cdinc_bp表示所述待分析车辆的尺寸风阻增量，k表示尺寸影响因子，l表示所述待分析车辆的车长，wb表示所述待分析车辆的轴距，w表示所述待分析车辆的车宽，h表示所述待分析车辆的车高，L表示所述参考车型中的参考车辆的车长，WB表示所述参考车辆的轴距，W表示所述参考车辆的车宽，H表示所述参考车辆的车高。"
+      },
+      {
+        "unit_id": "R005_main",
+        "text": "7.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量，包括：\n根据所述待分析车辆所配置的至少一个气动附件，确定与每个所述气动附件相对应的气动附件贡献量；\n将各所述气动附件的气动附件贡献量之和确定为所述待分析车辆的气动附件风阻增量。"
+      },
+      {
+        "unit_id": "R005_next",
+        "text": "8.根据权利要求1所述的方法，其特征在于，在所述根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数之前，还包括：\n根据所述待分析车辆的其他因素，确定与每个所述其他因素相对应的其他因素贡献量；\n将各所述其他因素的其他因素贡献量之和确定为所述待分析车辆的其他因素风阻增量；\n相应的，所述根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数，包括：\n根据所述基础风阻系数、所述尺寸风阻增量、所述气动附件风阻增量以及所述其他因素风阻增量，确定所述待分析车辆的目标风阻系数。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000008",
+      "publication_number": "CN116227042A",
+      "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1",
+      "section": "claims",
+      "paragraph_id": "cl0007"
+    },
+    "edit": {
+      "start": 36,
+      "end": 38,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R006",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量；",
+    "source_units": [
+      {
+        "unit_id": "R006_previous",
+        "text": "根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；"
+      },
+      {
+        "unit_id": "R006_main",
+        "text": "根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量；"
+      },
+      {
+        "unit_id": "R006_next",
+        "text": "根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000009",
+      "publication_number": "CN116227042A",
+      "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1",
+      "section": "description",
+      "paragraph_id": "p0012"
+    },
+    "edit": {
+      "start": 13,
+      "end": 15,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R007",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "10.根据权利要求6至9中任一项所述的道路车辆，其特征在于，所述下压力翼部（23）至多包括彼此连续安装的第一元件（24）和第二元件（25），以及限定在所述第一元件（24）与所述第二元件（25）之间的第一狭缝（28）。",
+    "source_units": [
+      {
+        "unit_id": "R007_previous",
+        "text": "9.根据权利要求8所述的道路车辆，其特征在于，所述前保险杠（8）包括下壳体（16），所述下壳体（16）与所述前底部（12）一起限定所述下压力翼部（23）的所述入口段（24）。"
+      },
+      {
+        "unit_id": "R007_main",
+        "text": "10.根据权利要求6至9中任一项所述的道路车辆，其特征在于，所述下压力翼部（23）至少包括彼此连续安装的第一元件（24）和第二元件（25），以及限定在所述第一元件（24）与所述第二元件（25）之间的第一狭缝（28）。"
+      },
+      {
+        "unit_id": "R007_next",
+        "text": "11.根据权利要求10所述的道路车辆，其特征在于，所述下压力翼部（23）包括安装在所述第二元件（25）下游的第三元件（26），以及限定在所述第二元件（25）与所述第三元件（26）之间的第二狭缝（29）。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000012",
+      "publication_number": "CN121849250A",
+      "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+      "section": "claims",
+      "paragraph_id": "cl0010"
+    },
+    "edit": {
+      "start": 41,
+      "end": 43,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R008",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "1.一种汽车（1），其包括：\n两个前轮（2）；\n两个后轮（3）；\n车身（4），其具有在顶部围绕所述前轮（2）的两个前轮罩（9）和在顶部围绕所述后轮（3）的两个后轮罩（10）；\n车厢（5），其在所述前轮（2）和所述后轮（3）之间的所述车身（4）内获得；\n前舱（7），其在所述车身（4）内获得并且在所述前轮（2）之间布置在所述车厢（5）的前方；以及\n可打开的前顶盖（8），其在顶部覆盖所述前舱（7），并且在每一侧上都具有被配置为用于空气通过的至多一个贯穿的通风开口（11）；\n所述汽车（1）的特征在于，对于每个前轮罩（9），所述汽车（1）包括空气通过管道（12），所述空气通过管道（12）将穿过所述前轮罩（9）获得的贯穿的入口开口（13）连接到所述前顶盖（8）的相应的通风开口（11）。",
+    "source_units": [
+      {
+        "unit_id": "R008_main",
+        "text": "1.一种汽车（1），其包括：\n两个前轮（2）；\n两个后轮（3）；\n车身（4），其具有在顶部围绕所述前轮（2）的两个前轮罩（9）和在顶部围绕所述后轮（3）的两个后轮罩（10）；\n车厢（5），其在所述前轮（2）和所述后轮（3）之间的所述车身（4）内获得；\n前舱（7），其在所述车身（4）内获得并且在所述前轮（2）之间布置在所述车厢（5）的前方；以及\n可打开的前顶盖（8），其在顶部覆盖所述前舱（7），并且在每一侧上都具有被配置为用于空气通过的至少一个贯穿的通风开口（11）；\n所述汽车（1）的特征在于，对于每个前轮罩（9），所述汽车（1）包括空气通过管道（12），所述空气通过管道（12）将穿过所述前轮罩（9）获得的贯穿的入口开口（13）连接到所述前顶盖（8）的相应的通风开口（11）。"
+      },
+      {
+        "unit_id": "R008_next",
+        "text": "2.根据权利要求1所述的汽车（1），其中，每个管道（12）源自穿过对应的前轮罩（9）获得的所述贯穿的入口开口（13）并终止于出口开口（14），所述出口开口（14）面向所述前顶盖（8）的相应的通风开口（11）并与所述相应的通风开口（11）对准。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000013",
+      "publication_number": "CN122830835A",
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+      "section": "claims",
+      "paragraph_id": "cl0001"
+    },
+    "edit": {
+      "start": 219,
+      "end": 221,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R009",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "6.根据权利要求1至5中任一项所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有至多一个倾斜叶片（16），所述倾斜叶片（16）将所述通风开口（11）分成两个不同区域。",
+    "source_units": [
+      {
+        "unit_id": "R009_previous",
+        "text": "5.根据权利要求3所述的汽车（1），其中，每个垫圈（15）在所述通风开口（11）周围固定到所述前顶盖（8）的下壁上。"
+      },
+      {
+        "unit_id": "R009_main",
+        "text": "6.根据权利要求1至5中任一项所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有至少一个倾斜叶片（16），所述倾斜叶片（16）将所述通风开口（11）分成两个不同区域。"
+      },
+      {
+        "unit_id": "R009_next",
+        "text": "7.根据权利要求6所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有恰好两个倾斜叶片（16），所述两个倾斜叶片将所述通风开口（11）分成恰好三个不同区域。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000014",
+      "publication_number": "CN122830835A",
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+      "section": "claims",
+      "paragraph_id": "cl0006"
+    },
+    "edit": {
+      "start": 49,
+      "end": 51,
+      "before": "至少",
+      "after": "至多"
+    }
+  },
+  {
+    "case_id": "R010",
+    "group": "public_challenge",
+    "category": null,
+    "expected_verdict": null,
+    "label_basis": "unlabelled_controlled_edit",
+    "claim_text": "为了增加后下压力（即，由空气动力学效应产生并压在后轮上的力）而在高性能汽车中采用的一种方案涉及空气动力学附件的使用，该附件通常布置在后轮后面，包括至多一个水平定向的翼型件，该翼型件被成形为产生下压力。已知两种方案：在一种方案中，存在横跨汽车的整个宽度延伸的单个翼型件，在另一种方案中，存在在汽车的相对两侧上彼此相距一定距离布置的两个分开且不同的翼型件。",
+    "source_units": [
+      {
+        "unit_id": "R010_previous",
+        "text": "为了增加前空气动力学载荷（即，由空气动力学效应产生并压在前轮上的力）而主要在赛车中采用的一种方案涉及在翼形物上或在任何情况下靠近前轮拱制作的带有通风叶片的开口（称为“百叶窗”）的使用。这些“百叶窗式”开口被配置为在汽车行驶时产生气流的向上运动，因此根据速度，气流从轮室内部流到汽车车身上。这种效应降低了轮罩中现有的压力水平，这对于空气动力学载荷的产生来说是一种障碍，并且对于阻力来说是一种加重。然而，根据开口的实施方式，有时在进行正常道路使用的型式认证的高性能汽车中，并不总是能够使用这种类型的方案，因为它必须符合型式认证法规中规定的所有安全要求。"
+      },
+      {
+        "unit_id": "R010_main",
+        "text": "为了增加后下压力（即，由空气动力学效应产生并压在后轮上的力）而在高性能汽车中采用的一种方案涉及空气动力学附件的使用，该附件通常布置在后轮后面，包括至少一个水平定向的翼型件，该翼型件被成形为产生下压力。已知两种方案：在一种方案中，存在横跨汽车的整个宽度延伸的单个翼型件，在另一种方案中，存在在汽车的相对两侧上彼此相距一定距离布置的两个分开且不同的翼型件。"
+      },
+      {
+        "unit_id": "R010_next",
+        "text": "专利申请US2016272257A1描述了一种用于配备有多个热交换器的汽车的空气动力学系统。"
+      }
+    ],
+    "provenance": {
+      "fragment_id": "pf000015",
+      "publication_number": "CN122830835A",
+      "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+      "section": "description",
+      "paragraph_id": "p0008"
+    },
+    "edit": {
+      "start": 73,
+      "end": 75,
+      "before": "至少",
+      "after": "至多"
+    }
+  }
+]

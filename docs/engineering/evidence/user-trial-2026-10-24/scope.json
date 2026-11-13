@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-24",
+  "timezone": "Asia/Shanghai",
+  "task": "user-perspective substantive industry brief trial",
+  "constructed_scenario": true,
+  "cast_source": "https://www.cast.org.cn/xw/MTBD/art/2026/art_d9a7c664e3b94e38b9ac061bd58f1fdf.html",
+  "cast_topic": "AI时代数字系统网络韧性设计范式变革",
+  "budget_cny": 2,
+  "automatic_retries": 0,
+  "deepseek_calls_max": 7,
+  "moonshot_calls_max": 1,
+  "reviewer_separate_from_production": true,
+  "production_code_changes": false,
+  "notes": "User explicitly authorized API-assisted trial; full UI path and generated-content audit recorded separately. Existing tabs preserved."
+}

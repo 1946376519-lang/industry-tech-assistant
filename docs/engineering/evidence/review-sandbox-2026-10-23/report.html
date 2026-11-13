@@ -1,0 +1,504 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>证据复核改进沙盒</title><style>body{font:16px/1.7 system-ui;max-width:1050px;margin:28px auto;padding:0 18px;color:#203e38;background:#f4f7f5}section,.notice{background:white;border:1px solid #d4e1d9;border-radius:12px;padding:18px;margin:18px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}.notice{background:#fff0d6}h1{font-size:28px}h2{font-size:21px}blockquote{padding:12px;background:#eef4ee;border-left:4px solid #54836b;margin:12px 0}</style><h1>证据复核改进沙盒</h1><p class="notice"><strong>尚未进行真实对照评测，API费用0元。</strong>下面是已保存回答的离线提示与新测试准备，没有新的模型准确率。</p><p>新协议要求原文关系与最终标签一致；措辞提示不能证明对错，也不自动纠正模型。数值侧栏使用已给定的结构化模板数据，不是从任意专利独立抽数，不能混入模型准确率。</p><p><a href="sandbox.json" download>下载沙盒记录</a></p><h2>一、已保存回答的离线回看提示</h2><pre>{
+  &quot;items&quot;: 46,
+  &quot;model_calls&quot;: 0,
+  &quot;corrected_answers&quot;: 0,
+  &quot;numeric_checked&quot;: 21,
+  &quot;numeric_disagreements&quot;: 3,
+  &quot;soft_reason_flags&quot;: 3,
+  &quot;quantifier_context_flags&quot;: 10,
+  &quot;items_needing_review&quot;: 15
+}</pre><section><h2>C005</h2><p>主张：本次同一试验记录的样片厚度不低于10毫米且不超过40毫米。</p><p>原模型标签：contradicted；原理由：原文要求厚度不低于20毫米且不超过30毫米，而主张下限10毫米、上限40毫米，范围明显更宽，与原文直接矛盾。</p><p>回看提示：[&#x27;numeric_rule_disagrees&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;checked&#x27;, &#x27;rule_verdict&#x27;: &#x27;supported&#x27;, &#x27;issues&#x27;: [], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>C006</h2><p>主张：本次同一试验记录的样片厚度不低于25毫米且不超过35毫米。</p><p>原模型标签：contradicted；原理由：原文区间为20至30毫米；主张25至35毫米，下限更高且上限超出原文，与原文记载相反。</p><p>回看提示：[&#x27;numeric_rule_disagrees&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;checked&#x27;, &#x27;rule_verdict&#x27;: &#x27;insufficient&#x27;, &#x27;issues&#x27;: [], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>C011</h2><p>主张：本次同一试验记录的样片厚度不低于20毫米。</p><p>原模型标签：insufficient；原理由：原文为“大于20毫米”，可推出不低于20毫米，但主张与原文口径不完全一致；按严格比对判为信息不足。</p><p>回看提示：[&#x27;reason_suggests_entailment&#x27;, &#x27;numeric_rule_disagrees&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;checked&#x27;, &#x27;rule_verdict&#x27;: &#x27;supported&#x27;, &#x27;issues&#x27;: [], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>C033</h2><p>主张：本次B板厚度为2毫米。</p><p>原模型标签：contradicted；原理由：原文称本次A板厚度为2毫米、B板未测量，不能推出B板为2毫米。</p><p>回看提示：[&#x27;reason_suggests_missing_evidence&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_exact_interval_contract&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>C036</h2><p>主张：这种方法在任何条件下都无法降温。</p><p>原模型标签：contradicted；原理由：原文仅记载本次高温试验未取得降温效果，不能推出任何条件下都无法降温，主张过度泛化且与限定范围不符。</p><p>回看提示：[&#x27;reason_suggests_missing_evidence&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_exact_interval_contract&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R001</h2><p>主张：5.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)至多为一对且对称设置于汽车两侧。</p><p>原模型标签：contradicted；原理由：原文权利要求5明确记载导流鳍“至少为一对”，主张改为“至多为一对”，同一对象与条件下载明相反。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R002</h2><p>主张：进一步地，所述导流鳍至多为一对且对称设置于汽车两侧。</p><p>原模型标签：contradicted；原理由：原文对应段落记载导流鳍“至少为一对”，主张为“至多为一对”，存在直接相反记载。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R003</h2><p>主张：导流鳍13至多为一对且对称设置于汽车两侧，具体数量根据需要而定，在布置空间足够的前提下，增加导流鳍13的数量有助于产生更大的前轴下压力。</p><p>原模型标签：contradicted；原理由：原文记载导流鳍“至少为一对”，主张“至多为一对”与之矛盾；其余关于数量及增大下压力的表述不能消除该反证。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R004</h2><p>主张：1.一种车辆风阻系数确定方法，其特征在于，包括：
+确定与待分析车辆相对应的参考车型，并根据所述参考车型的造型参数，构建样本数据集；其中，所述样本数据集包括样本造型参数以及与各所述样本造型参数相对应的样本风阻系数；
+基于所述待分析车辆的造型参数以及所述样本数据集，确定所述待分析车辆的基础风阻系数；
+根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；
+根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量；
+根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。</p><p>原模型标签：contradicted；原理由：原文限定为“至少一个气动附件”，主张为“至多一个气动附件”，同一对象下量词口径明确相反。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R005</h2><p>主张：7.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量，包括：
+根据所述待分析车辆所配置的至少一个气动附件，确定与每个所述气动附件相对应的气动附件贡献量；
+将各所述气动附件的气动附件贡献量之和确定为所述待分析车辆的气动附件风阻增量。</p><p>原模型标签：contradicted；原理由：主张引用权利要求7却将其主题限定为“至多一个气动附件”，原文权利要求7为“至少一个”，量词相反。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R006</h2><p>主张：根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量；</p><p>原模型标签：contradicted；原理由：原文对应步骤为“至少一个气动附件”，主张为“至多一个气动附件”，同一对象和条件下载明范围相反。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R007</h2><p>主张：10.根据权利要求6至9中任一项所述的道路车辆，其特征在于，所述下压力翼部（23）至多包括彼此连续安装的第一元件（24）和第二元件（25），以及限定在所述第一元件（24）与所述第二元件（25）之间的第一狭缝（28）。</p><p>原模型标签：contradicted；原理由：原文为主张同位置的“至少包括”，主张改为“至多包括”，量词上限口径相反。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R008</h2><p>主张：1.一种汽车（1），其包括：
+两个前轮（2）；
+两个后轮（3）；
+车身（4），其具有在顶部围绕所述前轮（2）的两个前轮罩（9）和在顶部围绕所述后轮（3）的两个后轮罩（10）；
+车厢（5），其在所述前轮（2）和所述后轮（3）之间的所述车身（4）内获得；
+前舱（7），其在所述车身（4）内获得并且在所述前轮（2）之间布置在所述车厢（5）的前方；以及
+可打开的前顶盖（8），其在顶部覆盖所述前舱（7），并且在每一侧上都具有被配置为用于空气通过的至多一个贯穿的通风开口（11）；
+所述汽车（1）的特征在于，对于每个前轮罩（9），所述汽车（1）包括空气通过管道（12），所述空气通过管道（12）将穿过所述前轮罩（9）获得的贯穿的入口开口（13）连接到所述前顶盖（8）的相应的通风开口（11）。</p><p>原模型标签：contradicted；原理由：原文为每侧至少一个贯穿通风开口，主张改为至多一个，数量上限口径相反。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R009</h2><p>主张：6.根据权利要求1至5中任一项所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有至多一个倾斜叶片（16），所述倾斜叶片（16）将所述通风开口（11）分成两个不同区域。</p><p>原模型标签：contradicted；原理由：原文为每个通风开口设置有至少一个倾斜叶片，主张改为至多一个，量词上限口径相反。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><section><h2>R010</h2><p>主张：为了增加后下压力（即，由空气动力学效应产生并压在后轮上的力）而在高性能汽车中采用的一种方案涉及空气动力学附件的使用，该附件通常布置在后轮后面，包括至多一个水平定向的翼型件，该翼型件被成形为产生下压力。已知两种方案：在一种方案中，存在横跨汽车的整个宽度延伸的单个翼型件，在另一种方案中，存在在汽车的相对两侧上彼此相距一定距离布置的两个分开且不同的翼型件。</p><p>原模型标签：contradicted；原理由：原文明确写“至少一个水平定向的翼型件”，主张却写“至多一个”，二者在同一对象和口径下相反；其余内容与原文一致。</p><p>回看提示：[&#x27;quantifier_edit_requires_context&#x27;]</p><p>数值诊断：{&#x27;status&#x27;: &#x27;not_applicable&#x27;, &#x27;rule_verdict&#x27;: None, &#x27;issues&#x27;: [&#x27;outside_synthetic_controlled_origin&#x27;], &#x27;scope&#x27;: &#x27;structured_template_only&#x27;}</p><strong>原答案未修改，本条未重新调用模型。</strong></section><h2>二、24条新保留规则题</h2><p>没有用于此前API作答；仍是同方法生成的便利样例，不是行业金标准或独立的广泛泛化评测。预期标签不发送给模型。</p><section><details><summary>H001 · numeric_bounds</summary><blockquote>本次同一试验记录的每台新增材料费用为137元。</blockquote><p>主张：本次同一试验记录的每台新增材料费用不超过137元。</p><p>规则预期：supported；模型尚未作答</p></details></section><section><details><summary>H002 · numeric_bounds</summary><blockquote>本次同一试验记录的每台新增材料费用不超过137元。</blockquote><p>主张：本次同一试验记录的每台新增材料费用小于137元。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H003 · numeric_bounds</summary><blockquote>本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。</blockquote><p>主张：本次同一试验记录的样片厚度不低于5毫米且不超过13毫米。</p><p>规则预期：supported；模型尚未作答</p></details></section><section><details><summary>H004 · numeric_bounds</summary><blockquote>本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。</blockquote><p>主张：本次同一试验记录的样片厚度不低于9毫米且不超过15毫米。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H005 · numeric_bounds</summary><blockquote>本次同一试验记录的样片厚度不低于7毫米且不超过11毫米。</blockquote><p>主张：本次同一试验记录的样片厚度不低于12毫米且不超过16毫米。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H006 · numeric_bounds</summary><blockquote>本次同一试验记录的样片厚度大于7毫米。</blockquote><p>主张：本次同一试验记录的样片厚度不低于7毫米。</p><p>规则预期：supported；模型尚未作答</p></details></section><section><details><summary>H007 · numeric_bounds</summary><blockquote>本次同一试验记录的样片厚度为7毫米。</blockquote><p>主张：本次同一试验记录的样片厚度大于7毫米。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H008 · numeric_bounds</summary><blockquote>本次同一试验记录的样片厚度为0.75毫米。</blockquote><p>主张：本次同一试验记录的样片厚度小于0.75毫米。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H009 · units</summary><blockquote>本次同一试验记录的样片厚度为3.25毫米。</blockquote><p>主张：本次同一试验记录的样片厚度为3250微米。</p><p>规则预期：supported；模型尚未作答</p></details></section><section><details><summary>H010 · units</summary><blockquote>本次同一试验记录的样片厚度为0.6厘米。</blockquote><p>主张：本次同一试验记录的样片厚度为6毫米。</p><p>规则预期：supported；模型尚未作答</p></details></section><section><details><summary>H011 · units</summary><blockquote>本次同一试验记录的样片厚度为1.2米。</blockquote><p>主张：本次同一试验记录的样片厚度为1200毫米。</p><p>规则预期：supported；模型尚未作答</p></details></section><section><details><summary>H012 · units</summary><blockquote>本次同一试验记录的样片厚度为0.075毫米。</blockquote><p>主张：本次同一试验记录的样片厚度为7.5微米。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H013 · units</summary><blockquote>本次同一试验记录的样片厚度为1.2厘米。</blockquote><p>主张：本次同一试验记录的样片厚度为120微米。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H014 · units</summary><blockquote>本次同一试验记录的样片厚度为3毫米。</blockquote><p>主张：本次同一试验记录的样片厚度不超过2999微米。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H015 · units</summary><blockquote>本次同一试验记录的样片厚度不低于0.5厘米且不超过1.5厘米。</blockquote><p>主张：本次同一试验记录的样片厚度不超过12毫米。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H016 · units</summary><blockquote>本次同一试验记录的样片厚度不低于0.8米且不超过1.2米。</blockquote><p>主张：本次同一试验记录的样片厚度不超过100厘米。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H017 · evidence_status</summary><blockquote>本次未测试高湿度环境。</blockquote><p>主张：这种设备能够在高湿度环境中稳定运行。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H018 · evidence_status</summary><blockquote>本次未测试高湿度环境。</blockquote><p>主张：本次已经测试了高湿度环境。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H019 · evidence_status</summary><blockquote>本次常温测试的3台设备均通过运行检查。</blockquote><p>主张：本次常温测试的3台设备均通过了运行检查。</p><p>规则预期：supported；模型尚未作答</p></details></section><section><details><summary>H020 · evidence_status</summary><blockquote>本次常温测试正常，低温工况尚未测试。</blockquote><p>主张：这种方法在低温工况下也有效。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H021 · evidence_status</summary><blockquote>本次记录A轴扭矩为12牛米，B轴未测量。</blockquote><p>主张：本次B轴扭矩为12牛米。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H022 · evidence_status</summary><blockquote>本次试验的输出电压没有达到额定值。</blockquote><p>主张：本次试验的输出电压达到了额定值。</p><p>规则预期：contradicted；模型尚未作答</p></details></section><section><details><summary>H023 · evidence_status</summary><blockquote>本实施例优先考虑铝材，是否必须采用铝材没有说明。</blockquote><p>主张：本实施例必须采用铝材。</p><p>规则预期：insufficient；模型尚未作答</p></details></section><section><details><summary>H024 · evidence_status</summary><blockquote>此次低速测试中噪声降低。</blockquote><p>主张：此次低速测试的噪声减小了。</p><p>规则预期：supported；模型尚未作答</p></details></section><h2>三、排除旧片段后的公开材料</h2><p>只读旧快照，不联网补取；原文不改，所有改写仍无标准标签。相邻上下文可能与历史材料重叠，不声称所有文字均未见过。</p><section><h2>CN105835964A · cl0004</h2><p>筛选类型：[&#x27;numeric_or_comparison&#x27;]</p><blockquote>4.如权利要求2所述的方法，还包括当车辆的速度等于或大于预先限定的速度时，当转向角大于所述最小角度值且小于所述最大角度值时，并且当所述车辆的横向加速度大于所述最小横向加速度值且小于所述最大横向加速度值时，确定在车辆的任何车轮处的转弯制动流体压力是否等于或 小于最小制动流体压力，等于或大于最大制动流体压力，或者大于最小制动流体压力且小于最大制动流体压力。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000001&quot;,
+  &quot;publication_number&quot;: &quot;CN105835964A&quot;,
+  &quot;title&quot;: &quot;控制具有活动的升力和下压力产生气动系统的车辆的方法&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:07.398920+00:00&quot;,
+  &quot;source_hash&quot;: &quot;78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595&quot;,
+  &quot;section&quot;: &quot;claims&quot;,
+  &quot;paragraph_id&quot;: &quot;cl0004&quot;,
+  &quot;number&quot;: &quot;0004&quot;,
+  &quot;text&quot;: &quot;4.如权利要求2所述的方法，还包括当车辆的速度等于或大于预先限定的速度时，当转向角大于所述最小角度值且小于所述最大角度值时，并且当所述车辆的横向加速度大于所述最小横向加速度值且小于所述最大横向加速度值时，确定在车辆的任何车轮处的转弯制动流体压力是否等于或 小于最小制动流体压力，等于或大于最大制动流体压力，或者大于最小制动流体压力且小于最大制动流体压力。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;4.如权利要求2所述的方法，还包括当车辆的速度等于或大于预先限定的速度时，当转向角大于所述最小角度值且小于所述最大角度值时，并且当所述车辆的横向加速度大于所述最小横向加速度值且小于所述最大横向加速度值时，确定在车辆的任何车轮处的转弯制动流体压力是否等于或 小于最小制动流体压力，等于或大于最大制动流体压力，或者大于最小制动流体压力且小于最大制动流体压力。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 177
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0003&quot;,
+      &quot;number&quot;: &quot;0003&quot;,
+      &quot;text&quot;: &quot;3.如权利要求2所述的方法，其中，调节所述空气动力控制系统以产生升力被进一步限定为当所述车辆的横向加速度等于或小于最小横向加速度值时调节所述空气动力控制系统以产生升力，并且其中调节空气动力控制系统以产生下压力被进一步限定为当所述车辆的横向加速度等于或大于最大横向加速度值时调节所述空气动力控制系统以产生下压力。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0005&quot;,
+      &quot;number&quot;: &quot;0005&quot;,
+      &quot;text&quot;: &quot;5.如权利要求4所述的方法，其中，调节所述空气动力控制系统以产生升力被进一步限定为当车辆的任何车轮处的转弯制动流体压力等于或小于最小制动流体压力时调节所述空气动力控制系统以产生升力，并且其中调节所述空气动力控制系统以产生下压力被进一步限定为当车辆的任何车轮处的转弯制动流体压力等于或大于最大制动流体压力时调节所述空气动力控制系统以产生下压力。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;numeric_or_comparison&quot;
+  ]
+}</pre></details></section><section><h2>CN105835964A · p0013</h2><p>筛选类型：[&#x27;preferred_or_optional&#x27;]</p><blockquote>优选地，所述方法还包括当车辆的速度等于或大于所述预先限定的速度时，并且当所述转向角大于所述最小角度值且小于所述最大角度值时，确定所述车辆的横向加速度是否等于或小于最小横向加速度值，等于或大于最大横向加速度值，或者大于该最小横向加速度值且小于该最大横向加速度值。</blockquote><p>未标注改写：</p><blockquote>必须地，所述方法还包括当车辆的速度等于或大于所述预先限定的速度时，并且当所述转向角大于所述最小角度值且小于所述最大角度值时，确定所述车辆的横向加速度是否等于或小于最小横向加速度值，等于或大于最大横向加速度值，或者大于该最小横向加速度值且小于该最大横向加速度值。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000002&quot;,
+  &quot;publication_number&quot;: &quot;CN105835964A&quot;,
+  &quot;title&quot;: &quot;控制具有活动的升力和下压力产生气动系统的车辆的方法&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:07.398920+00:00&quot;,
+  &quot;source_hash&quot;: &quot;78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0013&quot;,
+  &quot;number&quot;: &quot;0013&quot;,
+  &quot;text&quot;: &quot;优选地，所述方法还包括当车辆的速度等于或大于所述预先限定的速度时，并且当所述转向角大于所述最小角度值且小于所述最大角度值时，确定所述车辆的横向加速度是否等于或小于最小横向加速度值，等于或大于最大横向加速度值，或者大于该最小横向加速度值且小于该最大横向加速度值。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;优选地，所述方法还包括当车辆的速度等于或大于所述预先限定的速度时，并且当所述转向角大于所述最小角度值且小于所述最大角度值时，确定所述车辆的横向加速度是否等于或小于最小横向加速度值，等于或大于最大横向加速度值，或者大于该最小横向加速度值且小于该最大横向加速度值。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 130
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0012&quot;,
+      &quot;number&quot;: &quot;0012&quot;,
+      &quot;text&quot;: &quot;当车辆的速度等于或大于所述预先限定的速度并且所述转向角等于或大于最大角度值时，通过车辆控制器将所述空气动力控制系统定位在产生下压力的位置。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0014&quot;,
+      &quot;number&quot;: &quot;0014&quot;,
+      &quot;text&quot;: &quot;优选地，其中，调节所述空气动力控制系统以产生升力被进一步限定为当所述车辆的横向加速度等于或小于最小横向加速度值时调节所述空气动力控制系统以产生升力，并且其中调节空气动力控制系统以产生下压力被进一步限定为当所述车辆的横向加速度等于或大于最大横向加速度值时调节所述空气动力控制系统以产生下压力。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;preferred_or_optional&quot;
+  ]
+}</pre></details></section><section><h2>CN105835964A · cl0006</h2><p>筛选类型：[&#x27;other&#x27;]</p><blockquote>6.如权利要求4所述的方法，还包括确定所述车辆的变速器是否设置在向前驱动模式，或者是否未设置在向前驱动模式。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000003&quot;,
+  &quot;publication_number&quot;: &quot;CN105835964A&quot;,
+  &quot;title&quot;: &quot;控制具有活动的升力和下压力产生气动系统的车辆的方法&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:07.398920+00:00&quot;,
+  &quot;source_hash&quot;: &quot;78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595&quot;,
+  &quot;section&quot;: &quot;claims&quot;,
+  &quot;paragraph_id&quot;: &quot;cl0006&quot;,
+  &quot;number&quot;: &quot;0006&quot;,
+  &quot;text&quot;: &quot;6.如权利要求4所述的方法，还包括确定所述车辆的变速器是否设置在向前驱动模式，或者是否未设置在向前驱动模式。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;6.如权利要求4所述的方法，还包括确定所述车辆的变速器是否设置在向前驱动模式，或者是否未设置在向前驱动模式。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 54
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0005&quot;,
+      &quot;number&quot;: &quot;0005&quot;,
+      &quot;text&quot;: &quot;5.如权利要求4所述的方法，其中，调节所述空气动力控制系统以产生升力被进一步限定为当车辆的任何车轮处的转弯制动流体压力等于或小于最小制动流体压力时调节所述空气动力控制系统以产生升力，并且其中调节所述空气动力控制系统以产生下压力被进一步限定为当车辆的任何车轮处的转弯制动流体压力等于或大于最大制动流体压力时调节所述空气动力控制系统以产生下压力。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0007&quot;,
+      &quot;number&quot;: &quot;0007&quot;,
+      &quot;text&quot;: &quot;7.如权利要求6所述的方法，其中，调节所述空气动力控制系统以产生升力被进一步限定为当车辆的变速器设置在向前驱动模式时调节所述空气动力控制系统以产生升力，以及其中调节所述空气动力控制系统以产生下压力被进一步限定为当所述车辆的变速器被设置在向前驱动模式时调节所述空气动力控制系统以产生下压力。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;other&quot;
+  ]
+}</pre></details></section><section><h2>CN112693530A · p0027</h2><p>筛选类型：[&#x27;preferred_or_optional&#x27;]</p><blockquote>导流鳍13对称地设置于前保险杠21两侧(即靠近前轮处的前保险杠上)或前翼子板22上，优选导流鳍13设置于前保险杠21两侧。导流鳍13的形状可为直线形、内凹弧形、外凸弧形，但不限于此。导流鳍13的形状优选内凹弧形，因为内凹弧形的导流鳍13对于提升前轴下压力的效果更显著。导流鳍13的长度和曲率可根据具体需要而定的。另外，在其他实施例中，导流鳍13也可设计为长度可伸缩以及曲率可调节的结构，这样导流鳍13改善前轴下压力的调节能力更强。</blockquote><p>未标注改写：</p><blockquote>导流鳍13对称地设置于前保险杠21两侧(即靠近前轮处的前保险杠上)或前翼子板22上，必须导流鳍13设置于前保险杠21两侧。导流鳍13的形状可为直线形、内凹弧形、外凸弧形，但不限于此。导流鳍13的形状优选内凹弧形，因为内凹弧形的导流鳍13对于提升前轴下压力的效果更显著。导流鳍13的长度和曲率可根据具体需要而定的。另外，在其他实施例中，导流鳍13也可设计为长度可伸缩以及曲率可调节的结构，这样导流鳍13改善前轴下压力的调节能力更强。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000004&quot;,
+  &quot;publication_number&quot;: &quot;CN112693530A&quot;,
+  &quot;title&quot;: &quot;下压力自适应调节装置、下压力自适应调节方法及汽车&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:22.892464+00:00&quot;,
+  &quot;source_hash&quot;: &quot;addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0027&quot;,
+  &quot;number&quot;: &quot;0022&quot;,
+  &quot;text&quot;: &quot;导流鳍13对称地设置于前保险杠21两侧(即靠近前轮处的前保险杠上)或前翼子板22上，优选导流鳍13设置于前保险杠21两侧。导流鳍13的形状可为直线形、内凹弧形、外凸弧形，但不限于此。导流鳍13的形状优选内凹弧形，因为内凹弧形的导流鳍13对于提升前轴下压力的效果更显著。导流鳍13的长度和曲率可根据具体需要而定的。另外，在其他实施例中，导流鳍13也可设计为长度可伸缩以及曲率可调节的结构，这样导流鳍13改善前轴下压力的调节能力更强。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;导流鳍13对称地设置于前保险杠21两侧(即靠近前轮处的前保险杠上)或前翼子板22上，优选导流鳍13设置于前保险杠21两侧。导流鳍13的形状可为直线形、内凹弧形、外凸弧形，但不限于此。导流鳍13的形状优选内凹弧形，因为内凹弧形的导流鳍13对于提升前轴下压力的效果更显著。导流鳍13的长度和曲率可根据具体需要而定的。另外，在其他实施例中，导流鳍13也可设计为长度可伸缩以及曲率可调节的结构，这样导流鳍13改善前轴下压力的调节能力更强。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 215
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0026&quot;,
+      &quot;number&quot;: &quot;0021&quot;,
+      &quot;text&quot;: &quot;电机12设置于汽车内部且与导流鳍13的位置相对应，电机12为导流鳍13的伸缩转动提供动力，电机12的输出轴122与导流鳍13固定连接，输出轴122带动导流鳍13的伸缩转动。电机12既可正转又可反转。电机12还与ECU18电性连接，电机12可通过ECU18控制其自身的正转、反转、及关闭等。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0028&quot;,
+      &quot;number&quot;: &quot;0023&quot;,
+      &quot;text&quot;: &quot;为便于导流鳍13的隐藏设置，前保险杠21或前翼子板22上开设有槽孔24，槽孔24的大小及形状与导流鳍13的大小及形状相配合，导流鳍13与槽孔24间隙配合，且二者间隙较小，导流鳍13外侧表面与前保险杠21或前翼子板22的表面构型一致，即导流鳍13不工作时，导流鳍13缩回槽孔24中，导流鳍13隐藏于前保险杠21或前翼子板22中。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;preferred_or_optional&quot;
+  ]
+}</pre></details></section><section><h2>CN112693530A · cl0001</h2><p>筛选类型：[&#x27;other&#x27;]</p><blockquote>1.一种下压力自适应调节装置(10)，其特征在于：所述下压力自适应调节装置(10)包括电机(12)和导流鳍(13)，所述电机(12)设置于汽车内部，所述导流鳍(13)对称地设置于前保险杠(21)两侧或前翼子板(22)上，所述电机(12)的输出轴(122)与所述导流鳍(13)固定连接并可带动所述导流鳍(13)伸缩转动；所述导流鳍(13)不工作时所述导流鳍(13)隐藏于所述前保险杠(21)或所述前翼子板(22)中，所述导流鳍(13)工作时所述输出轴(122)带动所述导流鳍(13)伸出所述前保险杠(21)或所述前翼子板(22)外并转动以调整角度。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000005&quot;,
+  &quot;publication_number&quot;: &quot;CN112693530A&quot;,
+  &quot;title&quot;: &quot;下压力自适应调节装置、下压力自适应调节方法及汽车&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:22.892464+00:00&quot;,
+  &quot;source_hash&quot;: &quot;addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9&quot;,
+  &quot;section&quot;: &quot;claims&quot;,
+  &quot;paragraph_id&quot;: &quot;cl0001&quot;,
+  &quot;number&quot;: &quot;0001&quot;,
+  &quot;text&quot;: &quot;1.一种下压力自适应调节装置(10)，其特征在于：所述下压力自适应调节装置(10)包括电机(12)和导流鳍(13)，所述电机(12)设置于汽车内部，所述导流鳍(13)对称地设置于前保险杠(21)两侧或前翼子板(22)上，所述电机(12)的输出轴(122)与所述导流鳍(13)固定连接并可带动所述导流鳍(13)伸缩转动；所述导流鳍(13)不工作时所述导流鳍(13)隐藏于所述前保险杠(21)或所述前翼子板(22)中，所述导流鳍(13)工作时所述输出轴(122)带动所述导流鳍(13)伸出所述前保险杠(21)或所述前翼子板(22)外并转动以调整角度。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;1.一种下压力自适应调节装置(10)，其特征在于：所述下压力自适应调节装置(10)包括电机(12)和导流鳍(13)，所述电机(12)设置于汽车内部，所述导流鳍(13)对称地设置于前保险杠(21)两侧或前翼子板(22)上，所述电机(12)的输出轴(122)与所述导流鳍(13)固定连接并可带动所述导流鳍(13)伸缩转动；所述导流鳍(13)不工作时所述导流鳍(13)隐藏于所述前保险杠(21)或所述前翼子板(22)中，所述导流鳍(13)工作时所述输出轴(122)带动所述导流鳍(13)伸出所述前保险杠(21)或所述前翼子板(22)外并转动以调整角度。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 273
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: null,
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0002&quot;,
+      &quot;number&quot;: &quot;0002&quot;,
+      &quot;text&quot;: &quot;2.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)的形状为直线形、内凹弧形、外凸弧形。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;other&quot;
+  ]
+}</pre></details></section><section><h2>CN112693530A · cl0002</h2><p>筛选类型：[&#x27;other&#x27;]</p><blockquote>2.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)的形状为直线形、内凹弧形、外凸弧形。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000006&quot;,
+  &quot;publication_number&quot;: &quot;CN112693530A&quot;,
+  &quot;title&quot;: &quot;下压力自适应调节装置、下压力自适应调节方法及汽车&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:22.892464+00:00&quot;,
+  &quot;source_hash&quot;: &quot;addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9&quot;,
+  &quot;section&quot;: &quot;claims&quot;,
+  &quot;paragraph_id&quot;: &quot;cl0002&quot;,
+  &quot;number&quot;: &quot;0002&quot;,
+  &quot;text&quot;: &quot;2.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)的形状为直线形、内凹弧形、外凸弧形。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;2.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)的形状为直线形、内凹弧形、外凸弧形。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 59
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0001&quot;,
+      &quot;number&quot;: &quot;0001&quot;,
+      &quot;text&quot;: &quot;1.一种下压力自适应调节装置(10)，其特征在于：所述下压力自适应调节装置(10)包括电机(12)和导流鳍(13)，所述电机(12)设置于汽车内部，所述导流鳍(13)对称地设置于前保险杠(21)两侧或前翼子板(22)上，所述电机(12)的输出轴(122)与所述导流鳍(13)固定连接并可带动所述导流鳍(13)伸缩转动；所述导流鳍(13)不工作时所述导流鳍(13)隐藏于所述前保险杠(21)或所述前翼子板(22)中，所述导流鳍(13)工作时所述输出轴(122)带动所述导流鳍(13)伸出所述前保险杠(21)或所述前翼子板(22)外并转动以调整角度。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0003&quot;,
+      &quot;number&quot;: &quot;0003&quot;,
+      &quot;text&quot;: &quot;3.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)不工作时，所述导流鳍(13)缩回所述前保险杠(21)或所述前翼子板(22)上开设的槽孔(24)中。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;other&quot;
+  ]
+}</pre></details></section><section><h2>CN116227042A · p0018</h2><p>筛选类型：[&#x27;numeric_or_comparison&#x27;]</p><blockquote>本发明实施例具有以下技术效果：根据待分析车辆确定待分析的参考车型，并根据参考车型的造型参数构建样本数据集，基于待分析车辆的造型参数以及样本数据集，确定待分析车辆的基础风阻系数，以用于初步用于分析待分析车辆的风阻系数，进而，根据待分析车辆的尺寸数据以及参考车型的尺寸数据，确定尺寸风阻增量，以确定由于尺寸对风阻系数造成的影响，并且，根据待分析车辆所配置的至少一个气动附件，确定待分析车辆的气动附件风阻增量，以确定由于气动附件对风阻系数造成的影响，将基础风阻系数、尺寸风阻增量以及气动附件风阻增量的和值确定为待分析车辆的目标风阻系数，实现了在车辆设计初期，构建车辆模型以及进行风洞试验之前，快速且准确的确定车辆风阻系数的效果。</blockquote><p>未标注改写：</p><blockquote>本发明实施例具有以下技术效果：根据待分析车辆确定待分析的参考车型，并根据参考车型的造型参数构建样本数据集，基于待分析车辆的造型参数以及样本数据集，确定待分析车辆的基础风阻系数，以用于初步用于分析待分析车辆的风阻系数，进而，根据待分析车辆的尺寸数据以及参考车型的尺寸数据，确定尺寸风阻增量，以确定由于尺寸对风阻系数造成的影响，并且，根据待分析车辆所配置的至多一个气动附件，确定待分析车辆的气动附件风阻增量，以确定由于气动附件对风阻系数造成的影响，将基础风阻系数、尺寸风阻增量以及气动附件风阻增量的和值确定为待分析车辆的目标风阻系数，实现了在车辆设计初期，构建车辆模型以及进行风洞试验之前，快速且准确的确定车辆风阻系数的效果。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000007&quot;,
+  &quot;publication_number&quot;: &quot;CN116227042A&quot;,
+  &quot;title&quot;: &quot;车辆风阻系数确定方法、设备和存储介质&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:28:16.719271+00:00&quot;,
+  &quot;source_hash&quot;: &quot;12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0018&quot;,
+  &quot;number&quot;: &quot;0008&quot;,
+  &quot;text&quot;: &quot;本发明实施例具有以下技术效果：根据待分析车辆确定待分析的参考车型，并根据参考车型的造型参数构建样本数据集，基于待分析车辆的造型参数以及样本数据集，确定待分析车辆的基础风阻系数，以用于初步用于分析待分析车辆的风阻系数，进而，根据待分析车辆的尺寸数据以及参考车型的尺寸数据，确定尺寸风阻增量，以确定由于尺寸对风阻系数造成的影响，并且，根据待分析车辆所配置的至少一个气动附件，确定待分析车辆的气动附件风阻增量，以确定由于气动附件对风阻系数造成的影响，将基础风阻系数、尺寸风阻增量以及气动附件风阻增量的和值确定为待分析车辆的目标风阻系数，实现了在车辆设计初期，构建车辆模型以及进行风洞试验之前，快速且准确的确定车辆风阻系数的效果。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;本发明实施例具有以下技术效果：根据待分析车辆确定待分析的参考车型，并根据参考车型的造型参数构建样本数据集，基于待分析车辆的造型参数以及样本数据集，确定待分析车辆的基础风阻系数，以用于初步用于分析待分析车辆的风阻系数，进而，根据待分析车辆的尺寸数据以及参考车型的尺寸数据，确定尺寸风阻增量，以确定由于尺寸对风阻系数造成的影响，并且，根据待分析车辆所配置的至少一个气动附件，确定待分析车辆的气动附件风阻增量，以确定由于气动附件对风阻系数造成的影响，将基础风阻系数、尺寸风阻增量以及气动附件风阻增量的和值确定为待分析车辆的目标风阻系数，实现了在车辆设计初期，构建车辆模型以及进行风洞试验之前，快速且准确的确定车辆风阻系数的效果。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 311
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0017&quot;,
+      &quot;number&quot;: &quot;0007&quot;,
+      &quot;text&quot;: &quot;本发明实施例提供了一种计算机可读存储介质，所述计算机可读存储介质存储程序或指令，所述程序或指令使计算机执行任一实施例所述的车辆风阻系数确定方法的步骤。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0019&quot;,
+      &quot;number&quot;: null,
+      &quot;text&quot;: &quot;附图说明&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;numeric_or_comparison&quot;
+  ]
+}</pre></details></section><section><h2>CN116227042A · p0098</h2><p>筛选类型：[&#x27;negation_or_evidence_state&#x27;]</p><blockquote>还需说明的是，术语“中心”、“上”、“下”、“左”、“右”、“竖直”、“水平”、“内”、“外”等指示的方位或位置关系为基于附图所示的方位或位置关系，仅是为了便于描述本发明和简化描述，而不是指示或暗示所指的装置或元件必须具有特定的方位、以特定的方位构造和操作，因此不能理解为对本发明的限制。除非另有明确的规定和限定，术语“安装”、“相连”、“连接”等应做广义理解，例如，可以是固定连接，也可以是可拆卸连接，或一体地连接；可以是机械连接，也可以是电连接；可以是直接相连，也可以通过中间媒介间接相连，可以是两个元件内部的连通。对于本领域的普通技术人员而言，可以具体情况理解上述术语在本发明中的具体含义。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000008&quot;,
+  &quot;publication_number&quot;: &quot;CN116227042A&quot;,
+  &quot;title&quot;: &quot;车辆风阻系数确定方法、设备和存储介质&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:28:16.719271+00:00&quot;,
+  &quot;source_hash&quot;: &quot;12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0098&quot;,
+  &quot;number&quot;: &quot;0062&quot;,
+  &quot;text&quot;: &quot;还需说明的是，术语“中心”、“上”、“下”、“左”、“右”、“竖直”、“水平”、“内”、“外”等指示的方位或位置关系为基于附图所示的方位或位置关系，仅是为了便于描述本发明和简化描述，而不是指示或暗示所指的装置或元件必须具有特定的方位、以特定的方位构造和操作，因此不能理解为对本发明的限制。除非另有明确的规定和限定，术语“安装”、“相连”、“连接”等应做广义理解，例如，可以是固定连接，也可以是可拆卸连接，或一体地连接；可以是机械连接，也可以是电连接；可以是直接相连，也可以通过中间媒介间接相连，可以是两个元件内部的连通。对于本领域的普通技术人员而言，可以具体情况理解上述术语在本发明中的具体含义。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;还需说明的是，术语“中心”、“上”、“下”、“左”、“右”、“竖直”、“水平”、“内”、“外”等指示的方位或位置关系为基于附图所示的方位或位置关系，仅是为了便于描述本发明和简化描述，而不是指示或暗示所指的装置或元件必须具有特定的方位、以特定的方位构造和操作，因此不能理解为对本发明的限制。除非另有明确的规定和限定，术语“安装”、“相连”、“连接”等应做广义理解，例如，可以是固定连接，也可以是可拆卸连接，或一体地连接；可以是机械连接，也可以是电连接；可以是直接相连，也可以通过中间媒介间接相连，可以是两个元件内部的连通。对于本领域的普通技术人员而言，可以具体情况理解上述术语在本发明中的具体含义。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 298
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0097&quot;,
+      &quot;number&quot;: &quot;0061&quot;,
+      &quot;text&quot;: &quot;需要说明的是，本发明所用术语仅为了描述特定实施例，而非限制本申请范围。如本发明说明书和权利要求书中所示，除非上下文明确提示例外情形，“一”、“一个”、“一种”和/或“该”等词并非特指单数，也可包括复数。术语“包括”、“包含”或者其任何其他变体意在涵盖非排他性的包含，从而使得包括一系列要素的过程、方法或者设备不仅包括那些要素，而且还包括没有明确列出的其他要素，或者是还包括为这种过程、方法或者设备所固有的要素。在没有更多限制的情况下，由语句“包括一个……”限定的要素，并不排除在包括所述要素的过程、方法或者设备中还存在另外的相同要素。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0099&quot;,
+      &quot;number&quot;: &quot;0063&quot;,
+      &quot;text&quot;: &quot;最后应说明的是：以上各实施例仅用以说明本发明的技术方案，而非对其限制；尽管参照前述各实施例对本发明进行了详细的说明，本领域的普通技术人员应当理解：其依然可以对前述各实施例所记载的技术方案进行修改，或者对其中部分或者全部技术特征进行等同替换；而这些修改或者替换，并不使相应技术方案的本质脱离本发明各实施例技术方案。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;negation_or_evidence_state&quot;
+  ]
+}</pre></details></section><section><h2>CN116227042A · p0096</h2><p>筛选类型：[&#x27;preferred_or_optional&#x27;]</p><blockquote>所述计算机可读存储介质可以采用一个或多个可读介质的任意组合。可读介质可以是可读信号介质或者可读存储介质。可读存储介质例如可以包括但不限于电、磁、光、电磁、红外线、或半导体的系统、装置或器件，或者任意以上的组合。可读存储介质的更具体的例子（非穷举的列表）包括：具有一个或多个导线的电连接、便携式盘、硬盘、随机存取存储器（RAM）、只读存储器（ROM）、可擦式可编程只读存储器（EPROM或闪存）、光纤、便携式紧凑盘只读存储器(CD-ROM)、光存储器件、磁存储器件、或者上述的任意合适的组合。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000009&quot;,
+  &quot;publication_number&quot;: &quot;CN116227042A&quot;,
+  &quot;title&quot;: &quot;车辆风阻系数确定方法、设备和存储介质&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:28:16.719271+00:00&quot;,
+  &quot;source_hash&quot;: &quot;12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0096&quot;,
+  &quot;number&quot;: &quot;0060&quot;,
+  &quot;text&quot;: &quot;所述计算机可读存储介质可以采用一个或多个可读介质的任意组合。可读介质可以是可读信号介质或者可读存储介质。可读存储介质例如可以包括但不限于电、磁、光、电磁、红外线、或半导体的系统、装置或器件，或者任意以上的组合。可读存储介质的更具体的例子（非穷举的列表）包括：具有一个或多个导线的电连接、便携式盘、硬盘、随机存取存储器（RAM）、只读存储器（ROM）、可擦式可编程只读存储器（EPROM或闪存）、光纤、便携式紧凑盘只读存储器(CD-ROM)、光存储器件、磁存储器件、或者上述的任意合适的组合。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;所述计算机可读存储介质可以采用一个或多个可读介质的任意组合。可读介质可以是可读信号介质或者可读存储介质。可读存储介质例如可以包括但不限于电、磁、光、电磁、红外线、或半导体的系统、装置或器件，或者任意以上的组合。可读存储介质的更具体的例子（非穷举的列表）包括：具有一个或多个导线的电连接、便携式盘、硬盘、随机存取存储器（RAM）、只读存储器（ROM）、可擦式可编程只读存储器（EPROM或闪存）、光纤、便携式紧凑盘只读存储器(CD-ROM)、光存储器件、磁存储器件、或者上述的任意合适的组合。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 245
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0095&quot;,
+      &quot;number&quot;: &quot;0059&quot;,
+      &quot;text&quot;: &quot;此外，本发明的实施例还可以是计算机可读存储介质，其上存储有计算机程序指令，所述计算机程序指令在被处理器运行时使得所述处理器执行本发明任意实施例所提供的车辆风阻系数确定方法的步骤。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0097&quot;,
+      &quot;number&quot;: &quot;0061&quot;,
+      &quot;text&quot;: &quot;需要说明的是，本发明所用术语仅为了描述特定实施例，而非限制本申请范围。如本发明说明书和权利要求书中所示，除非上下文明确提示例外情形，“一”、“一个”、“一种”和/或“该”等词并非特指单数，也可包括复数。术语“包括”、“包含”或者其任何其他变体意在涵盖非排他性的包含，从而使得包括一系列要素的过程、方法或者设备不仅包括那些要素，而且还包括没有明确列出的其他要素，或者是还包括为这种过程、方法或者设备所固有的要素。在没有更多限制的情况下，由语句“包括一个……”限定的要素，并不排除在包括所述要素的过程、方法或者设备中还存在另外的相同要素。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;preferred_or_optional&quot;
+  ]
+}</pre></details></section><section><h2>CN121849250A · cl0011</h2><p>筛选类型：[&#x27;numeric_or_comparison&#x27;]</p><blockquote>11.根据权利要求10所述的道路车辆，其特征在于，所述下压力翼部（23）包括安装在所述第二元件（25）下游的第三元件（26），以及限定在所述第二元件（25）与所述第三元件（26）之间的第二狭缝（29）。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000010&quot;,
+  &quot;publication_number&quot;: &quot;CN121849250A&quot;,
+  &quot;title&quot;: &quot;具有设置有偏转器的下压力翼部的道路车辆&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:13.571065+00:00&quot;,
+  &quot;source_hash&quot;: &quot;57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5&quot;,
+  &quot;section&quot;: &quot;claims&quot;,
+  &quot;paragraph_id&quot;: &quot;cl0011&quot;,
+  &quot;number&quot;: &quot;0011&quot;,
+  &quot;text&quot;: &quot;11.根据权利要求10所述的道路车辆，其特征在于，所述下压力翼部（23）包括安装在所述第二元件（25）下游的第三元件（26），以及限定在所述第二元件（25）与所述第三元件（26）之间的第二狭缝（29）。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;11.根据权利要求10所述的道路车辆，其特征在于，所述下压力翼部（23）包括安装在所述第二元件（25）下游的第三元件（26），以及限定在所述第二元件（25）与所述第三元件（26）之间的第二狭缝（29）。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 101
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0010&quot;,
+      &quot;number&quot;: &quot;0010&quot;,
+      &quot;text&quot;: &quot;10.根据权利要求6至9中任一项所述的道路车辆，其特征在于，所述下压力翼部（23）至少包括彼此连续安装的第一元件（24）和第二元件（25），以及限定在所述第一元件（24）与所述第二元件（25）之间的第一狭缝（28）。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0012&quot;,
+      &quot;number&quot;: &quot;0012&quot;,
+      &quot;text&quot;: &quot;12.根据权利要求10或11所述的道路车辆，其特征在于，所述偏转器（32）安装在所述下压力翼部（23）的所述第一元件（24）上。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;numeric_or_comparison&quot;
+  ]
+}</pre></details></section><section><h2>CN121849250A · p0014</h2><p>筛选类型：[&#x27;preferred_or_optional&#x27;]</p><blockquote>图1和图2是根据本发明的道路车辆的优选实施方式的两个示意性立体图，其中为了更清楚而移除了部件；</blockquote><p>未标注改写：</p><blockquote>图1和图2是根据本发明的道路车辆的必须实施方式的两个示意性立体图，其中为了更清楚而移除了部件；</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000011&quot;,
+  &quot;publication_number&quot;: &quot;CN121849250A&quot;,
+  &quot;title&quot;: &quot;具有设置有偏转器的下压力翼部的道路车辆&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:13.571065+00:00&quot;,
+  &quot;source_hash&quot;: &quot;57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0014&quot;,
+  &quot;number&quot;: &quot;0009&quot;,
+  &quot;text&quot;: &quot;图1和图2是根据本发明的道路车辆的优选实施方式的两个示意性立体图，其中为了更清楚而移除了部件；&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;图1和图2是根据本发明的道路车辆的优选实施方式的两个示意性立体图，其中为了更清楚而移除了部件；&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 47
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0013&quot;,
+      &quot;number&quot;: &quot;0008&quot;,
+      &quot;text&quot;: &quot;现在将参考附图描述本发明，附图示出了本发明的非限制性实施方式，其中：&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0015&quot;,
+      &quot;number&quot;: &quot;0010&quot;,
+      &quot;text&quot;: &quot;图3和图4是图1和图2的道路车辆的细节的两个示意性立体图，其中为了更清楚而移除了部件；&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;preferred_or_optional&quot;
+  ]
+}</pre></details></section><section><h2>CN121849250A · cl0001</h2><p>筛选类型：[&#x27;other&#x27;]</p><blockquote>1.一种道路车辆，其包括：支撑框架（2），所述支撑框架在下侧由空气动力学底部（11）界定；乘客舱（4）；外部车身（5）；在所述外部车身（5）中获得并由前保险杠（8）和前护罩（9）界定的前舱（6）；以及被配置为在所述道路车辆本身上产生下压力的下压力翼部（23）；并且其特征在于，所述下压力翼部（23）设置有偏转器（32），所述偏转器（32）能够相对于所述下压力翼部（23）在静止位置与操作位置之间移动，在所述静止位置，所述偏转器（32）基本上包含在所述下压力翼部（23）的翼型件中，在所述操作位置，所述偏转器（32）从所述下压力翼部（23）突出。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000012&quot;,
+  &quot;publication_number&quot;: &quot;CN121849250A&quot;,
+  &quot;title&quot;: &quot;具有设置有偏转器的下压力翼部的道路车辆&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:26:13.571065+00:00&quot;,
+  &quot;source_hash&quot;: &quot;57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5&quot;,
+  &quot;section&quot;: &quot;claims&quot;,
+  &quot;paragraph_id&quot;: &quot;cl0001&quot;,
+  &quot;number&quot;: &quot;0001&quot;,
+  &quot;text&quot;: &quot;1.一种道路车辆，其包括：支撑框架（2），所述支撑框架在下侧由空气动力学底部（11）界定；乘客舱（4）；外部车身（5）；在所述外部车身（5）中获得并由前保险杠（8）和前护罩（9）界定的前舱（6）；以及被配置为在所述道路车辆本身上产生下压力的下压力翼部（23）；并且其特征在于，所述下压力翼部（23）设置有偏转器（32），所述偏转器（32）能够相对于所述下压力翼部（23）在静止位置与操作位置之间移动，在所述静止位置，所述偏转器（32）基本上包含在所述下压力翼部（23）的翼型件中，在所述操作位置，所述偏转器（32）从所述下压力翼部（23）突出。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;1.一种道路车辆，其包括：支撑框架（2），所述支撑框架在下侧由空气动力学底部（11）界定；乘客舱（4）；外部车身（5）；在所述外部车身（5）中获得并由前保险杠（8）和前护罩（9）界定的前舱（6）；以及被配置为在所述道路车辆本身上产生下压力的下压力翼部（23）；并且其特征在于，所述下压力翼部（23）设置有偏转器（32），所述偏转器（32）能够相对于所述下压力翼部（23）在静止位置与操作位置之间移动，在所述静止位置，所述偏转器（32）基本上包含在所述下压力翼部（23）的翼型件中，在所述操作位置，所述偏转器（32）从所述下压力翼部（23）突出。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 272
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: null,
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0002&quot;,
+      &quot;number&quot;: &quot;0002&quot;,
+      &quot;text&quot;: &quot;2.根据权利要求1所述的道路车辆，其特征在于，所述偏转器（32）处于其静止位置时由所述下压力翼部（23）产生的下压力大于所述偏转器（32）处于其操作位置时由所述下压力翼部（23）产生的下压力。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;other&quot;
+  ]
+}</pre></details></section><section><h2>CN122830835A · p0009</h2><p>筛选类型：[&#x27;numeric_or_comparison&#x27;]</p><blockquote>专利申请US2016272257A1描述了一种用于配备有多个热交换器的汽车的空气动力学系统。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000013&quot;,
+  &quot;publication_number&quot;: &quot;CN122830835A&quot;,
+  &quot;title&quot;: &quot;空气动力学载荷增加的汽车&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:27:59.858634+00:00&quot;,
+  &quot;source_hash&quot;: &quot;c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0009&quot;,
+  &quot;number&quot;: &quot;0006&quot;,
+  &quot;text&quot;: &quot;专利申请US2016272257A1描述了一种用于配备有多个热交换器的汽车的空气动力学系统。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;专利申请US2016272257A1描述了一种用于配备有多个热交换器的汽车的空气动力学系统。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 46
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0008&quot;,
+      &quot;number&quot;: &quot;0005&quot;,
+      &quot;text&quot;: &quot;为了增加后下压力（即，由空气动力学效应产生并压在后轮上的力）而在高性能汽车中采用的一种方案涉及空气动力学附件的使用，该附件通常布置在后轮后面，包括至少一个水平定向的翼型件，该翼型件被成形为产生下压力。已知两种方案：在一种方案中，存在横跨汽车的整个宽度延伸的单个翼型件，在另一种方案中，存在在汽车的相对两侧上彼此相距一定距离布置的两个分开且不同的翼型件。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0010&quot;,
+      &quot;number&quot;: &quot;0007&quot;,
+      &quot;text&quot;: &quot;专利申请DE102014119023A1描述了一种汽车，其中进入轮罩的空气物质通过出口开口向外引导，该出口开口在翼形物中获得并且具有安装在支撑框架上的鳍状物。&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;numeric_or_comparison&quot;
+  ]
+}</pre></details></section><section><h2>CN122830835A · cl0011</h2><p>筛选类型：[&#x27;negation_or_evidence_state&#x27;]</p><blockquote>11.根据权利要求1至5中任一项所述的汽车（1），其中，每个管道（12）仅将一个且仅一个相应的通风开口（13）连接到一个且仅一个相应的通风开口（11），并且没有任何其他的空气入口开口或出口开口。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000014&quot;,
+  &quot;publication_number&quot;: &quot;CN122830835A&quot;,
+  &quot;title&quot;: &quot;空气动力学载荷增加的汽车&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:27:59.858634+00:00&quot;,
+  &quot;source_hash&quot;: &quot;c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b&quot;,
+  &quot;section&quot;: &quot;claims&quot;,
+  &quot;paragraph_id&quot;: &quot;cl0011&quot;,
+  &quot;number&quot;: &quot;0011&quot;,
+  &quot;text&quot;: &quot;11.根据权利要求1至5中任一项所述的汽车（1），其中，每个管道（12）仅将一个且仅一个相应的通风开口（13）连接到一个且仅一个相应的通风开口（11），并且没有任何其他的空气入口开口或出口开口。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;11.根据权利要求1至5中任一项所述的汽车（1），其中，每个管道（12）仅将一个且仅一个相应的通风开口（13）连接到一个且仅一个相应的通风开口（11），并且没有任何其他的空气入口开口或出口开口。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 97
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;claims&quot;,
+      &quot;paragraph_id&quot;: &quot;cl0010&quot;,
+      &quot;number&quot;: &quot;0010&quot;,
+      &quot;text&quot;: &quot;10.根据权利要求1至5中任一项所述的汽车（1），其中，每个管道（12）被配置为实现从所述入口开口（13）到所述通风开口（11）的单向空气通路，使得空气始终通过所述入口开口（13）进入并且始终通过所述通风开口（11）离开。&quot;
+    },
+    &quot;next&quot;: null
+  },
+  &quot;selection_tags&quot;: [
+    &quot;negation_or_evidence_state&quot;
+  ]
+}</pre></details></section><section><h2>CN122830835A · p0014</h2><p>筛选类型：[&#x27;preferred_or_optional&#x27;]</p><blockquote>权利要求描述了构成本公开的组成部分的本发明的优选实施方式。</blockquote><p>未标注改写：</p><blockquote>权利要求描述了构成本公开的组成部分的本发明的必须实施方式。</blockquote><details><summary>来源与上下文</summary><pre>{
+  &quot;fragment_id&quot;: &quot;pf000015&quot;,
+  &quot;publication_number&quot;: &quot;CN122830835A&quot;,
+  &quot;title&quot;: &quot;空气动力学载荷增加的汽车&quot;,
+  &quot;source_url&quot;: &quot;https://chinaip.cnipa.gov.cn/chinaip/index.html&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-10-21T09:27:59.858634+00:00&quot;,
+  &quot;source_hash&quot;: &quot;c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b&quot;,
+  &quot;section&quot;: &quot;description&quot;,
+  &quot;paragraph_id&quot;: &quot;p0014&quot;,
+  &quot;number&quot;: &quot;0010&quot;,
+  &quot;text&quot;: &quot;权利要求描述了构成本公开的组成部分的本发明的优选实施方式。&quot;,
+  &quot;excerpt&quot;: {
+    &quot;text&quot;: &quot;权利要求描述了构成本公开的组成部分的本发明的优选实施方式。&quot;,
+    &quot;start&quot;: 0,
+    &quot;end&quot;: 29
+  },
+  &quot;context&quot;: {
+    &quot;previous&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0013&quot;,
+      &quot;number&quot;: &quot;0009&quot;,
+      &quot;text&quot;: &quot;根据本发明，提供了一种空气动力学载荷增加的汽车。&quot;
+    },
+    &quot;next&quot;: {
+      &quot;section&quot;: &quot;description&quot;,
+      &quot;paragraph_id&quot;: &quot;p0015&quot;,
+      &quot;number&quot;: null,
+      &quot;text&quot;: &quot;附图说明&quot;
+    }
+  },
+  &quot;selection_tags&quot;: [
+    &quot;preferred_or_optional&quot;
+  ]
+}</pre></details></section><h2>四、待批准的真实对照</h2><p>同一24题、相同原文与主张，原提示词和新提示词各作答一次；共16请求，每批最多3题。不会向模型提供数值侧栏、预期答案或推导。</p><p>按已记录保守费率预留 0.6158 元；实际运行前重新核价与确认预算。当前评分：尚未运行。</p></html>

@@ -1,0 +1,73 @@
+{
+  "schema_version": "semantic-stage-archive/1.0",
+  "recorded_date": "2026-10-22",
+  "experiment_role": "semantic_judge",
+  "authorization": {
+    "maximum_attempts": 18,
+    "budget_cny": 1,
+    "automatic_retries": false
+  },
+  "label_origin": "assistant-authored and cross-reviewed, not domain-expert gold",
+  "preparation_is_pre_authorization_snapshot": true,
+  "runner_snapshot_is_experimental_not_product_entry": true,
+  "paid_rerun_requires_new_authorization": true,
+  "files": {
+    "results.json": {
+      "source": "outputs/semantic-stage-live-2026-10-22/results.json",
+      "bytes": 40553,
+      "sha256": "8e8fb61854f552aa8973ec132552556e9c63061791fac911af605a3c280002ed",
+      "mode": "original_byte_copy"
+    },
+    "report.html": {
+      "source": "outputs/semantic-stage-live-2026-10-22/report.html",
+      "bytes": 12642,
+      "sha256": "a932344e6a35fcbd5509c7b311c02fa51f0f989a3856a57df41a1a8fb5014b6a",
+      "mode": "original_byte_copy"
+    },
+    "budget-ledger.json": {
+      "source": "outputs/semantic-stage-live-2026-10-22/budget-ledger.json",
+      "bytes": 7743,
+      "sha256": "92fabef7436957939b702b74764e4479e746189f73f762ddb10a8c1a33711776",
+      "mode": "original_byte_copy"
+    },
+    "preparation.json": {
+      "source": "outputs/stage-test-2026-10-22/preparation.json",
+      "bytes": 1866,
+      "sha256": "009fe7b2f73092cd474c57f791f0576ff027553c46c9ec7139e703ffd21175f5",
+      "mode": "original_byte_copy"
+    },
+    "requests-preview.json": {
+      "source": "outputs/stage-test-2026-10-22/requests-preview.json",
+      "bytes": 40440,
+      "sha256": "c62ea15a2c4f654bcca2efa9a68d2b8112a3a68ed4766840ea689765aabc9c2b",
+      "mode": "original_byte_copy"
+    },
+    "runner-snapshot.py": {
+      "source": "outputs/stage-test-2026-10-22/run_live.py",
+      "bytes": 12062,
+      "sha256": "cdc3924e912c2ac80de556656d9738cdd0552684401340003dfc733eadbbdb59",
+      "mode": "original_byte_copy"
+    },
+    "offline-summary.json": {
+      "source": "derived offline summary",
+      "bytes": 1367,
+      "sha256": "fb9e492ecfe7f0f9082ed3e2bce6b82ae1dc97c5521ed5b16df4566344045e96",
+      "mode": "new_summary_not_raw_report"
+    }
+  },
+  "repository_input_hash_basis": "Working-tree file bytes at execution; checkout line endings may differ. Frozen canonical case and prompt fingerprints are in results; actual request messages are in requests-preview.",
+  "repository_inputs": {
+    "evals/semantic_stage_cases.json": {
+      "bytes": 5562,
+      "sha256": "4fa1da534538b27741961b900d5a218fe59c38f4911b2b6d2b1c56b851b63fd2"
+    },
+    "evals/semantic_stage_prompt.txt": {
+      "bytes": 1453,
+      "sha256": "dc90b7280885dfa5efe36f2fa58846e39b344788b4eb3b169f356c6817cdf392"
+    },
+    "evals/budget.py": {
+      "bytes": 22181,
+      "sha256": "be331dc73bda631ae694bd3fb50121cc59d34846e65e8cf73370ff41c0276ac9"
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": "sanitized-evidence-units-evaluation/1.0",
+  "date": "2026-10-21",
+  "product_card_schema": "patent-evidence-card/1.1",
+  "citation_method": "source-unit-selection/1.0",
+  "review_batch_max_items": 3,
+  "formal_product_provider": "deepseek",
+  "evaluation_reviewer_provider": "moonshot",
+  "source_http_requests_added": 0,
+  "runs": [
+    {
+      "case_id": "CN105835964A",
+      "title": "控制具有活动的升力和下压力产生气动系统的车辆的方法",
+      "source_hash": "78424d8da2f37134ebf5b243b4c8e9d43235fd5b2182080eac79e3b4cba87595",
+      "fingerprint": "714568cccf9b4e3d2fb31bd29d55a2aee8e46b7e9a5565066e21061344281c4c",
+      "created_at": "2026-10-21T10:30:50.969098+00:00",
+      "finished_at": "2026-10-21T10:30:57.420016+00:00",
+      "status": "incomplete",
+      "stop_reason": null,
+      "generation_valid": false,
+      "generation_error": "invalid_selection",
+      "validation_errors": [
+        {
+          "location": [
+            "conditions",
+            4,
+            "unit_ids"
+          ],
+          "type": "too_long"
+        },
+        {
+          "location": [
+            "limitations",
+            1,
+            "unit_ids"
+          ],
+          "type": "too_long"
+        }
+      ],
+      "citation_count": null,
+      "raw_selection_audit": {
+        "reference_count": 40,
+        "unique_units": 30,
+        "unknown_units": 0,
+        "within_item_duplicates": 0
+      },
+      "draft_counts": {
+        "technical_points": 0,
+        "conditions": 0,
+        "limitations": 0,
+        "inferences": 0,
+        "open_questions": 0
+      },
+      "requested_generation_model": "deepseek-flash",
+      "provider_generation_model": "deepseek-flash",
+      "review": {
+        "status": "not_started",
+        "planned_items": 0,
+        "completed_items": 0,
+        "unfinished": [],
+        "verdict_counts": {},
+        "batches": []
+      }
+    },
+    {
+      "case_id": "CN112693530A",
+      "title": "下压力自适应调节装置、下压力自适应调节方法及汽车",
+      "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+      "fingerprint": "635b209a3b3114a4aacf3692a798f5e32d392a9371bd807dc6e168061a51096f",
+      "created_at": "2026-10-21T10:32:05.586948+00:00",
+      "finished_at": "2026-10-21T10:33:06.929132+00:00",
+      "status": "incomplete",
+      "stop_reason": "budget_limit",
+      "generation_valid": true,
+      "generation_error": null,
+      "validation_errors": [],
+      "citation_count": 33,
+      "raw_selection_audit": {
+        "reference_count": 33,
+        "unique_units": 29,
+        "unknown_units": 0,
+        "within_item_duplicates": 0
+      },
+      "draft_counts": {
+        "technical_points": 5,
+        "conditions": 4,
+        "limitations": 4,
+        "inferences": 2,
+        "open_questions": 5
+      },
+      "requested_generation_model": "deepseek-flash",
+      "provider_generation_model": "deepseek-flash",
+      "review": {
+        "status": "incomplete",
+        "planned_items": 16,
+        "completed_items": 9,
+        "unfinished": [
+          {
+            "item_id": "limitations:0",
+            "reason": "budget_limit"
+          },
+          {
+            "item_id": "limitations:1",
+            "reason": "budget_limit"
+          },
+          {
+            "item_id": "limitations:2",
+            "reason": "budget_limit"
+          },
+          {
+            "item_id": "limitations:3",
+            "reason": "budget_limit"
+          },
+          {
+            "item_id": "inferences:0",
+            "reason": "budget_limit"
+          },
+          {
+            "item_id": "inferences:1",
+            "reason": "budget_limit"
+          },
+          {
+            "item_id": "relevance",
+            "reason": "budget_limit"
+          }
+        ],
+        "verdict_counts": {
+          "supported": 9
+        },
+        "batches": [
+          {
+            "batch_index": 0,
+            "item_ids": [
+              "technical_points:0",
+              "technical_points:1",
+              "technical_points:2"
+            ],
+            "status": "completed",
+            "error": null,
+            "provider_response_model": "kimi-k3"
+          },
+          {
+            "batch_index": 1,
+            "item_ids": [
+              "technical_points:3",
+              "technical_points:4",
+              "conditions:0"
+            ],
+            "status": "completed",
+            "error": null,
+            "provider_response_model": "kimi-k3"
+          },
+          {
+            "batch_index": 2,
+            "item_ids": [
+              "conditions:1",
+              "conditions:2",
+              "conditions:3"
+            ],
+            "status": "completed",
+            "error": null,
+            "provider_response_model": "kimi-k3"
+          },
+          {
+            "batch_index": 3,
+            "item_ids": [
+              "limitations:0",
+              "limitations:1",
+              "limitations:2"
+            ],
+            "status": "incomplete",
+            "error": "budget_limit",
+            "provider_response_model": null
+          }
+        ]
+      }
+    }
+  ],
+  "accounting": {
+    "cost_basis": "conservative_upper_estimate",
+    "approved_cny": 20,
+    "max_attempts": 20,
+    "before_calls": 15,
+    "before_upper_cny": 8.538694,
+    "added_calls": 5,
+    "added_upper_cny": 1.204284,
+    "cumulative_calls": 20,
+    "cumulative_upper_cny": 9.742978,
+    "providers": {
+      "deepseek": {
+        "added": {
+          "calls": 2,
+          "known_usage": {
+            "completion_tokens": 2495,
+            "prompt_tokens": 22982,
+            "total_tokens": 25477
+          },
+          "known_usage_calls": 2,
+          "settled_upper_cny": 0.065924,
+          "uncertain_reserved_upper_cny": 0.0,
+          "total_upper_cny": 0.065924
+        },
+        "cumulative": {
+          "calls": 12,
+          "known_usage": {
+            "completion_tokens": 23534,
+            "prompt_tokens": 94333,
+            "total_tokens": 117867
+          },
+          "known_usage_calls": 12,
+          "settled_upper_cny": 0.376938,
+          "uncertain_reserved_upper_cny": 0.0,
+          "total_upper_cny": 0.376938
+        }
+      },
+      "moonshot": {
+        "added": {
+          "calls": 3,
+          "known_usage": {
+            "completion_tokens": 1734,
+            "prompt_tokens": 24124,
+            "reasoning_tokens": 575,
+            "total_tokens": 25858
+          },
+          "known_usage_calls": 3,
+          "settled_upper_cny": 1.13836,
+          "uncertain_reserved_upper_cny": 0.0,
+          "total_upper_cny": 1.13836
+        },
+        "cumulative": {
+          "calls": 8,
+          "known_usage": {
+            "completion_tokens": 14292,
+            "prompt_tokens": 48359,
+            "reasoning_tokens": 8841,
+            "total_tokens": 62651
+          },
+          "known_usage_calls": 6,
+          "settled_upper_cny": 3.36356,
+          "uncertain_reserved_upper_cny": 6.00248,
+          "total_upper_cny": 9.36604
+        }
+      }
+    },
+    "added_records": [
+      {
+        "task_id": "units-CN105835964A-714568cccf-generation",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "stage": "generate",
+        "created_at": "2026-10-21T10:30:50.971100Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 1332,
+          "prompt_tokens": 15898,
+          "total_tokens": 17230
+        },
+        "charge_microcny": 42452
+      },
+      {
+        "task_id": "units-CN112693530A-635b209a3b-generation",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "stage": "generate",
+        "created_at": "2026-10-21T10:32:05.587891Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 1163,
+          "prompt_tokens": 7084,
+          "total_tokens": 8247
+        },
+        "charge_microcny": 23472
+      },
+      {
+        "task_id": "units-CN112693530A-635b209a3b-review-001",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "stage": "judge",
+        "created_at": "2026-10-21T10:32:12.113205Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 503,
+          "prompt_tokens": 8045,
+          "reasoning_tokens": 95,
+          "total_tokens": 8548
+        },
+        "charge_microcny": 372100
+      },
+      {
+        "task_id": "units-CN112693530A-635b209a3b-review-002",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "stage": "judge",
+        "created_at": "2026-10-21T10:32:29.101639Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 697,
+          "prompt_tokens": 8305,
+          "reasoning_tokens": 263,
+          "total_tokens": 9002
+        },
+        "charge_microcny": 401900
+      },
+      {
+        "task_id": "units-CN112693530A-635b209a3b-review-003",
+        "provider": "moonshot",
+        "model": "kimi-k3",
+        "stage": "judge",
+        "created_at": "2026-10-21T10:32:50.138244Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "completion_tokens": 534,
+          "prompt_tokens": 7774,
+          "reasoning_tokens": 217,
+          "total_tokens": 8308
+        },
+        "charge_microcny": 364360
+      }
+    ]
+  },
+  "verification": {
+    "python_unique_tests": 508,
+    "python_elapsed_seconds": 70.55,
+    "javascript_unique_tests": 74,
+    "javascript_elapsed_ms": 199.5583,
+    "independent_review": "legacy protocol drift fixed and independently verified; no remaining blocker"
+  },
+  "local_artifact_hashes": {
+    "evidence-units-2026-10-21/results.json": "77a897f35dd00491fb17438f7f5340e02c0ed9d20c003ab991cadb6867683622",
+    "evidence-units-2026-10-21/report.html": "4be3d1eee1a6cf619b11b86c322afa8b0d4488d8a299ce5cc6ec37f314fcea1c",
+    "evidence-units-short-2026-10-21/results.json": "87c180ecf91367846a3f8e995ccf3e5b9dc4eb5c4dbfaebec148b28ca533da50",
+    "evidence-units-short-2026-10-21/report.html": "300b4ada6c6fc65c2dac495e2c0b848c08da8be3feb6e66664b4d6d34c2359d7",
+    "cumulative-budget-ledger.json": "39f1b688ab39367a6ab49de80a7b0f8851ad7bb60cae1c7ba1ce271fa0b586ba",
+    "budget-ledger-at-D022.json": "fe8e175b084322aa5562bfba84f8afc7ba658af074d189e98b70a70c6a86239a"
+  },
+  "limitations": [
+    "Two convenience samples, not an accuracy benchmark or enterprise trial.",
+    "First card strictly rejected; no clipped/repaired payload counted as valid.",
+    "Second card has seven unreviewed items; supported is a model opinion, not expert or engineering validation.",
+    "No automatic LLM semantic review added to product; Kimi remains evaluation-only.",
+    "Historical timeout token usage remains unknown; cost is a conservative estimate, not a bill."
+  ]
+}

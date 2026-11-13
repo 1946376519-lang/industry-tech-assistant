@@ -1,0 +1,158 @@
+{
+  "budget_cny": 2,
+  "deepseek_max_calls": 7,
+  "kimi_max_calls": 1,
+  "automatic_retries": 0,
+  "estimated_upper_cny": 1.900868,
+  "deepseek_rates": {
+    "input_per_million": 2,
+    "output_per_million": 8
+  },
+  "kimi_rates": {
+    "input_including_default_cache_write_per_million": 40,
+    "output_per_million": 100
+  },
+  "planned": [
+    {
+      "stage": "evidence-gateway",
+      "reserved_cny": 0.073906
+    },
+    {
+      "stage": "evidence-connector",
+      "reserved_cny": 0.236416
+    },
+    {
+      "stage": "evidence-heal",
+      "reserved_cny": 0.144928
+    },
+    {
+      "stage": "comparison-gateway",
+      "reserved_cny": 0.085906
+    },
+    {
+      "stage": "comparison-connector",
+      "reserved_cny": 0.248416
+    },
+    {
+      "stage": "comparison-heal",
+      "reserved_cny": 0.156928
+    },
+    {
+      "stage": "routes",
+      "reserved_cny": 0.224768
+    },
+    {
+      "stage": "kimi-review",
+      "reserved_cny": 0.7296
+    }
+  ],
+  "events": [
+    {
+      "stage": "evidence-gateway",
+      "action": "about_to_click_once",
+      "request_bytes_estimate": 20569
+    },
+    {
+      "stage": "evidence-gateway",
+      "action": "ui_failed_invalid_response",
+      "usage": "not_reported_due_to_rejected_result",
+      "cost_upper_cny": 0.073906
+    },
+    {
+      "stage": "evidence-connector",
+      "action": "about_to_click_once",
+      "request_bytes_estimate": 101824
+    },
+    {
+      "stage": "evidence-connector",
+      "action": "ui_complete_valid_card",
+      "usage": "pending_export"
+    },
+    {
+      "stage": "evidence-heal",
+      "action": "about_to_click_once",
+      "request_bytes_estimate": 56080
+    },
+    {
+      "stage": "evidence-heal",
+      "action": "ui_complete_valid_card",
+      "usage": "pending_export"
+    },
+    {
+      "stage": "comparison-connector",
+      "action": "about_to_click_once",
+      "conditions": 7,
+      "edits": [
+        "60-second goal made mandatory",
+        "unknown device details removed from fact condition"
+      ]
+    },
+    {
+      "stage": "comparison-connector",
+      "action": "ui_failed_invalid_comparison_response",
+      "usage": "not_reported_due_to_rejected_result",
+      "cost_upper_cny": 0.248416
+    },
+    {
+      "stage": "comparison-heal",
+      "action": "about_to_click_once",
+      "conditions": 7
+    },
+    {
+      "stage": "comparison-heal",
+      "action": "ui_complete_valid_comparison",
+      "statuses": [
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient"
+      ]
+    }
+  ],
+  "notes": "UI-led trial. Card sizes reproduced offline from exported exact source; comparison reserves add6000 bytes each, routes96000 bytes cap; Kimi review<=8000 request bytes and4096 completion tokens. No model retry.",
+  "reported_successes": [
+    {
+      "stage": "evidence",
+      "publication_number": "CN121603458A",
+      "usage": {
+        "prompt_tokens": 25231,
+        "completion_tokens": 1273,
+        "total_tokens": 26504
+      },
+      "peak_upper_cny": 0.060646
+    },
+    {
+      "stage": "evidence",
+      "publication_number": "CN101039210A",
+      "usage": {
+        "prompt_tokens": 14355,
+        "completion_tokens": 898,
+        "total_tokens": 15253
+      },
+      "peak_upper_cny": 0.035894
+    },
+    {
+      "stage": "comparison",
+      "publication_number": "CN101039210A",
+      "usage": {
+        "prompt_tokens": 14466,
+        "completion_tokens": 536,
+        "total_tokens": 15002
+      },
+      "peak_upper_cny": 0.03322
+    }
+  ],
+  "deepseek_http_attempts": 5,
+  "deepseek_reported_cny_upper": 0.12976,
+  "deepseek_unreported_reserved_cny": 0.322322,
+  "kimi_reservation_cny": 0.7296,
+  "whole_round_conservative_upper_cny": 1.181682,
+  "unused_stages": [
+    "comparison-gateway",
+    "routes"
+  ],
+  "kimi_status": "incomplete_transport_error_no_response_no_retry"
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "offline_preflight",
+  "provider_calls": 0,
+  "settings_loaded": false,
+  "max_attempts": 6,
+  "budget_cny": 2,
+  "constructed_scenario": true,
+  "materials": [
+    {
+      "source_id": "CN121603458A",
+      "kind": "patent",
+      "units": 359,
+      "request_bytes": 98960
+    },
+    {
+      "source_id": "arxiv:2507.11250v1",
+      "kind": "paper",
+      "units": 230,
+      "request_bytes": 69194
+    }
+  ],
+  "condition_count": 7
+}

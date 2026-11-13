@@ -1,0 +1,28 @@
+{
+  "schema_version": "core-optimization-case/1.0",
+  "events": [
+    {
+      "stage": "analysis-1-v1",
+      "accepted": true,
+      "reused": true
+    },
+    {
+      "stage": "analysis-2-v1",
+      "accepted": true,
+      "reused": true
+    },
+    {
+      "stage": "routes-v3",
+      "status_code": 200,
+      "accepted": true
+    }
+  ],
+  "completed": true,
+  "elapsed_seconds": 5.481481599970721,
+  "attempts": 5,
+  "conservative_cost_cny": 0.201358,
+  "automatic_retries": 0,
+  "reused_analyses": 2,
+  "baseline": "complete-demo-2026-10-25",
+  "created_after_optimization": true
+}

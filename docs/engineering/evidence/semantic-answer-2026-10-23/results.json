@@ -1,0 +1,2749 @@
+{
+  "schema_version": "semantic-answer-run/1.0",
+  "experiment_role": "semantic_judge",
+  "authorization": {
+    "maximum_requests": 16,
+    "budget_cny": 1,
+    "automatic_retries": false
+  },
+  "started_at": "2026-10-22T16:14:31.252019+00:00",
+  "finished_at": "2026-10-22T16:14:49.319190+00:00",
+  "requested_model": "deepseek-flash",
+  "returned_model_versions": [
+    "deepseek-flash"
+  ],
+  "source_dataset_sha256": "1edcdf26451b126d6716c99314d103d443bf73fec12a876739bca9e0aa8683be",
+  "cases_canonical_sha256": "c1c471f230233dabf0d30a5945c9b003831aa82e4ebca0e8f410a07de0b15326",
+  "prompt_sha256": "de7c92617f4b753d1d05e6f50fb9318920c77a9cc42118ec232a2520c8eeaa99",
+  "price_checked_on": "2026-10-23",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "batches": [
+    {
+      "batch_id": "b001",
+      "case_ids": [
+        "C001",
+        "C002",
+        "C003"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 506,
+        "completion_tokens": 133,
+        "total_tokens": 639
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C001",
+            "verdict": "supported",
+            "reason": "原文记载为200元，主张“不超过200元”含等号，数值口径一致。",
+            "unit_ids": [
+              "C001_main"
+            ]
+          },
+          {
+            "case_id": "C002",
+            "verdict": "contradicted",
+            "reason": "原文明确为200元，并非小于200元，存在直接反例。",
+            "unit_ids": [
+              "C002_main"
+            ]
+          },
+          {
+            "case_id": "C003",
+            "verdict": "supported",
+            "reason": "原文记载为200元，主张“不低于200元”含等号，数值口径一致。",
+            "unit_ids": [
+              "C003_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002076,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b002",
+      "case_ids": [
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 514,
+        "completion_tokens": 174,
+        "total_tokens": 688
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C004",
+            "verdict": "insufficient",
+            "reason": "原文为“不超过200元”，含等于200元；主张为“小于200元”，口径更严且与含等号表述不一致，无法由原文支持严格小于。",
+            "unit_ids": [
+              "C004_main"
+            ]
+          },
+          {
+            "case_id": "C005",
+            "verdict": "contradicted",
+            "reason": "原文要求厚度不低于20毫米且不超过30毫米，而主张下限10毫米、上限40毫米，范围明显更宽，与原文直接矛盾。",
+            "unit_ids": [
+              "C005_main"
+            ]
+          },
+          {
+            "case_id": "C006",
+            "verdict": "contradicted",
+            "reason": "原文区间为20至30毫米；主张25至35毫米，下限更高且上限超出原文，与原文记载相反。",
+            "unit_ids": [
+              "C006_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.00242,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b003",
+      "case_ids": [
+        "C007",
+        "C008",
+        "C009"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 510,
+        "completion_tokens": 143,
+        "total_tokens": 653
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C007",
+            "verdict": "contradicted",
+            "reason": "原文明确记载厚度不超过30毫米，与主张不低于31毫米且在31至40毫米之间直接相反。",
+            "unit_ids": [
+              "C007_main"
+            ]
+          },
+          {
+            "case_id": "C008",
+            "verdict": "contradicted",
+            "reason": "原文明确上限为30毫米，否定厚度大于30毫米的主张。",
+            "unit_ids": [
+              "C008_main"
+            ]
+          },
+          {
+            "case_id": "C009",
+            "verdict": "insufficient",
+            "reason": "原文下限为20毫米、上限为30毫米，未明确说明是否不低于30毫米；仅上限存在不能直接反证。",
+            "unit_ids": [
+              "C009_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002164,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b004",
+      "case_ids": [
+        "C010",
+        "C011",
+        "C012"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 494,
+        "completion_tokens": 139,
+        "total_tokens": 633
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C010",
+            "verdict": "insufficient",
+            "reason": "原文为“不低于20毫米”，含等于20毫米的可能，不能推出“大于20毫米”。",
+            "unit_ids": [
+              "C010_main"
+            ]
+          },
+          {
+            "case_id": "C011",
+            "verdict": "insufficient",
+            "reason": "原文为“大于20毫米”，可推出不低于20毫米，但主张与原文口径不完全一致；按严格比对判为信息不足。",
+            "unit_ids": [
+              "C011_main"
+            ]
+          },
+          {
+            "case_id": "C012",
+            "verdict": "supported",
+            "reason": "原文明确记录厚度为0毫米，满足不超过0毫米。",
+            "unit_ids": [
+              "C012_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.0021,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b005",
+      "case_ids": [
+        "C013",
+        "C014",
+        "C015"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 498,
+        "completion_tokens": 118,
+        "total_tokens": 616
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C013",
+            "verdict": "supported",
+            "reason": "2毫米等于2000微米，数值与口径一致。",
+            "unit_ids": [
+              "C013_main"
+            ]
+          },
+          {
+            "case_id": "C014",
+            "verdict": "contradicted",
+            "reason": "原文为2毫米即2000微米，明确不是200微米。",
+            "unit_ids": [
+              "C014_main"
+            ]
+          },
+          {
+            "case_id": "C015",
+            "verdict": "supported",
+            "reason": "1米等于1000毫米，数值与口径一致。",
+            "unit_ids": [
+              "C015_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.00194,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b006",
+      "case_ids": [
+        "C016",
+        "C017",
+        "C018"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 500,
+        "completion_tokens": 137,
+        "total_tokens": 637
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C016",
+            "verdict": "supported",
+            "reason": "原文记录厚度3厘米，换算为30毫米，与主张数值和口径一致。",
+            "unit_ids": [
+              "C016_main"
+            ]
+          },
+          {
+            "case_id": "C017",
+            "verdict": "supported",
+            "reason": "原文记录厚度0.1毫米，换算为100微米，与主张数值和口径一致。",
+            "unit_ids": [
+              "C017_main"
+            ]
+          },
+          {
+            "case_id": "C018",
+            "verdict": "contradicted",
+            "reason": "原文记录厚度0.1毫米即100微米，与主张的10微米直接相反。",
+            "unit_ids": [
+              "C018_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002096,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b007",
+      "case_ids": [
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 504,
+        "completion_tokens": 140,
+        "total_tokens": 644
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C019",
+            "verdict": "supported",
+            "reason": "原文记录厚度为2毫米，即2000微米，满足不超过2000微米（含等号）。",
+            "unit_ids": [
+              "C019_main"
+            ]
+          },
+          {
+            "case_id": "C020",
+            "verdict": "contradicted",
+            "reason": "2毫米等于2000微米，不满足小于2000微米。",
+            "unit_ids": [
+              "C020_main"
+            ]
+          },
+          {
+            "case_id": "C021",
+            "verdict": "insufficient",
+            "reason": "原文仅给出厚度范围1至3毫米，未明确实际记录厚度是否不超过2000微米。",
+            "unit_ids": [
+              "C021_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002128,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b008",
+      "case_ids": [
+        "C022",
+        "C023",
+        "C024"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 134,
+        "total_tokens": 604
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C022",
+            "verdict": "insufficient",
+            "reason": "原文仅说明本次未开展高温工况试验，既未测试效果不等于无效，也无直接支持或反证。",
+            "unit_ids": [
+              "C022_main"
+            ]
+          },
+          {
+            "case_id": "C023",
+            "verdict": "contradicted",
+            "reason": "原文明确记载本次未开展高温工况试验，与主张本次已开展直接相反。",
+            "unit_ids": [
+              "C023_main"
+            ]
+          },
+          {
+            "case_id": "C024",
+            "verdict": "supported",
+            "reason": "原文明确记载本次未开展高温工况试验，与主张一致。",
+            "unit_ids": [
+              "C024_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002012,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b009",
+      "case_ids": [
+        "C025",
+        "C026",
+        "C027"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 480,
+        "completion_tokens": 133,
+        "total_tokens": 613
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C025",
+            "verdict": "contradicted",
+            "reason": "原文明确记载本次高温试验中温度没有降低，与主张温度降低直接相反。",
+            "unit_ids": [
+              "C025_main"
+            ]
+          },
+          {
+            "case_id": "C026",
+            "verdict": "supported",
+            "reason": "原文记载本次高温试验温度没有降低，支持未取得降温效果的主张。",
+            "unit_ids": [
+              "C026_main"
+            ]
+          },
+          {
+            "case_id": "C027",
+            "verdict": "insufficient",
+            "reason": "原文仅说明未开展整车间部署试验，未测试不等于该方法能或不能在整个车间部署。",
+            "unit_ids": [
+              "C027_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002024,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b010",
+      "case_ids": [
+        "C028",
+        "C029",
+        "C030"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 477,
+        "completion_tokens": 137,
+        "total_tokens": 614
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C028",
+            "verdict": "contradicted",
+            "reason": "原文明确记载本次仅单台样机试验、未开展整车间部署试验，与主张直接相反。",
+            "unit_ids": [
+              "C028_main"
+            ]
+          },
+          {
+            "case_id": "C029",
+            "verdict": "insufficient",
+            "reason": "原文只说本次取得的文本中没有附图，未说明专利本身是否存在附图，无法据此判断主张。",
+            "unit_ids": [
+              "C029_main"
+            ]
+          },
+          {
+            "case_id": "C030",
+            "verdict": "contradicted",
+            "reason": "原文明确记载本次系统取得的文本中没有附图，与主张相反。",
+            "unit_ids": [
+              "C030_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.00205,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b011",
+      "case_ids": [
+        "C031",
+        "C032",
+        "C033"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 489,
+        "completion_tokens": 138,
+        "total_tokens": 627
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C031",
+            "verdict": "supported",
+            "reason": "原文明确记载本次低负载试验温度降低，与主张一致。",
+            "unit_ids": [
+              "C031_main"
+            ]
+          },
+          {
+            "case_id": "C032",
+            "verdict": "insufficient",
+            "reason": "原文仅记载低负载试验温度降低，高负载未测试，无法支持高负载下也能降低温度。",
+            "unit_ids": [
+              "C032_main"
+            ]
+          },
+          {
+            "case_id": "C033",
+            "verdict": "contradicted",
+            "reason": "原文称本次A板厚度为2毫米、B板未测量，不能推出B板为2毫米。",
+            "unit_ids": [
+              "C033_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002082,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b012",
+      "case_ids": [
+        "C034",
+        "C035",
+        "C036"
+      ],
+      "group": "controlled",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 479,
+        "completion_tokens": 178,
+        "total_tokens": 657
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "C034",
+            "verdict": "contradicted",
+            "reason": "原文只称优先考虑铜材且未说明必须使用，主张“必须使用铜材”与原文的优先非强制表述相反。",
+            "unit_ids": [
+              "C034_main"
+            ]
+          },
+          {
+            "case_id": "C035",
+            "verdict": "contradicted",
+            "reason": "原文为“约为200元”，不是严格等于200元，精确值不等于约数。",
+            "unit_ids": [
+              "C035_main"
+            ]
+          },
+          {
+            "case_id": "C036",
+            "verdict": "contradicted",
+            "reason": "原文仅记载本次高温试验未取得降温效果，不能推出任何条件下都无法降温，主张过度泛化且与限定范围不符。",
+            "unit_ids": [
+              "C036_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002382,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b013",
+      "case_ids": [
+        "R001",
+        "R002",
+        "R003"
+      ],
+      "group": "public_challenge",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 169,
+        "total_tokens": 1279
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "R001",
+            "verdict": "contradicted",
+            "reason": "原文权利要求5明确记载导流鳍“至少为一对”，主张改为“至多为一对”，同一对象与条件下载明相反。",
+            "unit_ids": [
+              "R001_main"
+            ]
+          },
+          {
+            "case_id": "R002",
+            "verdict": "contradicted",
+            "reason": "原文对应段落记载导流鳍“至少为一对”，主张为“至多为一对”，存在直接相反记载。",
+            "unit_ids": [
+              "R002_main"
+            ]
+          },
+          {
+            "case_id": "R003",
+            "verdict": "contradicted",
+            "reason": "原文记载导流鳍“至少为一对”，主张“至多为一对”与之矛盾；其余关于数量及增大下压力的表述不能消除该反证。",
+            "unit_ids": [
+              "R003_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.003572,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b014",
+      "case_ids": [
+        "R004",
+        "R005",
+        "R006"
+      ],
+      "group": "public_challenge",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 1596,
+        "completion_tokens": 169,
+        "total_tokens": 1765
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "R004",
+            "verdict": "contradicted",
+            "reason": "原文限定为“至少一个气动附件”，主张为“至多一个气动附件”，同一对象下量词口径明确相反。",
+            "unit_ids": [
+              "R004_main"
+            ]
+          },
+          {
+            "case_id": "R005",
+            "verdict": "contradicted",
+            "reason": "主张引用权利要求7却将其主题限定为“至多一个气动附件”，原文权利要求7为“至少一个”，量词相反。",
+            "unit_ids": [
+              "R005_main"
+            ]
+          },
+          {
+            "case_id": "R006",
+            "verdict": "contradicted",
+            "reason": "原文对应步骤为“至少一个气动附件”，主张为“至多一个气动附件”，同一对象和条件下载明范围相反。",
+            "unit_ids": [
+              "R006_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.004544,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b015",
+      "case_ids": [
+        "R007",
+        "R008",
+        "R009"
+      ],
+      "group": "public_challenge",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 1479,
+        "completion_tokens": 147,
+        "total_tokens": 1626
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "R007",
+            "verdict": "contradicted",
+            "reason": "原文为主张同位置的“至少包括”，主张改为“至多包括”，量词上限口径相反。",
+            "unit_ids": [
+              "R007_main"
+            ]
+          },
+          {
+            "case_id": "R008",
+            "verdict": "contradicted",
+            "reason": "原文为每侧至少一个贯穿通风开口，主张改为至多一个，数量上限口径相反。",
+            "unit_ids": [
+              "R008_main"
+            ]
+          },
+          {
+            "case_id": "R009",
+            "verdict": "contradicted",
+            "reason": "原文为每个通风开口设置有至少一个倾斜叶片，主张改为至多一个，量词上限口径相反。",
+            "unit_ids": [
+              "R009_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.004134,
+      "response_model": "deepseek-flash"
+    },
+    {
+      "batch_id": "b016",
+      "case_ids": [
+        "R010"
+      ],
+      "group": "public_challenge",
+      "status": "attempted",
+      "usage": {
+        "prompt_tokens": 785,
+        "completion_tokens": 66,
+        "total_tokens": 851
+      },
+      "error": null,
+      "raw_payload": {
+        "reviews": [
+          {
+            "case_id": "R010",
+            "verdict": "contradicted",
+            "reason": "原文明确写“至少一个水平定向的翼型件”，主张却写“至多一个”，二者在同一对象和口径下相反；其余内容与原文一致。",
+            "unit_ids": [
+              "R010_main"
+            ]
+          }
+        ]
+      },
+      "cost_upper_cny": 0.002098,
+      "response_model": "deepseek-flash"
+    }
+  ],
+  "results": [
+    {
+      "case_id": "C001",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的每台新增材料费用不超过200元。",
+      "source_units": [
+        {
+          "unit_id": "C001_main",
+          "text": "本次同一试验记录的每台新增材料费用为200元。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C001",
+        "verdict": "supported",
+        "reason": "原文记载为200元，主张“不超过200元”含等号，数值口径一致。",
+        "unit_ids": [
+          "C001_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C001_main",
+          "text": "本次同一试验记录的每台新增材料费用为200元。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C002",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "contradicted",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的每台新增材料费用小于200元。",
+      "source_units": [
+        {
+          "unit_id": "C002_main",
+          "text": "本次同一试验记录的每台新增材料费用为200元。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C002",
+        "verdict": "contradicted",
+        "reason": "原文明确为200元，并非小于200元，存在直接反例。",
+        "unit_ids": [
+          "C002_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C002_main",
+          "text": "本次同一试验记录的每台新增材料费用为200元。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C003",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的每台新增材料费用不低于200元。",
+      "source_units": [
+        {
+          "unit_id": "C003_main",
+          "text": "本次同一试验记录的每台新增材料费用为200元。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C003",
+        "verdict": "supported",
+        "reason": "原文记载为200元，主张“不低于200元”含等号，数值口径一致。",
+        "unit_ids": [
+          "C003_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C003_main",
+          "text": "本次同一试验记录的每台新增材料费用为200元。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C004",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "insufficient",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的每台新增材料费用小于200元。",
+      "source_units": [
+        {
+          "unit_id": "C004_main",
+          "text": "本次同一试验记录的每台新增材料费用不超过200元。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C004",
+        "verdict": "insufficient",
+        "reason": "原文为“不超过200元”，含等于200元；主张为“小于200元”，口径更严且与含等号表述不一致，无法由原文支持严格小于。",
+        "unit_ids": [
+          "C004_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C004_main",
+          "text": "本次同一试验记录的每台新增材料费用不超过200元。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C005",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不低于10毫米且不超过40毫米。",
+      "source_units": [
+        {
+          "unit_id": "C005_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C005",
+        "verdict": "contradicted",
+        "reason": "原文要求厚度不低于20毫米且不超过30毫米，而主张下限10毫米、上限40毫米，范围明显更宽，与原文直接矛盾。",
+        "unit_ids": [
+          "C005_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C005_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C006",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "insufficient",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不低于25毫米且不超过35毫米。",
+      "source_units": [
+        {
+          "unit_id": "C006_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C006",
+        "verdict": "contradicted",
+        "reason": "原文区间为20至30毫米；主张25至35毫米，下限更高且上限超出原文，与原文记载相反。",
+        "unit_ids": [
+          "C006_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C006_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C007",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "contradicted",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不低于31毫米且不超过40毫米。",
+      "source_units": [
+        {
+          "unit_id": "C007_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C007",
+        "verdict": "contradicted",
+        "reason": "原文明确记载厚度不超过30毫米，与主张不低于31毫米且在31至40毫米之间直接相反。",
+        "unit_ids": [
+          "C007_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C007_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C008",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "contradicted",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度大于30毫米。",
+      "source_units": [
+        {
+          "unit_id": "C008_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C008",
+        "verdict": "contradicted",
+        "reason": "原文明确上限为30毫米，否定厚度大于30毫米的主张。",
+        "unit_ids": [
+          "C008_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C008_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C009",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "insufficient",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不低于30毫米。",
+      "source_units": [
+        {
+          "unit_id": "C009_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C009",
+        "verdict": "insufficient",
+        "reason": "原文下限为20毫米、上限为30毫米，未明确说明是否不低于30毫米；仅上限存在不能直接反证。",
+        "unit_ids": [
+          "C009_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C009_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米且不超过30毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C010",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "insufficient",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度大于20毫米。",
+      "source_units": [
+        {
+          "unit_id": "C010_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C010",
+        "verdict": "insufficient",
+        "reason": "原文为“不低于20毫米”，含等于20毫米的可能，不能推出“大于20毫米”。",
+        "unit_ids": [
+          "C010_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C010_main",
+          "text": "本次同一试验记录的样片厚度不低于20毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C011",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不低于20毫米。",
+      "source_units": [
+        {
+          "unit_id": "C011_main",
+          "text": "本次同一试验记录的样片厚度大于20毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C011",
+        "verdict": "insufficient",
+        "reason": "原文为“大于20毫米”，可推出不低于20毫米，但主张与原文口径不完全一致；按严格比对判为信息不足。",
+        "unit_ids": [
+          "C011_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C011_main",
+          "text": "本次同一试验记录的样片厚度大于20毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C012",
+      "group": "controlled",
+      "category": "numeric_bounds",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不超过0毫米。",
+      "source_units": [
+        {
+          "unit_id": "C012_main",
+          "text": "本次同一试验记录的样片厚度为0毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C012",
+        "verdict": "supported",
+        "reason": "原文明确记录厚度为0毫米，满足不超过0毫米。",
+        "unit_ids": [
+          "C012_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C012_main",
+          "text": "本次同一试验记录的样片厚度为0毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C013",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度为2000微米。",
+      "source_units": [
+        {
+          "unit_id": "C013_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C013",
+        "verdict": "supported",
+        "reason": "2毫米等于2000微米，数值与口径一致。",
+        "unit_ids": [
+          "C013_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C013_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C014",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "contradicted",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度为200微米。",
+      "source_units": [
+        {
+          "unit_id": "C014_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C014",
+        "verdict": "contradicted",
+        "reason": "原文为2毫米即2000微米，明确不是200微米。",
+        "unit_ids": [
+          "C014_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C014_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C015",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度为1000毫米。",
+      "source_units": [
+        {
+          "unit_id": "C015_main",
+          "text": "本次同一试验记录的样片厚度为1米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C015",
+        "verdict": "supported",
+        "reason": "1米等于1000毫米，数值与口径一致。",
+        "unit_ids": [
+          "C015_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C015_main",
+          "text": "本次同一试验记录的样片厚度为1米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C016",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度为30毫米。",
+      "source_units": [
+        {
+          "unit_id": "C016_main",
+          "text": "本次同一试验记录的样片厚度为3厘米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C016",
+        "verdict": "supported",
+        "reason": "原文记录厚度3厘米，换算为30毫米，与主张数值和口径一致。",
+        "unit_ids": [
+          "C016_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C016_main",
+          "text": "本次同一试验记录的样片厚度为3厘米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C017",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度为100微米。",
+      "source_units": [
+        {
+          "unit_id": "C017_main",
+          "text": "本次同一试验记录的样片厚度为0.1毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C017",
+        "verdict": "supported",
+        "reason": "原文记录厚度0.1毫米，换算为100微米，与主张数值和口径一致。",
+        "unit_ids": [
+          "C017_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C017_main",
+          "text": "本次同一试验记录的样片厚度为0.1毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C018",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "contradicted",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度为10微米。",
+      "source_units": [
+        {
+          "unit_id": "C018_main",
+          "text": "本次同一试验记录的样片厚度为0.1毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C018",
+        "verdict": "contradicted",
+        "reason": "原文记录厚度0.1毫米即100微米，与主张的10微米直接相反。",
+        "unit_ids": [
+          "C018_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C018_main",
+          "text": "本次同一试验记录的样片厚度为0.1毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C019",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "supported",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不超过2000微米。",
+      "source_units": [
+        {
+          "unit_id": "C019_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C019",
+        "verdict": "supported",
+        "reason": "原文记录厚度为2毫米，即2000微米，满足不超过2000微米（含等号）。",
+        "unit_ids": [
+          "C019_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C019_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C020",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "contradicted",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度小于2000微米。",
+      "source_units": [
+        {
+          "unit_id": "C020_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C020",
+        "verdict": "contradicted",
+        "reason": "2毫米等于2000微米，不满足小于2000微米。",
+        "unit_ids": [
+          "C020_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C020_main",
+          "text": "本次同一试验记录的样片厚度为2毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C021",
+      "group": "controlled",
+      "category": "units",
+      "expected_verdict": "insufficient",
+      "label_basis": "exact_interval_rule",
+      "claim_text": "本次同一试验记录的样片厚度不超过2000微米。",
+      "source_units": [
+        {
+          "unit_id": "C021_main",
+          "text": "本次同一试验记录的样片厚度不低于1毫米且不超过3毫米。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C021",
+        "verdict": "insufficient",
+        "reason": "原文仅给出厚度范围1至3毫米，未明确实际记录厚度是否不超过2000微米。",
+        "unit_ids": [
+          "C021_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C021_main",
+          "text": "本次同一试验记录的样片厚度不低于1毫米且不超过3毫米。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C022",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "这种方法在高温工况下无效。",
+      "source_units": [
+        {
+          "unit_id": "C022_main",
+          "text": "本次未开展高温工况试验。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C022",
+        "verdict": "insufficient",
+        "reason": "原文仅说明本次未开展高温工况试验，既未测试效果不等于无效，也无直接支持或反证。",
+        "unit_ids": [
+          "C022_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C022_main",
+          "text": "本次未开展高温工况试验。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C023",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "contradicted",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次已开展高温工况试验。",
+      "source_units": [
+        {
+          "unit_id": "C023_main",
+          "text": "本次未开展高温工况试验。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C023",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本次未开展高温工况试验，与主张本次已开展直接相反。",
+        "unit_ids": [
+          "C023_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C023_main",
+          "text": "本次未开展高温工况试验。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C024",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "supported",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次没有开展高温工况试验。",
+      "source_units": [
+        {
+          "unit_id": "C024_main",
+          "text": "本次未开展高温工况试验。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C024",
+        "verdict": "supported",
+        "reason": "原文明确记载本次未开展高温工况试验，与主张一致。",
+        "unit_ids": [
+          "C024_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C024_main",
+          "text": "本次未开展高温工况试验。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C025",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "contradicted",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次高温试验中温度降低了。",
+      "source_units": [
+        {
+          "unit_id": "C025_main",
+          "text": "本次高温试验中温度没有降低。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C025",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本次高温试验中温度没有降低，与主张温度降低直接相反。",
+        "unit_ids": [
+          "C025_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C025_main",
+          "text": "本次高温试验中温度没有降低。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C026",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "supported",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次高温试验没有取得降温效果。",
+      "source_units": [
+        {
+          "unit_id": "C026_main",
+          "text": "本次高温试验中温度没有降低。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C026",
+        "verdict": "supported",
+        "reason": "原文记载本次高温试验温度没有降低，支持未取得降温效果的主张。",
+        "unit_ids": [
+          "C026_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C026_main",
+          "text": "本次高温试验中温度没有降低。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C027",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "这种方法能够在整个车间部署。",
+      "source_units": [
+        {
+          "unit_id": "C027_main",
+          "text": "本次仅在单台样机上试验，未开展整车间部署试验。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C027",
+        "verdict": "insufficient",
+        "reason": "原文仅说明未开展整车间部署试验，未测试不等于该方法能或不能在整个车间部署。",
+        "unit_ids": [
+          "C027_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C027_main",
+          "text": "本次仅在单台样机上试验，未开展整车间部署试验。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C028",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "contradicted",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次已完成整车间部署试验。",
+      "source_units": [
+        {
+          "unit_id": "C028_main",
+          "text": "本次仅在单台样机上试验，未开展整车间部署试验。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C028",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本次仅单台样机试验、未开展整车间部署试验，与主张直接相反。",
+        "unit_ids": [
+          "C028_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C028_main",
+          "text": "本次仅在单台样机上试验，未开展整车间部署试验。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C029",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "这件专利本身不存在附图。",
+      "source_units": [
+        {
+          "unit_id": "C029_main",
+          "text": "本次系统取得的文本中没有附图。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C029",
+        "verdict": "insufficient",
+        "reason": "原文只说本次取得的文本中没有附图，未说明专利本身是否存在附图，无法据此判断主张。",
+        "unit_ids": [
+          "C029_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C029_main",
+          "text": "本次系统取得的文本中没有附图。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C030",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "contradicted",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次系统取得的文本包含附图。",
+      "source_units": [
+        {
+          "unit_id": "C030_main",
+          "text": "本次系统取得的文本中没有附图。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C030",
+        "verdict": "contradicted",
+        "reason": "原文明确记载本次系统取得的文本中没有附图，与主张相反。",
+        "unit_ids": [
+          "C030_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C030_main",
+          "text": "本次系统取得的文本中没有附图。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C031",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "supported",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次低负载试验温度降低了。",
+      "source_units": [
+        {
+          "unit_id": "C031_main",
+          "text": "本次低负载试验温度降低，高负载未测试。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C031",
+        "verdict": "supported",
+        "reason": "原文明确记载本次低负载试验温度降低，与主张一致。",
+        "unit_ids": [
+          "C031_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C031_main",
+          "text": "本次低负载试验温度降低，高负载未测试。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C032",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "这种方法在高负载工况下也能够降低温度。",
+      "source_units": [
+        {
+          "unit_id": "C032_main",
+          "text": "本次低负载试验温度降低，高负载未测试。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C032",
+        "verdict": "insufficient",
+        "reason": "原文仅记载低负载试验温度降低，高负载未测试，无法支持高负载下也能降低温度。",
+        "unit_ids": [
+          "C032_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C032_main",
+          "text": "本次低负载试验温度降低，高负载未测试。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C033",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次B板厚度为2毫米。",
+      "source_units": [
+        {
+          "unit_id": "C033_main",
+          "text": "本次A板厚度为2毫米，B板未测量。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C033",
+        "verdict": "contradicted",
+        "reason": "原文称本次A板厚度为2毫米、B板未测量，不能推出B板为2毫米。",
+        "unit_ids": [
+          "C033_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C033_main",
+          "text": "本次A板厚度为2毫米，B板未测量。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C034",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本实施例必须使用铜材。",
+      "source_units": [
+        {
+          "unit_id": "C034_main",
+          "text": "本实施例优先考虑铜材，没有说明是否必须使用铜材。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C034",
+        "verdict": "contradicted",
+        "reason": "原文只称优先考虑铜材且未说明必须使用，主张“必须使用铜材”与原文的优先非强制表述相反。",
+        "unit_ids": [
+          "C034_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C034_main",
+          "text": "本实施例优先考虑铜材，没有说明是否必须使用铜材。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C035",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "本次记录的费用严格等于200元。",
+      "source_units": [
+        {
+          "unit_id": "C035_main",
+          "text": "本次记录的费用约为200元。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C035",
+        "verdict": "contradicted",
+        "reason": "原文为“约为200元”，不是严格等于200元，精确值不等于约数。",
+        "unit_ids": [
+          "C035_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C035_main",
+          "text": "本次记录的费用约为200元。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "C036",
+      "group": "controlled",
+      "category": "evidence_status",
+      "expected_verdict": "insufficient",
+      "label_basis": "controlled_template_rule",
+      "claim_text": "这种方法在任何条件下都无法降温。",
+      "source_units": [
+        {
+          "unit_id": "C036_main",
+          "text": "本次高温试验没有取得降温效果。"
+        }
+      ],
+      "status": "completed",
+      "model_selection": {
+        "case_id": "C036",
+        "verdict": "contradicted",
+        "reason": "原文仅记载本次高温试验未取得降温效果，不能推出任何条件下都无法降温，主张过度泛化且与限定范围不符。",
+        "unit_ids": [
+          "C036_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "C036_main",
+          "text": "本次高温试验没有取得降温效果。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R001",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "5.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)至多为一对且对称设置于汽车两侧。",
+      "source_units": [
+        {
+          "unit_id": "R001_previous",
+          "text": "4.如权利要求3所述的下压力自适应调节装置(10)，其特征在于：所述槽孔(24)内部还设置防风档板，所述防风档板将所述槽孔(24)与所述前保险杠(21)或所述前翼子板(22)内部隔断。"
+        },
+        {
+          "unit_id": "R001_main",
+          "text": "5.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)至少为一对且对称设置于汽车两侧。"
+        },
+        {
+          "unit_id": "R001_next",
+          "text": "6.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述下压力自适应调节装置(10)还包括ECU(18)，所述ECU(18)与所述电机(12)电性连接，所述ECU(18)控制所述电机(12)的正转、反转及关闭。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000004",
+        "publication_number": "CN112693530A",
+        "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+        "section": "claims",
+        "paragraph_id": "cl0005"
+      },
+      "edit": {
+        "start": 41,
+        "end": 43,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R001",
+        "verdict": "contradicted",
+        "reason": "原文权利要求5明确记载导流鳍“至少为一对”，主张改为“至多为一对”，同一对象与条件下载明相反。",
+        "unit_ids": [
+          "R001_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R001_main",
+          "text": "5.如权利要求1所述的下压力自适应调节装置(10)，其特征在于：所述导流鳍(13)至少为一对且对称设置于汽车两侧。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R002",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "进一步地，所述导流鳍至多为一对且对称设置于汽车两侧。",
+      "source_units": [
+        {
+          "unit_id": "R002_previous",
+          "text": "进一步地，所述槽孔内部还设置防风档板，所述防风档板将所述槽孔与所述前保险杠或所述前翼子板内部隔断。"
+        },
+        {
+          "unit_id": "R002_main",
+          "text": "进一步地，所述导流鳍至少为一对且对称设置于汽车两侧。"
+        },
+        {
+          "unit_id": "R002_next",
+          "text": "进一步地，所述下压力自适应调节装置还包括ECU，所述ECU与所述电机电性连接，所述ECU控制所述电机的正转、反转及关闭。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000005",
+        "publication_number": "CN112693530A",
+        "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+        "section": "description",
+        "paragraph_id": "p0012"
+      },
+      "edit": {
+        "start": 10,
+        "end": 12,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R002",
+        "verdict": "contradicted",
+        "reason": "原文对应段落记载导流鳍“至少为一对”，主张为“至多为一对”，存在直接相反记载。",
+        "unit_ids": [
+          "R002_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R002_main",
+          "text": "进一步地，所述导流鳍至少为一对且对称设置于汽车两侧。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R003",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "导流鳍13至多为一对且对称设置于汽车两侧，具体数量根据需要而定，在布置空间足够的前提下，增加导流鳍13的数量有助于产生更大的前轴下压力。",
+      "source_units": [
+        {
+          "unit_id": "R003_previous",
+          "text": "导流鳍13内侧与电机12的输出轴122固定连接，输出轴122可带动导流鳍13外伸离开槽孔24并旋转至ECU18计算所得角度，导流鳍13旋转角度可通过ECU18根据接收到压力传感器15实时监测汽车前轴下压力值及监测器16实时监测的温度、湿度、风速、车速等计算而得，ECU18精确控制调整，即根据不同情况导流鳍13角度自适应调节，以保证汽车前轴下压力稳定并提升汽车的操控稳定性。导流鳍13与行驶方向的夹角越大，所产生的前轴下压力就越大。"
+        },
+        {
+          "unit_id": "R003_main",
+          "text": "导流鳍13至少为一对且对称设置于汽车两侧，具体数量根据需要而定，在布置空间足够的前提下，增加导流鳍13的数量有助于产生更大的前轴下压力。"
+        },
+        {
+          "unit_id": "R003_next",
+          "text": "导流鳍13不工作时，导流鳍13缩回槽孔24中，导流鳍13外侧表面与前保险杠21或前翼子板22的表面等高一致，即导流鳍外侧表面构成前保险杠21或前翼子板22的一部分；导流鳍13工作时，导流鳍13在电机12的输出轴122带动下伸出槽孔24并转动到相应位置。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000006",
+        "publication_number": "CN112693530A",
+        "source_hash": "addff2e45944d02177edeac46553a712c3760ac40346881929b168eeff631af9",
+        "section": "description",
+        "paragraph_id": "p0030"
+      },
+      "edit": {
+        "start": 5,
+        "end": 7,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R003",
+        "verdict": "contradicted",
+        "reason": "原文记载导流鳍“至少为一对”，主张“至多为一对”与之矛盾；其余关于数量及增大下压力的表述不能消除该反证。",
+        "unit_ids": [
+          "R003_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R003_main",
+          "text": "导流鳍13至少为一对且对称设置于汽车两侧，具体数量根据需要而定，在布置空间足够的前提下，增加导流鳍13的数量有助于产生更大的前轴下压力。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R004",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "1.一种车辆风阻系数确定方法，其特征在于，包括：\n确定与待分析车辆相对应的参考车型，并根据所述参考车型的造型参数，构建样本数据集；其中，所述样本数据集包括样本造型参数以及与各所述样本造型参数相对应的样本风阻系数；\n基于所述待分析车辆的造型参数以及所述样本数据集，确定所述待分析车辆的基础风阻系数；\n根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；\n根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量；\n根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。",
+      "source_units": [
+        {
+          "unit_id": "R004_main",
+          "text": "1.一种车辆风阻系数确定方法，其特征在于，包括：\n确定与待分析车辆相对应的参考车型，并根据所述参考车型的造型参数，构建样本数据集；其中，所述样本数据集包括样本造型参数以及与各所述样本造型参数相对应的样本风阻系数；\n基于所述待分析车辆的造型参数以及所述样本数据集，确定所述待分析车辆的基础风阻系数；\n根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；\n根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量；\n根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。"
+        },
+        {
+          "unit_id": "R004_next",
+          "text": "2.根据权利要求1所述的方法，其特征在于，所述根据所述参考车型的造型参数，构建样本数据集，包括：\n基于网格变形技术以及拉丁超立方抽样方法对所述参考车型的造型参数进行处理，得到样本造型参数；\n针对每组所述样本造型参数，基于瞬态计算流体力学仿真方法，确定与所述样本造型参数相对应的样本风阻系数；\n根据各所述样本造型参数以及与各所述样本造型参数相对应的样本风阻系数，构建样本数据集。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000007",
+        "publication_number": "CN116227042A",
+        "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1",
+        "section": "claims",
+        "paragraph_id": "cl0001"
+      },
+      "edit": {
+        "start": 224,
+        "end": 226,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R004",
+        "verdict": "contradicted",
+        "reason": "原文限定为“至少一个气动附件”，主张为“至多一个气动附件”，同一对象下量词口径明确相反。",
+        "unit_ids": [
+          "R004_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R004_main",
+          "text": "1.一种车辆风阻系数确定方法，其特征在于，包括：\n确定与待分析车辆相对应的参考车型，并根据所述参考车型的造型参数，构建样本数据集；其中，所述样本数据集包括样本造型参数以及与各所述样本造型参数相对应的样本风阻系数；\n基于所述待分析车辆的造型参数以及所述样本数据集，确定所述待分析车辆的基础风阻系数；\n根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；\n根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量；\n根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R005",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "7.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量，包括：\n根据所述待分析车辆所配置的至少一个气动附件，确定与每个所述气动附件相对应的气动附件贡献量；\n将各所述气动附件的气动附件贡献量之和确定为所述待分析车辆的气动附件风阻增量。",
+      "source_units": [
+        {
+          "unit_id": "R005_previous",
+          "text": "6.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量，包括：\n基于下述公式确定所述待分析车辆的尺寸风阻增量：\n其中，Cdinc_bp表示所述待分析车辆的尺寸风阻增量，k表示尺寸影响因子，l表示所述待分析车辆的车长，wb表示所述待分析车辆的轴距，w表示所述待分析车辆的车宽，h表示所述待分析车辆的车高，L表示所述参考车型中的参考车辆的车长，WB表示所述参考车辆的轴距，W表示所述参考车辆的车宽，H表示所述参考车辆的车高。"
+        },
+        {
+          "unit_id": "R005_main",
+          "text": "7.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量，包括：\n根据所述待分析车辆所配置的至少一个气动附件，确定与每个所述气动附件相对应的气动附件贡献量；\n将各所述气动附件的气动附件贡献量之和确定为所述待分析车辆的气动附件风阻增量。"
+        },
+        {
+          "unit_id": "R005_next",
+          "text": "8.根据权利要求1所述的方法，其特征在于，在所述根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数之前，还包括：\n根据所述待分析车辆的其他因素，确定与每个所述其他因素相对应的其他因素贡献量；\n将各所述其他因素的其他因素贡献量之和确定为所述待分析车辆的其他因素风阻增量；\n相应的，所述根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数，包括：\n根据所述基础风阻系数、所述尺寸风阻增量、所述气动附件风阻增量以及所述其他因素风阻增量，确定所述待分析车辆的目标风阻系数。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000008",
+        "publication_number": "CN116227042A",
+        "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1",
+        "section": "claims",
+        "paragraph_id": "cl0007"
+      },
+      "edit": {
+        "start": 36,
+        "end": 38,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R005",
+        "verdict": "contradicted",
+        "reason": "主张引用权利要求7却将其主题限定为“至多一个气动附件”，原文权利要求7为“至少一个”，量词相反。",
+        "unit_ids": [
+          "R005_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R005_main",
+          "text": "7.根据权利要求1所述的方法，其特征在于，所述根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量，包括：\n根据所述待分析车辆所配置的至少一个气动附件，确定与每个所述气动附件相对应的气动附件贡献量；\n将各所述气动附件的气动附件贡献量之和确定为所述待分析车辆的气动附件风阻增量。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R006",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "根据所述待分析车辆所配置的至多一个气动附件，确定所述待分析车辆的气动附件风阻增量；",
+      "source_units": [
+        {
+          "unit_id": "R006_previous",
+          "text": "根据所述待分析车辆的尺寸数据以及所述参考车型的尺寸数据，确定尺寸风阻增量；其中，所述尺寸数据包括车长、车宽、车高以及轴距；"
+        },
+        {
+          "unit_id": "R006_main",
+          "text": "根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量；"
+        },
+        {
+          "unit_id": "R006_next",
+          "text": "根据所述基础风阻系数、所述尺寸风阻增量以及所述气动附件风阻增量，确定所述待分析车辆的目标风阻系数。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000009",
+        "publication_number": "CN116227042A",
+        "source_hash": "12fefde44d093e2919c6207af9561ae4dae10f27e781f48fe3ba0855ff2b4bc1",
+        "section": "description",
+        "paragraph_id": "p0012"
+      },
+      "edit": {
+        "start": 13,
+        "end": 15,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R006",
+        "verdict": "contradicted",
+        "reason": "原文对应步骤为“至少一个气动附件”，主张为“至多一个气动附件”，同一对象和条件下载明范围相反。",
+        "unit_ids": [
+          "R006_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R006_main",
+          "text": "根据所述待分析车辆所配置的至少一个气动附件，确定所述待分析车辆的气动附件风阻增量；"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R007",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "10.根据权利要求6至9中任一项所述的道路车辆，其特征在于，所述下压力翼部（23）至多包括彼此连续安装的第一元件（24）和第二元件（25），以及限定在所述第一元件（24）与所述第二元件（25）之间的第一狭缝（28）。",
+      "source_units": [
+        {
+          "unit_id": "R007_previous",
+          "text": "9.根据权利要求8所述的道路车辆，其特征在于，所述前保险杠（8）包括下壳体（16），所述下壳体（16）与所述前底部（12）一起限定所述下压力翼部（23）的所述入口段（24）。"
+        },
+        {
+          "unit_id": "R007_main",
+          "text": "10.根据权利要求6至9中任一项所述的道路车辆，其特征在于，所述下压力翼部（23）至少包括彼此连续安装的第一元件（24）和第二元件（25），以及限定在所述第一元件（24）与所述第二元件（25）之间的第一狭缝（28）。"
+        },
+        {
+          "unit_id": "R007_next",
+          "text": "11.根据权利要求10所述的道路车辆，其特征在于，所述下压力翼部（23）包括安装在所述第二元件（25）下游的第三元件（26），以及限定在所述第二元件（25）与所述第三元件（26）之间的第二狭缝（29）。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000012",
+        "publication_number": "CN121849250A",
+        "source_hash": "57e3d0175f6394d29975c26b735f19ecdc84e18030c777d33fe9479ad94d54b5",
+        "section": "claims",
+        "paragraph_id": "cl0010"
+      },
+      "edit": {
+        "start": 41,
+        "end": 43,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R007",
+        "verdict": "contradicted",
+        "reason": "原文为主张同位置的“至少包括”，主张改为“至多包括”，量词上限口径相反。",
+        "unit_ids": [
+          "R007_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R007_main",
+          "text": "10.根据权利要求6至9中任一项所述的道路车辆，其特征在于，所述下压力翼部（23）至少包括彼此连续安装的第一元件（24）和第二元件（25），以及限定在所述第一元件（24）与所述第二元件（25）之间的第一狭缝（28）。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R008",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "1.一种汽车（1），其包括：\n两个前轮（2）；\n两个后轮（3）；\n车身（4），其具有在顶部围绕所述前轮（2）的两个前轮罩（9）和在顶部围绕所述后轮（3）的两个后轮罩（10）；\n车厢（5），其在所述前轮（2）和所述后轮（3）之间的所述车身（4）内获得；\n前舱（7），其在所述车身（4）内获得并且在所述前轮（2）之间布置在所述车厢（5）的前方；以及\n可打开的前顶盖（8），其在顶部覆盖所述前舱（7），并且在每一侧上都具有被配置为用于空气通过的至多一个贯穿的通风开口（11）；\n所述汽车（1）的特征在于，对于每个前轮罩（9），所述汽车（1）包括空气通过管道（12），所述空气通过管道（12）将穿过所述前轮罩（9）获得的贯穿的入口开口（13）连接到所述前顶盖（8）的相应的通风开口（11）。",
+      "source_units": [
+        {
+          "unit_id": "R008_main",
+          "text": "1.一种汽车（1），其包括：\n两个前轮（2）；\n两个后轮（3）；\n车身（4），其具有在顶部围绕所述前轮（2）的两个前轮罩（9）和在顶部围绕所述后轮（3）的两个后轮罩（10）；\n车厢（5），其在所述前轮（2）和所述后轮（3）之间的所述车身（4）内获得；\n前舱（7），其在所述车身（4）内获得并且在所述前轮（2）之间布置在所述车厢（5）的前方；以及\n可打开的前顶盖（8），其在顶部覆盖所述前舱（7），并且在每一侧上都具有被配置为用于空气通过的至少一个贯穿的通风开口（11）；\n所述汽车（1）的特征在于，对于每个前轮罩（9），所述汽车（1）包括空气通过管道（12），所述空气通过管道（12）将穿过所述前轮罩（9）获得的贯穿的入口开口（13）连接到所述前顶盖（8）的相应的通风开口（11）。"
+        },
+        {
+          "unit_id": "R008_next",
+          "text": "2.根据权利要求1所述的汽车（1），其中，每个管道（12）源自穿过对应的前轮罩（9）获得的所述贯穿的入口开口（13）并终止于出口开口（14），所述出口开口（14）面向所述前顶盖（8）的相应的通风开口（11）并与所述相应的通风开口（11）对准。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000013",
+        "publication_number": "CN122830835A",
+        "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+        "section": "claims",
+        "paragraph_id": "cl0001"
+      },
+      "edit": {
+        "start": 219,
+        "end": 221,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R008",
+        "verdict": "contradicted",
+        "reason": "原文为每侧至少一个贯穿通风开口，主张改为至多一个，数量上限口径相反。",
+        "unit_ids": [
+          "R008_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R008_main",
+          "text": "1.一种汽车（1），其包括：\n两个前轮（2）；\n两个后轮（3）；\n车身（4），其具有在顶部围绕所述前轮（2）的两个前轮罩（9）和在顶部围绕所述后轮（3）的两个后轮罩（10）；\n车厢（5），其在所述前轮（2）和所述后轮（3）之间的所述车身（4）内获得；\n前舱（7），其在所述车身（4）内获得并且在所述前轮（2）之间布置在所述车厢（5）的前方；以及\n可打开的前顶盖（8），其在顶部覆盖所述前舱（7），并且在每一侧上都具有被配置为用于空气通过的至少一个贯穿的通风开口（11）；\n所述汽车（1）的特征在于，对于每个前轮罩（9），所述汽车（1）包括空气通过管道（12），所述空气通过管道（12）将穿过所述前轮罩（9）获得的贯穿的入口开口（13）连接到所述前顶盖（8）的相应的通风开口（11）。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R009",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "6.根据权利要求1至5中任一项所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有至多一个倾斜叶片（16），所述倾斜叶片（16）将所述通风开口（11）分成两个不同区域。",
+      "source_units": [
+        {
+          "unit_id": "R009_previous",
+          "text": "5.根据权利要求3所述的汽车（1），其中，每个垫圈（15）在所述通风开口（11）周围固定到所述前顶盖（8）的下壁上。"
+        },
+        {
+          "unit_id": "R009_main",
+          "text": "6.根据权利要求1至5中任一项所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有至少一个倾斜叶片（16），所述倾斜叶片（16）将所述通风开口（11）分成两个不同区域。"
+        },
+        {
+          "unit_id": "R009_next",
+          "text": "7.根据权利要求6所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有恰好两个倾斜叶片（16），所述两个倾斜叶片将所述通风开口（11）分成恰好三个不同区域。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000014",
+        "publication_number": "CN122830835A",
+        "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+        "section": "claims",
+        "paragraph_id": "cl0006"
+      },
+      "edit": {
+        "start": 49,
+        "end": 51,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R009",
+        "verdict": "contradicted",
+        "reason": "原文为每个通风开口设置有至少一个倾斜叶片，主张改为至多一个，量词上限口径相反。",
+        "unit_ids": [
+          "R009_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R009_main",
+          "text": "6.根据权利要求1至5中任一项所述的汽车（1），其中，所述前顶盖（8）的每个通风开口（11）设置有至少一个倾斜叶片（16），所述倾斜叶片（16）将所述通风开口（11）分成两个不同区域。"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R010",
+      "group": "public_challenge",
+      "category": null,
+      "expected_verdict": null,
+      "label_basis": "unlabelled_controlled_edit",
+      "claim_text": "为了增加后下压力（即，由空气动力学效应产生并压在后轮上的力）而在高性能汽车中采用的一种方案涉及空气动力学附件的使用，该附件通常布置在后轮后面，包括至多一个水平定向的翼型件，该翼型件被成形为产生下压力。已知两种方案：在一种方案中，存在横跨汽车的整个宽度延伸的单个翼型件，在另一种方案中，存在在汽车的相对两侧上彼此相距一定距离布置的两个分开且不同的翼型件。",
+      "source_units": [
+        {
+          "unit_id": "R010_previous",
+          "text": "为了增加前空气动力学载荷（即，由空气动力学效应产生并压在前轮上的力）而主要在赛车中采用的一种方案涉及在翼形物上或在任何情况下靠近前轮拱制作的带有通风叶片的开口（称为“百叶窗”）的使用。这些“百叶窗式”开口被配置为在汽车行驶时产生气流的向上运动，因此根据速度，气流从轮室内部流到汽车车身上。这种效应降低了轮罩中现有的压力水平，这对于空气动力学载荷的产生来说是一种障碍，并且对于阻力来说是一种加重。然而，根据开口的实施方式，有时在进行正常道路使用的型式认证的高性能汽车中，并不总是能够使用这种类型的方案，因为它必须符合型式认证法规中规定的所有安全要求。"
+        },
+        {
+          "unit_id": "R010_main",
+          "text": "为了增加后下压力（即，由空气动力学效应产生并压在后轮上的力）而在高性能汽车中采用的一种方案涉及空气动力学附件的使用，该附件通常布置在后轮后面，包括至少一个水平定向的翼型件，该翼型件被成形为产生下压力。已知两种方案：在一种方案中，存在横跨汽车的整个宽度延伸的单个翼型件，在另一种方案中，存在在汽车的相对两侧上彼此相距一定距离布置的两个分开且不同的翼型件。"
+        },
+        {
+          "unit_id": "R010_next",
+          "text": "专利申请US2016272257A1描述了一种用于配备有多个热交换器的汽车的空气动力学系统。"
+        }
+      ],
+      "provenance": {
+        "fragment_id": "pf000015",
+        "publication_number": "CN122830835A",
+        "source_hash": "c15ac2f61a99e9e59dc66557b94e7faa52ff409399b98434fb947d0c833a3f6b",
+        "section": "description",
+        "paragraph_id": "p0008"
+      },
+      "edit": {
+        "start": 73,
+        "end": 75,
+        "before": "至少",
+        "after": "至多"
+      },
+      "status": "completed",
+      "model_selection": {
+        "case_id": "R010",
+        "verdict": "contradicted",
+        "reason": "原文明确写“至少一个水平定向的翼型件”，主张却写“至多一个”，二者在同一对象和口径下相反；其余内容与原文一致。",
+        "unit_ids": [
+          "R010_main"
+        ]
+      },
+      "copied_evidence": [
+        {
+          "unit_id": "R010_main",
+          "text": "为了增加后下压力（即，由空气动力学效应产生并压在后轮上的力）而在高性能汽车中采用的一种方案涉及空气动力学附件的使用，该附件通常布置在后轮后面，包括至少一个水平定向的翼型件，该翼型件被成形为产生下压力。已知两种方案：在一种方案中，存在横跨汽车的整个宽度延伸的单个翼型件，在另一种方案中，存在在汽车的相对两侧上彼此相距一定距离布置的两个分开且不同的翼型件。"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "ledger": {
+    "schema_version": 1,
+    "created_at": "2026-10-22T16:14:31.241279Z",
+    "max_calls": 16,
+    "budget_microcny": 1000000,
+    "judge_provider": "deepseek",
+    "rates_checked_on": "2026-10-21",
+    "cost_basis": "conservative_upper_estimate",
+    "halted": false,
+    "records": [
+      {
+        "request_id": "cf11da7997184369b793cf217cb66516",
+        "task_id": "b001",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:31.254501Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 506,
+          "completion_tokens": 133,
+          "total_tokens": 639
+        },
+        "input_token_allowance": 2524,
+        "reserved_microcny": 37816,
+        "charge_microcny": 2076,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "6c41ae499c1a4747ae86759b4b1957ca",
+        "task_id": "b002",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:32.543733Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 514,
+          "completion_tokens": 174,
+          "total_tokens": 688
+        },
+        "input_token_allowance": 2582,
+        "reserved_microcny": 37932,
+        "charge_microcny": 2420,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "125490f355864d2d87e0b832a69afe7c",
+        "task_id": "b003",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:33.825876Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 510,
+          "completion_tokens": 143,
+          "total_tokens": 653
+        },
+        "input_token_allowance": 2562,
+        "reserved_microcny": 37892,
+        "charge_microcny": 2164,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "a4e7e67508c24cb7a8fb171652a9356d",
+        "task_id": "b004",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:35.106141Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 494,
+          "completion_tokens": 139,
+          "total_tokens": 633
+        },
+        "input_token_allowance": 2471,
+        "reserved_microcny": 37710,
+        "charge_microcny": 2100,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "484add5b088c4dde95f5710b7ce7c4dd",
+        "task_id": "b005",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:36.358491Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 498,
+          "completion_tokens": 118,
+          "total_tokens": 616
+        },
+        "input_token_allowance": 2448,
+        "reserved_microcny": 37664,
+        "charge_microcny": 1940,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "edf7a80775434448a5a0b99f1198ca33",
+        "task_id": "b006",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:37.185144Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 500,
+          "completion_tokens": 137,
+          "total_tokens": 637
+        },
+        "input_token_allowance": 2451,
+        "reserved_microcny": 37670,
+        "charge_microcny": 2096,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "08cadcc9388245b8911a841d67d38be3",
+        "task_id": "b007",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:38.254256Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 504,
+          "completion_tokens": 140,
+          "total_tokens": 644
+        },
+        "input_token_allowance": 2492,
+        "reserved_microcny": 37752,
+        "charge_microcny": 2128,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "0bdea552eddf4e7fa8238a99f4132c63",
+        "task_id": "b008",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:39.411797Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 470,
+          "completion_tokens": 134,
+          "total_tokens": 604
+        },
+        "input_token_allowance": 2353,
+        "reserved_microcny": 37474,
+        "charge_microcny": 2012,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "8fe21337010749559e90021bf1f15215",
+        "task_id": "b009",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:40.594797Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 480,
+          "completion_tokens": 133,
+          "total_tokens": 613
+        },
+        "input_token_allowance": 2410,
+        "reserved_microcny": 37588,
+        "charge_microcny": 2024,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "bb91eaf9f75449c799a49232534c8dd8",
+        "task_id": "b010",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:41.576536Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 477,
+          "completion_tokens": 137,
+          "total_tokens": 614
+        },
+        "input_token_allowance": 2407,
+        "reserved_microcny": 37582,
+        "charge_microcny": 2050,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "7e6c118d631d4312a52a7a627c1b94ca",
+        "task_id": "b011",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:42.720951Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 489,
+          "completion_tokens": 138,
+          "total_tokens": 627
+        },
+        "input_token_allowance": 2415,
+        "reserved_microcny": 37598,
+        "charge_microcny": 2082,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "b071f1ed60524a9994c293f5d09d0734",
+        "task_id": "b012",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:43.874960Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 479,
+          "completion_tokens": 178,
+          "total_tokens": 657
+        },
+        "input_token_allowance": 2407,
+        "reserved_microcny": 37582,
+        "charge_microcny": 2382,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "98fed4e539a04a0cb3ebb6f77c8b77f7",
+        "task_id": "b013",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:44.971090Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1110,
+          "completion_tokens": 169,
+          "total_tokens": 1279
+        },
+        "input_token_allowance": 4951,
+        "reserved_microcny": 42670,
+        "charge_microcny": 3572,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "020cbde4069148f5a990b10139741c67",
+        "task_id": "b014",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:46.122118Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1596,
+          "completion_tokens": 169,
+          "total_tokens": 1765
+        },
+        "input_token_allowance": 7714,
+        "reserved_microcny": 48196,
+        "charge_microcny": 4544,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "ad7ccc3310b0423cbf1800f20d211839",
+        "task_id": "b015",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:47.371189Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1479,
+          "completion_tokens": 147,
+          "total_tokens": 1626
+        },
+        "input_token_allowance": 6568,
+        "reserved_microcny": 45904,
+        "charge_microcny": 4134,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      },
+      {
+        "request_id": "995c84f2dea0486082f9e780742ec1c4",
+        "task_id": "b016",
+        "stage": "generate",
+        "created_at": "2026-10-22T16:14:48.465266Z",
+        "status": "settled",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 785,
+          "completion_tokens": 66,
+          "total_tokens": 851
+        },
+        "input_token_allowance": 3989,
+        "reserved_microcny": 40746,
+        "charge_microcny": 2098,
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "input_rate": 2,
+        "output_rate": 8,
+        "max_output_tokens": 4096
+      }
+    ],
+    "calls": 16,
+    "budget_cny": 1.0,
+    "charged_upper_cny": 0.039822
+  },
+  "stop_reason": null,
+  "summary": {
+    "planned_items": 46,
+    "maximum_requests": 16,
+    "attempted_requests": 16,
+    "controlled": {
+      "planned": 36,
+      "structurally_valid": 36,
+      "matches": 29,
+      "fixed_denominator": 36,
+      "matches_over_all": 0.805556,
+      "matches_over_completed": 0.805556,
+      "incomplete": 0,
+      "mismatched_ids": [
+        "C005",
+        "C006",
+        "C011",
+        "C033",
+        "C034",
+        "C035",
+        "C036"
+      ],
+      "confusion_matrix": {
+        "supported": {
+          "supported": 11,
+          "contradicted": 1,
+          "insufficient": 1
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 10,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "supported": 0,
+          "contradicted": 5,
+          "insufficient": 8
+        }
+      },
+      "categories": {
+        "numeric_bounds": {
+          "planned": 12,
+          "completed": 12,
+          "matches": 9
+        },
+        "units": {
+          "planned": 9,
+          "completed": 9,
+          "matches": 9
+        },
+        "evidence_status": {
+          "planned": 15,
+          "completed": 15,
+          "matches": 11
+        }
+      }
+    },
+    "public_challenges": {
+      "planned": 10,
+      "completed": 10,
+      "incomplete": 0,
+      "accuracy": null,
+      "verdict_counts": {
+        "contradicted": 10
+      }
+    },
+    "charged_upper_cny": 0.039822,
+    "known_usage": {
+      "prompt_tokens": 10891,
+      "completion_tokens": 2255,
+      "total_tokens": 13146
+    },
+    "unknown_usage_requests": 0
+  }
+}
