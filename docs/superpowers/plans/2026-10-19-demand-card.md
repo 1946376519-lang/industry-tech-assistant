@@ -60,7 +60,7 @@
 
 后续任务使用下方接口名称，不另起一套表单或字段。
 
-执行环境：本机可用 Python 3.12.14 与 Node v24.19.0；FastAPI、httpx、pytest、Uvicorn、python-dotenv 及 Python Playwright 需在项目虚拟环境安装。以下 `python` 均指 `.venv/Scripts/python.exe`，`node` 可使用 `C:/Users/19463/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`；不依赖 PowerShell 激活脚本。优先通过 Playwright 的 `channel="chrome"` 使用已有 Chrome；不存在时才安装 Chromium。
+执行环境：本机可用 Python 3.12.14 与 Node v24.19.0；FastAPI、httpx、pytest、Uvicorn、python-dotenv 及 Python Playwright 需在项目虚拟环境安装。以下 `python` 均指 `.venv/Scripts/python.exe`，`node` 使用已加入 PATH 的 Node.js；不依赖 PowerShell 激活脚本。优先通过 Playwright 的 `channel="chrome"` 使用已有 Chrome；不存在时才安装 Chromium。
 
 ### Task 1: 可独立使用的手动需求卡
 
@@ -84,7 +84,7 @@
   assert.equal(result.current_draft.problem, "降低设备噪声");
   assert.equal(result.edited_by_user, true);
   ```
-- [x] **Step 2: 准备测试环境并确认功能失败。** 创建 `.venv`：`& 'C:/Users/19463/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -m venv .venv`。先建立 requirements：运行依赖为 FastAPI、Uvicorn、Pydantic 2、httpx、python-dotenv；开发依赖引用运行依赖并增加 pytest 与 Playwright。`python -m pip install -r requirements-dev.txt` 成功后，运行 `python -m pytest tests/test_manual_app.py -q` 与 `node --test tests/test_card_state.mjs`，应因应用/状态模块尚不存在而失败，不能把缺少依赖当作预期失败。
+- [x] **Step 2: 准备测试环境并确认功能失败。** 创建 `.venv`：`py -3.12 -m venv .venv`。先建立 requirements：运行依赖为 FastAPI、Uvicorn、Pydantic 2、httpx、python-dotenv；开发依赖引用运行依赖并增加 pytest 与 Playwright。`python -m pip install -r requirements-dev.txt` 成功后，运行 `python -m pytest tests/test_manual_app.py -q` 与 `node --test tests/test_card_state.mjs`，应因应用/状态模块尚不存在而失败，不能把缺少依赖当作预期失败。
 - [x] **Step 3: 实现上述接口与手动页面。** 依赖在任务执行时安装并记录实际版本；生产依赖不包含测试工具。页面含可选描述框、六类字段、增删按钮、来源提示和“下载 JSON”，使用标签与键盘可操作的按钮；输入时同步状态，不每次敲字重建整个表单。示例按钮只填描述；下载用 Blob 并释放 URL。无密钥时禁用 AI 按钮，说明在本地 `.env` 配置。`.env.example` 仅含 `DEEPSEEK_API_KEY=your_api_key_here`、`DEEPSEEK_MODEL=deepseek-flash`、`DEEPSEEK_BASE_URL=https://api.deepseek.com`；占位密钥视为未配置。
 - [x] **Step 4: 验证与说明。** 重跑两组测试应全部通过；`README.md` 写出 Windows 建虚拟环境、安装、复制配置示例及 `python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000` 的步骤。说明此时可完成手动需求卡。
 - [x] **Step 5: 提交。** `git add app tests requirements.txt requirements-dev.txt pytest.ini .env.example README.md`；`git commit -m "feat: add editable manual demand cards and JSON export"`。
